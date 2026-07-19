@@ -1,0 +1,233 @@
+Class PandSentinel : Sentry
+{
+  Default
+  {
+  Health 900;
+  Scale 1.1;
+  PainChance 20;
+  Obituary "%o was terminated by a Sentinel.";
+  +MISSILEEVENMORE;
+  SeeSound "Sentinel/Sight";
+  ActiveSound "Sentinel/Active";
+  PainSound "Sentinel/Pain";
+  DeathSound "Sentinel/Death";
+  DropItem "PandNewShell", 128, 4;
+  DropItem "PandNewShell", 128, 4;
+  DropItem "PandNewRocketAmmo", 256, 1;
+  DropItem "PandNewRocketAmmo", 256, 1;
+  DropItem "PandNewRocketBox", 128, 5;
+  DropItem "DustAutoShotgun", 128;
+  DropItem "DustMeteorite", 64;
+  DropItem "WeaponSupplyKit", 64;
+  PandMonster.TagColor "[d4]";
+  Tag "Sentinel";
+  PandMonster.MenuPic "SNTLA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"These hulking warmachines are for when Hell's forces REALLY need the extra firepower. Just when you think the Sentries can't get any worse, Sentinels have an extra arm cannon and quadruple shoulder launchers. Their real danger, however, lies in their ability to root themselves into the ground to fire Meteorite grenades installed in their arm cannons!";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+  Idle:
+    SNTL A 10 A_Look;
+    Loop;
+  See:
+    SNTL AABBCCDD 2 A_Chase();
+    Loop;
+  CloseRange:
+	TNT1 A 0 A_Jump(256,"AutoShotgun","Flamethrower");
+  Melee:
+  Missile:
+	TNT1 A 0 A_Jump(64,2);
+	TNT1 A 0 A_JumpIfCloser(250,"CloseRange");
+	TNT1 A 0 A_Jump(128,"ShoulderMissiles","ShoulderMissiles2");
+	TNT1 A 0 A_Jump(80,"SuperAttack");
+  Normal:
+	SNTL EE 7 A_FaceTarget;
+	TNT1 A 0 { attackloop = 0; }
+  NormalLoop:
+	TNT1 A 0 A_JumpIf(attackloop >= 6,"See");
+	SNTL F 4 Bright Light("ZOMBIEATK")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("SentryMiniRocket",46,11,frandom(-3,3));
+		A_SpawnProjectile("SentryMiniRocket",46,-11,frandom(-3,3));
+		attackloop++;
+		}
+	SNTL E 3 A_FaceTarget;
+	Loop;
+  ShoulderMissiles:
+	SNTL EE 8 A_FaceTarget;
+	SNTL G 8 Bright Light("ZOMBIEATK")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("RevenantMissile",75,10,0);
+		A_SpawnProjectile("RevenantMissile",75,-10,0);
+		A_SpawnProjectile("NobleRocket",75,17,0);
+		A_SpawnProjectile("NobleRocket",75,-17,0);
+		}
+	SNTL E 10;
+	Goto See;
+  ShoulderMissiles2:
+	TNT1 A 0 A_StartSound("Sentinel/Attack",2);
+	SNTL EEE 10 A_FaceTarget;
+	TNT1 A 0 { attackloop = 0; }
+  ShoulderMissiles2Loop:
+	TNT1 A 0 A_JumpIf(attackloop >= 4,"See");
+	SNTL G 3 Bright Light("ZOMBIEATK")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("SentinelMiniRocket",75,10,frandom(-4,4),CMF_OFFSETPITCH,frandom(-2,2));
+		A_SpawnProjectile("SentinelMiniRocket",75,-10,frandom(-4,4),CMF_OFFSETPITCH,frandom(-2,2));
+		A_SpawnProjectile("SentinelMiniRocket",75,17,frandom(-4,4),CMF_OFFSETPITCH,frandom(-2,2));
+		A_SpawnProjectile("SentinelMiniRocket",75,-17,frandom(-4,4),CMF_OFFSETPITCH,frandom(-2,2));
+		attackloop++;
+		}
+	SNTL E 2;
+	Loop;
+  AutoShotgun:
+	TNT1 A 0 A_StartSound("AutoShotgun/MagIn",7);
+	SNTL E 15 A_FaceTarget;
+	TNT1 A 0 { attackloop = 0; }
+  AutoShotgunLoop:
+	TNT1 A 0 A_JumpIf(attackloop >= 7,"See");
+	TNT1 AAA 0 A_SpawnProjectile("PandEnemyBulletTracer",46,11,frandom(-10,10),CMF_OFFSETPITCH,frandom(-5,5));
+	TNT1 AAA 0 A_SpawnProjectile("PandEnemyBulletTracer",46,-11,frandom(-10,10),CMF_OFFSETPITCH,frandom(-5,5));
+	SNTL F 6 Bright Light("ZOMBIEATK")
+		{
+		A_StartSound("AutoShotgun/Fire",1);
+		A_FaceTarget();
+		attackloop++;
+		A_SpawnItemEx("PandShellCasing",10,5,38,Random(2,4),Random(-6,-3),Random(3,6),0);
+		A_SpawnItemEx("PandShellCasing",10,-5,38,Random(2,4),Random(3,6),Random(3,6),0);
+		}
+	SNTL E 4 A_FaceTarget;
+	Loop;
+  Flamethrower:
+	TNT1 A 0 A_StartSound("Flamethrower/Start",7);
+	SNTL E 15 A_FaceTarget;
+	TNT1 A 0 { attackloop = 0; }
+	TNT1 A 0 A_StartSound("Flamethrower/Attack",1);
+  FlamethrowerLoop:
+	TNT1 A 0 A_JumpIf(attackloop >= 30,"See");
+	SNTL F 2 Bright Light("ZOMBIEATK")
+		{
+		A_FaceTarget();
+		attackloop++;
+		A_SpawnProjectile("SentryFlame",46,11,frandom(-6,6));
+		A_SpawnProjectile("SentryFlame",46,-11,frandom(-6,6));
+		}
+	Loop;
+  SuperAttack:
+	TNT1 A 0 A_JumpIfInventory("SentinelAttackCooldown",1,"Normal");
+	TNT1 A 0 A_StartSound("Sentinel/Attack",2);
+	TNT1 A 0 A_StartSound("Sentinel/Charge",1);
+	SNTL EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE 1 
+		{
+		A_FaceTarget(180,180);
+		Pand_VisualRailFX2(false,"null","FF0000",0,STYLE_Add,SPF_FULLBRIGHT|SPF_RELATIVE,(0,8,12),10,lifetime:2,size:2);
+		Pand_VisualRailFX2(false,"null","FF0000",0,STYLE_Add,SPF_FULLBRIGHT|SPF_RELATIVE,(0,-8,12),10,lifetime:2,size:2);
+		}
+	TNT1 A 0 { bNOPAIN = true; }
+	SNTL F 10 Bright Light("ZOMBIEATK")
+		{
+		A_FaceTarget();
+		A_StartSound("Meteorite/Fire",1);
+		A_LobProjectile("MeteoriteGrenade",46,-11);
+		A_LobProjectile("MeteoriteGrenade",46,11);
+		}
+	SNTL E 20
+		{
+		bNOPAIN = false;
+		A_GiveInventory("SentinelAttackCooldown");
+		}
+	Goto See;
+  Pain:
+    SNTL J 5;
+    SNTL J 5 A_Pain;
+    Goto See;
+  Death:
+  XDeath:
+    SNTL J 10 A_Scream;
+    SNTL P 7
+		{		
+		A_SpawnItemEx("NormalBossDeathExplode",random(-10,10),random(-10,10),random(20,40));
+		A_PandSmallGib();
+		A_NoBlocking();
+		}
+    SNTL QRS 7 A_SpawnItemEx("NormalBossDeathExplode",random(-10,10),random(-10,10),random(20,40));
+    SNTL T -1;
+    Stop;
+  Raise:
+    SNTL LKJIH 5;
+    Goto See;
+	}
+}
+
+Class SentinelAttackCooldown : Cooldown { Default { Powerup.Duration -35; } }
+
+/*Class SentinelFlame : SentryFlame 
+{
+  Default
+  {
+  Speed 26;
+  }
+  States 
+  { 
+  Spawn: 
+	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+	FRPR ABCDEFGHIJ 3
+		{
+		A_Explode(2,32,0,0,32);
+		A_FadeOut(0.08);
+		}
+	FRPR KLMN 3 A_FadeOut(0.08);
+	Stop;
+	}
+}*/
+
+Class SentinelMiniRocket : SentryMiniRocket
+{
+  Default
+  {
+  DamageFunction (20);
+  Speed 35;
+  Scale 0.8;
+  +SEEKERMISSILE;
+  }
+  States
+  {
+  Spawn:
+	MMIS A 2 Bright Light("MROCKET") 
+		{
+		A_SeekerMissile(2,1,SMF_CURSPEED);
+		A_Weave(3*randompick(1,-1),2*randompick(1,-1),2.0*randompick(1,-1),2.0*randompick(1,-1));
+		A_SpawnItemEx("RocketSmokeTrail2",-12,frandom(-2,2),frandom(-2,2),frandom(-2,0));
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(15,25),frandom(6,9),0,frandom(-18,-12),frandom(-6,6),frandom(-6,6),frandom(-3,0),frandom(-2,2),frandom(-2,2),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		}
+	TNT1 A 0
+		{
+		A_SetRenderstyle(1.0,STYLE_ADD);
+		bFORCEXYBILLBOARD = true;
+		A_QuakeEx(1,1,1,12,0,400,0,QF_SCALEDOWN,0,0,0,150);
+		for(user_fx = 0;user_fx<=35;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(3,8),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,5),0,frandom(-5,5),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	MMIS B 4 Bright Light("MROCKET_X1");
+	MMIS CD 4 Bright Light("MROCKET_X2");
+	MMIS EF 4 Bright Light("MROCKET_X3");
+	Stop;
+	}
+}

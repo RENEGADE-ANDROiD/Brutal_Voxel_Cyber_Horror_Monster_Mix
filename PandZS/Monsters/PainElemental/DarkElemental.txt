@@ -1,0 +1,99 @@
+Class DarkElemental : NewPainElemental
+{
+  Default
+  {
+  Health 550;
+  Speed 10;
+  Tag "Dark Elemental";
+  Obituary "%o became a Dark Elemental's barf bag.";
+  HitObituary "%o was chomped by a Dark Elemental.";
+  PandMonster.TagColor "[a2]";
+  BloodColor "DarkGreen";
+  PandMonster.MenuPic "DPAIA1";
+  }
+  States
+  {
+  Spawn:
+	DPAI A 10 A_Look;
+	Loop;
+  See:
+	DPAI AABBCC 3 A_Chase();
+	Loop;
+  Melee:
+	DPAI E 4 A_FaceTarget;
+	DPAI FE 6 A_FaceTarget;
+	DPAI D 6 A_CustomMeleeAttack(34,"Cacodemon/Melee");
+	Goto See;
+  Missile:
+	TNT1 A 0 A_JumpIfCloser(300,"Vomit");
+	DPAI DE 5 A_FaceTarget;
+	DPAI F 5 Bright A_FaceTarget;
+	DPAI F 5 Bright A_PainAttack("Phantasm");
+	Goto See;
+  Vomit:
+	TNT1 A 0 A_StartSound("VomitAttack");
+	DPAI DE 8 A_FaceTarget;
+	DPAI F 8
+		{
+		A_SpawnProjectile("DarkElementalBile",32,random(-2,2),frandom(-4,4),CMF_OFFSETPITCH,-random(10,15));
+		A_SpawnProjectile("DarkElementalBile",32,random(-2,2),frandom(-4,4),CMF_OFFSETPITCH,-random(10,15));
+		A_SpawnProjectile("DarkElementalBile",32,random(-2,2),frandom(-4,4),CMF_OFFSETPITCH,-random(10,15));
+		A_SpawnProjectile("DarkElementalBile",32,random(-2,2),frandom(-4,4),CMF_OFFSETPITCH,-random(10,15));
+		}
+	Goto See;
+  Pain:
+	DPAI G 6;
+	DPAI G 6 A_Pain;
+	Goto See;
+  Death:
+	DPAI H 8 Bright;
+	DPAI I 8 Bright A_Scream;
+	DPAI JK 8 Bright A_SpawnItemEx("DarkElementalExplosion",0,0,32);
+	DPAI L 8 Bright 
+		{
+		A_PainDie("Phantasm");
+		A_PandSmallGib();
+		}
+	DPAI M 8 Bright;
+	Stop;
+	}
+}
+
+Class DarkElementalBile : BloodFiendBile
+{
+  Default
+  {
+  Translation "176:191=122:127","16:47=122:127";
+  Speed 25;
+  }
+  States
+  {
+  Spawn:
+	FBLD AAAABBBBCCCCDDDD 1 A_SpawnItemEx("PandFlyingBloodTrail",0,0,0,0,0,0,0,SXF_TRANSFERTRANSLATION);
+	Loop;
+  Death:
+	TNT1 AAAA 0 A_SpawnItemEx("PandFlyingBlood",0,0,2,frandom(3,6),0,frandom(4,10),random(0,360),SXF_TRANSFERTRANSLATION);
+	TNT1 A 1 A_SpawnItemEx("PandBloodSpot",0,0,0,0,0,0,0,SXF_TRANSFERTRANSLATION);
+	Stop;
+	}
+}
+
+Class DarkElementalExplosion : PandParticle
+{
+  Default
+  {
+  PandParticle.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 20 NoDelay
+		{
+		A_SpawnItemEx("GreenFireProjectileExplodeLarge");
+		A_QuakeEx(3,3,3,18,0,900,0,QF_SCALEDOWN,0,0,0,300);
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(14,20),frandom(16,20),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,8),0,frandom(-8,8),0,0,0,1,-1,-0.75);
+		}
+    Stop;
+	}
+}

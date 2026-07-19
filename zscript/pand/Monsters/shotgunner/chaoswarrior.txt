@@ -1,0 +1,156 @@
+Class ChaosWarrior : NewShotgunguy
+{
+  Default
+  {
+  Health 200;
+  Speed 4;
+  Painchance 40;
+  BloodColor "DarkGreen";
+  DamageFactor "Chaos", 0.2;
+  DamageFactor "Explosive", 0.7;
+  DamageFactor "Plasma", 1.25;
+  DropItem "PandNewCell", 256, 20;
+  Species "Chaos";
+  +MISSILEMORE;
+  +NOINFIGHTSPECIES;
+  +DONTHARMSPECIES;
+  -DOHARMSPECIES;
+  +PANDMONSTER.CYBERNETIC;
+  SeeSound "ChaosWarrior/Sight";
+  ActiveSound "ChaosWarrior/Active";
+  PainSound "ChaosWarrior/Pain";
+  DeathSound "ChaosWarrior/Death";
+  Attacksound "";
+  Tag "Chaos Warrior";
+  Obituary "%o was cauterized by a Chaos Warrior.";
+  PandMonster.MenuPic "NWARA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Lowly forces of \c[j5]Chaos\c-, Warriors are the remains of humans resurrected by an ancient force. The source of their power is magical in nature, channeled through decrepit bishops and chronomancers. They are the cannon fodder of the faction, given only a Gauss Rifle to spread their malice.
+
+If its body is destroyed, all of its \c[j5]Chaos\c- energy is violently expelled and it cannot be resurrected.";
+return minfo;
+}
+
+  mixin ChaosEnemy;
+  States
+  {
+  Spawn:
+	NWAR A 10 A_Look;
+	Loop;
+  See:
+	NWAR AABBCCDD 4 A_Chase();
+	Loop;
+  Missile:
+	NWAR EF 10 A_FaceTarget();
+	NWAR G 8 Bright Light("BFGZombieAttack2") 
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("ChaosWarriorProjectile",32,4);
+		}
+	TNT1 A 0 A_FaceTarget();
+	NWAR F 20 A_MonsterRefire(0,"See");
+	Goto Missile+2;
+  Pain:
+	NWAR H 3;
+	NWAR H 3 A_Pain;
+	Goto See;
+  Death:
+	NWAR I 7 ChaosDie();
+	NWAR J 7 A_Scream;
+	NWAR K 7 
+		{
+		A_NoBlocking();
+		DropChaoticEssence(50);
+		if(GetCVar("pan_alwaysdrop")) { A_DropItem("DustShotgun"); }
+		}
+	NWAR L 7;
+	NWAR M -1;
+	Stop;
+  XDeath:
+	NWAR N 6 
+		{
+		ChaosDie();
+		A_PandGib();
+		}
+	NWAR O 6 
+		{
+		A_XScream();
+		A_SpawnItemEx("ChaosDeathExplosionEffect",0,0,0,0,0,0,0,SXF_SETMASTER);
+		}
+	NWAR P 6 
+		{
+		A_NoBlocking();
+		DropChaoticEssence(50);
+		if(GetCVar("pan_alwaysdrop")) { A_DropItem("DustShotgun"); }
+		}
+	NWAR QR 6;
+  PermaDead:
+	NWAR S 63000;
+	Loop;
+  Raise:
+	NWAR LKJI 5;
+	Goto See;
+	}
+}
+
+Class ChaosWarriorProjectile : PandProjectile
+{
+  Default
+  {
+  FastSpeed 18;
+
+  Radius 8;
+  Height 8;
+  Speed 14;
+  DamageFunction 24;
+  Renderstyle "Add";
+  PandProjectile.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  Damagetype "Chaos";
+  Decal "BaronScorch";
+  SeeSound "ChaosWarrior/Attack";
+  }
+  States
+  {
+  Spawn:
+	CHIB AABBCC 1 Light("BARONBALL") 
+		{
+		A_SpawnItemEx("ChaosWarriorProjectileTrail",0,0,0,frandom(-2,0),frandom(-2,2),frandom(-2,2));
+		A_SpawnItemEx("GreenPlasmaLightningTrail",0,0,0,0,0,0,0,0,128);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+		Loop;
+	Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("GreenLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	CHIB DEFGH 4 Bright Light("BARONBALL_X1");
+	Stop;
+	}
+}
+
+Class ChaosWarriorProjectileTrail : PandFX
+{
+  Default
+  {
+  RenderStyle "Add";
+  Alpha 0.75;
+  Scale 0.5;
+  +NOINTERACTION;
+  +ROLLSPRITE;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+	GLGX ABCDEFG 1 bright A_FadeOut(0.1);
+	Loop;
+	}
+}

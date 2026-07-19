@@ -1,0 +1,429 @@
+// Shared SUAB gore FX for Burrower + Sin of the Flesh (folded, no global replaces)
+
+ACTOR BVCH_BodyCrash
+{
+	Radius 6
+	Height 6
+	+CLIENTSIDEONLY
+	+CORPSE
+	+NOCLIP
+	-DONTSPLASH
+	States
+	{
+	Spawn:
+		TNT1 A 8
+		Stop
+	Crash:
+		TNT1 A 1 A_PlaySound("misc/xdeath4", CHAN_AUTO, 0.35)
+		Stop
+	}
+}
+
+ACTOR BVCH_DirtyDirt
+{
+	-SOLID
+	+NOBLOCKMAP
+	+DONTSPLASH
+	+ALLOWCLIENTSPAWN
+	+CLIENTSIDEONLY
+	States
+	{
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 A_CustomMissile("BVCH_DaSmokeeffect", 0, 0, random(0, 360), 2, random(50, 90))
+		TNT1 A 0 A_CustomMissile("BVCH_DaSmokeeffect2", 0, 0, random(0, 360), 2, random(50, 90))
+		Stop
+	}
+}
+
+ACTOR BVCH_DaSmokeeffect
+{
+	-NOGRAVITY
+	+CLIENTSIDEONLY
+	+ALLOWCLIENTSPAWN
+	+DONTSPLASH
+	+DOOMBOUNCE
+	+RIPPER
+	+NOBLOOD
+	RenderStyle Add
+	Radius 4
+	Height 4
+	Damage 0
+	Speed 8
+	Scale 0.8
+	Alpha 0.3
+	Translation "80:111=48:79"
+	States
+	{
+	Spawn:
+		SMOK ABCDEFGHIJKLMNOPQ 2
+		Stop
+	}
+}
+
+ACTOR BVCH_DaSmokeeffect2 : BVCH_DaSmokeeffect
+{
+	Speed 12
+}
+
+ACTOR BVCH_BloodPuke
+{
+	Radius 4
+	Height 4
+	Damage (Random(7, 21))
+	Speed 20
+	Scale 0.80
+	SeeSound "SoFlesh/attack"
+	DeathSound "SoFlesh/explode"
+	Projectile
+	+EXTREMEDEATH
+	-NOGRAVITY
+	States
+	{
+	Spawn:
+		FGOR ABCDEF 3 Bright A_SpawnItemEx("BVCH_RedGroundOoze", random(-2,2), random(-2,2), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+		FGOR ABCDEF 3 Bright A_SpawnItemEx("BVCH_BMTrail", 0, 0, 0, 0, 0, 0, 0, 0, 10)
+		Loop
+	Death:
+		FGOR GHIJ 5 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_BMTrail
+{
+	Radius 1
+	Height 1
+	+NOGRAVITY
+	+NOCLIP
+	+CLIENTSIDEONLY
+	Scale 2.0
+	States
+	{
+	Spawn:
+		BSFX A 0
+		BSFX A 0 A_Jump(192, 2, 3, 4, 5)
+		BSFX B 16
+		Stop
+		BSFX C 16
+		Stop
+		BSFX D 16
+		Stop
+		BSFX E 16
+		Stop
+		BSFX F 16
+		Stop
+	}
+}
+
+ACTOR BVCH_GoreFX1
+{
+	+NOINTERACTION
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Scale 0.65
+	States
+	{
+	Spawn:
+		BSBL GHIJKL 3 Bright
+		BSBL L 2 Bright A_FadeOut(0.05)
+		Stop
+	}
+}
+
+ACTOR BVCH_GoreShot : BVCH_GoreShotBase
+{
+	Radius 5
+	Height 10
+	Speed 35
+	Damage (Random(5, 20))
+	Projectile
+	RenderStyle Translucent
+	Alpha 0.85
+	SeeSound "SoFlesh/attack"
+	DeathSound "SoFlesh/explode"
+	States
+	{
+	Spawn:
+		FGOR A 2 Bright A_SpawnItem("BVCH_GoreFX1", 0, 0)
+		FGOR A 0 Bright A_BVCH_GoreSlither
+		FGOR B 2 Bright A_SpawnItem("BVCH_GoreFX1", 0, 0)
+		FGOR B 0 Bright A_BVCH_GoreSlither
+		FGOR C 2 Bright A_SpawnItem("BVCH_GoreFX1", 0, 0)
+		FGOR C 0 Bright A_BVCH_GoreSlither
+		FGOR D 2 Bright A_SpawnItem("BVCH_GoreFX1", 0, 0)
+		FGOR D 0 Bright A_BVCH_GoreSlither
+		FGOR E 2 Bright A_SpawnItem("BVCH_GoreFX1", 0, 0)
+		FGOR E 0 Bright A_BVCH_GoreSlither
+		FGOR F 2 Bright A_SpawnItem("BVCH_GoreFX1", 0, 0)
+		FGOR F 0 Bright A_BVCH_GoreSlither
+		Loop
+	Death:
+		FGOR GHIJ 4 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_GoreShot2 : BVCH_GoreShot
+{
+	Damage (Random(15, 30))
+	States
+	{
+	Spawn:
+		FGO2 AAABBBCCCDDDEEEFFF 1 Bright A_SpawnItem("BVCH_GoreFX1", 0, 0)
+		Loop
+	Death:
+		FGO2 G 4 Bright A_Explode(30, 64, 0)
+		FGO2 HIJKL 4 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_Bloodmissile
+{
+	Radius 8
+	Height 8
+	Speed 25
+	Damage (Random(10, 25))
+	Projectile
+	+EXTREMEDEATH
+	SeeSound "SoFlesh/attack"
+	DeathSound "SoFlesh/explode"
+	States
+	{
+	Spawn:
+		FGOR AABBCCDDEEFF 1 Bright A_SpawnItemEx("BVCH_BMTrail", Random(-5, 5), Random(-6, 6), Random(-6, 6), 0, 0, 0, 0, 128)
+		Loop
+	Death:
+		BSBL GHIJKL 3 Bright
+		BSBL L 2 Bright A_FadeOut(0.05)
+		Stop
+	}
+}
+
+ACTOR BVCH_Fleshshot : BVCH_Bloodmissile
+{
+	Speed 18
+	Damage (Random(5, 15))
+}
+
+ACTOR BVCH_BmDeath
+{
+	+NOBLOCKMAP
+	+NOGRAVITY
+	+DONTSPLASH
+	States
+	{
+	Spawn:
+		FGOR KLM 3 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_Hellfire
+{
+	+NOBLOCKMAP
+	+NOTELEPORT
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.8
+	States
+	{
+	Spawn:
+		HLFR ABABCDEFGH 3 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_HumanishStep
+{
+	Radius 6
+	Height 6
+	+CLIENTSIDEONLY
+	+CORPSE
+	+NOCLIP
+	-DONTSPLASH
+	States
+	{
+	Spawn:
+		TNT1 A 8
+		Stop
+	Crash:
+		TNT1 A 1 A_PlaySound("misc/xdeath4", CHAN_AUTO, 0.2)
+		Stop
+	}
+}
+
+ACTOR BVCH_RedSwampBall
+{
+	Radius 6
+	Height 8
+	Speed 15
+	FastSpeed 20
+	Damage (Random(4, 18))
+	Scale 0.6
+	Projectile
+	+STRIFEDAMAGE
+	+RANDOMIZE
+	Alpha 1
+	SeeSound "imp/attack"
+	DeathSound "RSWMZombie/ProjDeath"
+	States
+	{
+	Spawn:
+		BZRB AB 4 Bright A_SpawnItemEx("BVCH_Bloodtrail", 0, 0, 0, 0, 0, 0, 0, 0, 10)
+		Loop
+	Death:
+		BZRB CDE 6 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_Bloodtrail
+{
+	Radius 0
+	Height 1
+	Projectile
+	RenderStyle Add
+	Alpha 0.80
+	+CLIENTSIDEONLY
+	Translation 2
+	States
+	{
+	Spawn:
+		NULL A 1 Bright
+		SSFX ABCDEFG 2 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_WickedShot
+{
+	Radius 8
+	Height 8
+	Speed 40
+	RenderStyle Add
+	Damage (random(6, 18))
+	Alpha 0.67
+	Projectile
+	+THRUGHOST
+	+SEEKERMISSILE
+	+FORCEXYBILLBOARD
+	SeeSound "weapons/firmfi"
+	DeathSound "weapons/firex5"
+	Decal "DoomImpScorch"
+	States
+	{
+	Spawn:
+		WIBL ABCDABCDABCDABCDABCDABCDABCD 1 Bright A_SpawnItemEx("BVCH_WickedFX", 0, 0, 0, random(-1, 1), random(-1, 1), random(-1, 1), 0, 128, 0)
+		WIBL ABCD 0 Bright A_SeekerMissile(90, 90)
+		Loop
+	Death:
+		WIBL JKLMN 3 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_WickedFX
+{
+	Radius 2
+	Height 2
+	+NOBLOCKMAP
+	+NOGRAVITY
+	+DONTSPLASH
+	+FORCEXYBILLBOARD
+	RenderStyle Add
+	Alpha 0.67
+	States
+	{
+	Spawn:
+		TNT1 A 3 Bright
+		WIBL EFGHI 3 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_WickedTorso
+{
+	Mass 1000000
+	Radius 1
+	Height 1
+	+ISMONSTER
+	+CORPSE
+	States
+	{
+	Spawn:
+		TNT1 A 0
+		WICK Q 5 A_PlaySound("monster/tenpn1")
+		WICK R 5
+		Wait
+	Crash:
+		WICK S 1 A_SetFloorClip
+		WICK S 4 A_PlaySound("monster/tenpn2")
+		WICK TUV 5
+		WICK W -1
+		Stop
+	}
+}
+
+ACTOR BVCH_FallenFX
+{
+	Radius 2
+	Height 2
+	Speed 0
+	Scale 1.0
+	Projectile
+	RenderStyle Add
+	Alpha 0.67
+	+CLIENTSIDEONLY
+	States
+	{
+	Spawn:
+		TNT1 A 3 Bright
+		FBFX ABCDE 3 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_FallenShot
+{
+	Radius 8
+	Height 8
+	Speed 16
+	Damage (random(2, 6))
+	RenderStyle Add
+	DamageType Fire
+	Alpha 0.67
+	Projectile
+	+THRUGHOST
+	Scale 0.7
+	SeeSound "weapons/firmfi"
+	DeathSound "weapons/firex5"
+	States
+	{
+	Spawn:
+		BRB2 AB 2 Bright A_SpawnItemEx("BVCH_FallenFX", 0, 0, 0, 0, 0, 0, 0, 128)
+		Loop
+	Death:
+		BRB2 CDEFGHI 3 Bright
+		Stop
+	}
+}
+
+ACTOR BVCH_NightmareWisp
+{
+	Radius 4
+	Height 8
+	Speed 0
+	Damage 0
+	RenderStyle Add
+	Alpha 0.4
+	Projectile
+	+NOCLIP
+	States
+	{
+	Spawn:
+		NMRE IJKLMNO 3
+		Stop
+	}
+}

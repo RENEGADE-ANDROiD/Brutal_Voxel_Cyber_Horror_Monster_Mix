@@ -1,0 +1,5 @@
+// Diamond Dragon Terminator fold for BVCH
+#include "actors/dd/dd_gibs.txt"
+#include "actors/dd/dd_fx.txt"
+#include "actors/dd/dd_terminator_core.txt"
+#include "actors/dd/dd_pinky_core.txt"

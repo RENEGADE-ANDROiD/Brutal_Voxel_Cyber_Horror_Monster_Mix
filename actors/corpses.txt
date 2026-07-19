@@ -1,0 +1,1175 @@
+// Embedded BD22-style corpse actors - shootable with degradation chains + NashGore gibs
+// BVCH_CorpseBase is defined in zscript/BVCH_Corpses.zc (ZScript class with gib/degrade actions)
+
+ACTOR DeadZombieman1 : BVCH_CorpseBase
+{
+	Scale 0.98
+	Health 220
+	States
+	{
+	Spawn:
+		POSR L -1
+		Stop
+	Death:
+		TNT1 A 0 A_Jump(128, "ToNoArm", "ToNoLeg")
+	ToNoArm:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadZombieMan_NoArm")
+		Stop
+	ToNoLeg:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadZombieMan_NoLeg")
+		Stop
+	}
+}
+
+ACTOR DeadZombieMan_NoArm : BVCH_CorpseBase
+{
+	Health 180
+	States
+	{
+	Spawn:
+		POS3 E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadZombieMan_Half")
+		Stop
+	}
+}
+
+ACTOR DeadZombieMan_NoLeg : BVCH_CorpseBase
+{
+	Health 180
+	States
+	{
+	Spawn:
+		POS7 D -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadZombieMan_Half")
+		Stop
+	}
+}
+
+ACTOR DeadZombieMan_Half : BVCH_CorpseBase
+{
+	Health 140
+	States
+	{
+	Spawn:
+		POSX E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadZombieMan_NoHead : BVCH_CorpseBase
+{
+	Health 160
+	States
+	{
+	Spawn:
+		POSH F -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadZombieMan_NoHeadFront : BVCH_CorpseBase
+{
+	Health 160
+	States
+	{
+	Spawn:
+		ZMAD E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadZombiemanLikeInActionMovie : BVCH_CorpseBase
+{
+	Health 140
+	States
+	{
+	Spawn:
+		12DG I -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadImp : BVCH_CorpseBase
+{
+	Health 180
+	States
+	{
+	Spawn:
+		TROO M -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadImp_NoLeg")
+		Stop
+	}
+}
+
+ACTOR DeadImp_NoLeg : BVCH_CorpseBase
+{
+	Health 150
+	States
+	{
+	Spawn:
+		TROG H -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadImp_Half")
+		Stop
+	}
+}
+
+ACTOR DeadImp_NoHead : BVCH_CorpseBase
+{
+	Health 150
+	States
+	{
+	Spawn:
+		TROH E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadImp_Half")
+		Stop
+	}
+}
+
+ACTOR DeadImp_Half : BVCH_CorpseBase
+{
+	Health 120
+	States
+	{
+	Spawn:
+		TROG H -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadImpMinorHeadShot : BVCH_CorpseBase
+{
+	Health 130
+	States
+	{
+	Spawn:
+		TROO Y -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadDemon1 : BVCH_CorpseBase
+{
+	Scale 1.1
+	Health 260
+	States
+	{
+	Spawn:
+		SARG N -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadDemonNoHead")
+		Stop
+	}
+}
+
+ACTOR DeadDemonHalf : BVCH_CorpseBase
+{
+	Scale 1.1
+	Health 200
+	States
+	{
+	Spawn:
+		SARG T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadDemonNoHead : BVCH_CorpseBase
+{
+	Scale 1.1
+	Health 180
+	States
+	{
+	Spawn:
+		SARH D -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadShotgunGuy1 : BVCH_CorpseBase
+{
+	Health 240
+	States
+	{
+	Spawn:
+		SPOS L -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadShotgunGuy_NoLeg")
+		Stop
+	}
+}
+
+ACTOR DeadShotgunGuy_NoLeg : BVCH_CorpseBase
+{
+	Health 180
+	States
+	{
+	Spawn:
+		SPO5 E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadShotgunGuy_Half")
+		Stop
+	}
+}
+
+ACTOR DeadShotgunGuy_NoArm : BVCH_CorpseBase
+{
+	Health 170
+	States
+	{
+	Spawn:
+		SPO5 E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadShotgunGuy_NoHead : BVCH_CorpseBase
+{
+	Health 170
+	States
+	{
+	Spawn:
+		SPDH E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadShotgunGuy_Half : BVCH_CorpseBase
+{
+	Health 140
+	States
+	{
+	Spawn:
+		SP2X E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadChaingunGuy1 : BVCH_CorpseBase
+{
+	Health 200
+	States
+	{
+	Spawn:
+		CPOD G -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadChaingunGuy_NoHead")
+		Stop
+	}
+}
+
+ACTOR DeadChaingunGuy_NoHead : BVCH_CorpseBase
+{
+	Health 160
+	States
+	{
+	Spawn:
+		CPHD F -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadChaingunGuy_Half : BVCH_CorpseBase
+{
+	Health 140
+	States
+	{
+	Spawn:
+		CPSC H -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadKnight : BVCH_CorpseBase
+{
+	Scale 1.0
+	BloodColor "DarkGreen"
+	Health 260
+	States
+	{
+	Spawn:
+		HKDD D -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadKnightNoHead")
+		Stop
+	}
+}
+
+ACTOR DeadKnightNoHead : BVCH_CorpseBase
+{
+	BloodColor "DarkGreen"
+	Health 200
+	States
+	{
+	Spawn:
+		BTN2 D -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadHellKnightNoArm : BVCH_CorpseBase
+{
+	BloodColor "DarkGreen"
+	Health 180
+	States
+	{
+	Spawn:
+		BTN3 D -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBaron : BVCH_CorpseBase
+{
+	Scale 1.1
+	BloodColor "DarkGreen"
+	Health 280
+	States
+	{
+	Spawn:
+		BADD F -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadBaronNoHead")
+		Stop
+	}
+}
+
+ACTOR DeadBaronHalfDown : BVCH_CorpseBase
+{
+	BloodColor "DarkGreen"
+	Health 220
+	States
+	{
+	Spawn:
+		BBO2 D -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBaronNoHead : BVCH_CorpseBase
+{
+	BloodColor "DarkGreen"
+	Health 200
+	States
+	{
+	Spawn:
+		BADH D -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadCacoDemon1 : BVCH_CorpseBase
+{
+	Scale 0.9
+	Health 220
+	States
+	{
+	Spawn:
+		HEAD M -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadHalfCacoDemon")
+		Stop
+	}
+}
+
+ACTOR DeadCacoDemon2 : BVCH_CorpseBase
+{
+	Health 180
+	States
+	{
+	Spawn:
+		CCD2 B -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadHalfCacoDemon : BVCH_CorpseBase
+{
+	Health 150
+	States
+	{
+	Spawn:
+		CCD3 B -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadFat : BVCH_CorpseBase
+{
+	Scale 1.1
+	Health 300
+	States
+	{
+	Spawn:
+		FATK F -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadFatNoHead")
+		Stop
+	}
+}
+
+ACTOR DeadFatNoHead : BVCH_CorpseBase
+{
+	Health 220
+	States
+	{
+	Spawn:
+		FATT T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadFatsoNoArm : BVCH_CorpseBase
+{
+	Health 200
+	States
+	{
+	Spawn:
+		XFT1 D -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadSkeleton : BVCH_CorpseBase
+{
+	Scale 1.0
+	Health 200
+	States
+	{
+	Spawn:
+		SKEL Q -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadSkeletonNoHead")
+		Stop
+	}
+}
+
+ACTOR DeadSkeletonNoHead : BVCH_CorpseBase
+{
+	Health 160
+	States
+	{
+	Spawn:
+		REVH D -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadCSZ1 : BVCH_CorpseBase
+{
+	Health 220
+	States
+	{
+	Spawn:
+		5SMS L -1
+		Stop
+	Death:
+		TNT1 A 0 A_Jump(128, "ToNoArm")
+	ToNoArm:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadCSZ_NoArm")
+		Stop
+	}
+}
+
+ACTOR DeadCSZ_NoArm : BVCH_CorpseBase
+{
+	Health 170
+	States
+	{
+	Spawn:
+		5PO5 E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadCSZ2 : BVCH_CorpseBase
+{
+	Health 180
+	States
+	{
+	Spawn:
+		5CZA N -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadCSZ3 : BVCH_CorpseBase
+{
+	Health 160
+	States
+	{
+	Spawn:
+		CZD7 G -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadFlame1 : BVCH_CorpseBase
+{
+	Health 200
+	States
+	{
+	Spawn:
+		TNT1 A 0 A_SetTranslation("DarkBloodyScorched")
+		ZFOD L -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadFlame2")
+		Stop
+	}
+}
+
+ACTOR DeadFlame2 : BVCH_CorpseBase
+{
+	Health 160
+	States
+	{
+	Spawn:
+		TNT1 A 0 A_SetTranslation("DarkBloodyScorched")
+		POSH F -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+
+
+
+ACTOR DeadOgre1 : BVCH_CorpseBase
+{
+	Scale 1.05
+	Health 240
+	States
+	{
+	Spawn:
+		POSR L -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadOgre2")
+		Stop
+	}
+}
+
+ACTOR DeadOgre2 : BVCH_CorpseBase
+{
+	Scale 1.05
+	Health 180
+	States
+	{
+	Spawn:
+		POSX E -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadMimic1 : BVCH_CorpseBase
+{
+	Scale 0.9
+	Health 220
+	States
+	{
+	Spawn:
+		MIME G -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadMimic2")
+		Stop
+	}
+}
+
+ACTOR DeadMimic2 : BVCH_CorpseBase
+{
+	Scale 0.9
+	Health 160
+	States
+	{
+	Spawn:
+		MIME H -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+// Realm667 folded corpses - shootable with BVCH degradation + NashGore gibs
+
+ACTOR DeadHellRazer1 : BVCH_CorpseBase
+{
+	Health 200
+	States
+	{
+	Spawn:
+		HLRZ K -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadHellRazer2 : BVCH_CorpseBase
+{
+	Health 160
+	States
+	{
+	Spawn:
+		HLRZ J -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadArgentDevil1 : BVCH_CorpseBase
+{
+	Health 180
+	States
+	{
+	Spawn:
+		CD3V G -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadArgentDevil2 : BVCH_CorpseBase
+{
+	Health 140
+	States
+	{
+	Spawn:
+		CD3V F -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadCarrionnette1 : BVCH_CorpseBase
+{
+	Health 180
+	States
+	{
+	Spawn:
+		LANK Q -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadMarauder1 : BVCH_CorpseBase
+{
+	Health 280
+	BloodColor "DarkGreen"
+	States
+	{
+	Spawn:
+		MRAU N -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadMarauder2")
+		Stop
+	}
+}
+
+ACTOR DeadMarauder2 : BVCH_CorpseBase
+{
+	Health 200
+	BloodColor "DarkGreen"
+	States
+	{
+	Spawn:
+		MRAU M -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadObsidianRavager1 : BVCH_CorpseBase
+{
+	Health 320
+	Scale 0.7
+	States
+	{
+	Spawn:
+		VSTK F -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadVenor1 : BVCH_CorpseBase
+{
+	Health 120
+	BloodColor "Black"
+	States
+	{
+	Spawn:
+		VNR2 Q -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadMoloch1 : BVCH_CorpseBase
+{
+	Health 400
+	Scale 1.1
+	BloodColor "Orange"
+	States
+	{
+	Spawn:
+		MOLO Q -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseDegrade("DeadMoloch2")
+		Stop
+	}
+}
+
+ACTOR DeadMoloch2 : BVCH_CorpseBase
+{
+	Health 280
+	Scale 1.1
+	BloodColor "Orange"
+	States
+	{
+	Spawn:
+		MOLO P -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadOverlord1 : BVCH_CorpseBase
+{
+	Health 350
+	Scale 1.0
+	States
+	{
+	Spawn:
+		OVER V -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadHaywireTurret1 : BVCH_CorpseBase
+{
+	Health 220
+	States
+	{
+	Spawn:
+		VHTU G -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadHFHellsmith1 : BVCH_CorpseBase
+{
+	Health 380
+	Scale 1.0
+	States
+	{
+	Spawn:
+		HSMD T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBloodGhost1 : BVCH_CorpseBase
+{
+	Health 120
+	States
+	{
+	Spawn:
+		GHST O -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+ACTOR DeadFleshspawn1 : BVCH_CorpseBase
+{
+	Health 140
+	States
+	{
+	Spawn:
+		FLSP M -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+ACTOR DeadPyroZombie1 : BVCH_CorpseBase
+{
+	Health 180
+	States
+	{
+	Spawn:
+		PYRZ P -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+ACTOR DeadWatcher1 : BVCH_CorpseBase
+{
+	Health 100
+	States
+	{
+	Spawn:
+		WATC O -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_Exos1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		EXOS T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_DeathKnight1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		DTKN T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_Heresiarch1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		HIER T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_AbyssalSatyr1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		OSST T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_SpiderOverlord1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		OVER T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_PhaseWarlord1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		PWRL T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_LordAsmodeus1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		LRAS T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_Terminator1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		TERM T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_Widowmaker1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		WDMK T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_Arcradimus1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		ARCR T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_PhaseOverlord1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		PHOV R -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_AncientAvenger1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		BAND T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_AnomalySoldier1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		FZL3 T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+ACTOR DeadZSpecOpsSG1 : BVCH_CorpseBase
+{
+	Health 200
+	+FLATSPRITE
+	States
+	{
+	Spawn:
+		ZSP1 L -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+ACTOR DeadZSpecOpsMG1 : BVCH_CorpseBase
+{
+	Health 200
+	+FLATSPRITE
+	States
+	{
+	Spawn:
+		ZSP2 L -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+ACTOR DeadZSpecOpsRG1 : BVCH_CorpseBase
+{
+	Health 200
+	+FLATSPRITE
+	States
+	{
+	Spawn:
+		ZSP3 L -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}

@@ -1,0 +1,1065 @@
+// Auto-generated GC dependency stubs
+ACTOR BVCH_GC_AbyssalCastOrb : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_AbyssOrb : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_AfritTracer : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_AmmoPack : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_AmmoPackUV : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_AmmoSphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_AnomalyArmor : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_AnomalyArmor1000 : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_AnomalySphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ArcradimusBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ArcradimusBallCharging1 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ArcradimusBallCharging2 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ArcradimusBallCharging3 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ArcradimusBallCharging4 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ArcradimusBallCharging5 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ArmorCharge : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ArmorPlate : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ASGZAmmo : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_AsmodeusHellFlame : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_AvengersBlade : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BFG10K : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BFGShockwave : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BFGShockwaveRed2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BFGTrailParticleGreen : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BigGas : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BigPurpleBloodCloud : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BigRedBloodCloud : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlackDeathSequence : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlackProjParticleSuperLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlueFire : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlueFire2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlueFire3 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlueFire4 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlueFlare2 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_BlueFlareGigantic : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_BlueKaboom : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlueParticleSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlueSpike : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BodyCrash : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BulletBox : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BulletMag : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_AbyssalImp : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_AHellionSmoke : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BaronBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_BaronOfHell : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BaseFireFlare : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_BaseFireSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BaseFlare : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_BaseProjectileEffect : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BaseProjectileParticleLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BaseRMEffectAdd : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BaseRMEffectTranslucent : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BBall2 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_BFG9500Trail : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BFlanLightningProj : FastProjectile
+{
+  Speed 32
+  Damage (random(10, 18))
+  RenderStyle Add
+}
+ACTOR BVCH_GC_BFlanSmoke : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BigHoofStep : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlackHoleGenerator : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BluePowerLine : PowerupGiver
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BluePowerLineSpawner : PowerupGiver
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BlueSphereFlare : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_BombPreparationFX : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BossDeathExplode : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_BruiserBallTrail : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_BulletPuff : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Cacodemon : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_CacodemonBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_Cardinal : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Cardinal10K : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_CardinalDTBFG10KBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_CardinalRail : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_CerebralCardinal : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_CerebralSentient : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ChaingunGuy : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Comet : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_CometDeath : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_CometDeathGlow : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_CometTail : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_CommanderDevUpgrade : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_CrackLightningFX : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_CurseComet : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_CustomInventory : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_CustomSpray : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Cyberdemon : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_CyberNemesisGuruSphereSmoke : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DarkMatterBallMini : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_DarkMatterExplosionSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DarkPurpleProjParticleLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DarkPurpleProjParticleSuperLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DarkPurpleProjParticleSuperLarge2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DarkRedProjParticleSuperLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DarkRedProjParticleSuperLarge2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DBishHornRodFXNotHoming : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DeathKnightStep : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Debris : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DemonAmmo : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DemonAmmoBox : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DemonicChalice : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DemonTechDevastator : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DemonTechShotgun : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_DistortionRune : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DontTeleport : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DoomWraith : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DShadowHadesExplode : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DShadowTargeter : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DTBFGLightningRed : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_DTech10KShockwave2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_EKaboomLN : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ELegBFGGlowX : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ELegBFGGlowY : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ELegBFGSpark : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ELegendaryBulletBox : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ELFiendFlameSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_EnragedParticleSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ExileCaster : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_exilevoidend : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ExosStep : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ExplosiveMinigun : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_FastNemesisPlasmaSpray : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_FastNemesisPlasmaSprayProjectileAttack : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_FastProjectile : FastProjectile
+{
+  Speed 32
+  Damage (random(8, 14))
+}
+ACTOR BVCH_GC_FearOrb : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_FootStep : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_FusionDevastatorBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_FusionNuke : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GenericDeathLoot : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GenericStrongOrb : BaronBall
+{
+  Speed 20
+  Damage (random(12, 22))
+}
+ACTOR BVCH_GC_GenericSuperOrb : BaronBall
+{
+  Speed 22
+  Damage (random(16, 28))
+}
+ACTOR BVCH_GC_GenericWeakOrb : BaronBall
+{
+  Speed 15
+  Damage (random(8, 14))
+}
+ACTOR BVCH_GC_GhostFire : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GreenParticleSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GreenProjExplode : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GreenProjExplodeLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GreenProjParticle : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GreenProjParticleLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GreenProjParticleSuperLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GreenProjParticleSuperLarge2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GuruBoltStruckGlowY : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_GuruChunkSpark : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_GuruSmokeInheritance : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HadesBallTrailSpawner : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_HadesElectroSmoke : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HadesFireSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HadesTracer : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_Health : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HealthFlask : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HellFireBaronFlameSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HellfireUltrasphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HellionSmoke : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HellionSmoke2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HellionSmokeSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HEMArmorBonusMax1 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_HEMArmorBonusMax5 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_HEMBossArmorBonusMax25 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_HemDarkLineSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HEMHomingCometBase : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_HemLineSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HemMonstersAlerter : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HemPurpleParticleSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HeterodoxBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_HeterodoxBallTrail : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_HFCyberFlame : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HFCyberFlameSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HFCyberPyroBoom2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HumanishStep : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_HymnLegendarySpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_IFire : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ILDemonAmmoBox : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ImpBallTrail : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ImprovedMinigun : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_InfightingCheck : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Inventory : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom10 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom11 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom12 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom12Spawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom13 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom18 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom19 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom23 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom24 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom25 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom26 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom27 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom3 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom4 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom6 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom69 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom7 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Kaboom9 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LCABaseScorch : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegAmmoSphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegAnniDTBFGEx : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegendaryArmorBonusMax : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_LegendaryBossArmorBonusMax : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_LegendaryBossLifeEssence : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegendaryInvulnerabilitySphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegendaryLifeEssence : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegendaryNecroBolt : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_LegendaryNecroBolt2 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_LegendaryRedeemer : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegendaryRune : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegendarySmokeFX : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegendarySmokeFX4 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegendaryTormentor : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegNobleBall3Small : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_LegTimeFreezeSphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LegVileSkullShot : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_LEPSR1 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LesserCardinalBFGProjectileAttack : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LesserCardinalLightningProjectile : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LesserCardinalMiniDTBFG : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LHellionSmokeSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LiteBeaconSupplyPickup2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_LNCometDeath : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_LRedFlameSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_M2HellStormBomb : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Manipulator : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_MarineKilled : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Megapack : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_MineAmmo : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_MiniDeathBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_Missile : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_MissileTrail : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ModdedBulletPuff : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_MonsterAvoid : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_MonsterExplosiveTracer2 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_MonsterInvulnerable : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_MonsterTPI : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_MorphedMonster : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Nemesis : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisArmor : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisArmorBonusMax : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisArmorSphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisCyberBouncyBFG : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisCyberNobleBall3 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisDeathBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisGuruChunkMons : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisGuruChunkSpark3 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisGuruChunkSpark4 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisHealthBonusMax : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisHKComet : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisKaboom : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisLegNobleBall3Trail : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisLegZombieStrafing : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisLNCometDeath : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisMegaSphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisPlasmaSeek : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisPlasmaSpray : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisPlasmaSpread : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisPlasmaTrailFXA : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisPlasmaTrailFXB : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisRocketEx : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisShellCasing : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisSoulBigBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_NemesisSuperSphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemesisWhiteParticleSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemRevolverAltProj : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemRune : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemStormGlowXMons : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NemStormGlowYMons : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_New2huBossDeathFlame : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_New2huBossDeathFlame2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_New2huBossDeathFlame4 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NewFlyingBlood : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NewShell : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Nightshade : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_NLDemonAmmoBox : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_OccultSpellbook : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_OrangeParticleSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_OrangeShellCasing : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Overlord : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PainLordDarkMatter : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PainLordDeathExplosionSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PainLordSoul : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PainLordVapor : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PaladinBall : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_PaladinBTrail2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PaladinComet : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_PaladinTrail : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PaladinTrailTail : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PartialKakuhou : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PBlackHoleChunkSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PBlackHoleExplode : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PBlackHoleShockwave : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PBlackSmokeTrailDark : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PBlackSmokeTrailNormal : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseArmorLightning : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseElectricFX : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseExileFlameSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseImp : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseNightmare2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhasePortalShadowSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseProjParticles : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseTechBTrail2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseTechEx : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseTechEx2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseTechProjectileMons : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PhaseTechStingerZS : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PinkProjExplodeLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PinkProjParticle : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PinkProjParticleLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PinkProjParticleSuperLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PinkProjParticleSuperLarge2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PinkyLunge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PlayerDTBFGEx : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PoisonEleBreath : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PortableMedCell : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PortableMedCellPack : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PortableMedkit : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PowerDamage : PowerupGiver
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PowerProtection : PowerupGiver
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PowerSpeed : PowerupGiver
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PowerupGiver : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ProjectileTrailParticleOrange : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ProjectileTrailParticleOrange2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ProjHitCheck : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ProjMissCheck : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PureRage : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PurpleBFGShockwave : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PurpleFireShot : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_PurpleKaboom13 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PurpleKaboom4 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PyroCannon : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PyroComet : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_PyroFireSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_PyroShot : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_RainComet : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_RainCometSpawner : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_RandomSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Red2huBossDeathFlame : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Red2huBossDeathFlame2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Red2huBossDeathFlame3 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Red2huBossDeathFlame4 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Red2ProjParticleSuperLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Red2ProjParticleSuperLarge2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_RedBossDeathExplode : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_RedDTBFGEx : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_RedFlareGigantic : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_RedLightningFX : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_RedPowerLine : PowerupGiver
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ResetMonsterInvul : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ResetMonsterReflectInvul : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Revenant : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_RingOfRegeneration : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_RingOfRegenerationQuiet : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_RMCustomBlueLightning : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_RMPurpleParticleSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Rocket : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_RocketEx : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_SentientBFG9500Ball : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_SentientExplosiveTracer : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_SentientMassResurrection : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_SetMonsterInvul : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_SetMonsterReflectInvul : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ShadeInvisible : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ShadeMissile : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ShadeMissile2 : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ShadowCastOrb : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_ShadowSlaveSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ShadowSmokeGen3 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ShadowSmokeGenBlue : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ShadowSmokeGenBlue2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ShadowVaporDust : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ShadowVaporSpawnerDust : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ShotgunGuy : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_SkullOfPower : PowerupGiver
+{ +NOINTERACTION }
+ACTOR BVCH_GC_SmokeFX : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_SmokeFX3 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_SmokeFX7 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_SMRETrail : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_SoulRazeSprite : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_SSGShellCasing : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_StoneBitsSpawner2 : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_SubliminationSword : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_TeleportFog : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_TeleportGround : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_TeleportSFXSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_TerminatorTier : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_Tic : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_TrueLegendaryLaserBeam : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_TrueNemesisHellionSmoke : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_TrueNemesisHellionSmokeSpawner : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_UltraSphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_UnbelieveabilitySphere : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_VengefulNemesisArmor : CustomInventory
+{ +NOINTERACTION }
+ACTOR BVCH_GC_VexedBait : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_VileHealEffect : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_VileStaff : BaronBall
+{
+  Speed 18
+  Damage (random(6, 12))
+}
+ACTOR BVCH_GC_Welder : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_WhiteLightningSpark : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_WhiteNemesisKaboomNoSound : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_WhiteNemesisKaboomUV : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_WhiteProjExplode : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_WhiteProjExplodeLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_WhiteProjParticleLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_WhiteProjParticleSuperLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_YellowProjExplodeLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_YellowProjParticleSuperLarge : BVCH_GC_NullFX
+{ +NOINTERACTION }
+ACTOR BVCH_GC_ZMiniRocket : BaronBall
+{ +NOINTERACTION }

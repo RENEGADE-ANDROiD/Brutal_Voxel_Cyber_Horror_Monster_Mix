@@ -1,0 +1,324 @@
+Class Plagueling : NewImp
+{
+  Default
+  {
+  Health 230;
+  Speed 7;
+  Scale 1.1;
+  PainChance 80;
+  MeleeRange 80;
+  SeeSound "Plagueling/Sight";
+  ActiveSound "Plagueling/Active";
+  PainSound "Plagueling/Pain";
+  DeathSound "Plagueling/Death";
+  Bloodcolor "DarkGreen";
+  DamageFactor "Poison", 0;
+  DamageFactor "Plague", 0.2;
+  DamageFactor "Explosive", 0.5;
+  DamageFactor "Bullet", 1.25;
+  +MISSILEMORE;
+  DropItem "LesserDemonicEssence", 168, 20;
+  Obituary "%o took a fatal dosage of a Plagueling's toxin.";
+  HitObituary "%o was eaten by a Plagueling.";
+  PandMonster.Species2 "Plague";
+  PandMonster.TagColor "[g4]";
+  Tag "Plagueling";
+  PandMonster.MenuPic "PLGUA1C1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"A plagued imp that evolved after living in Hell's swamps. Much more resilient than an average imp with the power to throw toxic projectiles. Melee attacks are very dangerous and almost guarantee poison.";
+return minfo;
+}
+  
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_SpawnItemEx("PlaguelingSmokeSpawner",0,0,0,0,0,0,0,SXF_SETMASTER);
+  Idle:
+	PLGU A 10 A_Look;
+	Loop;
+  See:
+	PLGU AABBCCDD 3 A_Chase();
+	Loop;
+  Melee:
+	TNT1 A 0 { attackloop = 0; }
+	TNT1 A 0 A_StartSound("Plagueling/Swing",4);
+	PLGU EF 8 
+		{
+		A_FaceTarget();
+		A_Recoil(-15);
+		}
+	PLGU G 6 A_CustomBulletAttack(0,0,1,45,"PlaguelingMelee",80,CBAF_NORANDOM);
+	TNT1 A 0
+		{
+		attackloop++;
+		if(target && Distance3D(target) > 300)
+			SetStateLabel("PlagueBreath");
+		else if(attackloop >= 3)
+			SetStateLabel("See");
+		}
+	Goto Melee+1;
+  Missile:
+	TNT1 A 0
+		{
+		if(random(1,3) == 1)
+			SetStateLabel("PlagueBreath");
+		else if(target && Distance3D(target) < 200 && random(1,2) == 1)
+			{
+			A_FaceTarget();
+			A_Recoil(-8);
+			SetStateLabel("Melee");
+			}
+		}
+	TNT1 A 0 A_Jump(128,"PoisonPod");
+  Normal:
+	PLGU EF 8 A_FaceTarget;
+	PLGU G 2 A_SpawnProjectile("PlaguelingBall",32);
+	PLGU G 4 
+		{
+		A_SpawnProjectile("PlaguelingBall",32,0,-4);
+		A_SpawnProjectile("PlaguelingBall",32,0,4);
+		}
+	Goto See;
+  PoisonPod:
+	TNT1 A 0 A_SpawnItemEx("PoisonPodCharging",0,0,0,0,0,0,0,SXF_SETMASTER);
+	TNT1 A 0 A_StartSound("Plagueling/Attack",2);
+	PLGU EEFF 8 A_FaceTarget;
+	PLGU G 12 A_SpawnProjectile("PlaguelingPoisonPod",32);
+	Goto See;
+  PlagueBreath:
+	TNT1 A 0
+		{
+		if(target && Distance3D(target) >= 450)
+			SetStateLabel("Normal");
+		}
+	PLGU EF 10 A_FaceTarget;
+	TNT1 A 0 A_StartSound("Hollow/Soul",1);
+	PLGU GGGGGGGGGGGGGGG 2
+		{
+		A_FaceTarget();
+		A_SpawnProjectileSpeed("HarmfulToxinCloudProj",32,0,frandom(-3,3),CMF_OFFSETPITCH,frandom(-1,1),projspeed:frandom(1,1.4));
+		}
+	Goto See;
+  Pain:
+  	PLGU H 3 A_RemoveChildren(1,RMVF_EVERYTHING,"PoisonPodCharging");
+  	PLGU H 3 A_Pain;
+  	Goto See;
+  Death:
+	PLGU I 8 A_RemoveChildren(1,RMVF_EVERYTHING);
+	PLGU J 8 A_Scream;
+	PLGU KL 6;
+	PLGU M 6 A_NoBlocking;
+	PLGU N -1;
+	Stop;
+  XDeath:
+	PLGU O 5 
+		{
+		A_RemoveChildren(1,RMVF_EVERYTHING);
+		A_PandGib();
+		}
+	PLGU P 5 A_XScream;
+	TNT1 AAA 0 A_SpawnItemEx("HarmfulToxinCloud",0,0,20,frandom(-1,1),frandom(-1,1),0,0,SXF_ORIGINATOR|SXF_SETTARGET);
+	PLGU Q 5;
+	PLGU R 5 A_NoBlocking;
+	PLGU STU 5;
+	PLGU V -1;
+	Stop;
+  Raise:
+	PLGU MLKJI 6;
+	Goto See;
+  	}
+}
+
+Class PlaguelingMelee : PandProjectile
+{
+  Default
+  {
+  +PUFFGETSOWNER;
+  +PUFFONACTORS;
+  +BLOODLESSIMPACT;
+  -ALLOWPARTICLES;
+  PandProjectile.StatusEffect "PandPoisonGiver";
+  PandProjectile.StatusEffectAmount 350;
+  Damagetype "Melee";
+  SeeSound "Plagueling/Melee";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 10;
+	Stop;
+	}
+}
+
+Class PlaguelingBall : ImpFireball
+{
+  Default
+  {
+  Speed 15;
+  FastSpeed 30;
+  DamageFunction (18);
+  Scale 1.2;
+  PandProjectile.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  PandProjectile.StatusEffect "PandPoisonGiver";
+  PandProjectile.StatusEffectAmount 100;
+  Damagetype "Plague";
+  SeeSound "PoisonShot/Shot";
+  DeathSound "PoisonShot/Hit";
+  }
+  States
+  {
+  Spawn:
+	FVUL AABB 2 Bright
+		{
+		A_SpawnItemEx("PlaguelingBallTrail",0,frandom(-2,2),frandom(-2,2));
+		A_SpawnItemEx("ProjectileToxicSmoke",0,frandom(-2,2),frandom(-2,2));
+		A_Weave(0,1,0.0,1.0);
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.4);
+		for(user_fx = 0;user_fx<=20;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	TNT1 AAAAAA 0 A_SpawnItemEx("ToxicSmoke",0,0,0,frandom(-2,2),frandom(-2,2),frandom(-2,2));
+	FVUL CD 4 Bright;
+	TNT1 A 0 A_SpawnItemEx("HarmfulToxinCloud",0,0,0,0,0,0,0,SXF_ORIGINATOR|SXF_TRANSFERPOINTERS);
+	FVUL EF 4 Bright;
+	Stop;
+	}
+}
+
+Class PlaguelingBallTrail : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "Add";
+  Alpha 0.75;
+  }
+  States
+  {
+  Spawn:
+	SSFX ABCDEFG 2 Bright;
+	Stop;
+	}
+}
+
+Class PoisonPodCharging : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  }
+  States
+  {
+  Spawn:
+	PPO2 ABCDEFGH 4 A_Warp(AAPTR_MASTER,10,0,32);
+	Stop;
+	}
+}
+
+Class PlaguelingPoisonPod : PlaguelingBall
+{
+  Default
+  {
+  Speed 20;
+  FastSpeed 35;
+  DamageFunction 20;
+  Renderstyle "Normal";
+  PandProjectile.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  PandProjectile.StatusEffect "PandPoisonGiver";
+  PandProjectile.StatusEffectAmount 120; //given twice because of splash damage
+  Damagetype "Plague";
+  SeeSound "AfritComet/Fire";
+  DeathSound "AfritComet/Explode";
+  Decal "Scorch";
+  }
+  States
+  {
+  Spawn:
+	PPOD A 1 Bright
+		{
+		A_SpawnItemEx("ToxicSmoke",0,frandom(-2,2),frandom(-2,2));
+		A_SpawnItemEx("PlaguelingBallTrail",0,frandom(-15,15),frandom(-15,15));
+		A_SpawnItemEx("PlaguelingBallTrail",0,frandom(-15,15),frandom(-15,15));
+		A_Weave(0,1,0.0,1.0);
+		A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(15,25),frandom(10,14),0,frandom(-8,0),frandom(-8,8),frandom(-8,8),frandom(-4,0),frandom(-1,1),frandom(0,4),0,0,-0.03,1,-1,-0.5);
+		}
+	Loop;
+  Death:
+	TNT1 AAAAAAAAA 0 A_SpawnItemEx("ToxicSmoke",0,0,0,frandom(-3,3),frandom(-3,3),frandom(-3,3));
+	TNT1 A 0
+		{
+		A_SpawnItemEx("GreenFireProjectileExplodeLarge");
+		for(user_fx = 0;user_fx<=35;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(14,20),frandom(16,20),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,8),0,frandom(-8,8),0,0,0,1,-1,-0.75);
+		}
+	TNT1 A 0 
+		{
+		A_Explode(32,64,0);
+		A_QuakeEx(3,3,3,12,0,900,0,QF_SCALEDOWN,0,0,0,300);
+		}
+	PPOD BC 4 Bright;
+	TNT1 AAAA 0 A_SpawnItemEx("HarmfulToxinCloud",0,0,0,frandom(-2,2),frandom(-2,2),0,0,SXF_ORIGINATOR|SXF_TRANSFERPOINTERS);
+	PPOD DEF 4 Bright A_SetRenderstyle(alpha-0.1,STYLE_ADD);
+	Stop;
+  	}
+}
+
+Class HarmfulToxinCloud : PandProjectile
+{
+  Default
+  {
+  Radius 6;
+  Height 6;
+  +THRUACTORS;
+  BounceType "Hexen";
+  BounceFactor 1.0;
+  WallBounceFactor 1.0;
+  PandProjectile.StatusEffect "PandPoisonGiver";
+  PandProjectile.StatusEffectAmount 18;
+  RenderStyle "Add";
+  Alpha 0.9;
+  Damagetype "Plague";
+  }
+  int loop;
+  States 
+  { 
+  Spawn: 
+	TXCL ABC 4;
+	TNT1 A 0 { loop = random(2,5); }
+  SpawnLoop:
+	TNT1 A 0 A_JumpIf(loop == 0,"Death");
+	TNT1 A 0 { loop--; }
+	TXCL DEFG 4 A_Explode(4,32,0);
+	Loop;
+  Death: 
+	TXCL DCBA 4;
+	Stop;
+	} 
+}
+
+Class PlaguelingSmokeSpawner : LostSoulFireSpawner
+{
+  States
+  {
+  Spawn:
+	TNT1 A 3 
+		{
+		if(!master || master.bISMONSTER == false)
+			Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		A_SpawnItemEx("ToxicSmoke",random(-20,20),random(-20,20),random(10,40),0,0,frandom(1,3));
+		}
+    Loop;
+  	}
+}

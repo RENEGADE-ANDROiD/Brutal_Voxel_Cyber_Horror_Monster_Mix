@@ -1,0 +1,1295 @@
+Class Pulsedemon : NewArchvile
+{
+  Default
+  {
+  Health 3500;
+  Speed 6;
+  Scale 1.1;
+  Obituary "%o was rendered completely unrecognizable by the Pulsedemon.";
+  Bloodcolor "30 30 30";
+  Renderstyle "Subtract";
+  StencilColor "White";
+  Painchance 8;
+  PainChance "Beam", 0;
+  PainChance "Fire", 10;
+  DamageFactor "Beam", 0.5;
+  DamageFactor "Chaos", 0.4;
+  DamageFactor "Distortion", 0;
+  DamageFactor "Plasma", 0.7;
+  DamageFactor "Bullet", 0.7;
+  +PANDMONSTER.PANDBOSS;
+  +PANDMONSTER.HIGHTIERBOSS;
+  +PANDMONSTER.DROPSIDEGRADE;
+  +PANDMONSTER.DISTORTIONIMMUNE;
+  +NORADIUSDMG;
+  +BOSS;
+  +DONTGIB;
+  +DONTTHRUST;
+  +MISSILEMORE;
+  +MISSILEEVENMORE;
+  SeeSound "Pulsedemon/Sight";
+  ActiveSound " ";
+  PainSound "Pulsedemon/Pain";
+  DeathSound "Pulsedemon/Death";
+  DropItem "DemonicEssence", 256, 80;
+  DropItem "DemonicEssence", 128, 80;
+  DropItem "RandomSidegradeBoss", 128;
+  DropItem "RandomSidegrade", 256;
+  DropItem "Backpack", 256;
+  DropItem "DistortionMark", 256;
+  DropItem "DistortionMark", 256;
+  DropItem "DistortionMark", 256;
+  DropItem "SoulSphere", 256;
+  DropItem "DistortedArmor", 256;
+  PandMonster.TagColor "[s3]";
+  Tag "Pulsedemon";
+  PandMonster.MenuPic "PUD1A1";
+  PandMonster.MenuTitle "\c[s4]Pure Distortion";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"A being with an extremely high concentration of \c[u7]Distortion\c- energy. Although it may not appear as so, it is still a physical being and can take damage from conventional weaponry. Uses mind trickery and psychological warfare to confuse and overwhelm its targets. Casts various types of \c[u7]Distortion\c- magic and ultimately acts more as a support/distraction enemy, but can still hold its ground.
+
+High concentrations of \c[u7]Distortion\c- causes beings to warp in unexpected ways. The \c[s3]Pulsedemon\c- seemed to originally be humanoid, even looking more human than Archviles, but has been mutated so drastically it barely resembles whatever it used to be.";
+return minfo;
+}
+  
+  float zoomer;
+  bool pidle;
+  actor aimer;
+  bool telemode;
+  vector3 telepos;
+  float teleangle;
+  float telepitch;
+  Array<string> randomproj;
+
+  float deathvol;
+  float deathpitch;
+  States
+  {
+  Spawn:
+    PUD3 A 10 A_Look;
+    Wait;
+  See:
+	TNT1 A 0 
+		{
+		A_StopSound(5);
+		bFRIGHTENED = false;
+		PulsedemonLight();
+		SpawnPulsedemonEffects();
+		A_StartSound("Pulsedemon/Loop",4,CHANF_LOOPING,pitch:0.75);
+		}
+  SeeLoop:
+    PUD3 A 2 
+		{
+		if(random(1,70) == 1)
+			{
+			SetStateLabel("PulseTeleport");
+			return;
+			}
+		A_VileChase();
+		}
+    Loop;
+
+  ShortPulseTeleport:
+	PUD1 A 0
+		{
+		A_RemoveLight("PulsedemonLight");
+		A_UnSetShootable();
+		bJUSTHIT = false;
+		bJUSTATTACKED = false;
+		bNOPAIN = true;
+		PulseSwitch();
+		A_SetRenderStyle(0.0,STYLE_None);
+		A_SoundVolume(4,0);
+		let dingy = Spawn("LiterallyAMerzbowReference",pos);
+		dingy.A_StartSound("Pulsedemon/Teleport",1);
+		telemode = random(0,1);
+		attackloop = random(35,45);
+		for(int a = 0;a < 360;a += 30)
+			{
+			bool bruh; actor pghost;
+			[bruh,pghost] = A_SpawnItemEx("RagePhaseGhost",0,0,0,14,0,0,a,SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL);
+			pghost.angle = angle;
+			}
+		}
+	Goto PulseTeleLoop;
+
+  PulseTeleport:
+	PUD1 A 0
+		{
+		A_RemoveLight("PulsedemonLight");
+		A_UnSetShootable();
+		bJUSTHIT = false;
+		bJUSTATTACKED = false;
+		bNOPAIN = true;
+		PulseSwitch();
+		A_SetRenderStyle(0.0,STYLE_None);
+		A_SoundVolume(4,0);
+		let dingy = Spawn("LiterallyAMerzbowReference",pos);
+		dingy.A_StartSound("Pulsedemon/Teleport",1);
+		telemode = random(0,1);
+		attackloop = random(-15,0);
+		for(int a = 0;a < 360;a += 30)
+			{
+			bool bruh; actor pghost;
+			[bruh,pghost] = A_SpawnItemEx("RagePhaseGhost",0,0,0,14,0,0,a,SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL);
+			pghost.angle = angle;
+			}
+		}
+  PulseTeleLoop:
+	PUD1 A 1
+		{
+		attackloop++;
+		for(int a = 0;a<6;a++)
+			{
+			if(telemode) A_Chase(null,null);
+			else A_Wander();
+			}
+		if(attackloop >= 50)
+			{
+			let dingy = Spawn("LiterallyAMerzbowReference",pos);
+			dingy.A_StartSound("Pulsedemon/Teleport",1,pitch:0.9);
+			A_SoundVolume(4,1);
+			bNOPAIN = false;
+			bFRIGHTENED = false;
+			A_SetShootable();
+			for(int a = 0;a < 360;a += 30)
+				{
+				bool bruh; actor pghost;
+				[bruh,pghost] = A_SpawnItemEx("RagePhaseGhost",0,0,0,14,0,0,a,SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL);
+				pghost.angle = angle;
+				}
+			if(random(1,2) == 1 && telemode) SetStateLabel("PulseDash");
+			else SetStateLabel("See");
+			}
+		}
+	Loop;
+  PulseDash:
+	TNT1 A 0 
+		{
+		attackloop = 0;
+		PulsedemonLight();
+		SpawnPulsedemonEffects();
+		A_StartSound("Pulsedemon/Loop",4,CHANF_LOOPING|CHANF_OVERLAP,pitch:0.75);
+		A_StartSound("Pulsedemon/Dash",2,CHANF_OVERLAP);
+		}
+  PulseDashLoop:
+    PUD3 A 1 
+		{
+		attackloop++;
+		for(int a = 0;a<8;a++)
+			A_Chase(null,null);
+		if(attackloop >= 50)
+			SetStateLabel("See");
+		}
+	Loop;
+
+  Missile:
+    TNT1 A 0 PulseSwitch();
+	TNT1 A 0 A_Jump(128,"WarpBalls","Woodpecker","Bouncers");
+	TNT1 A 0 A_Jump(128,"DistortionWarp","Gravipulse");
+  Normal:
+    PUD1 A 10 Bright A_FaceTarget();
+	TNT1 A 0 
+		{
+		if(target) target.A_StartSound("Pulsedemon/Attack",40);
+		else A_StartSound("Pulsedemon/Attack",1);
+		zoomer = 1.0;
+		aimer = Spawn("PulsedemonAimer",pos);
+		aimer.target = self;
+		if(target) aimer.tracer = target;
+		}
+	PUD1 AAAAAABBBBBBBCCCCCCCDDDDD 1 Bright
+		{
+		if(target && CheckSight(target))
+			{
+			if(aimer) aimer.tracer = target;
+			A_PulseZoom(zoomer,1);
+			zoomer += 0.3;
+			}
+		A_FaceTarget();
+		}
+    PUD1 D 20 Bright
+		{
+		if(aimer) aimer.Destroy();
+		if(target && A_JumpIfInTargetLOS("Null",10))
+			{
+			A_PulseZoom(1,1);
+			target.A_StartSound("Pulsedemon/Hit",40,CHANF_OVERLAP);
+			target.GiveInventory("PulsedemonAttackEffectPlayer",1);
+			if(target.bDONTTHRUST == false)
+				target.Thrust(40,angle);
+			A_DamageTarget(PulseDmg(target),"Distortion");
+			}
+		else
+			{
+			if(target) 
+				{
+				target.A_StartSound("Pulsedemon/Fail",40);
+				A_PulseZoom(1,1);
+				}
+			else A_StartSound("Pulsedemon/Fail",1);
+			}
+		}
+    Goto See;
+
+  WarpBalls:
+    PUD1 ABC 10 Bright A_FaceTarget();
+	PUD1 DDDDDDDDDD 1 Bright
+		{
+		A_SpawnProjectileSpeed("PulsedemonWarpingProj",60,frandom(-16,16),frandom(-6,6),CMF_OFFSETPITCH,frandom(-2,2),projspeed:frandom(1.0,2.0));
+		}
+	PUD1 CBA 4 Bright;
+	TNT1 A 0 A_Jump(128,"PulseTeleport","Normal","DistortionWarp");
+	Goto See;
+
+  Woodpecker:
+	TNT1 A 0
+		{
+		A_FaceTarget();
+		deathvol = 0.01;
+		deathpitch = 0.6;
+		A_StartSound("Pulsedemon/Woodpecker",8,CHANF_LOOPING,deathvol,0.7,deathpitch);
+		A_StartSound("Pulsedemon/Active",2);
+		}
+    PUD1 AAAAAAAAAAAABBBBBBBBBBBBCCCCCCCCCCCC 1 Bright
+		{
+		A_FaceTarget();
+		deathvol += 0.03;
+		deathpitch += 0.01;
+		A_SoundVolume(8,deathvol);
+		A_SoundPitch(8,deathpitch);
+		}
+	PUD1 D 25 Bright 
+		{
+		A_StopSound(8);
+		A_SpawnProjectile("PulsedemonWoodpeckerBall",60);
+		}
+	PUD1 CBA 4 Bright;
+	TNT1 A 0 A_Jump(128,"PulseTeleport","Normal","DistortionWarp","WarpBalls");
+	Goto See;
+
+  Bouncers:
+    PUD1 ABC 10 Bright A_FaceTarget();
+	TNT1 A 0 { attackloop = 40; }
+	PUD1 DDDDD 5 Bright
+		{
+		A_SpawnProjectile("PulsedemonBouncingProj",60,0,attackloop,CMF_OFFSETPITCH,4);
+		attackloop -= 20;
+		}
+	PUD1 CBA 4 Bright;
+	TNT1 A 0 A_Jump(128,"PulseTeleport","Normal","DistortionWarp");
+	Goto See;
+
+  RandomProjectiles: //will likely be used for Anarchic Pulsedemon
+	TNT1 A 0
+		{
+		A_FaceTarget();
+		A_StartSound("Pulsedemon/Random",1);
+		for(int a = 60;a>=-60;a -= 60)
+			A_SpawnItemEx("PulsedemonPortalEffect",20,0,50,0,0,0,a);
+		}
+    PUD1 ABC 10 Bright A_FaceTarget();
+	PUD1 D 25 Bright
+		{
+		for(int a = 0;a<5;a++)
+			{
+			let proj = A_SpawnProjectile(randomproj[random(0,randomproj.Size()-1)],60,frandom(-16,16));
+			proj.A_Stop();
+			proj.Vel3DFromAngle(frandom(20,40),proj.angle+frandom(-8,8),proj.pitch+frandom(-2,2));
+			/*proj.bNOGRAVITY = true;
+			if(proj.BounceCount == 0 || proj.BounceCount > 10)
+				proj.BounceCount = 3;*/
+			proj.GiveInventory("PulsedemonMessesWithProjectile",1);
+			}
+		}
+	Goto See;
+
+
+  DistortionWarp:
+	TNT1 A 0
+		{
+		if(!target) { SetStateLabel("Normal"); return; }
+		if(target && Distance3D(target) < 200) { SetStateLabel("Normal"); return; }
+		if(target) 
+			{
+			telepos = target.pos;
+			teleangle = target.angle;
+			telepitch = target.pitch;
+			}
+		bQUICKTORETALIATE = false;
+		}
+    PUD1 A 10 Bright A_FaceTarget();
+	TNT1 A 0 
+		{
+		if(target) target.A_StartSound("Pulsedemon/Attack",40);
+		else A_StartSound("Pulsedemon/Attack",1);
+		}
+	PUD1 AAAAAABBBBBBBCCCCCCCDDDDD 1 Bright A_FaceTarget();
+    PUD1 D 20 Bright
+		{
+		bQUICKTORETALIATE = true;
+		if(target)
+			{
+			A_PulseZoom(1,1);
+			target.GiveInventory("PulsedemonTeleportAttackEffect",1);
+			target.SetOrigin(telepos,false);
+			target.angle = teleangle;
+			target.pitch = telepitch;
+			A_SpawnProjectile("PulsedemonDistortionProj",60);
+			}
+		else A_StartSound("Pulsedemon/Fail",1);
+		}
+	Goto See;
+
+  Gravipulse:
+	TNT1 A 0 Bright
+		{
+		A_StartSound("Pulsedemon/Active",2);
+		A_VileTarget("PulsedemonGravipulse");
+		}
+	PUD1 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 1 Bright A_PulseDemonGravipulse();
+	PUD1 BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB 1 Bright A_PulseDemonGravipulse();
+	PUD1 CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC 1 Bright A_PulseDemonGravipulse();
+	PUD1 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 1 Bright A_PulseDemonGravipulse();
+	PUD1 D 30 Bright
+		{
+		A_VileAttack("",90,0,0,1.6,"Distortion");
+		if(target && CheckSight(target))
+			{
+			target.A_StartSound("Pulsedemon/Hit",40,CHANF_OVERLAP);
+			target.GiveInventory("PulsedemonAttackEffectPlayer",1);
+			if(target.bDONTTHRUST == false)
+				target.Thrust(40,angle);
+			A_VileTarget("PulsedemonGravipulseHit");
+			}
+		else if(target)
+			target.A_StartSound("Pulsedemon/Fail",40);
+		else
+			A_StartSound("Pulsedemon/Fail",1);
+		}
+	Goto See;
+
+  Heal:
+    TNT1 A 0 PulseSwitch();
+	PUD1 ABCDDDDBCA 3 Bright;
+	TNT1 A 0 A_Jump(128,"ShortPulseTeleport");
+	Goto See;
+
+  Pain:
+    PUD1 E 5 
+		{
+		A_StopSound(8);
+		bFRIGHTENED = false;
+		bQUICKTORETALIATE = true;
+		if(aimer) aimer.Destroy();
+		PulseSwitch();
+		}
+    PUD1 E 5 A_Pain();
+	TNT1 A 0
+		{
+		if(random(1,2) == 1)
+			{
+			bFRIGHTENED = true;
+			bJUSTHIT = false;
+			bJUSTATTACKED = false;
+			}
+		if(random(1,2) == 1)
+			SetStateLabel("PulseTeleport");
+		}
+    Goto See;
+  XDeath:
+  Death:
+	PUD1 E 5 Bright
+		{
+		A_StopSound(8);
+		PulseSwitch();
+		PulsedemonLight();
+		if(aimer) aimer.Destroy();
+		attackloop = 0;
+		}
+	TNT1 A 0
+		{
+		A_StopSound(5);
+		A_StopSound(4);
+		deathvol = 0.01;
+		deathpitch = 0.8;
+		A_StartSound("Pulsedemon/Woodpecker",4,CHANF_LOOPING,deathvol,0.7,deathpitch);
+		}
+  DeathLoop:
+	PUD1 E 1 Bright
+		{
+		A_SpawnItemEx("SmallDistortionEffect",frandom(0,40),0,frandom(5,80),frandom(1,3),0,frandom(0,4),random(0,360));
+		PulseWarp();
+		if(attackloop >= 100)
+			{ SetStateLabel("DeathContinue"); return; }
+		deathvol += 0.01;
+		deathpitch += 0.01;
+		A_SoundVolume(4,deathvol);
+		A_SoundPitch(4,deathpitch);
+		attackloop++;
+		}
+	Wait;
+  DeathContinue:
+    PUD1 F 8 
+		{
+		A_Scream();
+		A_StartSound("Distortion/Start",4,0,1.0,0.0,0.65);
+		A_RemoveLight("PulsedemonLight");
+		}
+	TNT1 A 0 A_NoBlocking();
+    PUD1 GGGGHHHHIIIIJJJJKKKK 2
+		{
+		A_SpawnItemEx("DistortionEffect",0,0,32,random(-3,3),random(-3,3),random(4,8));
+		for(int a = 0;a < 360;a += 30)
+			{
+			bool bruh; actor pghost;
+			[bruh,pghost] = A_SpawnItemEx("RagePhaseGhost",0,0,0,14,0,0,a,SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL);
+			pghost.angle = angle;
+			}
+		}
+    PUD1 L -1;
+    Stop;
+	}
+
+  void A_PulseDemonGravipulse()
+	{
+	A_FaceTarget();
+	if(target && CheckSight(target) && !target.bDONTTHRUST && !target.bNOGRAVITY)
+		{
+		target.vel.z += 0.8;
+		}
+	}
+
+  void PulseWarp()
+	{
+	for(int a = 0;a<360;a+=90)
+		{
+		bool bruh; actor pulseghost;
+		[bruh,pulseghost] = A_SpawnItemEx("PulsedemonWarpingDeathEffect",angle:a,flags:SXF_SETTRACER|SXF_TRANSFERSCALE);
+		pulseghost.Health = a;
+		}
+	}
+
+  int PulseDmg(actor targ)
+	{
+	if(targ is "PlayerPawn")
+		return 45;
+	else
+		return 450;
+	}
+
+  void A_PulseZoom(double zoom = 1, int flags = 0)
+	{
+	if(target && target is "PlayerPawn")
+		{
+		let player = target.player;
+		if(player != NULL && player.ReadyWeapon != NULL)
+			{
+			zoom = 1 / clamp(zoom, 0.1, 50.0);
+			if(flags & 1)
+				{ // Make the zoom instant.
+				player.FOV = player.DesiredFOV * zoom;
+				//player.cheats |= CF_NOFOVINTERP;
+				}
+			if(flags & 2)
+				{ // Disable pitch/yaw scaling.
+				zoom = -zoom;
+				}
+			//player.ReadyWeapon.FOVScale = zoom;
+			}
+		}
+	}
+
+  void PulsedemonLight()
+	{
+	A_AttachLight("PulsedemonLight",DynamicLight.PulseLight,"White",64,150,DYNAMICLIGHT.LF_SUBTRACTIVE|DYNAMICLIGHT.LF_DONTLIGHTSELF|DYNAMICLIGHT.LF_DONTLIGHTACTORS,(0,0,32),2);
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	PulsedemonLight();
+	SpawnPulsedemonEffects();
+	A_StartSound("Pulsedemon/Loop",5,CHANF_LOOPING,attenuation:1.4,pitch:0.5);
+	name balls = "PandInsProjectile";
+	for(int i = 0;i<AllActorClasses.Size();i++)
+		{
+		if(AllActorClasses[i] is "PandProjectile" && !(AllActorClasses[i] is "NewArchvileFire") && !(AllActorClasses[i] is "TerminatorTeleportBall") && !(AllActorClasses[i] is balls) && AllActorClasses[i].GetClassName() != "PandProjectile")
+			{
+			randomproj.Push(AllActorClasses[i].GetClassName());
+			}
+		}
+	}
+
+  override void Tick()
+	{
+	if(pidle == false && bSOLID == true && !IsFrozen() && alpha > 0)
+		A_SpawnItemEx("PulsedemonGhost",-1,0,0,-0.2,0,0.5,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+	Super.Tick();
+	}
+
+  void SpawnPulsedemonEffects()
+	{
+	A_StopSound(5);
+	if(pidle) return;
+	A_SetRenderStyle(1.0,STYLE_Subtract);
+	pidle = true;
+	for(int a = 0;a<360;a+=90)
+		{
+		bool bruh; actor pulseghost;
+		[bruh,pulseghost] = A_SpawnItemEx("PulsedemonEffect1",angle:a,flags:SXF_SETMASTER);
+		pulseghost.Health = a;
+		}
+	}
+
+  void PulseSwitch()
+	{
+	A_SetRenderStyle(1.0,STYLE_NORMAL);
+	pidle = false;
+	A_KillChildren("Normal",KILS_KILLMISSILES,"PulsedemonEffect1");
+	}
+}
+
+Mixin Class PulsedemonEffects
+{
+  static const color LightColor[] =
+	{
+	"Red",
+	"Green",
+	"Blue",
+	"Yellow",
+	"Purple",
+	"Pink",
+	"White",
+	"Orange",
+	"Cyan"
+	};
+
+  static const name TranslationName[] =
+	{
+	"RedSat",
+	"BlueSat",
+	"GreenSat",
+	"PurpleSat",
+	"PinkSat",
+	"YellowSat",
+	"CyanSat",
+	"OrangeSat",
+	"FireBlu",
+	"CyanPurple",
+	"GreenOrange",
+	"NotLegendary"
+	};
+
+  static const name EasyTranslationName[] =
+	{
+	"EasyWhite",
+	"EasyBlack",
+	"EasyNone"
+	};
+}
+
+Class LiterallyAMerzbowReference : Actor
+{
+  Default { +NOINTERACTION; }
+  States
+  {
+  Spawn:
+	TNT1 A 100;
+  	Stop;
+	}
+}
+
+Class PulsedemonPortalEffect : PandParticle
+{
+  Default
+  {
+  RenderStyle "Add";
+  Alpha 0;
+  +PANDFX.DONTCHOKE;
+  }
+  int fxloop;
+  States
+  {
+  Spawn:
+	GAP1 ABCDEFGHIJKLMNOP 1
+		{
+		if(fxloop >= 40)
+			A_FadeOut();
+		if(alpha < 1 && fxloop < 40)
+			A_FadeIn(0.1,FTF_CLAMP);
+		fxloop++;
+		}
+	Loop;
+  	}
+}
+
+Class PulsedemonMessesWithProjectile : Inventory
+{
+  Default
+  {
+  Inventory.MaxAmount 1;
+  }
+
+  override void DoEffect()
+	{
+	Super.DoEffect();
+	if(owner.vel.x > 0 || owner.vel.y > 0)
+		Owner.A_Weave(1.0,1.0,5.0,1.0);
+	}
+}
+
+Class PulsedemonWoodpeckerBall : PandProjectile
+{
+  Default
+  {
+  Radius 16;
+  Height 10;
+  DamageFunction (50);
+  Scale 1.6;
+  Speed 8;
+  Renderstyle "Add";
+  PandProjectile.ParticleColors "FFFFFF", "C1C1C1", "A0A0A0", "878787";
+  PandProjectile.StatusEffect "PandDistortionGiver";
+  PandProjectile.StatusEffectAmount 180;
+  Damagetype "Distortion";
+  Decal "Scorch";
+  +BRIGHT;
+  +FORCERADIUSDMG;
+  +SEEKERMISSILE;
+  PandProjectile.FireSound "Pulsedemon/Random";
+  }
+  int warping;
+  States
+  {
+  Spawn:
+	TNT1 A 0 A_StartSound("Pulsedemon/Woodpecker",1,CHANF_LOOPING);
+	PLWD AAABBBCCCDDD 1
+		{
+		if(tracer && CheckSight(tracer))
+			A_SpawnProjectile("PulsedemonBeam",0,0,0,CMF_TRACKOWNER,0,AAPTR_TRACER);
+		if(!warping && random(1,50) == 1 && tracer && CheckSight(tracer))
+			{
+			bTHRUACTORS = true;
+			A_StartSound("Pulsedemon/WoodpeckerEffect",1,CHANF_OVERLAP);
+			warping = 25;
+			}
+		if(warping == 1)
+			{
+			bTHRUACTORS = false;
+			warping--;
+			}
+		else if(warping > 1)
+			{
+			PulseWarp();
+			A_ChangeVelocity(frandom(-1,1),frandom(-1,1),frandom(-1,1));
+			//A_ScaleVelocity(1.05);
+			warping--;
+			}
+		A_SpawnItemEx("BrightSphereEffect2",0,0,0,0,0,0,0,SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSCALE);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,15,frandom(14,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-8,8),frandom(-8,8),frandom(-8,8),0,0,0,1.0,-1,-1);
+		}
+	TNT1 A 0
+		{
+		if(tracer && CheckSight(tracer))
+			A_SeekerMissile(90,90,SMF_PRECISE|SMF_CURSPEED);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_StopSound(1);
+		A_StartSound("BFG10k/Explode",1);
+		A_SetScale(1.0);
+		A_Explode(100,260,0,0,100);
+		A_QuakeEx(4,4,4,28,0,800,0,0,0,0,0,300);
+		for(user_fx = 0;user_fx<=80;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),frandom(0,360),frandom(0,30),0,frandom(-30,30),frandom(4,18),0,frandom(-18,18),-0.1,0,-0.08,1,-1,-0.4);
+		for(user_fx = 0;user_fx<=40;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(55,70),frandom(26,32),frandom(0,360),frandom(0,15),0,frandom(-15,15),frandom(0,10),0,frandom(-6,10),-0.1,0,-0.4,1,-1,-0.4);
+		}
+	PUB7 ABCDEF 5;
+	Stop;
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	A_RemoveLight("ProjLight");
+	A_AttachLight("ProjLight",DynamicLight.PointLight,"White",random(20,70),0,0,(0,0,0));
+	}
+
+  void PulseWarp()
+	{
+	for(int a = 0;a<360;a+=90)
+		{
+		bool bruh; actor pulseghost;
+		[bruh,pulseghost] = A_SpawnItemEx("PulsedemonWarpingProjEffect",angle:a,flags:SXF_SETTRACER|SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+		pulseghost.Health = a;
+		}
+	}
+}
+
+Class PulsedemonBeam : PandFastProjectile
+{
+  Default
+  {
+  Radius 8;
+  Height 12;
+  Speed 150;
+  Scale 0.2;
+  DamageFunction 1;
+  RenderStyle "Add";
+  /*PandFastProjectile.StatusEffect "PulsedemonSlower";
+  PandFastProjectile.StatusEffectAmount 1;*/
+  +SEEKERMISSILE;
+  +FLATSPRITE;
+  +ROLLSPRITE;
+  }
+
+  States
+  {
+  Spawn:
+	PUB8 A 1
+		{
+		A_SeekerMissile(90,90);
+		A_FaceMovementDirection();
+		A_SetPitch(pitch+90);
+		}
+	Loop;
+  Death:
+	TNT1 A 10;
+	Stop;
+  	}
+
+  override bool CanCollideWith(Actor other, bool passive)
+	{
+	if(tracer && other == tracer)
+		return Super.CanCollideWith(other,passive);
+	else
+		return false;
+	}
+	
+  override int DoSpecialDamage(actor target, int damage, name damagetype)
+	{
+	if(target && self.target && (target.bISMONSTER || target is "PlayerPawn") && target.Species != self.target.Species)
+		{
+		target.A_GiveInventory("PulsedemonSlower",1);
+		target.A_GiveInventory("PandDistortionGiver",5);
+		}
+	if(target && target.bISMONSTER)
+		return 8;
+	else
+		return 0;
+	}
+}
+
+Class PulsedemonSlower : PandStatus
+{
+  Default
+  {
+  Powerup.Duration 5;
+  Powerup.Type "PulsedemonSlowerEffect";
+  }
+}
+
+Class PulsedemonSlowerEffect : PowerSpeed
+{
+  Default
+  {
+  Speed 0.5;
+  }
+}
+
+Class PulsedemonWarpingProj : PandProjectile
+{
+  Default
+  {
+  Radius 8;
+  Height 12;
+  Speed 5;
+  DamageFunction 25;
+  Renderstyle "Add";
+  Decal "BaronScorch";
+  +BRIGHT;
+  +SEEKERMISSILE;
+  PandProjectile.ParticleColors "FFFFFF", "C1C1C1", "A0A0A0", "878787";
+  PandProjectile.StatusEffect "PandDistortionGiver";
+  PandProjectile.StatusEffectAmount 60;
+  DeathSound "Monolith/Flux";
+  DamageType "Distortion";
+  }
+  int warping;
+  States
+  {
+  Spawn:
+	PUB0 AAABBBCCCDDD 1 Light("DistBall2")
+		{
+		A_SpawnItemEx("PulsedemonWarpingProjTrail");
+		if(!warping && random(1,50) == 1)
+			{
+			bTHRUACTORS = true;
+			warping = 20;
+			}
+		if(warping == 1)
+			{
+			bTHRUACTORS = false;
+			warping--;
+			}
+		else if(warping > 1)
+			{
+			PulseWarp();
+			A_ChangeVelocity(frandom(-4,4),frandom(-4,4),frandom(-2,2));
+			warping--;
+			}
+		else
+			{
+			A_Weave(2,2,3.0,2.0);
+			A_ScaleVelocity(1.03);
+			A_SeekerMissile(2,3,SMF_PRECISE|SMF_CURSPEED);
+			}
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.2);
+		for(user_fx = 0;user_fx<=25;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	PUB0 EFGHIJ 2;
+	Stop;
+	}
+
+  void PulseWarp()
+	{
+	for(int a = 0;a<360;a+=90)
+		{
+		bool bruh; actor pulseghost;
+		[bruh,pulseghost] = A_SpawnItemEx("PulsedemonWarpingProjEffect",angle:a,flags:SXF_SETTRACER|SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+		pulseghost.Health = a;
+		}
+	}
+
+  override void PostBeginPlay()
+	{
+	A_StartSound("SpiderMasterspark/Fire",1,CHANF_OVERLAP,0.9,0.8,1.2);
+	Super.PostBeginPlay();
+	}
+}
+
+Class PulsedemonWarpingProjTrail : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  Renderstyle "Add";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	PUB9 AABBCCDD 1
+		{
+		A_FadeOut(0.1);
+		//A_SetScale(Scale.X-0.1);
+		}
+	Stop;
+	}
+}
+
+Class PulsedemonWarpingProjEffect : PandFX
+{
+  Default
+  {
+  Alpha 0.3;
+  +NOINTERACTION;
+  +PANDFX.DONTCHOKE;
+  }
+  mixin PulsedemonEffects;
+  States
+  {
+  Spawn:
+	#### # 0 NoDelay;
+	#### # 1;
+	Stop;
+  	}
+
+  override void Tick()
+	{
+	A_RemoveLight("OhGod");
+	//A_Warp(AAPTR_TRACER,3,0,0,Health,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+	if(tracer) angle = tracer.angle;
+	if(pan_easyontheeyes == false)
+		{
+		int lightstuff = random(0,2);
+		if(lightstuff == 0)
+			A_AttachLight("OhGod",DynamicLight.PointLight,LightColor[random(0,LightColor.Size()-1)],random(15,25),0,DYNAMICLIGHT.LF_SUBTRACTIVE|DYNAMICLIGHT.LF_DONTLIGHTACTORS,(0,0,32));
+		if(lightstuff == 1)
+			A_AttachLight("OhGod",DynamicLight.PointLight,LightColor[random(0,LightColor.Size()-1)],random(15,25),0,DYNAMICLIGHT.LF_DONTLIGHTACTORS,(0,0,32));
+		if(lightstuff == 2)
+			A_AttachLight("OhGod",DynamicLight.PointLight,LightColor[random(0,LightColor.Size()-1)],random(15,25),0,DYNAMICLIGHT.LF_ADDITIVE|DYNAMICLIGHT.LF_DONTLIGHTACTORS,(0,0,32));
+		int ass = random(0,3);
+		if(ass == 0) A_SetRenderStyle(Alpha,STYLE_Fuzzy);
+		if(ass == 1) A_SetRenderStyle(Alpha,STYLE_Add);
+		if(ass == 2) A_SetRenderStyle(Alpha,STYLE_Subtract);
+		if(ass == 3) A_SetRenderStyle(Alpha,STYLE_Translucent);
+		A_SetTranslation(TranslationName[random(0,TranslationName.Size()-1)]);
+		}
+	else
+		{
+		A_SetTranslation(EasyTranslationName[random(0,EasyTranslationName.Size()-1)]);
+		int ass = random(0,3);
+		if(ass == 0) A_SetRenderStyle(Alpha,STYLE_Fuzzy);
+		if(ass == 1) A_SetRenderStyle(Alpha,STYLE_Add);
+		if(ass == 2) A_SetRenderStyle(Alpha,STYLE_Subtract);
+		if(ass == 3) A_SetRenderStyle(Alpha,STYLE_Translucent);
+		}
+	Super.Tick();
+	}
+}
+
+Class PulsedemonBouncingProj : PandProjectile
+{
+  Default
+  {
+  Radius 8;
+  Height 12;
+  Speed 40;
+  DamageFunction 35;
+  Scale 1.2;
+  Renderstyle "Add";
+  Decal "BaronScorch";
+  BounceType "Hexen";
+  BounceCount 4;
+  BounceFactor 1.0;
+  WallBounceFactor 1.0;
+  DamageType "Distortion";
+  +BRIGHT;
+  +SEEKERMISSILE;
+  +USEBOUNCESTATE;
+  PandProjectile.ParticleColors "FFFFFF", "C1C1C1", "A0A0A0", "878787";
+  PandProjectile.StatusEffect "PandDistortionGiver";
+  PandProjectile.StatusEffectAmount 280;
+  SeeSound "Pulsedemon/Bouncer";
+  DeathSound "Cacodemon/BExplode";
+  }
+  States
+  {
+  Spawn:
+	PUB6 AABBCC 1
+		{
+		A_SpawnItemEx("PulsedemonDistortionTrail");
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Bounce:
+	TNT1 A 0 
+		{
+		A_StartSound("Star/Explode",1,CHANF_OVERLAP);
+		if(tracer && CheckSight(tracer))
+			{
+			A_SeekerMissile(180,180,SMF_PRECISE|SMF_CURSPEED);
+			A_SeekerMissile(180,180,SMF_PRECISE|SMF_CURSPEED);
+			}
+		}
+	Goto Spawn;
+  Death:
+	TNT1 A 0
+		{
+		A_SetScale(1.2);
+		for(user_fx = 0;user_fx<=25;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	PUB5 ABCDE 4;
+	Stop;
+	}
+}
+
+Class PulsedemonDistortionProj : DistortionistProjectile
+{
+  Default
+  {
+  Speed 14;
+  DamageFunction 35;
+  Scale 0.3;
+  +SEEKERMISSILE;
+  -FLATSPRITE;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1
+		{
+		A_ScaleVelocity(1.08);
+		A_SpawnItemEx("PulsedemonDistortionTrail");
+		A_SpawnItemEx("SmallDistortionEffect",-6,0,0,frandom(-4,0),frandom(-2,2),frandom(-2,2));
+		}
+	Loop;
+  Death:
+	TNT1 AAAAAAAAAAAAAAAAAA 0 A_SpawnItemEx("WhiteFireProjectileTrail2",random(-30,30),random(-30,30),random(0,10),random(-3,3),random(-3,3),random(12,16));
+	TNT1 A 1;
+	Stop;
+	}
+}
+
+Class PulsedemonGravipulse : NewArchvileFire
+{
+  Default
+  {
+  XScale 1.2;
+  YScale 0.9;
+  Alpha 0.0;
+  PandProjectile.ParticleColors "FFFFFF", "C1C1C1", "A0A0A0", "878787";
+  }
+  bool dingy;
+  States
+  {
+  Spawn:
+	GAP1 ABCDEFGHIJKLMNOP 1 Light("DistortionFire")
+		{
+		if(fxloop >= 196) SetStateLabel("Death");
+		A_Fire();
+		A_SpawnItemEx("SmallDistortionEffect",frandom(-15,15),0,frandom(0,5),frandom(-1,1),0,frandom(3,6),random(0,360));
+		fxloop++;
+		}
+	Loop;
+  Death:
+	#### # 1 A_FadeOut(0.2);
+	Wait;
+	}
+
+  override void PostBeginPlay()
+	{
+	A_StartSound("Pulsedemon/Gravipulse",1);
+	}
+
+  override void Tick()
+	{
+	if(alpha < 0.8 && !dingy)
+		A_FadeIn(0.1);
+	else if(alpha >= 1)
+		dingy = true;
+	Super.Tick();
+	}
+}
+
+Class PulsedemonGravipulseHit : ArchvileFireHit
+{
+  Default
+  {
+  Scale 1.0;
+  PandProjectile.ParticleColors "FFFFFF", "C1C1C1", "A0A0A0", "878787";
+  }
+
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay 
+		{
+		if(tracer) SetOrigin(tracer.pos,false);
+		A_StartSound("BFG10k/Explode",1);
+		A_QuakeEx(4,4,4,28,0,800,0,0,0,0,0,300);
+		for(user_fx = 0;user_fx<=80;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),frandom(0,360),frandom(0,30),0,frandom(-30,30),frandom(4,18),0,frandom(-18,18),-0.1,0,-0.08,1,-1,-0.4);
+		for(user_fx = 0;user_fx<=40;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(55,70),frandom(26,32),frandom(0,360),frandom(0,15),0,frandom(-15,15),frandom(0,10),0,frandom(-6,10),-0.1,0,-0.4,1,-1,-0.4);
+		}
+	PUB7 ABCDEF 5;
+	Stop;
+	}
+}
+
+Class PulsedemonDistortionTrail : PandFX
+{
+  Default
+  {
+  +PANDFX.DONTCHOKE;
+  +NOINTERACTION;
+  +BRIGHT;
+  Renderstyle "Add";
+  }
+  States
+  {
+  Spawn:
+	//TNT1 A 2;
+	DWRP BBCCDDEEFF 1 
+		{
+		A_SetScale(Scale.x+0.05);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class PulsedemonAimer : Actor
+{
+  Default
+  {
+  +NOCLIP;
+  +NOBLOCKMAP;
+  }
+
+  override void Tick()
+  	{
+	if(!target || !tracer || target.Health <= 0 || tracer.Health <= 0)
+		Destroy();
+	if(target && tracer && target.target)
+		tracer = target.target;
+	if(tracer && target && CheckSight(target))
+		{
+		A_Warp(AAPTR_TRACER,0,0,32);
+		A_Face(target,12,12,0,0,FAF_MIDDLE,30);
+		tracer.A_SetPitch(pitch,SPF_FORCECLAMP|SPF_INTERPOLATE);
+		tracer.A_SetAngle(angle,SPF_INTERPOLATE);
+		}
+	Super.Tick();
+  	}
+}
+
+Class PulsedemonAttackEffectPlayer : Inventory
+{
+  Default
+  {
+  +INVENTORY.ALWAYSPICKUP;
+  +INVENTORY.AUTOACTIVATE;
+  }
+  
+  override bool Use(bool pickup)
+	{
+	if(Owner)
+		{
+		if(Owner is "PlayerPawn")
+			Owner.A_SetBlend("Black",1.0,70);
+		}
+	return true;
+	}
+}
+
+Class PulsedemonTeleportAttackEffect : PulsedemonAttackEffectPlayer
+{
+  override bool Use(bool pickup)
+	{
+	if(Owner)
+		{
+		for(int a = 0;a < 360;a += 30)
+			{
+			bool bruh; actor pghost;
+			[bruh,pghost] = Owner.A_SpawnItemEx("RagePhaseGhost",0,0,0,14,0,0,a,SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSCALE);
+			pghost.angle = angle;
+			pghost.SetShade("White");
+			}
+		Owner.A_StartSound("Pulsedemon/Teleport",12,CHANF_OVERLAP);
+		if(Owner is "PlayerPawn")
+			Owner.A_SetBlend("White",1.0,35);
+		}
+	return true;
+	}
+}
+
+Class PulsedemonEffect1 : Actor
+{
+  Default
+  {
+  Scale 1.1;
+  Alpha 0.5;
+  Health 1;
+  Renderstyle "Add";
+  +BRIGHT;
+  +NOGRAVITY;
+  +NOBLOCKMAP;
+  +MISSILE;
+  }
+  mixin PulsedemonEffects;
+  States
+  {
+  Spawn:
+	PUD2 A 5
+		{
+		if(pan_easyontheeyes)
+			{
+			A_SetTranslation(EasyTranslationName[random(0,EasyTranslationName.Size()-1)]);
+			int ass = random(0,3);
+			if(ass == 0) A_SetRenderStyle(Alpha,STYLE_Fuzzy);
+			if(ass == 1) A_SetRenderStyle(Alpha,STYLE_Add);
+			if(ass == 2) A_SetRenderStyle(Alpha,STYLE_Subtract);
+			if(ass == 3) A_SetRenderStyle(Alpha,STYLE_Translucent);
+			}
+		}
+	Wait;
+  Death:
+	"####" A 1
+		{
+		A_RemoveLight("OhGod");
+		A_FadeOut(0.1);
+		A_SetScale(Scale.X+0.2);
+		}
+	Wait;
+  	}
+
+  override void Tick()
+	{
+	A_RemoveLight("OhGod");
+	A_Warp(AAPTR_MASTER,3,0,0,Health,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+	if(master) angle = master.angle;
+	if(pan_easyontheeyes == false)
+		{
+		int lightstuff = random(0,2);
+		if(lightstuff == 0)
+			A_AttachLight("OhGod",DynamicLight.PointLight,LightColor[random(0,LightColor.Size()-1)],random(20,100),0,DYNAMICLIGHT.LF_SUBTRACTIVE|DYNAMICLIGHT.LF_DONTLIGHTACTORS,(0,0,32));
+		if(lightstuff == 1)
+			A_AttachLight("OhGod",DynamicLight.PointLight,LightColor[random(0,LightColor.Size()-1)],random(20,100),0,DYNAMICLIGHT.LF_DONTLIGHTACTORS,(0,0,32));
+		if(lightstuff == 2)
+			A_AttachLight("OhGod",DynamicLight.PointLight,LightColor[random(0,LightColor.Size()-1)],random(20,100),0,DYNAMICLIGHT.LF_ADDITIVE|DYNAMICLIGHT.LF_DONTLIGHTACTORS,(0,0,32));
+		int ass = random(0,3);
+		if(ass == 0) A_SetRenderStyle(Alpha,STYLE_Fuzzy);
+		if(ass == 1) A_SetRenderStyle(Alpha,STYLE_Add);
+		if(ass == 2) A_SetRenderStyle(Alpha,STYLE_Subtract);
+		if(ass == 3) A_SetRenderStyle(Alpha,STYLE_Translucent);
+		A_SetTranslation(TranslationName[random(0,TranslationName.Size()-1)]);
+		}
+	Super.Tick();
+	}
+}
+
+Class PulsedemonGhost : GenericPhaseGhost
+{
+  Default
+  {
+  Renderstyle "AddShaded";
+  StencilColor "White";
+  Alpha 1.0;
+  +BRIGHT;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	"----" A 1 
+	  	{
+	  	A_FadeOut(0.1);
+		A_SetScale(Scale.X+0.08);
+		}
+	Wait;
+	}
+}
+
+Class PulsedemonWarpingDeathEffect : PulsedemonWarpingProjEffect
+{
+  States
+  {
+  Spawn:
+	PUD2 E 0 NoDelay;
+	PUD2 E 1;
+	Stop;
+  	}
+}

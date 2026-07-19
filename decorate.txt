@@ -1,0 +1,39 @@
+// BVCH monster pack root decorate (Led weapon/item and EAI folds removed)
+
+#include actors/monsters.txt
+#include actors/corpses.txt
+#include actors/HeadShotBoxes
+
+#include "actors/cyberboss_support.txt"
+#include "actors/cyberboss_corpses.txt"
+#include "actors/realm667.txt"
+#include "actors/realm667_spawners.txt"
+
+#include "actors/godcomplex/gc_compat.txt"
+#include "actors/godcomplex/gc_stubs.txt"
+#include "actors/godcomplex/gc_missing_stubs.txt"
+#include "actors/godcomplex/gc_aliases.txt"
+#include "actors/godcomplex/gc_bosses.txt"
+
+#include "actors/suab/suab_gibs.txt"
+#include "actors/suab/suab_fx.txt"
+#include "actors/suab/suab_burrower.txt"
+#include "actors/suab/suab_sof.txt"
+#include "actors/suab/suab_spawners.txt"
+#include "actors/suab/suab_spook.txt"
+#include "actors/suab/suab_bloodfiend_fx.txt"
+#include "actors/suab/suab_ambush.txt"
+#include "actors/suab/suab_bloodfiend.txt"
+#include "actors/suab/suab_wicked.txt"
+#include "actors/suab/suab_mandingo.txt"
+#include "actors/forlorn/ff_devil_fx.txt"
+#include "actors/forlorn/ff_devil.txt"
+#include "actors/forlorn/ff_t850.txt"
+#include "actors/forlorn/ff_watcher.txt"
+#include "actors/prosurv/burster_fx.txt"
+#include "actors/prosurv/bvch_burster.txt"
+#include "actors/suab/suab_variety.txt"
+#include "actors/compat/eday_aliases.txt"
+#include "actors/dd/dd_terminator.txt"
+
+#include "actors/clearsky/carcass.txt"

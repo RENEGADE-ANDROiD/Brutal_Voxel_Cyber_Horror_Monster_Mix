@@ -1,0 +1,91 @@
+Class AbyssalVilesphere : PandInventory
+{
+  Mixin PandSphere;
+  Mixin PandArmorShit;
+  Default
+  {
+  Inventory.PickupSound "AbyssalRegen/Pickup";
+  Inventory.PickupMessage "\c[w9]Abyssal Vilesphere\c-! (\c[j1]Radius Resurrection \c[m4]+10 Health and Armor for each Resurrection!\c-)";
+  PandInventory.ColorTag "[w9]"; 
+  Tag "Abyssal Vilesphere";
+  }
+  States
+  {
+  Spawn:
+    APSS AABBCCDD 3 Bright Light("SOULSPHERE") A_SpawnItemEx("SphereEffect",0,0,0,0,0,0,0,SXF_TRANSFERSPRITEFRAME);
+    Loop;
+	}
+
+  override bool Use(bool pickup)
+	{
+	if(!Owner)
+		return true;
+	Owner.A_SetBlend("Blue",1.0,20,"DarkBlue");
+	int rad = 800;
+   	BlockThingsIterator it = BlockThingsIterator.Create(Owner, rad);
+   	Actor mo;
+	int rescount;
+   	while(it.Next())
+   		{
+       	mo = it.thing;
+       	if(!mo || !mo.bISMONSTER || Owner.Distance2D(mo) > rad)
+           	continue;
+		if(mo is "PandMonster" && mo.bKILLED)
+			{
+			let pmon = PandMonster(mo);
+			if(rescount < 25) pmon.A_RaiseSelf();
+			if(pmon.Health > 0 && pmon.bSOLID)
+				{
+				rescount++;
+				Owner.GiveBody(15,300);
+				if(Owner.CountInv("PandBasicArmor"))
+					{
+					let playerarmor = PandBasicArmor(Owner.FindInventory("PandBasicArmor"));
+					let armorname = PandBasicArmor(playerarmor).ArmorType;
+					if(armorname == "ArmorBonusArmor")
+						{
+						let armoramt = playerarmor.Amount;
+						RemoveArmorTraces();
+						Owner.GiveInventory("CombatArmor",1);
+						Owner.SetInventory("PandBasicArmor",max(15,armoramt));
+						}
+					else if(playerarmor.Amount < 300 && playerarmor.repairable == true)
+						{
+						Owner.GiveInventory("AbyssalVilesphereArmorBonus",1);
+						}
+					}
+				else
+					{
+					Owner.GiveInventory("CombatArmor",1);
+					Owner.SetInventory("PandBasicArmor",15);
+					}
+				pmon.Pand_TurnFriendly("AbyssalVilesphere_Damage",1.5);
+				}
+			}
+		else
+			continue;
+   		}
+	return true;
+	}
+}
+
+Class AbyssalVilesphereArmorBonus : PandBasicArmorBonus
+{ 
+  Default
+  {
+  Inventory.Icon "BON2C0";
+  Armor.SaveAmount 15;
+  Armor.MaxSaveAmount 300;
+  }
+}
+
+Class AbyssalVilesphere_Damage : PowerDamage
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  DamageFactor "Normal", 1.5;
+  Powerup.Duration 0x7FFFFFFF;
+  }
+}

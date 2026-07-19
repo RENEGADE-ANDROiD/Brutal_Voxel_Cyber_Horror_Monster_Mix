@@ -1,0 +1,159 @@
+Class Darkbeast : NewSpectre
+{
+  Default
+  {
+  Health 300;
+  Obituary "%o lost some limbs to a Darkbeast.";
+  HitObituary "%o was decapitated by a Darkbeast.";
+  SeeSound "Darkbeast/Sight";
+  ActiveSound "Darkbeast/Active";
+  PainSound "Darkbeast/Pain";
+  AttackSound "Darkbeast/Attack";
+  DeathSound "Darkbeast/Death";
+  Bloodcolor "Black";
+  PandMonster.TagColor "[v6]";
+  Tag "Darkbeast";
+  PandMonster.MenuPic "CLNKA1";
+  }
+  States
+  {
+  Spawn:
+	CLNK A 10 A_Look;
+	Loop;
+  See:
+	TNT1 A 0 A_SetRenderStyle(0.2,STYLE_Translucent);
+	CLNK AABBCCDD 2 Fast A_Chase();
+	Loop;
+  Melee:
+	CLNK EF 4 Fast A_FaceTarget;
+	CLNK G 6 Fast A_CustomMeleeAttack(32);
+	Goto See;
+  Missile:
+	TNT1 A 0 
+		{
+		A_StartSound("Darkbeast/Lightning",1);
+		A_SetRenderStyle(1.0,STYLE_Normal);
+		}
+	CLNK EEEEEEEE 1 Bright Light("DarkImpAttack")
+		{
+		A_SpawnItemEx("LightningProjectileTrail",0,21,56,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_FaceTarget();
+		}
+	CLNK FFFFFFFF 1 Bright Light("DarkImpAttack")
+		{
+		A_SpawnItemEx("LightningProjectileTrail",0,27,38,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_FaceTarget();
+		}
+	CLNK G 8 Bright Light("DarkImpAttack") A_SpawnProjectile("DarkbeastProjectile",24,0,0,CMF_AIMOFFSET);
+	TNT1 A 0 A_SetRenderStyle(0.2,STYLE_Translucent);
+	Goto See;
+  Pain:
+	CLNK H 2 Fast;
+	CLNK H 2 Fast A_Pain;
+	Goto See;
+  XDeath:
+  Death:
+	CLNK I 6 A_SetRenderStyle(0.2,STYLE_Translucent);
+	CLNK J 6 A_Scream;
+	CLNK K 6;
+	CLNK L 6 A_NoBlocking;
+	CLNK MN 6;
+	CLNK OOOOOOOO 6 
+		{
+		A_SpawnItemEx("DarkbeastDeathSmoke",random(-6,6),random(-6,6),random(2,6),frandom(-1,1),frandom(-1,1),frandom(1,2));
+		A_SetRenderStyle(Alpha+0.1,STYLE_Translucent);
+		}
+	CLNK O -1;
+	Stop;
+  Raise:
+	SAR4 NMLKJI 5;
+	TNT1 A 0 A_SetRenderStyle(0.2,STYLE_Translucent);
+	Goto See;
+	}
+}
+
+Class DarkbeastProjectile : PandProjectile
+{
+  Default
+  {
+  Radius 7;
+  Height 3;
+  Speed 18;
+  FastSpeed 25;
+  DamageFunction (16);
+  Bouncetype "Hexen";
+  BounceCount 3;
+  BounceFactor 1.0;
+  WallBounceFactor 1.0;
+  +FLATSPRITE;
+  +USEBOUNCESTATE;
+  +BRIGHT;
+  RenderStyle "Add";
+  Scale 1.1;
+  PandProjectile.ParticleColors "E8FAFE", "72DCF8", "32B3EE", "1746C1";
+  Damagetype "Electric";
+  SeeSound "Cacodemon/Ball";
+  DeathSound "Cacodemon/BExplode";
+  //BounceSound "Darkvile/LiteExplode"	//Why does this sound play when it explodes on a wall?
+  Decal "DoomImpScorch";				//GZDoom's bouncers are so trashy
+  }
+  States
+  {
+  Spawn:
+	CLKP A 1 
+		{
+		A_SpawnItemEx("DarkbeastProjectileTrail");
+		A_SpawnItemEx("DarkbeastProjectileTrail",0,0,0.5,0,0,0.5);
+		A_SpawnItemEx("DarkbeastProjectileTrail",0,0,-0.5,0,0,-0.5);
+		A_SpawnItemEx("DarkbeastProjectileTrail",0,0,1,0,0,1);
+		A_SpawnItemEx("DarkbeastProjectileTrail",0,0,-1,0,0,-1);
+		A_SpawnItemEx("PlasmaLightningTrail",0,0,0,0,0,0,0,0,210);
+		}
+	Loop;
+  Bounce:	//can't believe I have to do this just for a working bounce sound
+	TNT1 A 0 A_StartSound("Darkvile/LiteExplode",1);
+	Goto Spawn;
+  Death:
+	TNT1 A 0 
+		{
+		bROLLSPRITE = false;
+		bFLATSPRITE = false;
+		A_SpawnItemEx("BlueLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=20;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	DKB1 CDE 4;
+	Stop;
+	}
+}
+
+Class DarkbeastProjectileTrail : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +FLATSPRITE;
+  RenderStyle "Add";
+  }
+  States
+  {
+  Spawn:
+	CLKP A 1 Bright A_FadeOut(0.2);
+	Wait;
+	}
+}
+
+Class DarkbeastDeathSmoke : ShotSmoke
+{
+  Default
+  {
+  Scale 0.5;
+  Renderstyle "Translucent";
+  }
+  States
+  {
+  Spawn:
+	SMOK ABCDEFGHIJKLMNOPQ 2 A_FadeOut(0.05);
+	Stop;
+	}
+}

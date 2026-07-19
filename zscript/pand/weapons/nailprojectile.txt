@@ -1,0 +1,117 @@
+Class NailProjectile : PandProjectile
+{
+  Default
+  {
+  Radius 4;
+  Height 8;
+  Speed 32;
+  Scale 0.8;
+  DamageFunction 16;
+  +NODAMAGETHRUST;
+  +MOVEWITHSECTOR;
+  +BLOODSPLATTER;
+  PandProjectile.FireSound "Nailgun/Fire";
+  PandProjectile.FireSound2 "Nailgun/Fire2";
+  Damagetype "Bullet";
+  Decal "BulletChip";
+  }
+  
+  int nailhit;
+  
+  States
+  {
+  Spawn:
+	NAIL A 1 
+		{
+		A_SpawnItemEx("CasingSmoke");
+		if(nailhit >= 1) { A_SpawnItemEx("NailBlood",0,frandom(-0.5,0.5),0,0,0,0,0,SXF_TRANSFERTRANSLATION); }
+		}
+	Loop;
+  Death:
+	NWAL A 40 A_StartSound("Nailgun/WallHit",5);
+	NWAL A 1 A_FadeOut(0.05);
+	Wait;
+  Crash:
+	PUFF ABCD 3;
+	Stop;
+  Crush:
+	TNT1 A 1;
+	Stop;
+  XDeath:
+	TNT1 A 1;
+	Stop;
+	}
+	
+  Array<Actor> hitlist;
+  override int specialMissileHit(Actor victim) 
+	{
+	if(!victim) return -1;
+	if(!target) return -1;
+	if(!target.GetSpecies()) return -1;
+	if(victim.bISMONSTER == false && victim.bNOBLOCKMONST == false) return -1;
+	if(victim == target) return 1;
+	if(victim.GetSpecies() == target.GetSpecies() && victim.GetSpecies() != "Zombie3" && victim.GetSpecies() != "Zombie2" && victim.GetSpecies() != "Zombie1") return 1;
+	if(hitlist.Find (victim) == hitlist.Size()) 
+		{
+		double ang = target ? target.angleTo(self) : 0;
+		victim.damageMobj(self, target, GetMissileDamage(0,0), damagetype);
+		if(bBLOODLESSIMPACT == false || (victim && victim.bNOBLOOD == false)) { victim.spawnLineAttackBlood(target, pos, ang, damage, damage); }
+		A_StartSound("Nailgun/Impact",5);
+		hitlist.Push (victim);
+		}
+	if(victim.bDONTRIP == 1) return 0;
+	Translation = victim.BloodTranslation;
+	if(victim.bNOBLOOD == false) nailhit++;
+	return 1;
+	}
+}
+
+Class EnemyNailProjectile : NailProjectile
+{
+  States
+  {
+  Spawn:
+	NAIL A 1 Light("Nail")
+		{
+		A_SpawnItemEx("CasingSmoke");
+		if(nailhit >= 1) { A_SpawnItemEx("NailBlood",0,frandom(-0.5,0.5),0,0,0,0,0,SXF_TRANSFERTRANSLATION); }
+		}
+	Loop;
+	}
+}
+
+Class EnemyNailProjectileSpecies : NailProjectile
+{
+  States
+  {
+  Spawn:
+	NAIL A 1 Light("Nail")
+		{
+		A_SpawnItemEx("CasingSmoke");
+		if(nailhit >= 1) { A_SpawnItemEx("NailBlood",0,frandom(-0.5,0.5),0,0,0,0,0,SXF_TRANSFERTRANSLATION); }
+		}
+	Loop;
+	}
+
+  override int specialMissileHit(Actor victim) 
+	{
+	if(!victim) return -1;
+	if(!target) return -1;
+	if(!target.GetSpecies()) return -1;
+	if(victim.bISMONSTER == false && victim.bNOBLOCKMONST == false) return -1;
+	if(victim == target) return 1;
+	if(victim.GetSpecies() == target.GetSpecies()) return 0;
+	if(hitlist.Find (victim) == hitlist.Size()) 
+		{
+		double ang = target ? target.angleTo(self) : 0;
+		victim.damageMobj(self, target, GetMissileDamage(0,0), damagetype);
+		if(bBLOODLESSIMPACT == false || victim.bNOBLOOD == false) { victim.spawnLineAttackBlood(target, pos, ang, damage, damage); }
+		A_StartSound("Nailgun/Impact",5);
+		hitlist.Push (victim);
+		}
+	if(victim.bDONTRIP == 1) return 0;
+	Translation = victim.BloodTranslation;
+	if(victim.bNOBLOOD == false) nailhit++;
+	return 1;
+	}
+}

@@ -1,0 +1,470 @@
+//vast majority of this is adopted from GZDoom's own armor code
+//I'm simply just retooling the entire thing so I can change what is necessary
+
+Mixin Class PandArmorShit
+{
+  void RemoveArmorTraces()
+	{
+	Owner.TakeInventory("BasicArmor",1000);
+	Owner.TakeInventory("PandBasicArmor",1000);
+	Owner.GiveInventory("ArmorFuckerUpper",1);
+	}
+}
+
+Class ArmorFuckerUpper : PandInventory
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  }
+	
+  override bool Use(bool pickup)
+	{
+	for(inventory item=Owner.inv;item!=null;item=item.inv)
+		{
+		if(item.GetTag() == "ArmorEffect")
+			{
+			item.DepleteOrDestroy();
+			RemoveInventory(item);
+			}
+		}
+	return true;
+	}
+}
+
+Class PandBasicArmor : BasicArmor
+{
+  mixin PandArmorShit;
+
+  bool repairable;
+
+  bool cantbreak;
+
+  string armorinfo;
+
+  double armorstrength;
+
+  override Inventory CreateCopy(Actor other)
+	{
+	//BasicArmor is stored in the balls
+	let copy = PandBasicArmor(Spawn("PandBasicArmor"));
+	let iconcopy = BasicArmor(Spawn("BasicArmor")); //but no, BasicArmor is still being used since I need it for SBARINFO
+	copy.SavePercent = SavePercent != 0 ? SavePercent : 0.33335;
+	copy.Amount = Amount;
+	copy.MaxAmount = MaxAmount;
+	copy.BonusCount = BonusCount;
+	copy.ArmorType = ArmorType;
+	copy.ActualSaveAmount = ActualSaveAmount;
+	copy.repairable = repairable;
+	copy.Icon = Icon;
+	copy.cantbreak = cantbreak;
+	copy.armorinfo = armorinfo;
+	copy.armorstrength = armorstrength;
+	iconcopy.Amount = 1000;
+	iconcopy.MaxAmount = 1000;
+	iconcopy.SavePercent = 0;
+	iconcopy.Icon = Icon;
+	GoAwayAndDie();	//no lie my favorite function name
+	return copy;	//Complex should GoAwayAndDie();
+	}
+
+  override bool HandlePickup (Inventory item)
+	{
+	if(item.GetClass() == "PandBasicArmor")
+		{
+		return true;
+		}
+	return false;
+	}
+
+  override void AbsorbDamage (int damage, Name damageType, out int newdamage, Actor inflictor, Actor source, int flags)
+	{
+	int saved;
+	int notactuallysaved;
+
+	bool nobroke;
+
+	if(!DamageTypeDefinition.IgnoreArmor(damageType) || Amount <= 0)
+		{
+		if(Amount <= 0) nobroke = true;
+
+		int full = MAX(0, MaxFullAbsorb - AbsorbCount);
+		
+		if(damage < full)
+			{
+			saved = damage;
+			}
+		else
+			{
+			saved = full + int((damage - full) * SavePercent);
+			notactuallysaved = full + int((damage - full) * (SavePercent*armorstrength));
+			if (MaxAbsorb > 0 && saved + AbsorbCount > MaxAbsorb) 
+				{
+				saved = MAX(0,  MaxAbsorb - AbsorbCount);
+				}
+			}
+
+		if(Amount < (saved-notactuallysaved))
+			{
+			saved = Amount;
+			notactuallysaved = 0;
+			}
+		newdamage -= saved;
+		if(Owner.CountInv("BulwarkRunePower") == 0 || !repairable)
+			Amount -= saved-notactuallysaved;
+		else
+			Amount -= 0;
+		AbsorbCount += saved;
+		if (Amount <= 0 && Owner.CountInv("BasicArmor") && !nobroke) //Armor broken
+			{
+			if(!cantbreak)
+				{
+				RemoveArmorTraces();
+				ArmorType = 'None';
+				}
+			Owner.A_SetBlend("DarkBlue",0.8*(CVar.GetCVar("pan_blendscale",players[consoleplayer]).GetFloat()),20,"Black");
+			Owner.A_StartSound("Armor/Destroy",10);
+			PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"BIGFONT2","\cgArmor broken!",(240,90),(480,360),time:(0.2,3,0.5),id:1);
+			Amount = 0;
+			}
+		damage = newdamage;
+		}
+	}
+	
+  override void ModifyDamage (int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
+	{
+    if(ArmorType && passive && damage > 0 && Amount > 0)
+		{
+        newdamage = max(0, ApplyDamageFactors(ArmorType, damageType, damage, damage));
+		}
+	}
+}
+
+class PandBasicArmorBonus : BasicArmorBonus 
+{
+  mixin PandArmorShit;
+  mixin PandBetterPickupSound;
+
+  override Inventory CreateCopy (Actor other)
+	{
+	let copy = PandBasicArmorBonus(Super.CreateCopy (other));
+	copy.SavePercent = SavePercent;
+	copy.SaveAmount = SaveAmount;
+	copy.MaxSaveAmount = MaxSaveAmount;
+	copy.BonusCount = BonusCount;
+	copy.BonusMax = BonusMax;
+	copy.MaxAbsorb = MaxAbsorb;
+	copy.MaxFullAbsorb = MaxFullAbsorb;
+	return copy;
+	}
+
+  override bool Use (bool pickup)
+	{
+	let armor = PandBasicArmor(Owner.FindInventory("PandBasicArmor"));
+	let iconarmor = BasicArmor(Owner.FindInventory("BasicArmor"));
+	bool result = false;
+
+	if (armor == null)
+		{
+		armor = PandBasicArmor(Spawn("PandBasicArmor"));
+		armor.BecomeItem ();
+		armor.Amount = 0;
+		armor.MaxAmount = MaxSaveAmount;
+		armor.repairable = true;
+		armor.cantbreak = false;
+		Owner.AddInventory (armor);
+		}
+
+	if(armor.repairable == false && armor.Amount > 0)
+		return false;
+
+	if (BonusCount > 0 && armor.BonusCount < BonusMax)
+		{
+		armor.BonusCount = min(armor.BonusCount + BonusCount, BonusMax);
+		result = true;
+		}
+
+	int saveAmount = min(GetSaveAmount(), MaxSaveAmount);
+
+		if (saveAmount <= 0)
+		{
+		return BonusCount > 0 ? result : true;
+		}
+
+	if (armor.Amount >= MaxSaveAmount + armor.BonusCount)
+		{
+		return result;
+		}
+
+	if (armor.Amount <= 0 && !armor.cantbreak)
+		{
+		armor.Amount = 0;
+		armor.SavePercent = clamp(SavePercent, 0, 100) / 100;
+		armor.MaxAbsorb = MaxAbsorb;
+		armor.ArmorType = GetClassName();
+		armor.MaxFullAbsorb = MaxFullAbsorb;
+		armor.ActualSaveAmount = MaxSaveAmount;
+		armor.repairable = true;
+		armor.Icon = Icon;
+		armor.cantbreak = false;
+		armor.armorstrength = 0.5;
+		iconarmor.Amount = 1000;
+		iconarmor.MaxAmount = 1000;
+		iconarmor.SavePercent = 0;
+		iconarmor.Icon = Icon;
+		}
+
+	armor.Amount = min(armor.Amount + saveAmount, MaxSaveAmount + armor.BonusCount);
+	armor.MaxAmount = max(armor.MaxAmount, MaxSaveAmount);
+	return true;
+	}
+
+	
+  override void SetGiveAmount(Actor receiver, int amount, bool bycheat)
+	{
+	SaveAmount *= amount;
+	}
+
+  int GetSaveAmount ()
+	{
+	return !bIgnoreSkill ? int(SaveAmount * G_SkillPropertyFloat(SKILLP_ArmorFactor)) : SaveAmount;
+	}
+}
+
+class PandBasicArmorPickup : BasicArmorPickup
+{
+  mixin PandArmorShit;
+  mixin PandBetterPickupSound;
+  int xtraarmor;
+  actor iplus;
+  name armorname;
+  int armoramount;
+  bool repairable;
+  property IsRepairable: repairable;
+  bool cantbreak;
+  property CantBreak: cantbreak;
+  double armorstrength;
+  property ArmorStrength: armorstrength;
+  
+  Default
+  {
+  Radius 20;
+  Height 16;
+  Inventory.Amount 1;
+  StencilColor "White";
+  PandBasicArmorPickup.IsRepairable true;
+  PandBasicArmorPickup.CantBreak false;
+  PandBasicArmorPickup.ArmorStrength 0.5;
+  +DONTGIB;
+  }
+
+virtual clearscope string Pand_ArmorInfo()
+{
+let minfo =
+" ";
+return minfo;
+}
+
+  override Inventory CreateCopy (Actor other)
+	{
+	let copy = PandBasicArmorPickup(Super.CreateCopy (other));
+	copy.SavePercent = SavePercent;
+	copy.SaveAmount = SaveAmount;
+	copy.MaxAbsorb = MaxAbsorb;
+	copy.MaxFullAbsorb = MaxFullAbsorb;
+	copy.repairable = repairable;
+	copy.Icon = Icon;
+	copy.cantbreak = cantbreak;
+	copy.armorstrength = armorstrength;
+	//copy.armorinfo = Pand_ArmorInfo();
+	return copy;
+	}
+
+  override bool Use (bool pickup)
+	{
+	if(Owner.CountInv("ArmorDropPickupCooldown"))
+		return false;
+
+	if(Owner.CountInv("ArmorSalvagerToken"))
+		{
+		if(iplus)
+			iplus.Destroy();
+		if(Amount > 1)
+			armoramount = (Amount + xtraarmor)/2;
+		else
+			armoramount = (SaveAmount + xtraarmor)/2;
+		if(!repairable) armoramount = armoramount*2;
+		Owner.A_SetBlend("White",0.8*(CVar.GetCVar("pan_blendscale",players[consoleplayer]).GetFloat()),20,"Yellow");
+		Owner.A_StartSound("Armor/Salvage",10);
+		Owner.A_Print("Armor salvaged!");
+		Owner.TakeInventory("ArmorSalvagerToken",1);
+		Owner.GiveInventory("ArmorReconstructionKit",armoramount);
+		return true;
+		}
+
+	let armor = PandBasicArmor(Owner.FindInventory("PandBasicArmor"));
+	if(armor) armorname = armor.ArmorType;
+	if((Owner.CountInv("PandBasicArmor") && armorname != "ArmorBonusArmor") || (armor && armor.cantbreak))//still using BasicArmor as a "placeholder"
+		{							//SBARINFO doesn't support a different BasicArmor for an armor icon
+		return false;				//can't pickup any armor if you have one already equipped,
+		}							//armor must be destroyed to pick up a new one.
+	if(iplus)
+		iplus.Destroy();
+	int SaveAmount = GetSaveAmount();
+	let iconarmor = BasicArmor(Owner.FindInventory("BasicArmor"));
+
+	//inventory broke
+	if (armor == null)
+		{
+		armor = PandBasicArmor(Spawn("PandBasicArmor"));
+		armor.BecomeItem();
+		Owner.AddInventory(armor);
+		}
+	else
+		{
+		if (armor.Amount >= SaveAmount + armor.BonusCount)
+			{
+			return false;
+			}
+		if (pickup && armor.Amount > 0 && MaxAmount > 0)
+			{
+			return false;
+			}
+		}
+	armor.SavePercent = clamp(SavePercent, 0, 100) / 100;
+	if(Amount > 1)
+		armor.Amount = Amount + armor.BonusCount + xtraarmor;
+	else
+		armor.Amount = SaveAmount + armor.BonusCount + xtraarmor;
+	armor.MaxAmount = SaveAmount;
+	armor.MaxAbsorb = MaxAbsorb;
+	armor.MaxFullAbsorb = MaxFullAbsorb;
+	armor.ArmorType = GetClassName();
+	armor.ActualSaveAmount = SaveAmount;
+	armor.repairable = repairable;
+	armor.SetTag(GetTag());
+	armor.Icon = Icon;
+	armor.cantbreak = cantbreak;
+	armor.armorstrength = armorstrength;
+	armor.armorinfo = Pand_ArmorInfo();
+	iconarmor.Amount = 1000;
+	iconarmor.MaxAmount = 1000;
+	iconarmor.SavePercent = 0;
+	iconarmor.Icon = Icon;
+	GiveArmorEffect();
+
+	let armorstatthang = CVar.GetCvar("pan_showarmorstats",Owner.player);
+	if(armorstatthang.GetBool() == true)
+		{
+		let norm = Owner.ApplyDamageFactors(armor.ArmorType,"Normal",100,0);
+		let lably = 250;
+		for(int i = 138;i < 180;i++)
+			PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT"," ",(1,1),(1,1),0,time:(0,0,0),id:i);
+		for(int i = 0;i<Pand_DmgTypes.Size();i++)
+			{
+			let dmgtake = Owner.ApplyDamageFactors(armor.ArmorType,Pand_DmgTypes[i],100,0);
+			if((dmgtake != 0 && dmgtake != 100 && norm == 100) || (dmgtake != norm && i > 1) || (norm != 100 && i == 0))
+				{
+				dmgtypename.Push(Pand_DmgTypeNames[i]);
+				dmgperc.Push(100-dmgtake);
+				}
+			}
+		for(int i = 0;i<dmgtypename.Size();i++)
+			{
+			if(!(dmgtypename[i] == "\c[i6]Overall\c-" && dmgperc[i] == 100))
+				{
+				if(i == 0) PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT","Resistances",(715,lably-10),(720,540),0,time:(0.2,12,0.5),id:139);
+				PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT",dmgtypename[i],(680,lably+(i*10)),(720,540),0,time:(0.2,12,0.5),id:160+i);
+				PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT",dmgperc[i].."%",(760,lably+(i*10)),(720,540),0,time:(0.2,12,0.5),id:140+i);
+				if(norm != 100 && i == 0 && dmgtypename.Size() > 1)
+					{
+					lably += 20;
+					PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT","Non-Overall",(715,lably),(720,540),0,time:(0.2,12,0.5),id:138);
+					lably += 5;
+					}
+				}
+			}
+		}
+	return true;
+	}
+  
+  Array<string> dmgtypename;
+  Array<int> dmgperc;
+  static const string Pand_DmgTypes[] = 
+	{
+	"Normal", "Bullet", "Fire", "Explosive", "Plasma", "Beam", "Poison", "Plague", "Chaos", "Distortion", "Abyss", "AbyssFire", "Gore"
+	};
+  
+  static const string Pand_DmgTypeNames[] = 
+	{
+	"\c[i6]Overall\c-", "\c[z3]Bullet\c-", "\c[e2]Fire\c-", "\c[z4]Explosive\c-", "\c[l5]Plasma\c-", "\c[l5]Beam\c-", "\c[q9]Poison\c-", "\c[q9]Plague\c-", "\c[j5]Chaos\c-", "\c[u7]Distortion\c-", "\c[v6]Abyss\c-", "\c[q5]Abyss Fire\c-", "\c[i2]Gore\c-"
+	};
+	
+  virtual void GiveArmorEffect()
+	{
+	
+	}
+	
+  override void SetGiveAmount(Actor receiver, int amount, bool bycheat)
+	{
+	SaveAmount *= amount;
+	}
+	
+  int GetSaveAmount ()
+	{
+	return !bIgnoreSkill ? int(SaveAmount * G_SkillPropertyFloat(SKILLP_ArmorFactor)) : SaveAmount;
+	}
+
+  override void BeginPlay()
+	{
+	Super.BeginPlay();
+	A_SpawnItemEx("Pand_LootBeamArmor",flags:SXF_SETMASTER|SXF_TRANSFERSTENCILCOL);
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	if(xtraarmor > 0)
+		{
+		iplus = Spawn("ArmorPlusIdentifier",pos);
+		iplus.master = self;
+		}
+	else if(Health == 999 && cantbreak)
+		{
+		iplus = Spawn("ArmorBrokeIdentifier",pos);
+		iplus.master = self;
+		}
+	}
+}
+
+class ArmorPlusIdentifier : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "Add";
+  Alpha 0.8;
+  }
+  States
+  {
+  Spawn:
+	PLUS A 5 Bright A_SpawnParticle("FFFFFF",SPF_FULLBRIGHT|SPF_RELATIVE,20,10,random(0,360),0,0,0,frandom(0,2),0,frandom(-2,2),startalphaf:0.5,sizestep:-1);
+	Wait;
+  	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	A_Warp(AAPTR_MASTER,0,0,28);
+	}
+}
+
+class ArmorBrokeIdentifier : ArmorPlusIdentifier
+{
+  States
+  {
+  Spawn:
+	ARXX A 5 Bright A_SpawnParticle("FF0000",SPF_FULLBRIGHT|SPF_RELATIVE,20,10,random(0,360),0,0,0,frandom(0,2),0,frandom(-2,2),startalphaf:0.5,sizestep:-1);
+	Wait;
+  	}
+}

@@ -1,0 +1,10 @@
+Object PyroZombieBlast
+{
+Frame BAL1 { Light IMPBALL }
+
+Frame FTRAK { Light IMPBALL_X1 }
+Frame FTRAL { Light IMPBALL_X1 }
+Frame FTRAM { Light IMPBALL_X2 }
+Frame FTRAN { Light IMPBALL_X2 }
+Frame FTRAO { Light IMPBALL_X3 }
+}

@@ -1,0 +1,554 @@
+Class BFGLightningTrail : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  +ROLLSPRITE;
+  +FLATSPRITE;
+  +BRIGHT;
+  +FORCEXYBILLBOARD;
+  Renderstyle "Add";
+  }
+  States
+  {
+  Spawn:
+	GRNL A 0 NoDelay 
+		{
+		A_SetRoll(random(0,360));
+		A_SetAngle(random(0,360));
+		A_SetPitch(random(0,360));
+		return ResolveState("Spawn2");
+		}
+	Goto Spawn2;
+  Spawn2:
+	GRNL AA 1 A_SetScale(Scale.X+0.1,Scale.Y+0.3);
+	Stop;
+	}
+}
+
+Class BFGLightningTrailSmall : BFGLightningTrail
+{
+  Default
+  {
+  Scale 0.5;
+  }
+  States
+  {
+  Spawn2:
+	GRNL AAA 1 A_SetScale(Scale.X+0.1,Scale.Y+0.3);
+	Stop;
+	}
+}
+
+Class BFGLightningExplode : BFGLightningTrail
+{
+  States
+  {
+  Spawn2:
+	GRNL AAAAAAAAAA 2
+		{
+		A_SetRoll(random(0,360));
+		A_SetAngle(random(0,360));
+		A_SetPitch(random(0,360));
+		A_SetScale(frandom(2.8,3.5));
+		}
+	Stop;
+  	}
+}
+
+Class BFG10kLightningExplode : BFGLightningTrail
+{
+  States
+  {
+  Spawn2:
+	GRNL AAAAAAAAAA 2
+		{
+		A_SetRoll(random(0,360));
+		A_SetAngle(random(0,360));
+		A_SetPitch(random(0,360));
+		A_SetScale(frandom(1.7,2.0));
+		}
+	Stop;
+  	}
+}
+
+Class RedBFGLightningTrail : BFGLightningTrail
+{
+  States
+  {
+  Spawn2:
+	REDL AA 1 A_SetScale(Scale.X+0.1,Scale.Y+0.3);
+	Stop;
+  	}
+}
+
+Class RedBFGLightningTrailSmall : BFGLightningTrail
+{
+  States
+  {
+  Spawn:
+	REDL A 0 NoDelay 
+		{
+		A_SetRoll(random(0,360));
+		A_SetScale(frandom(0.2,0.3));
+		}
+	REDL A 4;
+	Stop;
+  	}
+}
+
+Class RedBFGLightningExplode : BFGLightningTrail
+{
+  States
+  {
+  Spawn:
+	REDL AAAAAAAAAA 2
+		{
+		A_SetRoll(random(0,360));
+		A_SetAngle(random(0,360));
+		A_SetPitch(random(0,360));
+		A_SetScale(frandom(2.8,3.5));
+		}
+	Stop;
+	}
+}
+
+Class RedBFG10kLightningExplode : BFGLightningTrail
+{
+  States
+  {
+  Spawn2:
+	REDL AAAAAAAAAA 2
+		{
+		A_SetRoll(random(0,360));
+		A_SetAngle(random(0,360));
+		A_SetPitch(random(0,360));
+		A_SetScale(frandom(1.7,2.0));
+		}
+	Stop;
+  	}
+}
+
+Class BlueBFGLightningTrail : BFGLightningTrail
+{
+  States
+  {
+  Spawn2:
+	BLUL AA 1 A_SetScale(Scale.X+0.1,Scale.Y+0.3);
+	Stop;
+	}
+}
+
+Class BlueBFGLightningTrailSmall : BFGLightningTrail
+{
+  States
+  {
+  Spawn:
+	BLUL A 0 NoDelay 
+		{
+		A_SetRoll(random(0,360));
+		A_SetScale(frandom(0.2,0.3));
+		}
+	BLUL A 4;
+	Stop;
+	}
+}
+
+Class BlueBFGLightningExplode : BFGLightningTrail
+{
+  States
+  {
+  Spawn:
+	BLUL AAAAAAAAAA 2
+		{
+		A_SetRoll(random(0,360));
+		A_SetAngle(random(0,360));
+		A_SetPitch(random(0,360));
+		A_SetScale(frandom(2.8,3.5));
+		}
+	Stop;
+	}
+}
+
+Class BlueBFG10kLightningExplode : BFGLightningTrail
+{
+  States
+  {
+  Spawn2:
+	BLUL AAAAAAAAAA 2
+		{
+		A_SetRoll(random(0,360));
+		A_SetAngle(random(0,360));
+		A_SetPitch(random(0,360));
+		A_SetScale(frandom(1.7,2.0));
+		}
+	Stop;
+  	}
+}
+
+Class PlasmaLightningTrail : BFGLightningTrail
+{
+  Default
+  {
+  Scale 0.2;
+  }
+  States
+  {
+  Spawn2:
+	BLUL AAAA 1 
+		{
+		A_SetScale(Scale.X+0.025,Scale.Y+0.05);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class GreenPlasmaLightningTrail : PlasmaLightningTrail
+{
+  States
+  {
+  Spawn2:
+	GRNL AAAA 1 
+		{
+		A_SetScale(Scale.X+0.025,Scale.Y+0.05);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class RedPlasmaLightningTrail : PlasmaLightningTrail
+{
+  States
+  {
+  Spawn2:
+	REDL AAAA 1 
+		{
+		A_SetScale(Scale.X+0.025,Scale.Y+0.05);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class PurplePlasmaLightningTrail : PlasmaLightningTrail
+{
+  States
+  {
+  Spawn2:
+	PURL AAAA 1 
+		{
+		A_SetScale(Scale.X+0.025,Scale.Y+0.05);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class WhitePlasmaLightningTrail : PlasmaLightningTrail
+{
+  Default
+  {
+  Translation "0:255=%[0.00,0.00,0.00]:[2.00,2.00,2.00]";
+  }
+}
+
+Class PurpleCacoLightningExplode : BFGLightningTrail
+{
+  Default
+  {
+  Scale 0.3;
+  }
+  States
+  {
+  Spawn2:
+	PURL AAAAA 1
+		{
+		A_SetScale(Scale.X+0.05,Scale.Y+0.07);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class BlueLightningExplode : PurpleCacoLightningExplode
+{
+  States
+  {
+  Spawn2:
+	BLUL AAAAA 1
+		{
+		A_SetScale(Scale.X+0.05,Scale.Y+0.07);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class GreenLightningExplode : PurpleCacoLightningExplode
+{
+  States
+  {
+  Spawn2:
+	GRNL AAAAA 1
+		{
+		A_SetScale(Scale.X+0.05,Scale.Y+0.07);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class YellowLightningExplode : PurpleCacoLightningExplode
+{
+  States
+  {
+  Spawn2:
+	YLWL AAAAA 1
+		{
+		A_SetScale(Scale.X+0.05,Scale.Y+0.07);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class RedLightningExplode : PurpleCacoLightningExplode
+{
+  States
+  {
+  Spawn2:
+	REDL AAAAA 1
+		{
+		A_SetScale(Scale.X+0.05,Scale.Y+0.07);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class WhiteLightningExplode : PurpleCacoLightningExplode
+{
+  Default
+  {
+  Translation "0:255=%[0.00,0.00,0.00]:[2.00,2.00,2.00]";
+  }
+}
+
+Class PurpleLightningExplode : PurpleCacoLightningExplode
+{
+  States
+  {
+  Spawn2:
+	PURL AAAAA 1
+		{
+		A_SetScale(Scale.X+0.05,Scale.Y+0.07);
+		A_FadeOut();
+		}
+	Stop;
+	}
+}
+
+Class LightningProjectileTrail : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "Add";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	RLFX ABCDE 2;
+	Stop;
+	}
+}
+
+Class BlueLightningProjectileTrail : LightningProjectileTrail
+{
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	BLFX ABCDE 2;
+	Stop;
+	}
+}
+
+Class RedLightningProjectileTrail : LightningProjectileTrail
+{
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	ILFX ABCDE 2;
+	Stop;
+	}
+}
+
+Class GreenLightningProjectileTrail : LightningProjectileTrail
+{
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	GLFX ABCDE 2;
+	Stop;
+	}
+}
+
+Class YellowLightningProjectileTrail : LightningProjectileTrail
+{
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	YLFX ABCDE 2;
+	Stop;
+	}
+}
+
+Class WhiteLightningProjectileTrail : LightningProjectileTrail
+{
+  Default
+  {
+  Translation "0:255=%[0.00,0.00,0.00]:[2.00,2.00,2.00]";
+  }
+}
+
+Class LightningProjectileExplodeJunk2 : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  +ROLLSPRITE;
+  Renderstyle "Add";
+  Scale 0.6;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_SetScale(Scale.X+(frandom(-0.1,0.1)));
+		A_SetRoll(random(0,360));
+		return ResolveState("Spawn2");
+		}
+	Goto Spawn2;
+  Spawn2:
+	LIGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class LightningProjectileExplodeJunk2Large : LightningProjectileExplodeJunk2
+{
+  Default
+  {
+  Scale 1.2;
+  }
+  States
+  {
+  Spawn2:
+	LIGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class BlueLightningProjectileExplodeJunk2 : LightningProjectileExplodeJunk2
+{
+  States
+  {
+  Spawn2:
+	BLGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class BlueLightningProjectileExplodeJunk2Large : LightningProjectileExplodeJunk2Large
+{
+  States
+  {
+  Spawn2:
+	BLGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class GreenLightningProjectileExplodeJunk2 : LightningProjectileExplodeJunk2
+{
+  States
+  {
+  Spawn2:
+	GLGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class GreenLightningProjectileExplodeJunk2Large : LightningProjectileExplodeJunk2Large
+{
+  States
+  {
+  Spawn2:
+	GLGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class YellowLightningProjectileExplodeJunk2 : LightningProjectileExplodeJunk2
+{
+  States
+  {
+  Spawn2:
+	YLGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class YellowLightningProjectileExplodeJunk2Large : LightningProjectileExplodeJunk2Large
+{
+  States
+  {
+  Spawn2:
+	YLGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class PurpleLightningProjectileExplodeJunk2 : LightningProjectileExplodeJunk2
+{
+  States
+  {
+  Spawn2:
+	PLGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class PurpleLightningProjectileExplodeJunk2Large : LightningProjectileExplodeJunk2Large
+{
+  States
+  {
+  Spawn2:
+	PLGX ABCDEFG 1;
+	Stop;
+	}
+}
+
+Class WhiteLightningProjectileExplodeJunk2 : LightningProjectileExplodeJunk2
+{
+  Default
+  {
+  Translation "0:255=%[0.00,0.00,0.00]:[2.00,2.00,2.00]";
+  }
+}
+
+Class WhiteLightningProjectileExplodeJunk2Large : LightningProjectileExplodeJunk2Large
+{
+  Default
+  {
+  Translation "0:255=%[0.00,0.00,0.00]:[2.00,2.00,2.00]";
+  }
+}

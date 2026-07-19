@@ -1,0 +1,38 @@
+// Minimal missing God Complex stubs (no heavy GC extractions)
+ACTOR SSBulletPuff : BulletPuff { +NOINTERACTION }
+ACTOR RedLightningAuraFXBig : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR RedLightningAuraFXBigger : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR NemLightningAuraFXBig : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR NemesisPlasmaTrailFX-A : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR NemesisPlasmaTrailFX-B : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR PhaseWarlordBSpawner : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR PhaseWarlordCSpawner : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR PhaseWarlordDSpawner : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR CustomSprayRed : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR ss-hit-testing : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR DeathKnight15K : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR miniNukeFloor : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR HFCyberMushroomFireballs2 : BVCH_GC_NullFX { +NOINTERACTION }
+
+ACTOR tic : CustomInventory { +NOINTERACTION }
+ACTOR PhaseMindFuck : CustomInventory { +NOINTERACTION }
+ACTOR ImpureSoul~ : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR ImpureElemental~ : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR AlreadyTargeted : CustomInventory { +NOINTERACTION }
+ACTOR SlowDownMode : CustomInventory { +NOINTERACTION }
+ACTOR BladesVengeance : CustomInventory { +NOINTERACTION }
+ACTOR InvulnerableCheck : CustomInventory { +NOINTERACTION }
+ACTOR DShadowHadesAttack : BVCH_GC_NullFX { +NOINTERACTION }
+ACTOR HemHideweapon2 : CustomInventory { +NOINTERACTION }
+ACTOR HemTakeAmmo : CustomInventory { +NOINTERACTION }
+ACTOR MysteryItem : CustomInventory { +NOINTERACTION }
+ACTOR BVCH_GC_ImpureElemental : BVCH_GC_NullFX { +NOINTERACTION }
+
+ACTOR StoneBitsSmall : BVCH_NullFX { +NOINTERACTION }
+ACTOR StoneBitsMedium : BVCH_NullFX { +NOINTERACTION }
+ACTOR StoneBitsLarge : BVCH_NullFX { +NOINTERACTION }
+
+// EDAY/BD FX classes God Complex bosses expect. Defined here so the pack is
+// self-contained (works without EDAY / any specific TC loaded).
+ACTOR ThunderSpawner : BVCH_NullFX { +NOINTERACTION }
+ACTOR FootStep : BVCH_NullFX { +NOINTERACTION }

@@ -1,0 +1,146 @@
+Class BaseRune : PandInventory
+{
+  Default
+  {
+  +FLOATBOB;
+  +INVENTORY.INVBAR;
+  Inventory.PickupSound "Rune/Pickup";
+  Inventory.Amount 1;
+  Inventory.MaxAmount 3;
+  Inventory.InterHubAmount 3;
+  PandInventory.ColorTag "[i5]";
+  Species "PInv_Other";
+  }
+
+  bool picked;
+  name rptoken;
+  Property RunePowerToken: rptoken;
+  name rptoken2;
+  Property RunePowerToken2: rptoken2;
+
+  override bool Use(bool pickup)
+	{
+	if(Owner.CountInv("RuneUseCooldown"))
+		{
+		RemoveRune();
+		return false;
+		}
+	 else if(Owner.CountInv("RuneToken") >= 2)
+		{
+		PreRemoveRune();
+		return false;
+		}
+	else if(Owner.CountInv(rptoken))
+		{
+		Owner.GiveInventory("RuneToken",1);
+		Owner.TakeInventory("RuneCountToken",1);
+		Owner.A_SetBlend("Green",0.7*(CVar.GetCVar("pan_blendscale",players[consoleplayer]).GetFloat()),35,"White");
+		Owner.A_StartSound("Rune/Use",7);
+		GiveRuneEffect(true);
+		return true;
+		}
+	Owner.GiveInventory("RuneToken",1);
+	Owner.TakeInventory("RuneCountToken",1);
+	Owner.A_SetBlend("Green",0.7*(CVar.GetCVar("pan_blendscale",players[consoleplayer]).GetFloat()),35,"White");
+	Owner.A_StartSound("Rune/Use",7);
+	GiveRuneEffect();
+	return true;
+	}
+
+  override void OnDrop(actor dropper)
+	{
+	Super.OnDrop(dropper);
+	dropper.TakeInventory("RuneCountToken",1);
+	}
+
+  override bool TryPickup(in out actor toucher)
+	{
+	if(toucher.CountInv("RuneCountToken") >= 3)
+		return false;
+	else
+		return Super.TryPickup(toucher);
+	}
+
+  override void DoPickupSpecial(actor toucher)
+	{
+	toucher.GiveInventory("RuneCountToken",1);
+	if(!picked) A_IncreaseGameLevel(1);
+	picked = true;
+	Super.DoPickupSpecial(toucher);
+	}
+
+  virtual void GiveRuneEffect(bool alteffect = false)
+	{
+
+	}
+
+  void PreRemoveRune()
+	{
+	Owner.GiveInventory("RuneUseCooldown",1);
+	PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT",
+		"Use again to remove your current runes.",(240,80),(480,360),0,time:(0.2,7,0.5),id:10);
+	}
+
+  virtual void RemoveRune()
+	{
+	Owner.TakeInventory("RuneToken",2);
+	for(inventory item=Owner.inv;item!=null;item=item.inv)
+		{
+  		if(item.GetTag() == "RunePower")
+			{
+			item.DepleteOrDestroy();
+			RemoveInventory(item);
+			}
+		} 
+	for(inventory item=Owner.inv;item!=null;item=item.inv)
+		{
+  		if(item.GetTag() == "RunePower")
+			{
+			item.DepleteOrDestroy();
+			RemoveInventory(item);
+			}
+		} 
+	Owner.TakeInventory("RuneUseCooldown",2);
+	PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT",
+		"\cjRune removed!",(240,80),(480,360),0,time:(0.2,7,0.5),id:10);
+	Owner.A_StartSound("Rune/Remove",7);
+	Owner.A_SetBlend("Black",0.7*(CVar.GetCVar("pan_blendscale",players[consoleplayer]).GetFloat()),35,"Green");
+	}
+}
+
+Class RuneToken : Inventory { Default { Inventory.MaxAmount 2; } }
+Class RuneCountToken : Inventory { Default { Inventory.MaxAmount 3; } }
+
+Class RuneUseCooldown : Cooldown
+{
+  Default
+  {
+  Powerup.Duration -3;
+  }
+}
+
+Class RandomRune : RandomSpawner
+{
+  Default
+  {
+  DropItem "Berserk", 256, 1;
+  DropItem "InvulnerabilitySphere", 256, 1;
+  DropItem "Soulsphere", 256, 1;
+  DropItem "PersistanceRune", 256, 1;
+  DropItem "Megasphere", 256, 1;
+  DropItem "RageRune", 256, 1;
+  }
+}
+
+Class RandomRuneDropper : Actor
+{
+  override void Tick()
+	{
+	Super.Tick();
+	if(tracer && tracer.bSOLID == false)
+		{
+		tracer.A_DropItem("RandomRune");
+		Destroy();
+		}
+	}
+}

@@ -1,0 +1,9 @@
+// BVCH Monster Pack Options — console: bvch_gc_menu
+// Key aliases avoid "open"+"menu" substrings (ModMenuOrganizer would duplicate them in MOD OPTIONS).
+addkeysection "BVCH Monster Packs" BVCHMonPack
+addmenukey "Monster Pack Options" bvch_show_monpack
+alias bvch_show_monpack "event bvch_show_monpack"
+alias bvch_show_gcopts "event bvch_show_gcopts"
+alias bvch_gc_menu "event bvch_show_monpack"
+addmenukey "Enemy Spawn Options" bvch_show_spawns
+alias bvch_show_spawns "event bvch_show_spawns"

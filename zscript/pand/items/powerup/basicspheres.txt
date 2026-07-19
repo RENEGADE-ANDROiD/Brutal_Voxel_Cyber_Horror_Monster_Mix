@@ -1,0 +1,104 @@
+Mixin Class PandSphere
+{
+  Default
+  {
+  Renderstyle "Translucent";
+  Alpha 0.9;
+  +FLOATBOB;
+  +COUNTITEM;
+  +FORCEXYBILLBOARD;
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.BIGPOWERUP;
+  }
+
+  protected void OnTouchSpecials(actor a)
+    {
+    if(special) { a.A_CallSpecial(special,args[0],args[1],args[2],args[3],args[4]); special = 0; }
+    if(bCOUNTITEM)
+        {
+        if(a.player) a.player.itemcount++;
+        level.found_items++; bCOUNTITEM = false;
+        }
+    if(bCOUNTSECRET) { level.GiveSecret(a); bCOUNTSECRET = false; }
+    }
+    
+  override void Touch(actor toucher)
+    {
+	OnTouchSpecials(toucher);
+    Super.Touch(toucher);
+    return;
+    }
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	if(bTOSSED && Level.Time > 5)
+		{
+		bCOUNTITEM = false;
+		level.total_items--;
+		}
+	}
+}
+
+Mixin Class PandPowerup
+{
+  int d;
+  void PowerupTimer(name pwr, sound warnsound, color c, string txtcolor = "d")
+  	{
+	string s = "\c"..txtcolor..pwr.."\c- is about to wear off!";
+	if(d == 105 || d == 70 || d == 35)
+		{
+		if(d == 105)
+			Owner.A_StartSound(warnsound,20,flags:CHANF_LOCAL);
+		Owner.A_SetBlend(c,0.4*(CVar.GetCVar("pan_blendscale",players[consoleplayer]).GetFloat()),12);
+		PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT",s,(240,110),(480,360),0,time:(0,0.5,0.2),id:5);
+		}
+  	}
+}
+
+class PandPowerupGiver : PowerupGiver
+{	
+  Default
+  {
+  -INVENTORY.INVBAR
+  }
+
+  override bool Use (bool pickup)
+	{
+	if(PowerupType == NULL) return true;	// item is useless
+	if(Owner == null) return true;
+
+	let power = Powerup(Spawn(PowerupType));
+
+	if(EffectTics != 0)
+		{
+		power.EffectTics = EffectTics;
+		power.Health = EffectTics;
+		}
+	if(BlendColor != 0)
+		{
+		if(BlendColor != Powerup.SPECIALCOLORMAP_MASK | 65535) power.BlendColor = BlendColor;
+		else power.BlendColor = 0;
+		}
+	if(Mode != 'None')
+		{
+		power.Mode = Mode;
+		}
+	if(Strength != 0)
+		{
+		power.Strength = Strength;
+		}
+
+	power.bAlwaysPickup |= bAlwaysPickup;
+	power.bAdditiveTime |= bAdditiveTime;
+	power.bNoTeleportFreeze |= bNoTeleportFreeze;
+	power.Species = "Pand_Powerup";
+	power.SetTag(GetTag());
+	if(power.CallTryPickup(Owner))
+		{
+		return true;
+		}
+	power.GoAwayAndDie();
+	return false;
+	}
+}

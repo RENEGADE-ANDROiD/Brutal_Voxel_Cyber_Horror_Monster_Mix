@@ -1,0 +1,79 @@
+
+// Minimal Diamond Dragon Terminator support FX (BVCH fold)
+
+ACTOR BVCH_DD_SmallFire
+{
+  +NOBLOCKMAP +NOGRAVITY
+  RenderStyle Add
+  Alpha 0.6
+  States
+  {
+  Spawn:
+    FIR3 A 4 Bright
+    FIR3 B 4 Bright
+    Loop
+  Death:
+    TNT1 A 0
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_Electricity
+{
+  +NOBLOCKMAP +NOGRAVITY
+  RenderStyle Add
+  Alpha 0.85
+  States
+  {
+  Spawn:
+    SPRK A 2 Bright
+    Loop
+  Death:
+    TNT1 A 0
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_ElectricityPurple : BVCH_DD_Electricity {}
+ACTOR BVCH_DD_ElectricityRed : BVCH_DD_Electricity {}
+
+ACTOR BVCH_DD_DarkMuzzlesmokeSmall
+{
+  +NOBLOCKMAP +NOGRAVITY
+  States
+  {
+  Spawn:
+    SMK2 A 2
+    Loop
+  Death:
+    TNT1 A 0
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_DarkMuzzlesmoke : BVCH_DD_DarkMuzzlesmokeSmall {}
+ACTOR BVCH_DD_SmokeColumn : BVCH_DD_DarkMuzzlesmokeSmall {}
+
+ACTOR BVCH_DD_SmallBarrelExplosion
+{
+  +NOBLOCKMAP
+  States
+  {
+  Spawn:
+    TNT1 A 0 A_PlaySound("weapons/rocklx", CHAN_AUTO)
+    TNT1 A 0 A_SpawnItemEx("ExplosionSpawner", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+    TNT1 A 6
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_BigMetalBits : BVCH_DD_TerminatorGeneric {}
+ACTOR BVCH_DD_SmallMetalBits : BVCH_DD_TerminatorGeneric {}
+
+ACTOR BVCH_DD_BulletsparkPurple : BulletPuff {}
+ACTOR BVCH_DD_BulletsparkPurpleBig : BulletPuff {}
+ACTOR BVCH_DD_ShotgunSparkBigPurple : BulletPuff {}
+ACTOR BVCH_DD_ShotgunPuffSmoke : BulletPuff {}
+
+ACTOR BVCH_DD_ExplosionAsh : BVCH_DD_DarkMuzzlesmokeSmall {}
+ACTOR BVCH_DD_FireyExplosionAsh : BVCH_DD_SmallFire {}

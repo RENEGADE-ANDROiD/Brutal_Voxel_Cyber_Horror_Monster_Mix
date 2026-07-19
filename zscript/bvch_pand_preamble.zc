@@ -1,0 +1,322 @@
+// Pandemonia MonstersOnly preamble (weapon/item spawner stubs from pk3 ZSCRIPT)
+// Do not load Events.txt / PanHUDZS / InventoryHandler in BVCH mix stacks.
+
+Class UhOhABullshitHackyToken : Cooldown { Default { +INVENTORY.PERSISTENTPOWER; Powerup.Duration 100; } }
+
+Class PandGameLevelIncreaser : PandInventory
+{
+  Default
+  {
+  Inventory.PickupSound "GameLevelIncreaser";
+  Inventory.PickupMessage "Game Level increased!";
+  +INVENTORY.AUTOACTIVATE;
+  Renderstyle "Add";
+  }
+  
+  States
+  {
+  Spawn:
+	RWRD A 1 Bright A_SpawnParticle("e6e6e6",SPF_FULLBRIGHT,20,5,0,frandom(-5,5),frandom(-5,5),frandom(0,7),0,0,frandom(0.5,2));
+	Wait;
+	}
+	
+  override bool Use(bool pickup)
+	{
+	A_IncreaseGameLevel(1);
+	return true;
+	}
+}
+
+Class PandGameLevelIncreaserRed : PandInventory
+{
+  Default
+  {
+  Inventory.PickupSound "";
+  Inventory.PickupMessage "Game Level increased! \ciDamage up!";
+  +INVENTORY.AUTOACTIVATE;
+	+FLOATBOB;
+  Renderstyle "Add";
+  }
+	override void PostBeginPlay() {
+		if (pan_mo_boosts_damagepickup < 1) Destroy();
+		let g = PandGlobalVariables.Get();
+		if (g.PowerSpawned >= 50) {
+			if (max(random(1,g.PowerSpawned),random(1,g.PowerSpawned)) >= 50) {
+				Destroy();
+				return;
+			}
+		}
+		g.PowerSpawned++;
+		Super.PostBeginPlay();
+	}
+  
+  States
+  {
+  Spawn:
+	RWRD B 1 Bright A_SpawnParticle("ecacac",SPF_FULLBRIGHT,20,5,0,frandom(-5,5),frandom(-5,5),16+frandom(0,7),0,0,frandom(0.5,2));
+	Wait;
+	}
+	
+	override string PickupMessage()
+	{
+		let g = PandGlobalVariables.Get();
+		return String.Format("\cgGame Level increaased to \cd%i\cg!\nDamage boost increased to \ci+%i%%\cg!", g.GameLevel, g.Power);
+	}
+	
+  override bool Use(bool pickup)
+	{
+	A_IncreaseGameLevel(1);
+	A_IncreasePower(pan_mo_boosts_damagepickup);
+	owner.A_StartSound("GameLevelIncreaser", 51);
+	return true;
+	}
+}
+
+Class PandGameLevelIncreaserGreen : PandGameLevelIncreaserRed 
+{
+	Default
+  {
+  Inventory.PickupMessage "Game Level increased! \cyDefense up!";
+  +INVENTORY.AUTOACTIVATE;
+  Renderstyle "Add";
+  }
+	override void PostBeginPlay() {
+		if (pan_mo_boosts_defensepickup < 1) Destroy();
+		let g = PandGlobalVariables.Get();
+		if (g.ShieldSpawned >= 50) {
+			if (max(random(1,g.ShieldSpawned),random(1,g.ShieldSpawned)) >= 50) {
+				Destroy();
+				return;
+			}
+		}
+		g.ShieldSpawned++;
+		PandInventory.PostBeginPlay();
+	}
+  
+  States
+  {
+  Spawn:
+	RWRD C 1 Bright A_SpawnParticle("acecb4",SPF_FULLBRIGHT,20,5,0,frandom(-5,5),frandom(-5,5),16+frandom(0,7),0,0,frandom(0.5,2));
+	Wait;
+	}
+	
+	override string PickupMessage()
+	{
+		let g = PandGlobalVariables.Get();
+		return String.Format("\cgGame Level increaased to \cd%i\cg!\nDefense boost increased to \cy+%i%%\cg!", g.GameLevel, g.Shield);
+	}
+	
+  override bool Use(bool pickup)
+	{
+	A_IncreaseGameLevel(1);
+	A_IncreaseShield(pan_mo_boosts_defensepickup);
+	owner.A_StartSound("GameLevelIncreaser", 51);
+	return true;
+	}
+}
+
+Class PandGameLevelIncreaserGreenGuaranteed : PandGameLevelIncreaserGreen {
+	override void PostBeginPlay() {
+		if (pan_mo_boosts_defensepickup < 1) Destroy();
+		let g = PandGlobalVariables.Get();
+		g.ShieldSpawned++;
+		PandInventory.PostBeginPlay();
+	}
+}
+
+Class PandGameLevelIncreaserRedGuaranteed : PandGameLevelIncreaserRed {
+	override void PostBeginPlay() {
+		if (pan_mo_boosts_defensepickup < 1) Destroy();
+		let g = PandGlobalVariables.Get();
+		g.PowerSpawned++;
+		PandInventory.PostBeginPlay();
+	}
+}
+
+Class PandPowerBooster : Inventory {
+	default {
+		+INVENTORY.UNDROPPABLE;
+		+INVENTORY.UNTOSSABLE;
+		+INVENTORY.UNCLEARABLE;
+	}
+	double remainderdam;
+	double remainderdef;
+	PandGlobalVariables g;
+	override void PostBeginPlay() {
+		Super.PostBeginPlay();
+		g = PandGlobalVariables.Get();
+	}
+	override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags) {
+		if (!g) g = PandGlobalVariables.Get();
+		if (!pan_mo_powerboosts) return;
+		if (passive && g.Shield > 0) {
+			double newdam;
+			if (source == owner)
+				newdam = damage / (1.0 + 0.01 * max(-99,g.Power));
+			else
+				newdam = damage / (1.0 + 0.01 * max(-99,g.Shield));
+			remainderdef += newdam % 1.0;
+			if (remainderdef >= 1) {
+				newdamage = ceil(newdam);
+				remainderdef = remainderdef % 1.0;
+			}
+			else
+				newdamage = floor(newdam);
+		}
+		else if (!passive && g.Power > 0) {
+			double newdam;
+			newdam = damage * (1.0 + 0.01 * max(-99,g.Power));
+			remainderdam += newdam % 1.0;
+			if (remainderdam >= 1) {
+				newdamage = ceil(newdam);
+				remainderdam = remainderdam % 1.0;
+			}
+			else
+				newdamage = floor(newdam);
+		}
+	}
+}
+
+Class PandNoMonsReplacer : Actor {
+	name pReplacer;
+	property Replace : pReplacer;
+	states {
+		Spawn:
+		TNT1 A 0 nodelay A_SpawnItemEx(pReplacer,0,0,0,frandom(0,3),0,frandom(0,2),frandom(0,360));
+		Stop;
+	}
+}
+
+Class ChaoticEssenceAmmoPickup : Nothing {}
+Class DemonicEssence : Nothing {}
+Class DustDarkBlaster : Nothing {}
+Class DistortionMark : Nothing {}
+class ArmorBonusArmor : ArmorBonus {default {Armor.MaxSaveAmount 300;}}
+
+class PandArmorReconstructionKit : Actor
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 nodelay A_SpawnItemEx("BlueArmor",0,0,0,frandom(0,3),0,frandom(0,2),frandom(0,360),0,128);
+	Stop;
+	}
+}
+
+class PandArmorBoost : Actor
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 nodelay A_SpawnItemEx("GreenArmor",0,0,0,frandom(0,3),0,frandom(0,2),frandom(0,360),0,170);
+	Stop;
+	}
+}
+
+class PandFieldKit : Actor
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 nodelay {
+		A_SpawnItemEx("Medikit",0,0,0,frandom(0,3),0,frandom(0,2),frandom(0,360));
+		A_SpawnItemEx("Stimpack",0,0,0,frandom(0,3),0,frandom(0,2),frandom(0,360));
+		A_SpawnItemEx("Stimpack",0,0,0,frandom(0,3),0,frandom(0,2),frandom(0,360));
+	}
+	Stop;
+	}
+}
+
+//Class NewStimpack : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Stimpack"; } }
+//Class NewMedikit : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Medikit"; } }
+//Class NewBerserk : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Berserk"; } }
+Class PandMegaSpawner : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Megasphere"; } }
+//Class NewMegaSphere : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Megasphere"; } }
+Class PandDoubleDamageSphere : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Megasphere"; } }
+Class PandSuperSphere : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Megasphere"; } }
+Class PandSoulSpawner : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Soulsphere"; } }
+//Class NewSoulsphere : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Soulsphere"; } }
+Class PandSalvationSphere : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Soulsphere"; } }
+Class PandReincarnationSphere : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Megasphere"; } }
+Class PandBlueArmorSpawner : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BlueArmor"; } }
+Class SkirmishArmor : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BlueArmor"; } }
+Class CyberneticArmor : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BlueArmor"; } }
+Class BrimstoneArmor : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BlueArmor"; } }
+Class BulletproofVest : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BlueArmor"; } }
+Class PandGreenArmorSpawner : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "GreenArmor"; } } 
+Class PandInvulSpawner : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Invulnerabilitysphere"; } }
+Class PandBlurSpawner : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Blursphere"; } }
+Class PandBackpack : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Backpack"; } }
+Class WeaponSupplyKit : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Backpack"; } }
+Class GammaVisionGoggles : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BigAmmoPool"; } }
+Class PandNewClip : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Clip"; } }
+Class PandNewShell : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Shell"; } }
+Class PandNewRocketAmmo : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "RocketAmmo"; } }
+Class PandNewCell : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Cell"; } }
+Class DustLaserRifle : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Cell"; } }
+Class PandNewClipBox : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "ClipBox"; } }
+Class PandNewShellBox : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "ShellBox"; } }
+Class PandNewRocketBox : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "RocketBox"; } }
+Class PandNewCellPack : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "CellPack"; } }
+Class PandNewBackpack : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Backpack"; } }
+Class DustSuperShotgun : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "SuperShotgun"; } }
+Class DustAutoShotgun : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "SuperShotgun"; } }
+Class DustRocketLauncher : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "RocketLauncher"; } }
+Class DustGrenadeLauncher : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "RocketLauncher"; } }
+Class DustPlasmaRifle : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PlasmaRifle"; } }
+Class DustPlasmaRepeater : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PlasmaRifle"; } }
+Class DustRailgun : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PlasmaRifle"; } }
+Class DustBFG9000 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BFG9000"; } }
+Class DustBFG10000 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BFG9000"; } }
+Class DustSacrosanctAeonstave : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BFG9000"; } }
+Class DustConvergence : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "BFG9000"; } }
+Class DustShotgun : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Shotgun"; } }
+Class DustAssaultRifle : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Chaingun"; } }
+Class DustNailgun : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Chaingun"; } }
+Class DustScourgeRifle : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Chaingun"; } }
+
+class AssaultRifleSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Clipbox"; } }
+class ShotgunSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "Shellbox"; } }
+
+Class RandomSidegrade : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+Class PlasmaRepeaterSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+Class GrenadeLauncherSidegrade2 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+Class GrenadeLauncherSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+Class RocketLauncherSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+Class PlasmaRifleSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+Class RailgunSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+Class NailgunSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+Class AutoShotgunSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+Class SuperShotgunSidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserGreen"; } }
+
+Class DustStreetsweeper : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class DustFirestorm : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class DustEnlightener : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class DustHeliacalArkh : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class DustMeteorite : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class ShoulderCannonTractorBeam : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class BFG9000Sidegrade1 : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class ShoulderCannonTripleShot : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class RandomSidegradeBoss : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class DistortedArmor : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class SacrosanctPalisade : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class ChaoticChestplate : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class ShoulderCannon : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+Class InfernalWard : PandNoMonsReplacer { default { PandNoMonsReplacer.Replace "PandGameLevelIncreaserRed"; } }
+
+
+Class RandomSidegradeDropper : Actor
+{
+  override void Tick()
+	{
+	Super.Tick();
+	if(tracer && tracer.bSOLID == false)
+		{
+		if(tracer.bBOSS)
+			tracer.A_DropItem("RandomSidegradeBoss");
+		else
+			tracer.A_DropItem("RandomSidegrade");
+		Destroy();
+		}
+	}
+}

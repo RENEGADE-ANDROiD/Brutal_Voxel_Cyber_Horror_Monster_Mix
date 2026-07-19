@@ -1,0 +1,16 @@
+//===========================================================================
+// BVCH Monster Pack menus — spawn presets live in bvch_spawn_options.zc
+//===========================================================================
+
+class BVCH_GC_MenuHandler : StaticEventHandler
+{
+	override void NetworkProcess(ConsoleEvent e)
+	{
+		// Compatibility alias: spawn handler also listens, but keep this for
+		// load orders that only registered the GC menu handler historically.
+		if (e.Name == 'bvch_show_monpack' || e.Name == 'bvch_gc_menu')
+			Menu.SetMenu("BVCHMonsterOptions");
+		else if (e.Name == 'bvch_show_gcopts')
+			Menu.SetMenu("BVCHGCOptions");
+	}
+}

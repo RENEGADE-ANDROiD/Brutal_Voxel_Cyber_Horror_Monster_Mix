@@ -1,0 +1,134 @@
+Class RocketZombie : NewShotgunguy
+{
+  Default
+  {
+  Health 100;
+  DropItem "NewRocketAmmo", 128, 1;
+  DropItem "FieldKit", 16;
+  DropItem "ArmorBoost", 24;
+  SeeSound "AltZombie/Sight";
+  ActiveSound "AltZombie/Active";
+  PainSound "AltZombie/Pain";
+  DeathSound "AltZombie/Death";
+  DamageFactor "Explosive", 0.5;
+  Tag "Rocket Zombie";
+  PandMonster.TagColor "[c4]";
+  Obituary "%o ate a zombie's rocket.";
+  PandMonster.MenuPic "MPO2A1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Once a part of the UAC Demolition Squad. Carries a Rocket Launcher, and still has enough brains not to use it in close quarters unless absolutely necessary.";
+return minfo;
+}
+
+  int fleetime;
+  int annoyed;
+  int waittime;
+
+  States
+  {
+  Spawn:
+    MPO2 A 10 A_Look;
+    Loop;
+  See:
+    MPO2 AABBCCDD 3 
+		{
+		if(fleetime)
+			{
+			fleetime--;
+			A_SetTics(2);
+			}
+		else
+			bFRIGHTENED = false;
+		A_Chase();
+		}
+    Loop;
+  Missile:
+	TNT1 A 0 { waittime = 0; }
+	MPO2 EEE 12
+		{
+		A_FaceTarget();
+		waittime++;
+		if(waittime == 3)
+			A_SetTics(0);
+		if(annoyed <= 2)
+			{
+			if(LineTrace(angle,130,pitch,TRF_SOLIDACTORS,32))
+				SetStateLabel("Flee");
+			}
+		}
+	MPO2 F 12 Bright Light("ZOMBIEATK")
+		{
+		A_SpawnProjectile("NewRocket");
+		A_FaceTarget();
+		}
+	MPO2 E 10;
+	Goto See;
+  Flee:
+	TNT1 A 0
+		{
+		bFRIGHTENED = true;
+		fleetime = 20;
+		annoyed++;
+		}
+	Goto See;
+  Pain:
+    MPO2 G 3;
+    MPO2 G 3 A_Pain;
+    Goto See;
+  Death:
+    MPO2 H 5;
+    MPO2 I 5 A_Scream;
+    MPO2 J 5
+		{
+		A_NoBlocking();
+		if(GetCVar("pan_strongzombiedrops")) 
+			{ 
+			if(A_Jump(28,"null")) { A_DropItem("DustRocketLauncher"); }
+			else 
+				{
+				if(pan_alwaysdrop) { A_DropItem("DustShotgun"); }
+				else { A_DropItem("NewRocketAmmo",1); }
+				}
+			}
+		else 
+			{
+			if(pan_alwaysdrop) { A_DropItem("DustShotgun"); }
+			else { A_DropItem("NewRocketAmmo",1); }
+			}
+		}
+    MPO2 K 5;
+    MPO2 L -1;
+    Stop;
+  XDeath:
+	MPO2 O 5 A_PandGib;
+	MPO2 P 5 A_XScream;
+	MPO2 Q 5 
+		{
+		A_NoBlocking();
+		if(pan_strongzombiedrops) 
+			{ 
+			if(A_Jump(28,"null")) { A_DropItem("DustRocketLauncher"); }
+			else 
+				{
+				if(pan_alwaysdrop) { A_DropItem("DustShotgun"); }
+				else { A_DropItem("NewRocketAmmo",1); }
+				}
+			}
+		else 
+			{
+			if(pan_alwaysdrop) { A_DropItem("DustShotgun"); }
+			else { A_DropItem("NewRocketAmmo",1); }
+			}
+		}
+	MPO2 RST 5;
+	MPO2 U -1;
+	Stop;
+  Raise:
+    MPO2 KJIH 5;
+    Goto See;
+  	}
+}

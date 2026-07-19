@@ -1,0 +1,149 @@
+Actor ZombiemanSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "WolfensteinSSSpawner" 0 	40
+DropItem "ChaosWarrior" 		26 	10
+DropItem "SpecOpsRifleman" 		6 	5
+DropItem "Seraph" 				80 	5
+}
+
+Actor ShotgunguySpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "WolfensteinSSSpawner" 0 	40
+DropItem "ChaosWarrior" 		26 	15
+DropItem "Seraph" 				80 	5
+DropItem "SpecOpsShotgunner" 	13 	4
+DropItem "ShotgunAdmiral" 		30 	4
+DropItem "AbyssalCultLeader" 	40 	2
+DropItem "Oppressor" 			40 	2
+}
+
+Actor ChaingunguySpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "WolfensteinSSSpawner" 0 	50
+DropItem "ChaosDeathmark" 		26 	15
+DropItem "SpecOpsGunner" 		13 	10
+DropItem "Seraph" 				80 	5
+DropItem "ScourgeZombie" 		30 	6
+DropItem "SpecOpsLieutenant" 	32 	3
+DropItem "BFG10kWarrior" 		35 	2
+}
+
+Actor ImpSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "PhaseImp" 			0 	40
+DropItem "CyberImp" 			0 	40
+DropItem "Scoundrel" 			0 	20
+DropItem "ChaosImp" 			32 	8
+DropItem "AbyssalSavage" 		40 	1
+}
+
+Actor DemonSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "BloodFiend" 			0 	50
+DropItem "MagmaDemon" 			14 	10
+DropItem "PandMauler" 			18 	10
+DropItem "ChaosFlayer" 			38 	5
+}
+
+Actor SpectreSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "NightmareDemon" 		0 	50
+DropItem "Wretch" 				15 	10
+DropItem "Darkbeast" 			22 	10
+DropItem "Faceless" 			30 	8
+DropItem "ChaosOphydian" 		35 	5
+}
+
+Actor CacodemonSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "DarkCacodemon" 		0 	30
+DropItem "Agathodemon" 			10 	20
+DropItem "Crackodemon" 			18 	6
+DropItem "ChaosStalker" 		35 	5
+DropItem "AbyssalNecrodemon" 	60 	2
+DropItem "HadesRavager" 		60 	2
+}
+
+Actor PainElementalSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "DarkElemental" 		0 	50
+DropItem "HadesElemental" 		20 	10
+DropItem "ChaosBeholder" 		36 	8
+}
+
+Actor LostSoulSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "Phantasm" 			0 	50
+DropItem "PandWraith" 			16 	10
+DropItem "ChaosUmbra" 			30 	8
+}
+
+Actor HellKnightSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "HellWarden" 			0 	50
+DropItem "Infernoble" 			20 	10
+DropItem "CyberHellViscount" 	25 	15
+DropItem "LesserCardinal" 		35 	15
+DropItem "HellPrinceAsch"       80  1
+}
+
+Actor BaronOfHellSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "ArchonOfHell" 		0 	50
+DropItem "BruiserDemon" 		20 	10
+DropItem "DarkCybruiser" 		28 	9
+DropItem "Pyrobruiser" 			35 	9
+DropItem "AbyssalDesecrator" 	90 	2
+DropItem "HecticBoss" 			90 	2
+}
+
+Actor RevenantSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "DarkRevenant" 		0 	30
+DropItem "Apollyon" 			0 	30
+DropItem "ChaosHollow" 			32 	5
+DropItem "PandSentinel" 		40 	3
+DropItem "AncientGladiator" 	80 	1
+}
+
+Actor FatsoSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "Maxibus" 			    0 	30
+DropItem "Corpulent" 			25 	10
+DropItem "Tankubus" 			30 	6
+DropItem "ChaosPylon" 			40 	10
+}
+
+Actor ArachnotronSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "Widow" 		        0 	50
+DropItem "Arachknight" 			26 	10
+DropItem "ChaosObserver" 		32 	7
+}
+
+Actor ArchVileSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "Machina" 				0 	50
+DropItem "Distortionist" 		20 	10
+DropItem "Cryptek" 				32 	10
+DropItem "Pulsedemon" 			90 	2
+}
+
+Actor CyberdemonSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "DarkCardinal" 		0 	30
+DropItem "Plamexis" 			30 	10
+DropItem "Dreamweaver" 			40 	10
+DropItem "ChaosEcclesiarch" 	60 	10
+DropItem "Eradicator" 			60 	5
+DropItem "HellfireAvatar" 		100 2
+DropItem "PandHeresiarch" 		100 2
+}
+
+Actor SpiderMastermindSpawnerChaosEvent : ChaosRandomSpawner
+{
+DropItem "Arachnophyte" 	    0 	5
+DropItem "SpiderMasterspark" 	25 	5
+DropItem "ChaosMonolith" 		40 	10
+DropItem "SacrosanctOverseer" 	60 	5
+}

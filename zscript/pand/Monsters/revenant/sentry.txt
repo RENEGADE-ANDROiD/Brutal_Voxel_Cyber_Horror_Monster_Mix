@@ -1,0 +1,220 @@
+Class Sentry : NewRevenant
+{
+  Default
+  {
+  Health 500;
+  MeleeThreshold 0;
+  PainChance 50;
+  Obituary "%o was tracked down by a skeletal Sentry.";
+  +MISSILEMORE;
+  +PANDMONSTER.CYBERNETIC;
+  DamageFactor "Bullet", 0.75;
+  DamageFactor "Plasma", 1.2;
+  SeeSound "Sentry/Sight";
+  ActiveSound "Sentry/Active";
+  PainSound "Sentry/Pain";
+  DeathSound "Sentry/Death";
+  DropItem "PandNewShell", 128, 4;
+  DropItem "PandNewShell", 128, 4;
+  DropItem "DustAutoShotgun", 20;
+  PandMonster.TagColor "[c4]";
+  Tag "Sentry";
+  PandMonster.MenuPic "SNTYA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Built as aggressive patrols within fortifications, Sentries come in with a toughened set of armor and an arm cannon loaded with mini-rockets, shotgun shells and an underbarrel flamethrower. Its projectiles' homing capabilities are gone, but that doesn't mean it's any less dangerous.";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+  Idle:
+	SNTY A 10 A_Look;
+	Loop;
+  See:
+	SNTY AABBCCDD 3 A_Chase();
+	Loop;
+  CloseRange:
+	TNT1 A 0 A_Jump(256,"AutoShotgun","Flamethrower");
+  Melee:
+  Missile:
+	TNT1 A 0 A_Jump(64,2);
+	TNT1 A 0 A_JumpIfCloser(250,"CloseRange");
+  Normal:
+	SNTY E 10 A_FaceTarget;
+	TNT1 A 0 { attackloop = 0; }
+  NormalLoop:
+	TNT1 A 0 A_JumpIf(attackloop >= 4,"See");
+	SNTY F 4 Bright Light("ZOMBIEATK")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("SentryMiniRocket",36,3,frandom(-3,3));
+		attackloop++;
+		}
+	SNTY E 4 A_FaceTarget;
+	Loop;
+  AutoShotgun:
+	TNT1 A 0 A_StartSound("AutoShotgun/MagIn",7);
+	SNTY E 15 A_FaceTarget;
+	TNT1 A 0 { attackloop = 0; }
+  AutoShotgunLoop:
+	TNT1 A 0 A_JumpIf(attackloop >= 5,"See");
+	TNT1 AAA 0 A_SpawnProjectile("PandEnemyBulletTracer",36,3,frandom(-10,10),CMF_OFFSETPITCH,frandom(-5,5));
+	SNTY F 6 Bright Light("ZOMBIEATK")
+		{
+		A_StartSound("AutoShotgun/Fire",1);
+		A_FaceTarget();
+		attackloop++;
+		A_SpawnItemEx("PandShellCasing",10,5,38,Random(2,4),Random(-6,-3),Random(3,6),0);
+		}
+	SNTY E 6 A_FaceTarget;
+	Loop;
+  Flamethrower:
+	TNT1 A 0 A_StartSound("Flamethrower/Start",7);
+	SNTY E 15 A_FaceTarget;
+	TNT1 A 0 { attackloop = 0; }
+	TNT1 A 0 A_StartSound("Flamethrower/Attack",1);
+  FlamethrowerLoop:
+	TNT1 A 0 A_JumpIf(attackloop >= 30,"See");
+	SNTY F 2 Bright Light("ZOMBIEATK")
+		{
+		A_FaceTarget();
+		attackloop++;
+		A_SpawnProjectile("SentryFlame",36,3,frandom(-3,3));
+		}
+	Loop;
+  Pain:
+	SNTY G 5;
+	SNTY G 5 A_Pain;
+	Goto See;
+  Death:
+  XDeath:
+	SNTY G 10 A_Scream;
+	SNTY H 7
+		{		
+		A_SpawnItemEx("NormalBossDeathExplode",0,0,32);
+		A_PandSmallGib();
+		A_NoBlocking();
+		}
+	SNTY IJK 7;
+	SNTY L -1;
+	Stop;
+  Raise:
+	SNTY LKJIH 5;
+	Goto See;
+	}
+}
+
+Class SentryFlame : PandProjectile
+{
+  Default
+  {
+  Radius 4;
+  Height 6;
+  Speed 25;
+  RenderStyle "Add";
+  Alpha 0.8;
+  Scale 0.2;
+  Damagetype "Fire";
+  +THRUACTORS;
+  +ROLLSPRITE;
+  +BRIGHT;
+  }
+  bool fire;
+  int dmgtic;
+  States 
+  { 
+  Death:
+  Spawn:
+	TNT1 A 0 NoDelay 
+		{
+		for(int a = 0;a<2;a++)
+			{
+			A_SpawnItemEx("FireProjectileTrailAlt",frandom(-6,0),frandom(-6,6),frandom(-6,6),vel.x+frandom(-2,2),vel.y+frandom(-2,2),vel.z+frandom(0,3),0,SXF_ABSOLUTEVELOCITY);
+			A_SpawnItemEx("FireProjectileTrail2Alt",frandom(-6,0),frandom(-6,6),frandom(-6,6),vel.x+frandom(-2,2),vel.y+frandom(-2,2),vel.z+frandom(0,3),0,SXF_ABSOLUTEVELOCITY);
+			}
+		}
+	FRPR AABBCCDDEEFFGGHHIIJJ 1 Light("IMPBALL")
+		{
+		A_ScaleVelocity(0.98);
+		A_SetScale(Scale.X+0.03);
+		A_FadeOut(0.015);
+		dmgtic++;
+		if(dmgtic >= 3)
+			{
+			A_Explode(3,32,0,0,32);
+			dmgtic = 0;
+			}
+		A_SpawnItemEx("FireProjectileTrailAlt",frandom(-6,0),frandom(-6,6),frandom(-6,6),vel.x+frandom(-2,2),vel.y+frandom(-2,2),vel.z+frandom(0,3),0,SXF_ABSOLUTEVELOCITY,200);
+		A_SpawnItemEx("FireProjectileTrail2Alt",frandom(-6,0),frandom(-6,6),frandom(-6,6),vel.x+frandom(-2,2),vel.y+frandom(-2,2),vel.z+frandom(0,3),0,SXF_ABSOLUTEVELOCITY,230);
+		}
+	FRPR KKLLMMNN 1 Light("IMPBALL")
+		{
+		if(vel.z != 0 && vel.y != 0)
+			A_ChangeVelocity(0,0,1);
+		A_SetScale(Scale.X+0.03);
+		A_FadeOut(0.08);
+		}
+	Stop;
+	} 
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_SetRoll(random(0,360));
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(vel.x == 0 && vel.y == 0 && fire == false && random(1,4) == 1)
+		{
+		A_SpawnProjectile("DropFire",1,0,0,CMF_TRACKOWNER);
+		fire = true;
+		}
+	}
+}
+
+Class SentryMiniRocket : NewRocket
+{
+  Default
+  {
+  Radius 7;
+  Height 6;
+  Decal "Scorch";
+  DamageFunction (20);
+  Speed 30;
+  -EXTREMEDEATH;
+  PandProjectile.FireSound "";
+  SeeSound "MiniMissile/Fire";
+  DeathSound "MiniMissile/Explode";
+  }
+  States
+  {
+  Spawn:
+	MMIS A 2 Bright Light("MROCKET")
+		{
+		A_SpawnItemEx("RocketSmokeTrail2",-12,frandom(-2,2),frandom(-2,2),frandom(-2,0));
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(15,25),frandom(6,9),0,frandom(-18,-12),frandom(-2,2),frandom(-2,2),frandom(-3,0),frandom(-2,2),frandom(-2,2),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		A_QuakeEx(1,1,1,12,0,400,0,QF_SCALEDOWN,0,0,0,150);
+		A_SetRenderstyle(1.0,STYLE_ADD);
+		bFORCEXYBILLBOARD = true;
+		for(user_fx = 0;user_fx<=35;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(3,8),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,5),0,frandom(-5,5),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	MMIS B 4 Bright Light("MROCKET_X1");
+	MMIS CD 4 Bright Light("MROCKET_X2");
+	MMIS EF 4 Bright Light("MROCKET_X3");
+	Stop;
+	}
+}

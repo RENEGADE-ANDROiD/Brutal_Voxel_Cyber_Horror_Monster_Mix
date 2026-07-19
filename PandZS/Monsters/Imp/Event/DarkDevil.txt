@@ -1,0 +1,175 @@
+Class DarkDevil : DarkImp
+{
+  Default
+  {
+  Health 250;
+  Painchance 60;
+  MeleeRange 90;
+  Speed 10;
+  Scale 1.05;
+  SeeSound "Devil/Sight";
+  ActiveSound "Devil/Active";
+  PainSound "Devil/Pain";
+  DeathSound "Devil/Death";
+  Obituary "%o was stung by a Dark Devil.";
+  HitObituary "%o was torn up by a Dark Devil.";
+  DropItem "LesserDemonicEssence", 100, 20;
+  PandMonster.TagColor "[a2]";
+  Tag "Dark Devil";
+  PandMonster.MenuPic "TR92A1C1";
+  }
+  int rush;
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"";
+return minfo;
+}
+  
+  States
+  {
+  Spawn:
+    TR92 A 10 A_Look;
+    Loop;
+  See:
+    TR92 AABBCCDD 3
+		{
+		if(rush)
+			{
+			A_SetTics(1);
+			A_SpawnItemEx("GenericRushGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+			rush--;
+			}
+		else if(!rush && random(1,50) == 1)
+			rush = 70;
+		A_Chase();
+		}
+    Loop;
+  Melee:
+	TNT1 A 0 A_Jump(128,"Lunge");
+    TR92 EF 6 A_FaceTarget;
+    TR92 G 4 A_CustomMeleeAttack(26,"imp/melee");
+    TR92 VW 6 A_FaceTarget;
+    TR92 X 4 A_CustomMeleeAttack(26,"imp/melee");
+	Goto See;
+  Lunge:
+	TNT1 A 0
+		{
+		A_StartSound("Plagueling/Swing",4);
+		A_FaceTarget();
+		A_Recoil(-10);
+		}
+    TR02 HI 8
+		{
+		A_FaceTarget();
+		A_Recoil(-10);
+		}
+    TR02 J 8 A_CustomMeleeAttack(50,"imp/melee");
+	Goto See;
+  Missile:
+	TNT1 A 0
+		{
+		if(target && Distance3D(target) < 200 && random(1,2) == 1)
+			{
+			A_FaceTarget();
+			SetStateLabel("Lunge");
+			}
+		}
+	TNT1 A 0 A_Jump(192,"BaronBall","NightmareBall","DarkHomer");
+  Normal:
+    TR02 EF 8 A_FaceTarget;
+    TR02 G 8 
+		{
+		A_FaceTarget();
+		A_SpawnProjectileSpeed("DarkImpBall",32,0,0,projspeed:1.6);
+		A_SpawnProjectileSpeed("DarkImpBall",32,0,-10,projspeed:1.4);
+		A_SpawnProjectileSpeed("DarkImpBall",32,0,10,projspeed:1.4);
+		}
+    Goto See;
+  DarkHomer:
+	TNT1 A 0 A_StartSound("Devil/Attack",1);
+	TR02 EEEEEEEE 2
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("BlueLightningProjectileTrail",0,28,30,frandom(-1,1),frandom(-1,1),frandom(0,3));
+		A_SpawnItemEx("BlueLightningProjectileTrail",0,-28,30,frandom(-1,1),frandom(-1,1),frandom(0,3));
+		}
+    TR02 F 10 A_FaceTarget;
+    TR02 G 10
+		{
+		A_SpawnProjectile("DarkImpBall",32,0,15);
+		A_SpawnProjectile("DarkImpBall",32,0,-15);
+		let ball = PandProjectile(A_SpawnProjectile("DarkRevenantTracer2",32));
+		ball.projfiresound = "";
+		ball.A_ScaleVelocity(1.5);
+		}
+    Goto See;
+  BaronBall:
+	TNT1 A 0 A_StartSound("Devil/Attack",1);
+	TR02 AAAAAAAAAAAAAAA 1
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("GreenFireProjectileTrail",0,28,30,frandom(-1,1),frandom(-1,1),frandom(0,3));
+		}
+    TR02 B 8 A_FaceTarget;
+    TR92 G 6 A_SpawnProjectileSpeed("BaronBall2",projspeed:1.5);
+	TR02 CCCCCCCC 1
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("GreenFireProjectileTrail",0,-28,30,frandom(-1,1),frandom(-1,1),frandom(0,3));
+		}
+    TR02 D 8 A_FaceTarget;
+    TR92 X 6 A_SpawnProjectileSpeed("BaronBall2",projspeed:1.5);
+    Goto See;
+  NightmareBall:
+    TR02 AB 8 A_FaceTarget;
+    TR92 G 8
+		{
+		for(int a = 0;a < 2;a++)
+			A_SpawnProjectileSpeed("NightmareDemonBall",32,0,frandom(-5,5),CMF_OFFSETPITCH,frandom(-2,2),projspeed:1.4);
+		}
+    TR02 CD 8 A_FaceTarget;
+    TR92 X 8
+		{
+		for(int a = 0;a < 2;a++)
+			A_SpawnProjectileSpeed("NightmareDemonBall",32,0,frandom(-5,5),CMF_OFFSETPITCH,frandom(-2,2),projspeed:1.4);
+		}
+    Goto See;
+  Pain:
+    TR92 H 2;
+    TR92 H 2 A_Pain;
+    Goto See;
+  Death:
+    TNT1 A 0 A_Jump(128,"Death2");
+    TR92 I 8;
+    TR92 J 8 A_Scream;
+    TR92 K 8;
+    TR92 L 8 A_NoBlocking;
+    TR92 M -1;
+    Stop;
+  Death2:
+	TNT1 A 0 { altdeath = 1; }
+    D03O A 8;
+    D03O B 8 A_Scream;
+    D03O C 8;
+    D03O D 8 A_NoBlocking;
+    D03O E -1;
+    Stop;
+  XDeath:
+	TR92 N 5 A_PandGib;
+	TR92 O 5 A_XScream;
+	TR92 P 5;
+	TR92 Q 5 A_NoBlocking;
+	TR92 RST 5;
+	TR92 U -1;
+	Stop;
+  Raise:
+	TNT1 A 0 A_JumpIf(altdeath == 1,"Raise2");
+    TR92 MLKJI 8;
+    Goto See;
+  Raise2:
+	D030 EDCBA 8;
+	Goto See;
+	}
+}

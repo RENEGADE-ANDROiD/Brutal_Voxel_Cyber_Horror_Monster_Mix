@@ -1,0 +1,87 @@
+//===========================================================================
+//
+// CHEELLO VOXEL DOOM
+//
+// ZScript code: Copyright (C) 2022 - 2023 Nash Muhandes
+//
+// License: MIT
+//
+//===========================================================================
+
+version "4.10"
+#include "zscript/NashGore/NashGoreMath.zc"
+#include "zscript/NashGore/NashGorePlugin.zc"
+#include "zscript/NashGore/NashGoreGameplayStatics.zc"
+#include "zscript/NashGore/NashGoreFloaterDetector.zc"
+#include "zscript/NashGore/NashGoreHandler.zc"
+#include "zscript/NashGore/NashGoreBlood.zc"
+#include "zscript/NashGore/NashGoreBloodPlane.zc"
+#include "zscript/NashGore/NashGoreGibs.zc"
+#include "zscript/NashGore/NashGoreRealGibs.zc"
+#include "zscript/NashGore/NashGoreCrushedGibs.zc"
+#include "zscript/NashGore/NashGoreSquishyGibs.zc"
+#include "zscript/NashGore/NashGoreIceChunk.zc"
+#include "zscript/NashGore/NashGoreLiquidBlood.zc"
+#include "zscript/NashGore/NashGoreActor.zc"
+#include "zscript/NashGore/NashGoreCorpseHitbox.zc"
+#include "zscript/NashGore/NashGoreTestMonster.zc"
+#include "zscript/NashGore/NashGoreOptionMenu.zc"
+#include "zscript/NashGore/NashGoreVoxelsHandler.zc"
+
+// global constants
+const STAT_NashGore_Gore = Thinker.STAT_USER + 1;
+const SLAUGHTERMAP_DIST = 1000.0;
+const MAP_EPSILON = 1 / 65536.;
+
+
+#include "cheello/CheelloVox/CheelloVoxStatics.zc"
+#include "cheello/CheelloVox/CheelloVoxHandler.zc"
+//#include "cheello/CheelloVox/CheelloBlood.zc"
+#include "cheello/CheelloVox/CheelloRocketPlugin.zc"
+#include "cheello/CheelloVox/CheelloRotateToCameraPlugin.zc"
+#include "cheello/CheelloVox/CheelloSpinMixin.zc"
+#include "cheello/CheelloVox/CheelloSpinPlugin.zc"
+//#include "cheello/CheelloVox/CheelloMonstersDoom1.zc" // disabled: avoid global replaces in TC stacks
+//#include "cheello/CheelloVox/CheelloWeapons.zc"
+#include "cheello/CheelloVox/CheelloVoxWeaponsHandler.zc"
+#include "cheello/CheelloVox/CheelloVoxSmoothStatics.zc"
+//#include "cheello/CheelloVox/CheelloSmoothMonstersDoom1.zc" // disabled for compatibility
+#include "cheello/CheelloVox/voxelWallsHandler.zc"
+#include "cheello/CheelloVox/wallsDecorates.zc"
+//#include "cheello/CheelloVox/CheelloMonstersDoom2.zc" // disabled: avoid global replaces in TC stacks
+//#include "cheello/CheelloVox/CheelloSmoothMonstersDoom2.zc" // disabled for compatibility
+#include "zscript/BVCH_Corpses.zc"
+// Realm667 folded enemies
+#include "zscript/r667/bvch_cyberboss_compat.zc"
+#include "zscript/r667/HellRazer.zc"
+#include "zscript/r667/Venor.zc"
+#include "zscript/r667/ObsidianRavager.zc"
+#include "zscript/r667/HaywireTurret.zc"
+#include "zscript/r667/Overlord.zc"
+#include "zscript/r667/HFHellSmith.zc"
+#include "zscript/r667/possessedgibs_bundle.zc"
+#include "zscript/r667/loose_Fleshspawn.zc"
+#include "zscript/r667/loose_PyroZombie.zc"
+#include "zscript/r667/loose_Watcher.zc"
+#include "zscript/r667/loose_ZSpecOpsMachinegun.zc"
+#include "zscript/r667/loose_ZSpecOpsRailgun.zc"
+#include "zscript/r667/loose_ZSpecOpsShotgun.zc"
+#include "zscript/r667/SpecialDoom1Bosses.zs"
+
+// BVCH God Complex enemies
+#include "zscript/godcomplex/gc_options.zc"
+#include "zscript/godcomplex/gc_damage.zc"
+#include "zscript/godcomplex/gc_pickers.zc"
+#include "zscript/godcomplex/gc_menu.zc"
+
+// SUAB horror fold
+#include "zscript/suab/suab_compat.zc"
+
+// Cyberaugumented horror fold
+#include "zscript/dcy/bvch_dcy_fold.zc"
+
+// Pandemonia monsters referenced by BVCH mix spawners
+#include "zscript/bvch_pand_spawner_fold.zc"
+
+// BVCH Enemy Spawn Options
+#include "zscript/bvch_spawn_options.zc"

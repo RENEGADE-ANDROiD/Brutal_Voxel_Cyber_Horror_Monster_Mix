@@ -1,0 +1,265 @@
+Class PandBaseFlare : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  +NOBLOCKMAP;
+  +BRIGHT;
+  +ROLLSPRITE;
+  Renderstyle "Add";
+  }
+}
+
+Class BFGExplosionFlare : PandBaseFlare
+{
+  Default
+  {
+  +FORCEXYBILLBOARD;
+  Alpha 0.6;
+  Scale 3.0;
+  }
+  States
+  {
+  Spawn:
+    TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+    PLAG CCCCCCCCCCCC 1 A_FadeIn(0.03);
+    PLAG C 6;
+    PLAG C 1 A_FadeOut(0.1);
+    Wait;
+    }
+}
+
+Class RedBFGExplosionFlare : BFGExplosionFlare
+{
+  States
+  {
+  Spawn:
+    TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+    PLAR CCCCCCCCCCCC 1 A_FadeIn(0.03);
+    PLAR C 6;
+    PLAR C 1 A_FadeOut(0.1);
+    Wait;
+    }
+}
+
+Class BlueBFGExplosionFlare : BFGExplosionFlare
+{
+  States
+  {
+  Spawn:
+    TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+    PLSB CCCCCCCCCCCC 1 A_FadeIn(0.03);
+    PLSB C 6;
+    PLSB C 1 A_FadeOut(0.1);
+    Wait;
+    }
+}
+
+Class PlasmaExplosionFlare : BFGExplosionFlare
+{
+  Default
+  {
+  Scale 0.8;
+  Alpha 1.0;
+  +ROLLSPRITE;
+  }
+  States
+  {
+  Spawn:
+    TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+    PLSB C 1 A_FadeOut(0.04);
+    Wait;
+    }
+}
+
+Class BeamExplosionFlare : PlasmaExplosionFlare
+{
+  Default
+  {
+  Scale 0.55;
+  Alpha 0.6;
+  }
+}
+
+Class GreenPlasmaExplosionFlare : PlasmaExplosionFlare
+{
+  States
+  {
+  Spawn:
+    TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+    PLAG C 1 A_FadeOut(0.04);
+    Wait;
+    }
+}
+
+Class PurplePlasmaExplosionFlare : PlasmaExplosionFlare
+{
+  States
+  {
+  Spawn:
+    TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+    PLSP C 1 A_FadeOut(0.04);
+    Wait;
+    }
+}
+
+Class RedPlasmaExplosionFlare : PlasmaExplosionFlare
+{
+  States
+  {
+  Spawn:
+    TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+    PLAR C 1 A_FadeOut(0.04);
+    Wait;
+	  }
+}
+
+Class RedBeamExplosionFlare : RedPlasmaExplosionFlare
+{
+  Default
+  {
+  Scale 0.55;
+  Alpha 0.6;
+  }
+}
+
+Class RedTorchFlare : PandBaseFlare
+{
+  Default
+  {
+  Alpha 0.5;
+  Scale 0.4;
+  }
+  States
+  {
+  Spawn:
+	TFLA A 7;
+	Stop;
+	}
+}
+
+Class BlueTorchFlare : RedTorchFlare
+{
+  States
+  {
+  Spawn:
+	TFLA B 7;
+	Stop;
+	}
+}
+  
+Class GreenTorchFlare : RedTorchFlare
+{
+  States
+  {
+  Spawn:
+	TFLA C 7;
+	Stop;
+	}
+}
+
+Class BigLaserFlareBlue : PandBaseFlare
+{
+  Default
+  {
+  Scale 0.75;
+  Alpha 0.5;
+  }
+  States
+  {
+  Spawn:
+    MTSF A 2;
+	  Goto SpawnLoop;
+  SpawnLoop:
+    "----" A 1 A_FadeOut(0.05);
+    Loop;
+	}
+}
+
+Class BigLaserFlareGreen : BigLaserFlareBlue
+{
+  States
+  {
+  Spawn:
+    MTSF B 2 Bright;
+	Goto SpawnLoop;
+	}
+}
+
+Class BigLaserFlarePurple : BigLaserFlareBlue
+{
+  States
+  {
+  Spawn:
+    MTSF C 2 Bright;
+	Goto SpawnLoop;
+	}
+}
+
+Class BigLaserFlareRed : BigLaserFlareBlue
+{
+  States
+  {
+  Spawn:
+    MTSF D 2 Bright;
+	Goto SpawnLoop;
+	}
+}
+
+Class BigLaserFlareYellow : BigLaserFlareBlue
+{
+  States
+  {
+  Spawn:
+    MTSF E 2 Bright;
+	Goto SpawnLoop;
+	}
+}
+
+Class BigLaserFlareCyan : BigLaserFlareBlue
+{
+  States
+  {
+  Spawn:
+    MTSF F 2 Bright;
+	Goto SpawnLoop;
+	}
+}
+
+Class RailgunImpactFlare : PlasmaExplosionFlare
+{
+  Default
+  {
+  Scale 1.5;
+  Alpha 0.75;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+	PLSB C 1 A_FadeOut(0.04);
+    Wait;
+	}
+}
+
+Class RedRailgunImpactFlare : RailgunImpactFlare
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+	PLAR C 1 A_FadeOut(0.04);
+    Wait;
+	}
+}
+
+Class GreenRailgunImpactFlare : RailgunImpactFlare
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+	PLAG C 1 A_FadeOut(0.04);
+    Wait;
+	}
+}

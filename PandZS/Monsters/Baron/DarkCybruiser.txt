@@ -1,0 +1,121 @@
+Class DarkCybruiser : Cybruiser
+{
+  Default
+  {
+  Health 1600;
+  BloodColor "Green";
+  Obituary "%o was processed into a mass of particles by a Dark Cybruiser.";
+  HitObituary "%o's skull was crushed by a Dark Cybruiser.";
+  DropItem "NewCell", 256, 20;
+  DropItem "NewCell", 128, 20;
+  DropItem "NewCell", 128, 20;
+  DropItem "LesserDemonicEssence", 200, 20;
+  DropItem "DustRailgun", 40;
+  SeeSound "DarkCybruiser/Sight";
+  ActiveSound "DarkCybruiser/Active";
+  PainSound "DarkCybruiser/Pain";
+  DeathSound "DarkCybruiser/Death";
+  Decal "RailScorchGreen";
+  PandMonster.TagColor "[a2]";
+  Tag "Dark Cybruiser";
+  PandMonster.MenuPic "DBRSA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"A dark variant of the Cybruiser, changing its explosive attacks to plasma-based ones. Slightly more resistant than a normal Cybruiser.";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+    DBRS A 10 A_Look;
+    Loop;
+  See:
+    DBRS AABB 4 A_Chase();
+	TNT1 A 0 A_StartSound("Cybruiser/Walk");
+	DBRS CCDD 4 A_Chase();
+	TNT1 A 0 A_StartSound("Cybruiser/Walk");
+    Loop;
+  Melee:
+	DBRS GH 8 A_FaceTarget;
+	DBRS I 8 A_CustomMeleeAttack(40,"baron/melee");
+    Goto See;
+  Missile:
+	TNT1 A 0 { if(target && Distance3D(target) >= 1200) SetStateLabel("Railgun"); }
+	TNT1 A 0 A_Jump(192,"Plasma","Railgun");
+  BFG10kBalls:
+	TNT1 A 0 A_StartSound("BFG10k/Charge",5);
+    DBRS EEE 10 Light("BFGZombieAttack1") A_FaceTarget;
+	TNT1 A 0 { attackloop = 0; }
+  BFG10kBallsLoop:
+	DBRS F 6 Light("BFGZombieAttack2")
+		{
+		A_FaceTarget();
+		A_StartSound("BFG10k/Fire",1);
+		A_SpawnProjectile("BFG10kBall",41,16);
+		attackloop++;
+		}
+	DBRS E 10 Light("BFGZombieAttack1") A_FaceTarget;
+	TNT1 A 0 A_JumpIf(attackloop >= 3,"BFG10kBallsEnd");
+	Loop;
+  BFG10kBallsEnd:
+	DBRS E 20 A_StartSound("BFG10k/Cooldown",6);
+	Goto See;
+  Railgun:
+	TNT1 A 0 A_StartSound("Railgun/Chargeup");
+	DBRS EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE 1 Light("BFGZombieAttack1")
+		{
+		A_FaceTarget();
+		Pand_VisualRailFX2(false,"null","00FF00",0,STYLE_Add,SPF_FULLBRIGHT|SPF_RELATIVE,(0,17,10),10,lifetime:2,size:2);
+		}
+	DBRS F 10 Bright Light("BFGZombieAttack2")
+		{
+		A_StartSound("Railgun/Fire",1);
+		A_BetterRailgun(0,17,"","",RGF_SILENT,1,0,"GreenRailPuff",0,0,0,0,8.0,0,"GreenRailgunFX",0,0,0,3.0);
+		A_BetterRailgun(60,17,"80FF80","",RGF_SILENT|RGF_FULLBRIGHT,1,0,"EnemyRailPuff");
+		}
+	Goto See;
+  Plasma:
+	TNT1 A 0 { attackloop = 0; }
+	DBRS EE 10 A_FaceTarget;
+	DBRS F 2 Light("BFGZombieAttack2") 
+		{
+		A_SpawnProjectile("ArachnotronPlasmaBall",41,16,frandom(-8,8));
+		attackloop++;
+		}
+	DBRS E 2 A_FaceTarget;
+	TNT1 A 0 A_MonsterRefire(200,"See");
+	TNT1 A 0 
+		{
+		if(attackloop >= 20 && random(1,attackloop) >= 20)
+			SetStateLabel("PlasmaToBFG");
+		}
+	Goto Plasma+3;
+  PlasmaToBFG:
+	DBRS E 10;
+	Goto BFG10kBalls;
+  Pain: 
+    DBRS J 2;
+    DBRS J 2 A_Pain;
+    Goto See;
+  XDeath:
+  Death:
+    DBRS K 20 Bright A_Scream;
+    DBRS LMN 5 Bright 
+		{
+		A_SpawnItemEx("GreenBossDeathExplode",random(-10,10),random(-10,10),random(15,40));
+		A_PandSmallGib();
+		}
+    DBRS O 5 Bright A_NoBlocking;
+    DBRS PQR 5 Bright;
+    DBRS S 5;
+    DBRS T -1 A_BossDeath;
+	Stop;
+  Raise:
+	DBRS SRQONMLK 7;
+	Goto See;
+	}
+}

@@ -1,0 +1,62 @@
+FlickerLight DarkImpBall
+{
+Color 0.4 0.1 1.0
+Size 40
+SecondarySize 46
+Chance 0.5
+}
+
+PointLight DarkImpBall2
+{
+Color 0.4 0.25 1.0
+Size 50
+}
+
+PointLight DarkImpBall3
+{
+Color 0.2 0.1 0.8
+Size 60
+}
+
+PointLight DarkImpBall4
+{
+Color 0.1 0.05 0.6
+Size 70
+}
+
+Object DarkImpBall
+{
+Frame DKB1A { Light DarkImpBall }
+Frame DKB1B { Light DarkImpBall }
+Frame DKB1C { Light DarkImpBall2 }
+Frame DKB1D { Light DarkImpBall3 }
+Frame DKB1E { Light DarkImpBall4 }
+}
+
+FlickerLight2 DarkImpAttack
+{
+Color 0.4 0.15 1.0
+Size 48
+SecondarySize 56
+Interval 0.8
+Offset 0 28 0
+}
+
+FlickerLight2 DarkImpAttack2
+{
+Color 0.3 1.0 0.3
+Size 48
+SecondarySize 56
+Interval 0.8
+Offset 0 28 0
+}
+
+Object DarkImp
+{
+Frame DRKIE { Light DarkImpAttack }
+Frame DRKIF { Light DarkImpAttack }
+Frame DRKIG { Light DarkImpAttack }
+Frame DRKIV { Light DarkImpAttack2 }
+Frame DRKIW { Light DarkImpAttack2 }
+Frame DRKIX { Light DarkImpAttack2 }
+}

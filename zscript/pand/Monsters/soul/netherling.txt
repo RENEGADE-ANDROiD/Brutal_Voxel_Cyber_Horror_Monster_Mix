@@ -1,0 +1,153 @@
+Class Netherling : NewLostSoul
+{
+  Default
+  {
+  Health 150;
+  Speed 11;
+  Scale 1.0;
+  Mass 300;
+  Painchance 64;
+  BloodColor "5900ff";
+  StencilColor "2d0080";
+  BloodType "PandBloodGlowing";
+  Renderstyle "Translucent";
+  Alpha 1.0;
+  Species "Caco";
+  DamageFactor "Caco", 0;
+  PainChance "Caco", 0;
+  DamageFactor "Plasma", 0.2;
+  +MISSILEMORE;
+  -NOBLOOD;
+  -DONTFALL;
+  -NOICEDEATH;
+  +NOFRICTION;
+  SeeSound "NethersystSmall/Sight";
+  ActiveSound "NethersystSmall/Active";
+  PainSound "NethersystSmall/Pain";
+  AttackSound "";
+  DeathSound "NethersystSmall/Death";
+  DropItem "LesserDemonicEssence", 40, 20;
+  Obituary "%o was overwhelmed by a Netherling.";
+  PandMonster.TagColor "[w6]";
+  Tag "Netherling";
+  PandMonster.MenuPic "MSYSA1";
+  }
+  int whichdash;
+  States
+  {
+  Spawn:
+  Idle:
+	MSYS A 10 A_Look;
+	Loop;
+  See:
+	MSYS A 2 
+		{
+		A_Chase();
+		A_Recoil(-1);
+		if(random(1,15) == 1)
+			{
+			vel.x += frandom(-2.0,2.0);
+			vel.y += frandom(-2.0,2.0);
+			vel.z += frandom(-2.0,2.0);
+			}
+		}
+	TNT1 A 0 A_Jump(3,"Dash");
+	Loop;
+  Dash:
+	MSYS # 0
+		{
+		whichdash = random(5,6); //sprite frame
+		frame = whichdash;
+		if(whichdash == 5) A_Dash(35,angle+90+random(-20,20));
+		else A_Dash(35,angle-90+random(-20,20));
+		}
+	MSYS # random(20,30);
+	Goto See;
+  Missile:
+	TNT1 A 0 A_StartSound("Nethersyst/Sight",2,CHANF_OVERLAP,1.0,ATTN_NORM,1.3);
+	MSYS BCD 5 Light("PurpleBall") A_FaceTarget();
+	MSYS EEE 2 Light("PurpleBall") A_SpawnProjectile("NetherlingBall",20,0,frandom(-10,10),CMF_OFFSETPITCH,frandom(-4,4));
+	MSYS DCB 4 Light("PurpleBall");
+	Goto See;
+  Pain:
+	MSYS G 5 A_Pain;
+	Goto See;
+  Death:
+	MSYS H 5;
+	MSYS I 5 A_StartSound("NethersystSmall/Death",2,pitch:1.1);
+	MSYS JKL 5;
+	TNT1 A 0 
+		{
+		A_StartSound("Nethersyst/Death",2,CHANF_OVERLAP,pitch:1.4);
+		A_NoBlocking();
+		A_SetFloorClip();
+		}
+	MSYS MMMMM 2 A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,random(0,360),SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+	MSYS MMMMM 1 A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,random(0,360),SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+	MSYS M 1
+		{
+		A_FadeOut(0.1);
+		A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,random(0,360),SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+		}
+	Wait;
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(!IsFrozen() && Alpha > 0.2 && Health > 0)
+		{
+		A_SpawnItemEx("RagePhaseGhost",-1,0,0,-0.2,0,0.5,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+		}
+	A_ScaleVelocity(0.9);
+	}
+}
+
+Class NetherlingBall : PandProjectile
+{
+  Default
+  {
+  Radius 4;
+  Height 8;
+  Speed 22;
+  FastSpeed 30;
+  DamageFunction (8);
+  Projectile;
+  +PIERCEARMOR;
+  +SEEKERMISSILE;
+  RenderStyle "Add";
+  PandProjectile.ParticleColors "8F8FFF", "FF7BFF", "FF00FF", "9F009B";
+  PandProjectile.StatusEffect "PandCurseGiver";
+  PandProjectile.StatusEffectAmount 150;
+  DamageType "Plasma";
+  SeeSound "Darkvile/LiteFire";
+  DeathSound "Darkvile/LiteExplode";
+  Decal "DoomImpScorch";
+  }
+  States
+  {
+  Spawn:
+	MSYP AABB 1 Bright Light("PurpleBall")
+		{
+		if(GetAge() == 20)
+			{
+			A_FaceTracer(40,40);
+			Vel3DFromAngle(40,angle,pitch);
+			}
+		else if(GetAge() < 20) A_ScaleVelocity(0.8);
+		A_SeekerMissile(1,1,SMF_CURSPEED);
+		A_Weave(1,1,1,1);
+		A_SpawnParticleEx(GetParticleColor(),picnum,STYLE_ADD,SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(2,2.5),0,0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-0.2);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.2);
+		for(user_fx = 0;user_fx<=10;user_fx++)
+			A_SpawnParticleEx(GetParticleColor(),picnum,STYLE_ADD,SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(5,8),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	MSYP CDEF 3 Bright Light("PurpleBall");
+	Stop;
+	}
+}

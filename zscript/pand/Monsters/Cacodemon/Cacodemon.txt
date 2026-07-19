@@ -1,0 +1,147 @@
+Class NewCacodemon : PandMonster
+{
+  Default
+  {
+  Health 400;
+  Radius 31;
+  Height 56;
+  Mass 400;
+  Speed 8;
+  PainChance 128;
+  Gibhealth 20;
+  +DONTHARMSPECIES;
+  +NOINFIGHTSPECIES;
+  +FLOAT;
+  +NOGRAVITY;
+  BloodColor "Blue";
+  Species "Caco";
+  DamageFactor "Caco", 0;
+  PainChance "Caco", 0;
+  SeeSound "caco/sight";
+  PainSound "cacodemon/pain";
+  DeathSound "caco/death";
+  ActiveSound "caco/active";
+  Obituary "%o was zapped by a Cacodemon.";
+  HitObituary "%o was chomped by a Cacodemon.";
+  Tag "Cacodemon";
+  PandMonster.MenuPic "HEADA1";
+  PandMonster.MenuSpecies "Cacodemon";
+  }
+  
+  States
+  {
+  Spawn:
+    HEAD A 10 A_Look();
+    Loop;
+  See:
+    HEAD A 3 A_Chase();
+    Loop;
+  Melee:
+	HEAD C 4 A_FaceTarget();
+	HEAD DC 6 A_FaceTarget();
+	HEAD B 6 A_CustomMeleeAttack(30,"Cacodemon/Melee");
+	Goto See;
+  Missile:
+	HEAD BC 5 A_FaceTarget();
+	HEAD D 5 Bright A_SpawnProjectile("CacodemonBall2",22);
+	Goto See;
+  Pain:
+    HEAD E 3;
+    HEAD E 3 A_Pain;
+    HEAD F 6;
+    Goto See;
+  Death:
+    HEAD G 8;
+    HEAD H 8 A_Scream;
+    HEAD IJ 8;
+    HEAD K 8 A_NoBlocking();
+    HEAD L -1 A_SetFloorClip;
+    Stop;
+  XDeath:
+	CAXD A 4 A_PandGib;
+	CAXD B 4 A_XScream;
+	CAXD C 4;
+	CAXD D 4 A_NoBlocking();
+	CAXD EFGHI 4;
+	CAXD J -1;
+	Stop;
+  Raise:
+    HEAD L 8 A_UnSetFloorClip;
+    HEAD KJIHG 8;
+    Goto See;
+	}
+}
+
+Class CacodemonBall2 : PandProjectile
+{
+  Default
+  {
+  Radius 6;
+  Height 8;
+  Speed 15;
+  FastSpeed 30;
+  DamageFunction 20;
+  Damagetype "Plasma";
+  Renderstyle "Add";
+  PandProjectile.ParticleColors "FFD7BB", "FFA35B", "FF3F3F", "9F009B";
+  SeeSound "Cacodemon/Ball";
+  DeathSound "Cacodemon/BExplode";
+  Decal "CacoScorch";
+  }
+  
+  States
+  {
+  Spawn:
+	BAL2 AABB 2 Bright 
+		{
+		A_SpawnItemEx("LightningProjectileTrail",frandom(-3,3),frandom(-3,3),frandom(-3,3),frandom(-2,2),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("RedPlasmaLightningTrail",0,0,0,0,0,0,0,0,192);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			{
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+			}
+		}
+    Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("LightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			{
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+			}
+		}
+    BAL2 CDE 4 Bright;
+    Stop;
+	}
+}
+
+Class CacodemonballTrail : Actor
+{
+  Default
+  {
+  Scale 0.12;
+  Renderstyle "Add";
+  +NOINTERACTION;
+  +FORCEXYBILLBOARD;
+  +ROLLSPRITE;
+  }
+  
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	TNT1 A 0 A_SetRoll(random(0,360));
+	TNT1 A 0 A_Jump(256,1,2);
+	SPKR A 0 A_Jump(256,"Spawn2");
+	PLSB A 0 A_Jump(256,"Spawn2");
+	Loop;
+  Spawn2:
+	"----" A 1 Bright
+		{
+		A_SetScale(Scale.X-0.005);
+		A_FadeOut(0.1);
+		}
+	Loop;
+	}
+}

@@ -1,0 +1,117 @@
+Class SoullessDrone : NewLostSoul
+{
+  Default
+  {
+  Health 90;
+  Speed 10;
+  Scale 0.85;
+  Painchance 30;
+  DamageFunction (30);
+  +MISSILEMORE;
+  +PANDMONSTER.CYBERNETIC;
+  DamageFactor "Bullet", 0.75;
+  SeeSound "Drone/Sight";
+  ActiveSound "Drone/Active";
+  PainSound "Drone/Pain";
+  AttackSound "Phantasm/Attack";
+  DeathSound "Drone/Death";
+  Obituary "%o was shocked by a Soulless Drone.";
+  PandMonster.TagColor "[i6]";
+  Tag "Soulless Drone";
+  PandMonster.MenuPic "DRONA1";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_SpawnItemEx("SoullessDroneEffectSpawner",0,0,0,0,0,0,0,SXF_SETMASTER);
+		soul_firespawned = 1;
+		}
+  Idle:
+    DRON A 2 A_Look;
+    Loop;
+  See:
+    DRON A 2 A_Chase();
+    Loop;
+  Missile:
+	TNT1 A 0
+		{
+		if (!soul_firespawned)
+			{
+			A_SpawnItemEx("SoullessDroneEffectSpawner",0,0,0,0,0,0,0,SXF_SETMASTER);
+			soul_firespawned = 1;
+			}
+		}
+	TNT1 A 0 A_Jump(128,"Projectile");
+	DRON AAAAAA 2 A_FaceTarget;
+	DRON B 2 A_SkullAttack(50);
+	DRON B 10;
+	DRON BBBBBBBBBB 2 A_ScaleVelocity(0.95);
+    DRON B 1;
+    Wait;
+  Projectile:
+	DRON B 15 A_FaceTarget;
+	DRON C 10
+		{
+		A_StartSound("LaserRifle/Fire",1);
+		A_SpawnProjectile("LaserRifleProjectile",12);
+		}
+	Goto See;
+  Pain:
+	DRON D 4 A_Pain;
+	Goto See;
+  Death:
+	TNT1 A 0 A_RemoveChildren(1,RMVF_EVERYTHING);
+    DRON E 4;
+    DRON F 4 
+		{
+		A_SpawnItemEx("SoullessDroneDeath",0,0,12);
+		A_Scream();
+		}
+    DRON G 4 A_NoBlocking;
+    DRON HIJ 4 A_SetRenderstyle(alpha-0.1,STYLE_ADD);
+    Stop;
+	}
+}
+
+Class SoullessDroneEffectSpawner : LostSoulFireSpawner
+{
+  Default
+  {
+  PandParticle.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1 
+		{
+		if(!master || master.bISMONSTER == false)
+			Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		A_SpawnItemEx("RedFireProjectileTrail",-6,frandom(-1,1),frandom(12,14),frandom(-2,0),frandom(-1,1),frandom(-1,1));
+		A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(12,18),frandom(8,14),random(-40,40),random(-9,-6),frandom(-3,3),random(12,18),frandom(-0.7,-0.3),0,frandom(1,2),0,0,0.4,1,-1,-1);
+		}
+    Loop;
+	}
+}
+
+Class SoullessDroneDeath : PandParticle
+{
+  Default
+  {
+  PandParticle.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1 NoDelay
+		{
+		A_SpawnItemEx("RedLightningProjectileExplode");
+		A_QuakeEx(2,2,2,10,0,400,0,QF_SCALEDOWN,0,0,0,100);
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(8,12),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-0.75);
+		}
+	Stop;
+	}
+}

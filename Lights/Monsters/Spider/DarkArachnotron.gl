@@ -1,0 +1,15 @@
+Object GreenLaserRifleProjectile
+{
+Frame APBXA { Light ARACHPLAS_X1 }
+Frame APBXB { Light ARACHPLAS_X1 }
+Frame APBXC { Light ARACHPLAS_X1 }
+Frame APBXD { Light ARACHPLAS_X2 }
+Frame APBXE { Light ARACHPLAS_X2 }
+Frame APBXF { Light ARACHPLAS_X2 }
+Frame APBXG { Light ARACHPLAS_X3 }
+Frame APBXH { Light ARACHPLAS_X3 }
+Frame APBXI { Light ARACHPLAS_X3 }
+Frame APBXJ { Light ARACHPLAS_X4 }
+Frame APBXK { Light ARACHPLAS_X4 }
+Frame APBXL { Light ARACHPLAS_X4 }
+}

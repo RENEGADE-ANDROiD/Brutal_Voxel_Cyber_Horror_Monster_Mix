@@ -1,0 +1,137 @@
+Class PandBlood : Actor
+{
+  Default
+  {
+  +NOBLOCKMAP;
+  +NOTELEPORT;
+  +PUFFGETSOWNER;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1 NoDelay A_SpawnItemEx("PandFlyingBlood",0,0,0,frandom(2,4),0,frandom(2,5),random(0,360),SXF_NOCHECKPOSITION|SXF_TRANSFERTRANSLATION|SXF_TRANSFERRENDERSTYLE|SXF_TRANSFERPOINTERS);
+	Stop;
+	}
+}
+
+Class PandBloodSubtract : PandBlood { Default { Renderstyle "Subtract"; } }
+
+Class PandBloodGlowing : PandBlood
+{
+  States
+  {
+  Spawn:
+	TNT1 A 1 NoDelay A_SpawnItemEx("PandFlyingBloodGlowing",0,0,0,frandom(2,4),0,frandom(2,5),random(0,360),SXF_NOCHECKPOSITION|SXF_TRANSFERTRANSLATION|SXF_TRANSFERRENDERSTYLE|SXF_TRANSFERPOINTERS);
+	Stop;
+	}
+}
+
+Class PandFlyingBlood : Actor
+{
+  Default
+  {
+  Scale 0.6;
+  Radius 3;
+  Height 4;
+  Mass 200;
+  Gravity 1.2;
+  Renderstyle "Translucent";
+  Alpha 0.75;
+  +CORPSE;
+  +NOTELEPORT;
+  +NOBLOCKMAP;
+  +THRUACTORS;
+  +CLIENTSIDEONLY;
+  +DONTSPLASH;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_CheckSightOrRange(2000,"Null");
+	FBLD AABBCCDD 1 A_SpawnItemEx("PandFlyingBloodTrail",frandom(-0.25,0.25),0,frandom(-0.25,0.25),frandom(-0.5,0.5),0,frandom(-0.5,0.5),random(0,360),SXF_TRANSFERTRANSLATION|SXF_TRANSFERRENDERSTYLE);
+	Loop;
+  Crash:
+	TNT1 A 1 
+		{
+		A_StartSound("bloodsplat",1);
+		A_SpawnItemEx("PandBloodSpot",0,0,0,0,0,0,0,SXF_TRANSFERTRANSLATION|SXF_TRANSFERRENDERSTYLE);
+		}
+	Stop;
+	}
+}
+
+Class PandFlyingBloodGlowing : PandFlyingBlood
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_CheckSightOrRange(2000,"Null");
+	FBLD AABBCCDD 1 A_SpawnItemEx("PandFlyingBloodTrail",frandom(-0.25,0.25),0,frandom(-0.25,0.25),frandom(-0.5,0.5),0,frandom(-0.5,0.5),random(0,360),SXF_TRANSFERTRANSLATION|SXF_TRANSFERRENDERSTYLE);
+	Loop;
+  Crash:
+	TNT1 A 1 
+		{
+		A_StartSound("bloodsplat",1);
+		A_SpawnItemEx("PandBloodSpotGlowing",0,0,0,0,0,0,0,SXF_TRANSFERTRANSLATION|SXF_TRANSFERRENDERSTYLE|SXF_TRANSFERPOINTERS);
+		}
+	Stop;
+	}
+
+  override void PostBeginPlay()
+	{
+	if(target) A_AttachLight("a",DynamicLight.PointLight,target.BloodColor,7,0,0,(0,0,0));
+	Super.PostBeginPlay();
+	}
+}
+
+Class PandBloodSpot : Actor
+{
+  Default
+  {
+  Scale 0.85;
+  Renderstyle "Translucent";
+  Alpha 0.5;
+  +CLIENTSIDEONLY;
+  +NOBLOCKMAP;
+  +DONTSPLASH;
+  +MOVEWITHSECTOR;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay { frame = random(0,3); }
+	BSPT "#" 1500 A_JumpIf(waterlevel >= 1,"null");
+	BSPT "#" 20 A_FadeOut(0.1);
+	Wait;
+	}
+}
+
+Class PandBloodSpotGlowing : PandBloodSpot
+{
+  override void PostBeginPlay()
+	{
+	if(target) A_AttachLight("a",DynamicLight.PointLight,target.BloodColor,7,0,0,(0,0,0));
+	Super.PostBeginPlay();
+	}
+}
+
+Class PandFlyingBloodTrail : Actor
+{
+  Default
+  {
+  Scale 0.6;
+  +LOWGRAVITY;
+  +NOBLOCKMAP;
+  +CLIENTSIDEONLY;
+  +DONTSPLASH;
+  Renderstyle "Translucent";
+  Alpha 0.75;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_CheckSightOrRange(2000,"Null");
+	BLUD CCBBAA 1 A_FadeOut(0.03);
+	Stop;
+	}
+}

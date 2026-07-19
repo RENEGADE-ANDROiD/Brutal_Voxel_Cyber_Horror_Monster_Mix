@@ -1,0 +1,181 @@
+ACTOR DeadBVCH_GC_Exos1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		EXOS T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_DeathKnight1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		DTKN T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_Heresiarch1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		HIER T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_AbyssalSatyr1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		OSST T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_SpiderOverlord1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		OVER T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_PhaseWarlord1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		PWRL T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_LordAsmodeus1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		LRAS T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_Terminator1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		TERM T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_Widowmaker1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		WDMK T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_Arcradimus1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		ARCR T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_PhaseOverlord1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		PHOV R -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_AncientAvenger1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		BAND T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR DeadBVCH_GC_AnomalySoldier1 : BVCH_CorpseBase
+{
+	Health 400
+	States
+	{
+	Spawn:
+		FZL3 T -1
+		Stop
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}

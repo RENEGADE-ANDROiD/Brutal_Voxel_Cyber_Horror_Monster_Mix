@@ -1,0 +1,421 @@
+Class ItemData
+{
+  Inventory savedItem;
+  bool wasUndroppable;
+  bool wasUntossable;
+  int hadAmount;
+}
+
+Class Pand_KeepInventoryHandler : StaticEventHandler
+{
+  struct PlayerInvData
+    {
+    Inventory invFirst;
+    Inventory invSel;
+    Inventory ReadyWeapon;
+    }
+
+  private bool isNewGame; // This is a new game, nothing should be done in this situation !
+  private PlayerInvData[MAXPLAYERS] savedInventory; // Inventory backup for players
+  // Items set to undroppable and untossable, once the world is loaded they should go back to their original state
+  private Array<ItemData> dropBlockers;
+  private int[MAXPLAYERS] playerNeedsRestore; // List of players to restore (players in game)
+  private Array<int> playersToResurrect; // List of players to resurrect from a death exit
+
+  bool PlayingInsurrection;
+
+  private void ResurrectPlayers()
+	{
+	for (int i=0; i<playersToResurrect.Size(); i++)
+        {
+		PlayerInfo pi = players[playersToResurrect[i]];
+		PlayerPawn p = PlayerPawn(pi.mo);
+
+		if (playeringame[playersToResurrect[i]] && p != null)
+			/* Resurrect the player, this is the only way to keep their inventory intact
+				during intermission */
+			pi.Resurrect();
+		}
+	}
+
+	private void ManageWeapons()
+	{
+	int keepWeapons = 1; // Defaulting to true if no value is found 
+
+	if (CVar.FindCVar("pan_deathexitbehavior") != null)
+		keepWeapons = CVar.FindCVar("pan_deathexitbehavior").GetInt();
+	if(CVar.FindCVar("pan_pistolstartbehavior").GetInt() == 1)
+		keepWeapons = 0;
+
+	if(PlayingInsurrection)
+		keepweapons = 1;
+
+	if (!keepWeapons)
+	    {
+        let g = PandGlobalVariables.Get();
+        if(g)
+            g.GotBackSidegrades = false;
+		for (int i=0; i<MAXPLAYERS; i++)
+            {
+			PlayerInfo pi = players[i];
+			PlayerPawn p = PlayerPawn(pi.mo);
+			if (playeringame[i] && p != null && playersToResurrect.Find(i) < playersToResurrect.Size())
+				{
+				Inventory item = p.Inv;
+                Array<string> dweps;
+                Array<string> pammo;
+
+                /*if(PlayingInsurrection)
+                    {
+                    while (item!=null)
+                        {
+                        if (item is 'Ammo')
+                            {
+                            pammo.Push(item.GetClassName());
+                            }
+                        if (item is 'BackpackItem')
+                            {
+                            p.RemoveInventory(item);
+                            item=p.Inv;
+                            }
+                        else
+                            item = item.Inv;
+                        }
+
+                    for(int a = 0;a<pammo.Size();a++)
+                        {
+                        if(pammo.Size() > 0)
+                            p.SetInventory(pammo[a],0);
+                        }
+                    p.GiveInventory("NewClip",50);
+                    pammo.Clear();
+                    return;
+                    }*/
+
+				while (item!=null)
+                    {
+					// Not checking for level-specific stuff like keys as this
+					// seems to be automatically invalidated
+                    let item2 = PandWeapon(item);
+                    if(item2 && (item2.dwep || item2.SlotNumber == 8))
+                        {
+                        dweps.Push(item2.GetClassName());
+                        }
+					if (item2 || item is 'BasicArmor' ||
+						item is 'HexenArmor' || item is 'Ammo' || item is 'BackpackItem')
+                        {
+						p.RemoveInventory(item);
+						item=p.Inv;
+						}
+					else
+						item = item.Inv;
+					}
+
+                for(int a = 0;a<dweps.Size();a++)
+                    {
+                    if(dweps.Size() > 0)
+                        {
+                        p.GiveInventory(dweps[a],1);
+                        let ass = p.FindInventory(dweps[a]);
+                        let newdwep = PandWeapon(ass);
+                        newdwep.durability = 0;
+                        newdwep.dbroken = true;
+                        p.TakeInventory(newdwep.AmmoType1,newdwep.AmmoGive1);
+                        if(newdwep.AmmoType2)
+                            p.TakeInventory(newdwep.AmmoType2,newdwep.AmmoGive2);
+                        }
+                    }
+                dweps.Clear();
+				p.A_GiveInventory("ArmorFuckerUpper");
+				p.GiveDefaultInventory(); // Give the default inventory 
+				}
+			}
+		}
+	}
+
+	private void RestorePlayerInvState(int pNum)
+	{
+	PlayerInfo pi = players[pNum];
+	PlayerPawn p = PlayerPawn(pi.mo);
+
+	if (playeringame[pNum] && p != null && playerNeedsRestore[pNum])
+		{
+		int keepWeapons = 1; // Defaulting to true if no value is found 
+
+		if (CVar.FindCVar("pan_deathexitbehavior") != null)
+			keepWeapons = CVar.FindCVar("pan_deathexitbehavior").GetInt();
+		if(CVar.FindCVar("pan_pistolstartbehavior").GetInt() == 1)
+			keepWeapons = 0;
+
+		/* We restore the player's inventory state
+		   This is not to give the player back their inventory, they technically
+		   still have it after the resurrection, this is mostly to make sure
+		   the selected inventory item and equipped weapons remain the same
+		   (from tests, these seem to reset on death+resurrect) */
+		p.InvFirst = savedInventory[pNum].invFirst;
+		p.InvSel = savedInventory[pNum].invSel;
+
+		/* We restore the readied weapon only if weapons are kept, otherwise,
+		   the game changing the readied weapons is the effect of losing them on purpose ! */
+		//if(keepWeapons)
+			//pi.PendingWeapon =  Weapon(savedInventory[pNum].readyWeapon);
+		}
+	}
+
+    void BackupInventories()
+    {
+	for (int i=0; i<MAXPLAYERS; i++)
+        {
+		PlayerInfo pi = players[i];
+		PlayerPawn p = PlayerPawn(pi.mo);
+
+		if (playeringame[i] && p != null)
+            {
+			// This player needs to be restored
+			playerNeedsRestore[i] = true;
+
+			/* Save all important inventory informations (what item was
+			   selected, and what weapon was equipped, these may get unequipped on death) */
+			savedInventory[i].invFirst = p.InvFirst;
+			savedInventory[i].invSel = p.InvSel;
+			savedInventory[i].readyWeapon = pi.ReadyWeapon;
+			}
+		}
+    }
+
+	private void RestoreItemsState()
+    {
+	for (int i=0; i<dropBlockers.Size(); i++)
+        {
+		Inventory item = dropBlockers[i].savedItem;
+		if (item != null)
+            {
+            let item2 = PandWeapon(item);
+			item.bUndroppable = dropBlockers[i].wasUndroppable;
+			item.bUntossable = dropBlockers[i].wasUntossable;
+
+			let bro = "Pand_Fist"; let fuuuuuck = "PandInsWeapon";
+			if(!(item is "DustFist") && !(item is bro) && (item is "PandWeapon" || item is fuuuuuck))
+				{
+				if(item2 && item2.dwep)
+					item.bUndroppable = true;
+				else item.bUndroppable = false;
+				item.bUntossable = false;
+				}
+
+			/* We don't restore weapons, armors and ammos amount, otherwise on an
+				inventory reset, the player won't be actually in a pistol start state */
+
+			/*if (!(item is 'Weapon' || item is 'BasicArmor' ||
+				item is 'HexenArmor' || item is 'Ammo'))*/
+
+            if (!(item2 || item is 'BasicArmor' ||
+	            item is 'HexenArmor' || item is 'Ammo' || item is 'BackpackItem'))
+				item.Amount = dropBlockers[i].hadAmount;
+			}
+		}
+		dropBlockers.Clear();
+	}
+
+	private void MakeInventoryUndroppable()
+    {
+	for (int i=0; i<MAXPLAYERS; i++)
+        {
+		if (playeringame[i] && players[i].mo != null)
+            {
+			for (Inventory item=players[i].mo.Inv; item!=null; item=item.Inv)
+                {
+                let item2 = PandWeapon(item);
+				int keepWeapons = 1; // Defaulting to true if no value is found
+
+				if (CVar.FindCVar("pan_deathexitbehavior") != null)
+					keepWeapons = CVar.FindCVar("pan_deathexitbehavior").GetInt();
+				if(CVar.FindCVar("pan_pistolstartbehavior").GetInt() == 1)
+					keepWeapons = 0;
+						
+				// Save the item's actual UNDROPPABLE and UNTOSSABLE tags
+				ItemData id=new('ItemData');
+				id.savedItem = item;
+				id.wasUndroppable = item.Default.bUndroppable;
+				id.wasUntossable = item.Default.bUntossable;
+				id.hadAmount = item.Amount;
+				dropBlockers.Push(id);
+
+					/*if (!keepWeapons && (item is 'Weapon' || item is 'BasicArmor' ||
+										 item is 'HexenArmor' || item is 'Ammo'))*/
+
+                if (!keepWeapons && (item2 || item is 'BasicArmor' ||
+	                item is 'HexenArmor' || item is 'Ammo' || item is 'BackpackItem'))
+                    {
+					// Make the weapon/armor/ammo droppable so it will be removed during a map-initiated
+					// inventory reset, we'll restore their actual values at the beginning of the next level
+					// This is done so you actually do a Pistol Start when intended if you decided to not keep weapons !
+					item.bUndroppable = false;
+					item.bUntossable = false;
+					}
+				else
+                    {
+					// Make the items undroppable so it won't be removed during a map-initiated
+					// inventory reset, we'll restore their actual values at the beginning of the next level
+					item.bUndroppable = true;
+					item.bUntossable = true;
+					}
+				}
+			}
+		}
+	}
+
+  override void OnRegister()
+	{
+	SetOrder(0);
+	if(pan_debugmsg) console.printf("%d",order);
+	for(int i = 0;i<AllActorClasses.Size();i++)
+		{
+		if(AllActorClasses[i].GetClassName() == "PandInsWeapon")
+			{
+			PlayingInsurrection = true;
+			}
+		}
+
+	isNewGame=true;
+	dropBlockers.Clear();
+ 
+	for(int i=0; i<MAXPLAYERS; i++)
+		playerNeedsRestore[i] = false;
+	}
+
+	//If any world has loaded, then we're done handling new games case
+    override void WorldLoaded(WorldEvent e)
+    {
+	if(e.IsSaveGame)
+		playersToResurrect.Clear();
+	// This will be done only by the first player entering
+	// Restoring undroppable and untossable stats for all inventory items !
+	// VERY IMPORTANT to keep the intended behaviour of all items/weapons/...
+	RestoreItemsState();
+
+	// Once we're done loading a level, regardless of what happened beforehand,
+	// this is not a new game anymore ! Also we're done restoring anything, so clear arrays
+	isNewGame=false;
+
+	// World is loaded, everything is done, no players to restore, safe cleanup in prevision of next level
+	for (int i=0; i<MAXPLAYERS; i++)
+		playerNeedsRestore[i] = false;
+	}
+
+  static const string ConsoleErrorLigmaBalls[] = 
+	{
+	"Pand_OverloadedVector", "Pand_CannonGun"
+	};	
+
+    override void WorldUnloaded(WorldEvent e)
+    {
+    for(int i = 0; i < MAXPLAYERS; i++)
+        {
+        PlayerPawn p = PlayerPawn(players[i].mo);
+        if(playeringame[i] && !e.IsSaveGame && e.NextMap)
+            {
+			array<class<Actor> > dumb;
+			for(int i = 0;i<AllActorClasses.Size();i++)
+				{
+				let dingy = AllActorClasses[i];
+				let b = "PandPermaRune";
+				if(GetDefaultByType(dingy).GetTag() == "RunePower" && !p.CountInv(b))
+					{
+					p.TakeInventory("RuneToken",1);
+					let pinv = p.FindInventory(dingy.GetClassName());
+					if(pinv) pinv.DepleteOrDestroy();
+					}
+				}
+
+			if(p)
+				{
+				p.TakeInventory(ConsoleErrorLigmaBalls[0],1);
+				p.TakeInventory(ConsoleErrorLigmaBalls[1],1);
+				}
+            }
+        }
+
+	int keepWeapons = 1; // Defaulting to true if no value is found 
+
+	if (CVar.FindCVar("pan_deathexitbehavior") != null)
+		keepWeapons = CVar.FindCVar("pan_deathexitbehavior").GetInt();
+	if(CVar.FindCVar("pan_pistolstartbehavior").GetInt() == 1)
+		keepWeapons = 0;
+	if(CVar.FindCVar("pan_pistolstartbehavior").GetInt() == 2)
+		keepWeapons = 2;
+	
+    for(int i = 0; i < MAXPLAYERS; i++)
+        {
+        if(playeringame[i] && CVar.FindCVar("pan_pistolstartbehavior").GetInt() > 0 && !e.IsSaveGame && e.NextMap)
+            {
+            PlayerPawn p = PlayerPawn(players[i].mo);
+			if(p)
+				{
+				p.GiveInventory("PlayerHasPistolStarted",1);
+				p.A_Die();
+				}
+            }
+        }
+
+
+	// World is unloaded from save, we don't restore inventory, and this is not a new game
+	if(e.IsSaveGame)
+		isNewGame = false;
+	/* This is a new game, all future world loads are level exits except for saves (above)
+	    and new games (in which case isNewGame will be true again) */
+
+	else if (!isNewGame && keepWeapons != 2)
+		{
+		/* We manually remove all weapons and give back a default inventory
+			Later on we give back the correct amount of said inventory, as some mods'
+			default inventories may include inventory item that will get stacked here */
+		ManageWeapons();
+
+		// We make all inventory undroppable so ResetInventory can't do its job
+		MakeInventoryUndroppable();
+
+		/* We resurrect dead players no matter what (EVEN if we did get here from
+		   a new game or savegame the player entity would be replaced by a new one
+		   after the load ! */
+		ResurrectPlayers();
+		BackupInventories();
+		}
+	}
+
+	override void PlayerEntered(PlayerEvent e)
+	{
+		RestorePlayerInvState(e.playerNumber);
+	}
+
+	override void PlayerRespawned(PlayerEvent e)
+	{
+	if (playeringame[e.playerNumber] && players[e.playerNumber].mo != null)
+        {
+		int delIndex = playersToResurrect.Find(e.playerNumber);
+
+		if (delIndex < playersToResurrect.Size())
+            {
+			playersToResurrect.Delete(delIndex);
+			playersToResurrect.ShrinkToFit();
+			}
+		}
+	}
+
+	override void PlayerDied(PlayerEvent e)
+	{
+	if (playeringame[e.playerNumber] && players[e.playerNumber].mo != null)
+		playersToResurrect.Push(e.playerNumber);
+	}
+
+	override void NewGame()
+	{
+	isNewGame=true;
+	dropBlockers.Clear();
+
+	for(int i=0; i<MAXPLAYERS; i++)
+		playerNeedsRestore[i] = false;
+	}
+}
+
+Class PlayerHasPistolStarted : Inventory { Default { Inventory.MaxAmount 1; } }

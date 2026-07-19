@@ -1,0 +1,30 @@
+Object DarkMastermind
+{
+Frame DSPDG { Light BossFireGreen }
+Frame DSPDH { Light BossFireGreen }
+Frame DSPDJ { Light BossFireGreen }
+Frame DSPDK { Light BossFireGreen }
+Frame DSPDL { Light BossFireGreen }
+Frame DSPDM { Light BossFireGreen }
+Frame DSPDN { Light BossFireGreen }
+Frame DSPDO { Light BossFireGreen }
+Frame DSPDP { Light BossFireGreen }
+Frame DSPDQ { Light BossFireGreen }
+Frame DSPDR { Light BossFireGreen }
+}
+
+Object DarkMastermindLaser
+{
+Frame APBXA { Light ARACHPLAS_X1 }
+Frame APBXB { Light ARACHPLAS_X1 }
+Frame APBXC { Light ARACHPLAS_X1 }
+Frame APBXD { Light ARACHPLAS_X2 }
+Frame APBXE { Light ARACHPLAS_X2 }
+Frame APBXF { Light ARACHPLAS_X2 }
+Frame APBXG { Light ARACHPLAS_X3 }
+Frame APBXH { Light ARACHPLAS_X3 }
+Frame APBXI { Light ARACHPLAS_X3 }
+Frame APBXJ { Light ARACHPLAS_X4 }
+Frame APBXK { Light ARACHPLAS_X4 }
+Frame APBXL { Light ARACHPLAS_X4 }
+}

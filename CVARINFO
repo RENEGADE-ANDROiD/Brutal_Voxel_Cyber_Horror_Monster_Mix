@@ -1,0 +1,77 @@
+server bool pan_mo_powerboosts = true;
+server bool pan_mo_abyssalspheres = true;
+
+server int pan_mo_boosts_damagelevel = 1;
+server int pan_mo_boosts_damagecompletion = 1;
+server int pan_mo_boosts_damagepickup = 1;
+server int pan_mo_boosts_damagestart = 0;
+server int pan_mo_boosts_defenselevel = 0;
+server int pan_mo_boosts_defensecompletion = 1;
+server int pan_mo_boosts_defensepickup = 1;
+server int pan_mo_boosts_defensestart = 0;
+server int pan_mo_setboost = 20;
+
+server int pan_strongzombiedrops = 0;
+server int pan_runes = 1;
+server int pan_lostsoulcount = 0;
+server int pan_alwaysdrop = 1;
+server int pan_blood = 1;
+server int pan_monsterpatch = 0;
+server int pan_effectchoker = 0;
+server int pan_progressivespawn = 1;
+server int pan_completionistrewards = 1;
+server int pan_bossmusic = 1;
+server int pan_pursuerbosses = 1;
+server int pan_pandbosses = 1;
+server int pan_bossprogression = 0;
+server int pan_deathexitbehavior = 0;
+server int pan_pistolstartbehavior = 0;
+nosave int pan_autosavereroll = 1;
+server int pan_setgamelevel = 20;
+server int pan_shouldercannon = 1;
+server int pan_easyontheeyes = 0;
+server int pan_augmentedenemies = 1;
+server int pan_disableentrylocks = 0;
+server float pan_progressionslider = 1.00;
+server int pan_altbeamfx = 0;
+server int pan_gamelevelpermap = 1;
+server int pan_markers = 1;
+
+server int pan_debugmsg = 0;
+
+server int pan_coloredtags = 1;
+
+server int pan_lootbeams = 1;
+server int pan_lootbeamsdropped = 1;
+server int pan_lootbeamweapons = 0;
+server int pan_lootbeamarmor = 0;
+server int pan_lootbeamaugments = 1;
+server int pan_altlootbeamfx = 0;
+
+server bool pan_invtext = true;
+
+user int pan_hud_mugshot = 1;
+user int pan_hud_armortype = 1;
+user int pan_alwaysbob = 1;
+user color pan_hudcolor = "ffffff";
+user int pan_hudopacity = 255;
+user bool pan_showarmorstats = true;
+
+user float pan_blendscale = 1.0;
+
+server bool pan_monsup_debug = false; //only use with Insurrection loaded
+server int pan_monhst_debug = 0; //only use with Insurrection loaded
+server int pan_monprs_debug = 0; //only use with Insurrection loaded
+
+server string pan_spawnblacklist = "";
+
+
+//MENU CVARS, DO NOT MANUALLY CHANGE!
+nosave string pan_menu_monsterlist = "PistolZombie|PlasmaPistolZombie|NewShotgunguy|SuperShotgunZombie|AssaultGunner|ChaingunZombie|NewImp|DarkImp|NewDemon|MechDemon|NewSpectre|Delusion|NewCacodemon|DarkCacodemon|NewPainElemental|DarkElemental|NewLostSoul|Phantasm|NewHellKnight|HellViscount|NewBaronOfHell|NewRevenant|DarkRevenant|Mancubus|Hectebus|NewArachnotron|DarkArachnotron|NewArchvile|Darkvile|NewCyberdemon|NewSpiderMastermind";
+nosave string pan_menu_monster = "Unknown";
+nosave string pan_menu_species = "Zombieman";
+nosave string pan_menu_item = "FieldKit";
+nosave string pan_menu_weapon = "DustPistol";
+nosave string pan_menu_armor = "SecurityArmor";
+nosave int pan_menu_itempage = 0;
+nosave bool pan_controller = false;

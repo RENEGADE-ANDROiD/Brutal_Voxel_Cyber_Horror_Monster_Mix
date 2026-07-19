@@ -1,0 +1,208 @@
+Class ScourgeZombie : AssaultGunner
+{
+  Default
+  {
+  Health 200;
+  Speed 12;
+  Painchance 50;
+  BloodColor "DarkGreen";
+  StencilColor "DarkGreen";
+  +MISSILEMORE;
+  +MISSILEEVENMORE;
+  DamageFactor "Plague", 0.3;
+  DamageFactor "Poison", 0;
+  DamageFactor "Explosive", 0.5;
+  DamageFactor "Bullet", 1.25;
+  DropItem "LesserDemonicEssence", 192, 20;
+  Obituary "%o was afflicted by a Scourge Zombie's plague.";
+  SeeSound "ScourgeZombie/Sight";
+  ActiveSound "ScourgeZombie/Active";
+  DeathSound "ScourgeZombie/Death";
+  PandMonster.Species2 "Plague";
+  PandMonster.TagColor "[g4]";
+  Tag "Scourge Zombie";
+  PandMonster.MenuPic "SCGZA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Plagued soldiers who are more mutant than human. Their Scourge Rifles and stealth technology give them the ability to viciously ambush enemies. Beware of getting hit, otherwise you can get poisoned.";
+return minfo;
+}
+
+
+  int scooldown;
+  int smag;
+  int phased;
+  bool isfiring;
+  int shotwait;
+
+  States 
+  { 
+  Spawn: 
+	SCGZ A 10 A_Look;
+	Loop;
+  See: 
+	SCGZ AABBCCDD 3 
+		{
+		if(phased)
+			{
+			if(alpha > 0.2)
+				A_FadeOut(0.1,0);
+			phased--;
+			A_SetTics(1);
+			A_SpawnItemEx("GenericPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+			}
+		else
+			{
+			if(bFRIGHTENED && smag == 0)
+				SetStateLabel("Reload");
+			bFRIGHTENED = false;
+			}
+		if(phased > 75 || CountInv("ScourgeZombieCooldown") || smag == 0)
+			A_Chase(null,null);
+		else
+			{
+			if(random(1,100) == 1)
+				{
+				phased = 100;
+				A_StartSound("PhaseImp/Teleport");
+				}
+			if(alpha < 1)
+				A_FadeIn(0.1);
+			A_Chase();
+			}
+		}
+	Loop;
+  Missile: 
+	TNT1 A 0 
+		{
+		A_FaceTarget(45);
+		if(phased)
+			A_Recoil(-15);
+		phased = 0;
+		}
+	SCGZ EEEEEEEEEE 1
+		{
+		A_FaceTarget(45);
+		if(alpha < 1)
+			A_FadeIn(0.1);
+		}
+  MissileLoop:
+	SCGZ F 4 Bright Light("BFGZombieAttack1") 
+		{
+		isfiring = true;
+		A_FaceTarget();
+		A_SpawnProjectile("ScourgeProjectile",32,0,frandom(-2,2),CMF_OFFSETPITCH,frandom(-1,1));
+		smag--;
+		scooldown++;
+		}
+	SCGZ E 4 A_FaceTarget;
+	TNT1 A 0
+		{
+		if(scooldown >= 12)
+			SetStateLabel("Cooldown");
+		if(smag <= 0)
+			{
+			bFRIGHTENED = true;
+			phased = 100;
+			SetStateLabel("See");
+			}
+		}
+	TNT1 A 0 A_MonsterRefire(128,"MissileDone");
+	Loop;
+  MissileDone:
+	SCGZ E 25 {isfiring = false;}
+	Goto See;
+  Cooldown:
+	SCGZ E 10
+		{
+		isfiring = false;
+		A_StartSound("ScourgeRifle/Heat");
+		GiveInventory("ScourgeZombieCooldown",1);
+		scooldown = 0;
+		}
+	Goto See;
+  Reload:
+	SCGZ E 10 {bNOPAIN = true;}
+	SCGZ E 40 A_StartSound("ScourgeRifle/Reload1");
+	SCGZ E 8 
+		{
+		A_StartSound("ScourgeRifle/Reload2");
+		bNOPAIN = false;
+		smag = 25;
+		}
+	Goto See;
+  Pain: 
+	SCGZ G 3
+		{
+		isfiring = false;
+		A_SetRenderStyle(1.0,STYLE_Normal);
+		if(phased || random(1,2) == 1)
+			{
+			bFRIGHTENED = true;
+			phased += 50;
+			}
+		}
+	SCGZ G 3 A_Pain;
+	Goto See;
+  Death:
+    SCGZ G 6;
+    SCGZ H 6 A_Scream;
+    SCGZ I 6
+		{
+		A_NoBlocking();
+		if(A_Jump(40,"null")) { A_DropItem("DustScourgeRifle"); }
+		else 
+			{
+			if(pan_alwaysdrop) { A_DropItem("DustAssaultRifle"); }
+			else { A_DropItem("NewClip",10); }
+			}
+		}
+    SCGZ J 6;
+    SCGZ K -1;
+	Stop;
+  XDeath:
+    SCGZ L 5 A_PandGib;
+    SCGZ M 5 A_XScream;
+    SCGZ N 5
+		{
+		A_NoBlocking();
+		if(A_Jump(40,"null")) { A_DropItem("DustScourgeRifle"); }
+		else 
+			{
+			if(pan_alwaysdrop) { A_DropItem("DustAssaultRifle"); }
+			else { A_DropItem("NewClip",10); }
+			}
+		}
+    SCGZ OPQRS 5;
+    SCGZ T -1;
+    Stop;
+  Raise:
+    SCGZ JIHG 5;
+    Goto See;
+	}
+
+  override void Tick()
+	{
+	if(scooldown > 0 && shotwait >= 35 && !isfiring)
+		{
+		scooldown--;
+		if(scooldown < 0)
+			scooldown = 0;
+		shotwait = 0;
+		}
+	else
+		shotwait++;
+	Super.Tick();
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	smag = 25;
+	}
+}
+
+Class ScourgeZombieCooldown : Cooldown { Default { Powerup.Duration 36; } }

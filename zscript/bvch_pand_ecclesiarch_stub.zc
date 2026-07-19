@@ -1,0 +1,35 @@
+// Minimal Ecclesiarch effects for AncientGladiator (not the full boss actor)
+Class EcclesiarchCastEffect : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  }
+
+  States
+  {
+  Spawn:
+	TNT1 A 1 { A_FadeOut(0.1); }
+    Stop;
+  }
+
+  override void Tick()
+	{
+	Super.Tick();
+	A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+	}
+}
+
+Class EcclesiarchOrbitingShield : Actor
+{
+  Default { +NOINTERACTION; +FLOAT; }
+  States { Spawn: TNT1 A -1; Stop; }
+}
+
+Class EcclesiarchDashEffect : Actor
+{
+  Default { +NOINTERACTION; +BRIGHT; }
+  int fxloop;
+  States { Spawn: TNT1 A 1; Stop; }
+}

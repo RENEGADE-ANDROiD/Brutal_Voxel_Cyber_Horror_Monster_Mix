@@ -1,0 +1,92 @@
+Class PersistanceRune : BaseRune
+{
+  Default
+  {
+  Inventory.PickupMessage "Persistance Rune";
+  Inventory.Icon "RUPRZ0";
+  StencilColor "Yellow";
+  BaseRune.RunePowerToken "PersistanceRunePower";
+  PandInventory.Description "Lasts for the duration of the level\nDurability weapons are unbreakable\n";
+  Tag "Persistance Rune";
+  }
+
+override string Pand_ItemInfo()
+{
+let minfo =
+"\c[i5]Runes\c- are very strong sources of power that enhance the user's capabilities for an extended period of time.
+
+The \c[i5]Persistance Rune\c- bonds together any weapon that is known to be easily breakable. Weapons will not degrade.";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+	RUPR AAABBBCCCDDDEEE 1 A_SpawnItemEx("PowerupPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+	Loop;
+	}
+
+  override void GiveRuneEffect(bool alteffect)
+	{
+	Owner.GiveInventory("PersistanceRunePower",1);
+  	for(inventory item=Owner.inv;item!=null;item=item.inv)
+		{
+  		if(item is "PandWeapon" && PandWeapon(item).dwep)
+			{
+			PandWeapon(item).durability = PandWeapon(item).dmax;
+			}
+		}
+	PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"BIGFONT2","\cj- \cdPersistance Rune \cj-",(240,120),(480,360),time:(0.2,3,0.5),id:11);
+	if(alteffect)
+		{
+		Owner.GiveInventory("PersistanceRunePower2",1);
+		PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT","Passive ammo regeneration",(240,140),(480,360),0,time:(0.2,3,0.5),id:12);
+		return;
+		}
+	PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT","Durability weapons are unbreakable",(240,130),(480,360),time:(0.2,3,0.5),id:12);
+	}
+}
+
+Class PersistanceRunePower : Powerup
+{
+  Default
+  {
+  Powerup.Duration 0x7FFFFFFF;
+  Tag "RunePower";
+  Inventory.AltHUDIcon "RUPRD0";
+  }
+
+  override void DetachFromOwner()
+	{
+	Super.DetachFromOwner();
+	}
+}
+
+Class PersistanceRunePower2 : Powerup
+{
+  Default
+  {
+  Powerup.Duration 0x7FFFFFFF;
+  Tag "RunePower";
+  Inventory.AltHUDIcon "RUPRD0";
+  }
+
+  override void DoEffect()
+  	{
+	Super.DoEffect();
+	if(GetAge() % 70 == 0)
+		{
+		Owner.GiveInventory("NewClip",8);
+		Owner.GiveInventory("NewShell",1);
+		Owner.GiveInventory("NewRocketAmmo",1);
+		Owner.GiveInventory("NewCell",15);
+		Owner.GiveInventory("PandHellfireAmmo",10);
+		Owner.GiveInventory("PandDemonBloodAmmo",10);
+		}
+  	}
+
+  override void DetachFromOwner()
+	{
+	Super.DetachFromOwner();
+	}
+}

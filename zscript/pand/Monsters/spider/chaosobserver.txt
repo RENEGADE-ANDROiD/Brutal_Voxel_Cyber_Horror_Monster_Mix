@@ -1,0 +1,296 @@
+Class ChaosObserver : NewArachnotron
+{
+  Default
+  {
+  Health 1200;
+  Speed 12;
+  PainChance 30;
+  Scale 1.1;
+  StencilColor "Green";
+  Bloodcolor "DarkGreen";
+  +MISSILEMORE;
+  +DONTTHRUST;
+  +PANDMONSTER.DROPSIDEGRADE;
+  +PANDMONSTER.CANFLY;
+  Obituary "%o was atomically deconstructed by a Chaos Observer.";
+  SeeSound "ChaosObserver/Sight";
+  ActiveSound "ChaosObserver/Active";
+  PainSound "ChaosObserver/Pain";
+  DeathSound "ChaosObserver/Death";
+  AttackSound "Deathmark/Fire";
+  DamageFactor "Chaos", 0.2;
+  DamageFactor "Explosive", 0.7;
+  DamageFactor "Plasma", 1.25;
+  DropItem "PandNewCell", 128, 20;
+  DropItem "PandNewCell", 64, 20;
+  DropItem "SuperShotgunSidegrade1", 64;
+  DropItem "LesserDemonicEssence", 256, 20;
+  DropItem "LesserDemonicEssence", 200, 20;
+  Tag "Chaos Observer";
+  PandMonster.MenuPic "COBVA1";
+  }
+  mixin ChaosEnemy;
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay 
+		{
+		A_SpawnItemEx("ChaosObserverFireSpawner",0,0,0,0,0,0,0,SXF_SETMASTER);
+		A_StartSound("Arachnophyte/Fly",5,CHANF_LOOPING);
+		}
+  Idle:
+    COBV AB 2 A_Look;
+    Loop;
+  See:
+	TNT1 A 0 A_BeginFloat;
+    COBV AB 2 
+		{
+		if(random(1,60) == 1) SetStateLabel("Dash");
+		else if(random(1,40) == 40) A_Recoil(-6);
+		A_Chase();
+		}
+	Loop;
+  Dash:
+	TNT1 A 0 
+		{
+		bNOPAIN = true;
+		A_Dash(28,angle+randompick(64,192));
+		}
+	COBV AABBAABBAABBAA 1 A_SpawnItemEx("GenericPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+	TNT1 A 0
+		{
+		bNOPAIN = false;
+		A_Stop();
+		}
+	Goto See;
+  Missile:
+	TNT1 A 0 
+		{
+		if(random(1,4) == 1) { A_FaceTarget(); A_Recoil(-12); }
+		if(random(1,2) == 1 && target && Distance3D(target) < 400)
+			SetStateLabel("ChaosShrapnel"); 
+		}
+	TNT1 A 0 A_CheckLOF("RipperBalls",CLOFF_SKIPTARGET|CLOFF_JUMPNONHOSTILE);
+	TNT1 A 0 A_Jump(128,"Disintegrator","RipperBalls");
+	COBV M 20 A_FaceTarget;
+  MissileLoop:
+	COBV C 5
+		{
+		A_FaceTarget();
+		A_StartSound("Plasma/OverFire1",1);
+		A_SpawnProjectile("ChaosWarriorProjectile",20,8,frandom(-4,4));
+		}
+	COBV D 5
+		{
+		A_FaceTarget();
+		A_StartSound("Plasma/OverFire1",1);
+		A_SpawnProjectile("ChaosWarriorProjectile",20,-8,frandom(-4,4));
+		}
+	TNT1 A 0 A_MonsterRefire(128,"See");
+	Loop;
+  Disintegrator:
+	COBV M 10 A_FaceTarget;
+	TNT1 A 0 
+		{
+		A_StartSound("Deathmark/Attack",1);
+		attackloop = 0;
+		}
+	COBV MMMMMMMMMMMMMMMMMMMMMMMMM 1
+		{
+		A_FaceTarget(180,180);
+		Pand_VisualRailFX2(false,"null","00FF00",0,STYLE_Add,SPF_FULLBRIGHT|SPF_RELATIVE,(0,4,-14),10,lifetime:2,size:2);
+		Pand_VisualRailFX2(false,"null","00FF00",0,STYLE_Add,SPF_FULLBRIGHT|SPF_RELATIVE,(0,-4,-14),10,lifetime:2,size:2);
+		}
+  DisintegratorLoop:
+	TNT1 A 0 A_JumpIf(attackloop >= 2,"See");
+	COBV C 10
+		{
+		A_FaceTarget();
+		A_CustomRailgun(40,4,"","",RGF_NOPIERCING,1,15.0,"DeathmarkPuff",0,0,0,0,8.0,0,"GreenRailgunFX",-14);
+		}
+	COBV M 8 A_FaceTarget;
+	COBV D 10
+		{
+		A_FaceTarget();
+		A_CustomRailgun(40,-4,"","",RGF_NOPIERCING,1,15.0,"DeathmarkPuff",0,0,0,0,8.0,0,"GreenRailgunFX",-14);
+		}
+	TNT1 A 0 
+		{
+		attackloop++;
+		bNOPAIN = true;
+		A_Dash(30,angle+randompick(64,192));
+		}
+	COBV MMMMMMMM 1 A_SpawnItemEx("GenericPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+	TNT1 A 0
+		{
+		bNOPAIN = false;
+		A_Stop();
+		}
+	Loop;
+  RipperBalls:
+	TNT1 A 0 
+		{
+		A_FaceTarget();
+		bNOPAIN = true;
+		A_StartSound("Hollow/Charge",1);
+		attackloop = 0;
+		}
+	COBV MMMMMMMMMMMMMMMMMMMM 1
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("BFGLightningTrail",0,0,32);
+		}
+	TNT1 A 0 { bNOPAIN = false; }
+  RipperBallsLoop:
+	TNT1 A 0
+		{
+		if(attackloop >= 2)
+			SetStateLabel("See");
+		}
+	COBV C 8
+		{
+		A_FaceTarget();
+		A_StartSound("Repeater/Fire",1);
+		for(int a = 0;a<4;a++)
+			A_SpawnProjectile("ChaosImpRipperBall",20,8,frandom(-2,2),CMF_OFFSETPITCH,frandom(-1,1));
+		}
+	COBV D 8
+		{
+		A_FaceTarget();
+		A_StartSound("Repeater/Fire",1);
+		attackloop++;
+		for(int a = 0;a<4;a++)
+			A_SpawnProjectile("ChaosImpRipperBall",20,-8,frandom(-2,2),CMF_OFFSETPITCH,frandom(-1,1));
+		}
+	Loop;
+  ChaosShrapnel:
+	COBV M 20 A_FaceTarget;
+	COBV C 8
+		{
+		A_FaceTarget();
+		A_StartSound("ShotgunShrapnel/Fire",1,CHANF_OVERLAP);
+		for(int a = 0;a<14;a++)
+			A_SpawnProjectile("ChaosShrapnel",20,8,frandom(-8,8),CMF_OFFSETPITCH,frandom(-5,5)-5);
+		}
+	COBV D 8
+		{
+		A_FaceTarget();
+		A_StartSound("ShotgunShrapnel/Fire",1,CHANF_OVERLAP);
+		for(int a = 0;a<14;a++)
+			A_SpawnProjectile("ChaosShrapnel",20,-8,frandom(-8,8),CMF_OFFSETPITCH,frandom(-5,5)-5);
+		}
+	Goto See;
+  Pain:
+    COBV E 3;
+    COBV E 3 A_Pain;
+	TNT1 A 0 A_Jump(128,"Dash");
+    Goto See;
+  Death:
+	TNT1 A 0 
+		{
+		ChaosDie();
+		A_RemoveChildren(1,RMVF_EVERYTHING);
+		A_StopSound(5);
+		}
+    COBV E 30 A_Scream;
+    COBV F 6
+		{
+		A_NoBlocking();
+		DropChaoticEssence(256,2);
+		A_SpawnItemEx("ChaosUmbraDeathEffect",0,0,0,0,0,0,0,SXF_SETMASTER);
+		A_PandSmallGib();
+		}
+    COBV GHIJK 6
+		{
+		A_SpawnItemEx("GreenBossDeathExplode",random(-14,14),random(-14,14),random(18,50));
+		A_PandSmallGib();
+		}
+    COBV L -1 A_BossDeath;
+    Stop;
+  Raise:
+	Stop;
+	}
+}
+
+Class ChaosObserverFireSpawner : LostSoulFireSpawner
+{
+  States
+  {
+  Spawn:
+    TNT1 A 1
+		{
+		if(!master || master.bISMONSTER == false)
+			Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		A_SpawnItemEx("GreenFireProjectileTrail2",random(25,29),random(25,29),29,frandom(-1,1),frandom(-1,1),random(-4,-6));
+		A_SpawnItemEx("GreenFireProjectileTrail2",random(-25,-29),random(-25,-29),29,frandom(-1,1),frandom(-1,1),random(-4,-6));
+		A_SpawnItemEx("GreenFireProjectileTrail2",random(25,29),random(-25,-29),29,frandom(-1,1),frandom(-1,1),random(-4,-6));
+		A_SpawnItemEx("GreenFireProjectileTrail2",random(-25,-29),random(25,29),29,frandom(-1,1),frandom(-1,1),random(-4,-6));
+		}
+    Loop;
+	}
+}
+
+Class ChaosShrapnel : ShotgunShrapnel
+{
+  Default
+  {
+  DamageFunction 12;
+  Speed 40;
+  }
+  
+  States
+  {
+  Spawn2:
+	"----" A 1 Bright Light("Nail")
+		{
+		A_SpawnItemEx("CasingSmoke");
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,6,3,0,0,0,0,frandom(-0.5,0.5),frandom(-0.5,0.5),frandom(-0.5,0.5));
+		if(nailhit >= 1) { A_SpawnItemEx("NailBlood",0,frandom(-0.5,0.5),0,0,0,0,0,SXF_TRANSFERTRANSLATION); }
+		}
+	Loop;
+	}
+}
+
+
+
+// old projectile, kept for inheritance
+
+Class ObserverFlux : PandProjectile
+{
+  Default
+  {
+  Radius 8;
+  Height 12;
+  DamageFunction (24);
+  Speed 35;
+  Decal "CacoScorch";
+  Renderstyle "Add";
+  Damagetype "Chaos";
+  PandProjectile.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  SeeSound "Monolith/Flux";
+  DeathSound "AltBall/Explode";
+  Scale 0.8;
+  }
+  States
+  {
+  Spawn:
+	MNB2 AAABBB 1 Light("BARONBALL") 
+		{
+		A_ChangeVelocity(1,frandom(-3,3),frandom(-1,1),CVF_RELATIVE);
+		A_SpawnItemEx("MonolithHomingFluxTrail");
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("GreenLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=18;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	MNB2 CDEFG 3 Light("BARONBALL");
+	Stop;
+	}
+}

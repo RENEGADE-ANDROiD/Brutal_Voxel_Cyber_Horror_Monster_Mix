@@ -1,0 +1,509 @@
+//Pandemonia HUD fully ZScript-ified, courtesy of A_D_M_E_R_A_L
+class Pand_HUD : BaseStatusBar
+{
+    int dio,dtal,dtac,dtar,dscb,dsct,dib,dit,dslb,dsrb,dsrt,dslt,hudarmor,hudmug,ry,pwry,insoff;
+    HUDFont bfnt,sfnt,pfnt,ifnt,mfnt,sfnt2,cfnt;
+    Vector2 hudScreenSize;
+	InventoryBarState diparms;
+	color hcol,nohcol;
+
+	string hinvmode, sevent;
+
+    override void Init()
+    {
+        Super.Init();
+        hudScreenSize = (320,200);
+		SetSize(0,hudScreenSize.x,hudScreenSize.y);
+		diparms = InventoryBarState.Create(boxgfx:"BTIBBOX1",selgfx:"BTIBSEL");
+        pfnt = HUDFont.Create("MINIPL_W");
+        ifnt = HUDFont.Create("INDEXFONTY_PAND");
+        sfnt = HUDFont.Create("STATUSFONTY_PAND");
+        bfnt = HUDFont.Create("BIGFONT");
+		mfnt = HUDFont.Create("MARAHUDF_PAND");
+		sfnt2 = HUDFont.Create("SMALLFNT");
+		cfnt = HUDFont.Create("CONFONT");
+        dio = DI_ITEM_OFFSETS;
+		dib = DI_ITEM_BOTTOM;
+		dit = DI_ITEM_TOP;
+		dtal = DI_TEXT_ALIGN_LEFT;
+		dtac = DI_TEXT_ALIGN_CENTER;
+		dtar = DI_TEXT_ALIGN_RIGHT;
+		dscb = DI_SCREEN_CENTER_BOTTOM;
+		dsct = DI_SCREEN_CENTER_TOP;
+		dslb = DI_SCREEN_LEFT_BOTTOM;
+		dsrb = DI_SCREEN_RIGHT_BOTTOM;
+		dsrt = DI_SCREEN_RIGHT_TOP;
+		dslt = DI_SCREEN_LEFT_TOP;
+		ry = 73;
+		hinvmode = "PInv_Main";
+    }
+
+    bool hasItem(string pwr)
+	{
+		if(cplayer == null) return false;
+		return cplayer.mo.FindInventory(pwr);
+	}
+	
+	void PowerupCounter(string pwrgiver,int yy)
+	{
+		int suitTime,suitMaxTime;
+
+		let lepwr = Powerup(cplayer.mo.FindInventory(pwrgiver));
+		suitTime = lepwr.EffectTics;
+		suitMaxTime = lepwr.Health;
+		let str = lepwr.GetTag();
+
+		bool timerIsGreen = suitTime >= suitMaxTime * 0.51;
+		bool timerIsGold = suitTime >= suitMaxTime * 0.2;
+		suitTime = 1+Thinker.Tics2Seconds(suitTime);
+		suitMaxTime = 1+Thinker.Tics2Seconds(suitMaxTime);
+		DrawString(pfnt,str,(2,yy),dtal);
+		DrawString(pfnt,FormatNumber(suitTime),(60,yy),dtal,timerIsGreen?Font.CR_WHITE:timerIsGold?Font.CR_GOLD:Font.CR_RED);
+	}
+
+	void DrawAmmoList(string ammotype, int y)
+	{
+		int am1,maxam; float tsc = 1.0;
+		[am1,maxam] = GetAmount(ammotype);
+		if(maxam >= 1000) tsc = 0.7;
+		DrawString(ifnt,FormatNumber(am1,3),(-36,y),dtar,scale:(tsc,1.0));
+		DrawString(ifnt,FormatNumber(maxam,3),(-10,y),dtar,scale:(tsc,1.0));
+	}
+
+    override void Draw(int state,double TicFrac)
+    {
+        Super.Draw(state,TicFrac);
+		hcol = Color(CVar.GetCVar('pan_hudcolor',CPlayer).GetString());
+		hcol = Color(CVar.GetCVar('pan_hudopacity',CPlayer).GetInt(),hcol.r,hcol.g,hcol.b);
+		nohcol = Color(CVar.GetCVar('pan_hudopacity',CPlayer).GetInt(),255,255,255);
+		hudarmor = CVar.FindCVar("pan_hud_armortype").GetInt();
+		hudmug = CVar.FindCVar("pan_hud_mugshot").GetInt();
+		pwry = 40;
+        if(state == HUD_StatusBar) {}
+        else if(state == HUD_Fullscreen) { BeginHUD(); DrawFullScreenStuff(); }
+    }
+
+    void DrawFullScreenStuff()
+    {
+		//Zerk lights
+		DrawImage(hasItem("PandemoniaBerserk")?"BULBRB":"BULBRH",(-120,-8),col:nohcol);
+		DrawImage(hasItem("PandemoniaBerserk")?"BULBLB":"BULBLH",(120,-8),col:nohcol);
+		
+		//Health and armor piece
+		int hp = cplayer.health;
+		int ap = cplayer.mo.CountInv("PandBasicArmor");
+		let pbasarm = PandBasicArmor(cplayer.mo.FindInventory("PandBasicArmor"));
+		Inventory armorInv = cplayer.mo.FindInventory("BasicArmor");
+		DrawImage("BTHPAP",(60,-2),dslb,col:hcol);
+		DrawImage("XBTHPAP",(60,-2),dslb);
+		let hpclr = FONT.CR_UNTRANSLATED;
+		if(hasItem("PandCurseStatusEffect")) hpclr = FONT.CR_RED;
+		DrawString(sfnt,FormatNumber(hp,3,0),(44,-30),dtar|DI_NOSHADOW,hpclr);
+		if(hasItem("BulwarkRunePower") && ap > 0 && pbasarm && pbasarm.repairable) DrawImage("BTARMINF",(90,-11));
+		else DrawString(sfnt,FormatNumber(ap,3,0),(103,-30),dtar|DI_NOSHADOW,FONT.CR_UNTRANSLATED);
+		if(hudarmor)
+		{
+			DrawImage("BTARMTYP",(82,-34),dslb,col:hcol);
+			if(armorInv && armorInv.Amount > 0) DrawInventoryIcon(armorInv,(82,-45));
+		}
+		if(hudmug)
+		{
+			DrawImage("BTMUGSHT",(25,-34),dslb,col:hcol);
+			DrawTexture(GetMugShot(5,MugShot.STANDARD|MugShot.XDEATHFACE,"STF"),(7,-73),dio);
+		}
+		DrawImage(hasItem("SalvationSpherePower")?"BTSALV2":"BTSALV1",(26,hudmug?-80:-33),dslb,col:hcol);
+		DrawImage(hasItem("SalvationSpherePower")?"SLVSA0":"",(33,hudmug?-83:-36),dslb);
+		DrawImage(hasItem("ReincarnationSpherePower")?"BTSALV2":"BTSALV1",(26,hudmug?-80:-33),dslb,col:hcol);
+		DrawImage(hasItem("ReincarnationSpherePower")?"VFIAA0":"",(33,hudmug?-83:-36),dslb);
+
+		//Cybernetic Armor
+		let cbar = CyberneticArmorShieldController(cplayer.mo.FindInventory("CyberneticArmorShieldController"));
+		if(cbar)
+		{
+			DrawImage("BTPOWBA2",(90,-2),dslb,col:hcol);
+			DrawImage("XTPOWBA2",(90,-2),dslb);
+			DrawBar("POWBA2ON","",cbar.shieldbar,cbar.shieldmax,(90,-6),0,0,dslb);
+		}
+
+		//Distorted Armor
+		let disbar = DistortedArmorController(cplayer.mo.FindInventory("DistortedArmorController"));
+		if(disbar)
+		{
+			DrawImage("BTPOWBA2",(90,-2),dslb,col:hcol);
+			DrawImage("XTPOWBA2",(90,-2),dslb);
+			DrawBar("POWBA2ON","",disbar.phasecount,disbar.phasemax,(90,-6),0,0,dslb);
+		}
+
+		//Chaos Armor
+		let chaosarmbar = ChaosArmorController(cplayer.mo.FindInventory("ChaosArmorController"));
+		if(chaosarmbar)
+		{
+			DrawImage("BTPOWBA2",(90,-2),dslb,col:hcol);
+			DrawImage("XTPOWBA2",(90,-2),dslb);
+			DrawBar("POWBA2ON","",chaosarmbar.phasecount,chaosarmbar.phasemax,(90,-6),0,0,dslb);
+		}
+
+		//Sacrosanct Armor
+		let sacroarmbar = SacroArmorController(cplayer.mo.FindInventory("SacroArmorController"));
+		if(sacroarmbar)
+		{
+			DrawImage("BTPOWBA2",(90,-2),dslb,col:hcol);
+			DrawImage("XTPOWBA2",(90,-2),dslb);
+			DrawBar("POWBA2ON","",sacroarmbar.cooldown,sacroarmbar.cooldownmax,(90,-6),0,0,dslb);
+		}
+		
+		//Status effect
+		int sey1 = hudmug?-112:-74;
+		int sey2 = hudmug?-111:-73;
+		int sey3 = hudmug?-115:-77;
+        for(let i=cplayer.mo.inv;i!=null;i=i.inv)
+        {
+            let se1 = PandStatusGiver(i);
+            let se2 = Powerup(i);
+            int setime,semaxtime;
+            string seimg,setimer;
+            if(se1||se2)
+            {
+                switch(i.GetClassName())
+                {
+                    case 'PandPoisonGiver': case 'PandPoisonStatusEffect':
+                        seimg = "BTSTPOIS"; setimer = "PandPoisonStatus"; break;
+                    case 'PandAbyssGiver': case 'PandAbyssStatusEffect':
+                        seimg = "BTSTABYS"; setimer = "PandAbyssStatus"; break;
+                    case 'PandDistortionGiver': case 'PandDistortionStatusEffect':
+                        seimg = "BTSTDIST"; setimer = "PandDistortionStatus"; break;
+                    case 'PandPathogenGiver': case 'PandPathogenStatusEffect':
+                        seimg = "BTSTGORE"; setimer = "PandPathogenStatus"; break;
+                    case 'PandCurseGiver': case 'PandCurseStatusEffect':
+                        seimg = "BTSTCURS"; setimer = "PandCurseStatus"; break;
+                    case 'PandEMPGiver': case 'PandEMPStatusEffect':
+                        seimg = "BTSTEMP"; setimer = "PandEMPStatus"; break;
+                    default: seimg = ""; setimer = ""; break;
+                }
+                if(seimg==""&&setimer=="") continue;
+                [setime,semaxtime] = cplayer.mo.GetEffectTicsForItem(setimer);
+                DrawImage("BTSTBACK",(8,sey1),dslb,col:hcol);
+                DrawImage(seimg,(8,sey1),dslb);
+                DrawImage("BTPOWBA9",(43,sey2),dslb,col:hcol);
+                DrawImage("XTPOWBA9",(43,sey2),dslb);
+                DrawBar("POWBA9ON","",se1?se1.amount:setime,se1?se1.maxamount:semaxtime,(43,sey3),0,0,dslb);
+                sey1-=12; sey2-=12; sey3-=12;
+            }
+        }
+		
+		//Ammo and inventory piece
+		let wpn2 = PandWeapon(cplayer.ReadyWeapon);
+        DrawImage("BTAMMOS",(-60,-2),dsrb,col:hcol);
+        DrawImage("XBTAMMOS",(-60,-2),dsrb);
+		Inventory a1,a2;
+		[a1,a2] = GetCurrentAmmo();
+		if(a1) DrawString(sfnt,FormatNumber(a1.amount,3),(-76,-29),dtar);
+		if(a2&&a2!=a1)
+		{
+			DrawImage("BTSAMM2",(-96,-33),dsrb,col:hcol);
+			DrawString(sfnt,FormatNumber(a2.amount,3),(-79,-51),dtar,scale:(0.9,0.9));
+		}
+		else if(wpn2 && wpn2.magSize)
+		{
+			DrawImage("BTSAMM2",(-96,-33),dsrb,col:hcol);
+			DrawString(sfnt,FormatNumber(wpn2.magCount,3),(-79,-51),dtar,scale:(0.8,0.8));
+		}
+		
+		//Ammo list
+        int ay = -46-insoff;
+        static const string AmmoList[] = { "NewClip","NewShell","NewRocketAmmo","NewCell","PandHellfireAmmo","PandDemonBloodAmmo","ChaoticEssence" };
+        for(int i=0;i<AmmoList.Size();i++)
+        { DrawAmmoList(AmmoList[i],ay); ay+=6; }
+		
+        //Slot numbers
+        DrawImage("BTARMS",(-35,-52-insoff),dsrb,col:hcol);
+        int snx = -60;
+        for(int i=1;i<9;i++)
+        {
+            DrawImage(cplayer.HasWeaponsInSlot(i)?"P_HNNUM"..i:"PH9NUM"..i,(snx,-55-insoff));
+            snx+=7;
+        }
+		
+		//Sidegrades, durability weapons and the staff
+		int amt1,maxamt;
+		let weap = PandWeapon(cplayer.ReadyWeapon);
+		if(weap != null)
+		{
+			bool bar;
+			switch(weap.GetClassName())
+			{
+			case 'DustPlasmaRifle':
+				[amt1,maxamt] = GetAmount("PlasmaRifleOvercharge");
+				if(weap.sidemode == 1)
+				{
+					DrawImage("BTPOWBA2",(-101,-33),dsrb,col:hcol);
+					DrawImage("XTPOWBA2",(-101,-33),dsrb);
+					DrawBar("POWBA2ON","",amt1,maxamt,(-101,-37),0,0,dsrb);
+				}
+				break;
+			case 'DustSacrosanctAeonstave':
+				let stave = DustSacrosanctAeonstave(weap);
+				[amt1,maxamt] = GetAmount("AeonstaveCharge");
+				if(stave&&stave.chargelevel < 4)
+				{
+					DrawImage("BTPOWBA2",(-101,-33),dsrb,col:hcol);
+					DrawImage("XTPOWBA2",(-101,-33),dsrb);
+					DrawBar("POWBA2ON","",amt1,maxamt,(-101,-37),0,0,dsrb);
+				}
+				break;
+			}
+
+			if(weap.sidegrade)
+			{
+			string ss1 = weap.sidestring1;
+			string ss2 = weap.sidestring2;
+			DrawImage("BTSWMODE",(-172,-2),dsrb,col:hcol);
+			DrawString(sfnt2,(weap.sidemode==2)?ss2:(weap.sidemode==1)?ss1:"Default",(-173,-14),dtac);
+			}
+
+			if(weap.dwep)
+			{
+			DrawImage("BTPOWBA2",(-101,-33),dsrb,col:hcol);
+			DrawImage("XTPOWBA2",(-101,-33),dsrb);
+			if(hasItem("PersistanceRunePower")) DrawImage("POWBA3ON",(-101,-34),dsrb);
+			else DrawBar("POWBA2ON","",weap.durability,weap.dmax,(-101,-37),0,0,dsrb);
+			}
+		}
+
+		//Shoulder Cannon
+		let shcan = ShoulderCannon(cplayer.mo.FindInventory("ShoulderCannon"));
+		if(shcan)
+			{
+			int shcool,shcoolmax,shamt;
+			shcool = shcan.cooldown;
+			shcoolmax = shcan.cooldownmax;
+			shamt = shcan.Amount;
+			let shname = shcan.currentmode;
+			DrawImage("BTPOWBA2",(151,-16),dtac,col:hcol);
+			DrawImage("XTPOWBA2",(151,-16),dtac);
+			if(shamt >= shcan.MaxAmount) DrawImage("POWBA2ON",(151,-20),dtac);
+			else DrawBar("POWBA2ON","",shcool,shcoolmax,(151,-20),0,0,dtac);
+			DrawImage("BTSAMM3",(191,-16),dtac,col:hcol);
+			DrawString(sfnt,FormatNumber(shamt,3),(186,-34),dtac);
+			DrawImage("BTSWMODE",(172,-2),dtac,col:hcol);
+			DrawString(sfnt2,shname,(172,-14),dtac);
+			}
+		
+		//Inventory
+		DrawImage("BTINV",(-27,-65-insoff),dsrb,col:hcol);
+		DrawImage("XBTINV",(-27,-65-insoff),dsrb);
+		if(!level.NoInventoryBar&&cplayer.mo.InvSel != null)
+		{
+			DrawInventoryIcon(cplayer.mo.InvSel,(-35,-91-insoff),dio);
+			DrawString(ifnt,FormatNumber(cplayer.mo.InvSel.amount),(-5,-72-insoff),dtar);
+		}
+		//if(isInventoryBarVisible()) DrawInventoryBar(diparms,(0,0),7,dsct|dit);
+		if(isInventoryBarVisible()) PandDrawInventoryBar(diparms,(0,-15),9,dscb,0.8);
+		
+		//Keys
+		bool locks[6];
+		int kx = -67;
+		DrawImage("BTSHKBAR",(-57,15),dsrt,col:hcol);
+		DrawImage("XTSHKBAR",(-57,15),dsrt);
+		for(int i=0;i<6;i++)
+			{
+			locks[i] = cplayer.mo.CheckKeys(i+1,false,true);
+			DrawImage(locks[i]?"STKEYS"..i:"",(kx,11),dsrt);
+			kx += 11;
+			}
+		
+		//Runes
+		int rx = -10;
+        string rimg;
+        for(let i=cplayer.mo.inv;i!=null;i=i.inv)
+        {
+            let pwr = Powerup(i);
+            if(pwr && pwr.GetTag() == "RunePower")
+            {
+				rimg = TexMan.GetName(pwr.AltHUDIcon);
+                DrawImage(rimg,(rx,ry),dsrt|dio);
+                rx-=20;
+            }
+        }
+		
+		//Level stats
+		DrawImage("BTPKIS",(55,40),dslt,col:hcol);
+		DrawImage("XBTPKIS",(55,40),dslt);
+		DrawString(ifnt,FormatNumber(Level.killed_monsters,0,5),(43,7),dtar);
+		DrawString(ifnt,FormatNumber(Level.total_monsters,0,5),(71,7),dtar);
+		DrawString(ifnt,FormatNumber(Level.found_items,0,5),(43,13),dtar);
+		DrawString(ifnt,FormatNumber(Level.total_items,0,5),(71,13),dtar);
+		DrawString(ifnt,FormatNumber(Level.found_secrets,0,5),(43,19),dtar);
+		DrawString(ifnt,FormatNumber(Level.total_secrets,0,5),(71,19),dtar);
+		let pandplayer = DustPlayer(cplayer.mo);
+		if(pandplayer)
+			DrawString(sfnt2,"\c[x5]"..FormatNumber(pandplayer.playergamelevel,0,4),(81,8),dtal);
+		DrawString(cfnt,"\c[x5]"..Level.TimeFormatted(),(69,28),dtar);
+
+		//Spawn Event
+		if(sevent != "") DrawString(sfnt2,sevent,(88,30),dtac);
+		
+		//Powerup timers
+		string pname,pgname;
+		for(let i=cplayer.mo.inv;i!=null;i=i.inv)
+		{
+			let pwr = Powerup(i);
+			if(pwr && pwr.Species == "Pand_Powerup")
+			{
+				PowerupCounter(pwr.GetClassName(),pwry);
+				pwry+=8;
+			}
+		}
+    }
+
+	void PandDrawInventoryBar(InventoryBarState parms, Vector2 position, int numfields, int flags = 0, double bgalpha = 1.)
+	{
+		let pandplayer = DustPlayer(cplayer.mo);
+		/*if(pandplayer.invmode != hinvmode)
+			{
+			hinvmode = pandplayer.invmode;
+			//CPlayer.mo.InvFirst = ValidateInvFirst(numfields);
+			return;
+			}*/
+		double width = parms.boxsize.X * numfields;
+		[position, flags] = AdjustPosition(position, flags, width, parms.boxsize.Y);
+		
+		CPlayer.mo.InvFirst = PandValidateInvFirst(numfields);
+		if (CPlayer.mo.InvFirst == null) return;	// Player has no listed inventory items.
+		
+		Vector2 boxsize = parms.boxsize;
+		// First draw all the boxes
+		let boxname = "BTIBBOX1";
+		if(pandplayer && pandplayer.invmode && pandplayer.invmode == "PInv_Other")
+			boxname = "BTIBBOX2";
+		for(int i = 0; i < numfields; i++)
+		{
+			DrawTexture(TexMan.CheckForTexture(boxname), position + (boxsize.X * i, 0), flags | DI_ITEM_LEFT_TOP, bgalpha);
+		}
+		
+		// now the items and the rest
+		
+		Vector2 itempos = position + boxsize / 2;
+		Vector2 textpos = position + boxsize - (1, 1 + parms.amountfont.mFont.GetHeight());
+
+		int i = 0;
+		Inventory item;
+		
+		for(item = CPlayer.mo.InvFirst; item != NULL && i < numfields; item = item.NextInv())
+		{
+			for(int j = 0; j < 2; j++)
+			{
+				if (j ^ !!(flags & DI_DRAWCURSORFIRST))
+				{
+					if (item == CPlayer.mo.InvSel)
+					{
+						double flashAlpha = bgalpha;
+						if (flags & DI_ARTIFLASH) flashAlpha *= itemflashFade;
+						DrawTexture(parms.selector, position + parms.selectofs + (boxsize.X * i, 0), flags | DI_ITEM_LEFT_TOP, flashAlpha);
+					}
+				}
+				else
+				{
+					DrawInventoryIcon(item, itempos + (boxsize.X * i, 0), flags | DI_ITEM_CENTER | DI_DIMDEPLETED );
+				}
+			}
+			
+			if (parms.amountfont != null && (item.Amount > 1 || (flags & DI_ALWAYSSHOWCOUNTERS)))
+			{
+				DrawString(parms.amountfont, FormatNumber(item.Amount, 0, 5), textpos + (boxsize.X * i, 0), flags | DI_TEXT_ALIGN_RIGHT, parms.cr, parms.itemalpha);
+			}
+			i++;
+		}
+		// Is there something to the left?
+		if (CPlayer.mo.FirstInv() != CPlayer.mo.InvFirst)
+		{
+			DrawTexture(parms.left, position + (-parms.arrowoffset.X, parms.arrowoffset.Y), flags | DI_ITEM_RIGHT|DI_ITEM_VCENTER);
+		}
+		// Is there something to the right?
+		if (item != NULL)
+		{
+			DrawTexture(parms.right, position + parms.arrowoffset + (width, 0), flags | DI_ITEM_LEFT|DI_ITEM_VCENTER);
+		}
+	}
+
+	Inventory PandValidateInvFirst (int numVisible) const
+	{
+		Inventory item;
+		int i;
+		let pmo = CPlayer.mo;
+		if(!pmo || !pmo.Inv)
+			return null;
+		if (pmo.InvFirst == NULL || !pmo.InvFirst.bINVBAR)
+		{
+			pmo.InvFirst = pmo.FirstInv();
+			if (pmo.InvFirst == NULL)
+			{ // Nothing to show
+				return NULL;
+			}
+		}
+
+		// If there are fewer than numVisible items shown, see if we can shift the
+		// view left to show more.
+		for (i = 0, item = pmo.InvFirst; item != NULL && i < numVisible; ++i, item = item.NextInv())
+		{ }
+
+		while (i < numVisible)
+		{
+			item = pmo.InvFirst.PrevInv ();
+			if (item == NULL)
+			{
+				break;
+			}
+			else
+			{
+				pmo.InvFirst = item;
+				++i;
+			}
+		}
+
+		if (pmo.InvSel == NULL)
+		{
+			// Nothing selected, so don't move the view.
+			return pmo.InvFirst == NULL ? pmo.Inv : pmo.InvFirst;
+		}
+		else
+		{
+			// Check if InvSel is already visible
+			for (item = pmo.InvFirst, i = numVisible;
+				 item != NULL && i != 0;
+				 item = item.NextInv(), --i)
+			{
+				if (item == pmo.InvSel)
+				{
+					return pmo.InvFirst;
+				}
+			}
+			// Check if InvSel is to the right of the visible range
+			for (i = 1; item != NULL; item = item.NextInv(), ++i)
+			{
+				if (item == pmo.InvSel)
+				{
+					// Found it. Now advance InvFirst
+					for (item = pmo.InvFirst; i != 0; --i)
+					{
+						item = item.NextInv();
+					}
+					return item;
+				}
+			}
+			// Check if InvSel is to the left of the visible range
+			for (item = pmo.Inv;
+				item && item.bINVBAR && item != pmo.InvSel;
+				item = item.NextInv())
+			{ }
+			if (item != NULL)
+			{
+				// Found it, so let it become the first item shown
+				return item;
+			}
+			// Didn't find the selected item, so don't move the view.
+			// This should never happen.
+			return pmo.InvFirst;
+		}
+	}
+}

@@ -1,0 +1,126 @@
+Class PandMauler : NewDemon
+{
+  Default
+  {
+  Health 300;
+  Speed 16;
+  PainChance 50;
+  Obituary "%o was rammed by a Mauler.";
+  HitObituary "%o was ruined by a Mauler.";
+  MaxTargetRange 400;
+  +PANDMONSTER.CYBERNETIC;
+  DamageFactor "Bullet", 0.7;
+  DamageFactor "Plasma", 1.2;
+  SeeSound "Mauler/Sight";
+  ActiveSound "Mauler/Active";
+  PainSound "Mauler/Pain";
+  DeathSound "Mauler/Death";
+  AttackSound " ";
+  DropItem "LesserDemonicEssence", 100, 20;
+  PandMonster.TagColor "[i6]";
+  Tag "Mauler";
+  PandMonster.MenuPic "MAULA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Maulers are amongst the strongest of their kind, as the combination of their natural armor and powerful legs gives them a charge that can overturn cars. Don't be in its way when it starts running.";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+    MAUL A 10 A_Look;
+    Loop;
+  See:
+    MAUL AABB 2 Fast A_Chase();
+	TNT1 A 0 A_StartSound("MechDemon/Walk");
+	MAUL CCDD 2 Fast A_Chase();
+	TNT1 A 0 A_StartSound("MechDemon/Walk");
+    Loop;
+  Melee: 
+	TNT1 A 0 A_StartSound("Mauler/Attack",2);
+	MAUL EF 4 Fast A_FaceTarget;
+	MAUL G 6 Fast A_CustomMeleeAttack(34);
+	Goto See;
+  Missile:
+	MAUL E 10 A_FaceTarget;
+	TNT1 A 0 
+		{
+		A_StartSound("Mauler/Sight",2);
+		A_FaceTarget();
+		A_Recoil(-3);
+		}
+  ChargeLoop:
+	MAUL AAABBB 1
+		{
+		if(target && Distance3D(target) < 80 || vel.x == 0 && vel.y == 0) SetStateLabel("Ram");
+		A_FaceTarget(1.5,180);
+		A_Recoil(-3);
+		}
+	TNT1 A 0 A_StartSound("MechDemon/Walk");
+	MAUL CCCDDD 1
+		{
+		if(target && Distance3D(target) < 80 || vel.x == 0 && vel.y == 0) SetStateLabel("Ram");
+		A_FaceTarget(1.5,180);
+		A_Recoil(-3);
+		}
+	TNT1 A 0 A_StartSound("MechDemon/Walk");
+	Loop;
+  Ram:
+	MAUL E 2 A_FaceTarget(30,180);
+	MAUL F 10
+		{
+		A_FaceTarget(20,180);
+		A_CustomBulletAttack(0,0,1,40,"MaulerMelee",80,CBAF_NORANDOM|CBAF_AIMFACING);
+		A_Stop();
+		}
+	Goto See;
+  Pain:
+    MAUL H 2 Fast;
+    MAUL H 2 Fast A_Pain;
+    Goto See;
+  Death:
+	MAUL I 8;
+	MAUL J 8 A_Scream;
+	MAUL K 4;
+	MAUL L 4 A_NoBlocking;
+	MAUL M 4;
+	MAUL N -1;
+	Stop;
+  XDeath:
+	MAUX A 4 A_PandGib;
+	MAUX B 4 A_XScream;
+	MAUX C 4 A_NoBlocking;
+	MAUX DEFGHI 4;
+	MAUX J -1;
+	Stop;
+  Raise: 
+	MAUL NMLKJI 5;
+	Goto See;
+	}
+}
+
+Class MaulerMelee : Actor
+{
+  Default
+  {
+  +NOBLOCKMAP;
+  +NOGRAVITY;
+  +PUFFONACTORS;
+  +BLOODLESSIMPACT;
+  +PUFFGETSOWNER;
+  -ALLOWPARTICLES;
+  ProjectileKickback 1000;
+  Damagetype "Pinky";
+  SeeSound "Fist/Strong";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 10;
+	Stop;
+	}
+}

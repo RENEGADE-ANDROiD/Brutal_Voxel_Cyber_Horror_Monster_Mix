@@ -1,0 +1,173 @@
+Class Infernoble : NewHellKnight
+{
+  Default
+  {
+  Health 900;
+  BloodColor "Orange";
+  BloodType "PandBloodGlowing";
+  Speed 10;
+  Scale 1.12;
+  SeeSound "Infernoble/Sight";
+  ActiveSound "Infernoble/Active";
+  PainSound "Infernoble/Pain";
+  DeathSound "Infernoble/Death";
+  PainChance 30;
+  Damagefactor "Fire", 0.3;
+  DamageFactor "Plasma", 0.75;
+  PainChance "Fire", 5;
+  +DONTGIB;
+  DropItem "LesserDemonicEssence", 200, 20;
+  Obituary "%o was ignited by an Infernoble.";
+  HitObituary "%o was ransacked by an Infernoble.";
+  PandMonster.TagColor "[d1]";
+  Tag "Infernoble";
+  PandMonster.MenuPic "PYROA1C1";
+  }
+  States
+  {
+  Spawn:
+	PYRO A 10 A_Look;
+	Loop;
+  See:
+	PYRO AABBCCDD 3 
+		{
+		A_Chase();
+		A_SpawnItemEx("InfernobleWalkFire",0,0,0,0,0,0,0,0,64);
+		}
+	Loop;
+  Melee:
+	PYRO EF 8 A_FaceTarget;
+	PYRO G 8 A_CustomMeleeAttack(42,"baron/melee");
+	Goto See;
+  Missile:
+	TNT1 A 0 A_Jump(128,"AfritBall","Comet");
+	TNT1 A 0 A_Jump(64,"Firebomb");
+	PYRO EF 8 A_FaceTarget;
+	PYRO G 2 A_SpawnProjectile("DiabolistFlare",32);
+	PYRO G 2
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("DiabolistFlare",32,0,-5);
+		A_SpawnProjectile("DiabolistFlare",32,0,5);
+		}
+	PYRO H 4 A_FaceTarget;
+	PYRO IJ 8 A_FaceTarget;
+	PYRO K 2 A_SpawnProjectile("DiabolistFlare",32);
+	PYRO K 2
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("DiabolistFlare",32,0,-5);
+		A_SpawnProjectile("DiabolistFlare",32,0,5);
+		}
+	PYRO L 4;
+	Goto See;
+  AfritBall:
+	PYRO EF 8 A_FaceTarget;
+	PYRO G 4 A_SpawnProjectile("AfritFireBall",32);
+	PYRO H 4 A_FaceTarget;
+	PYRO IJ 8 A_FaceTarget;
+	PYRO K 4 A_SpawnProjectile("AfritFireBall",32);
+	PYRO L 4;
+	Goto See;
+  Comet:
+	PYRO MN 12 A_FaceTarget;
+	PYRO O 6 A_SpawnProjectile("AfritComet",32);
+	PYRO P 6 A_FaceTarget;
+	Goto See;
+  Firebomb:
+	TNT1 A 0 A_StartSound("Infernoble/Attack",2);
+	PYRO MMMMMMMMMMMMMMM 2
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("FireProjectileTrail2",0,41,65,frandom(-1,1),frandom(-1,1),frandom(0,4));
+		A_SpawnItemEx("FireProjectileTrail2",0,-41,65,frandom(-1,1),frandom(-1,1),frandom(0,4));
+		}
+	PYRO N 10 A_FaceTarget;
+	PYRO O 8 A_SpawnProjectile("CorpulentBall",32);
+	PYRO P 8;
+	Goto See;
+ Pain:
+	PYRO Q 2;
+	PYRO Q 2 A_Pain;
+	Goto See;
+  XDeath:
+  Death:
+	PYDH A 8;
+	PYDH B 8 A_Scream;
+	PYDH C 8;
+	PYDH D 8 A_NoBlocking;
+	PYDH E 8;
+	TNT1 A 0 A_SpawnItemEx("InfernobleDeathDebrisSpawner",0,0,0,0,0,0,0,SXF_SETMASTER);
+	PYDH FGHIJKL 6;
+	PYDH M -1;
+	Stop;
+  Raise:
+	PYDH LKJIHGFEDCBA 7;
+	Goto See;
+	}
+}
+
+Class InfernobleWalkFire : Actor
+{
+  Default
+  {
+  +NOCLIP;
+  +DROPOFF;
+  +RANDOMIZE;
+  +NOINTERACTION;
+  RenderStyle "Add";
+  Alpha 0.67;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 8;
+	FRTF ABC 3 Bright;
+	TNT1 AAA 0
+		{
+		if(Translation)
+			A_SpawnItemEx("InfernobleWalkFire",0,0,0,frandom(0,2),0,0,random(0,360),SXF_TRANSFERTRANSLATION,220);
+		else
+			A_SpawnItemEx("InfernobleWalkFire",0,0,0,frandom(0,2),0,0,random(0,360),0,220);
+		}
+	FRTF DEFGHIJKLMNO 3 Bright;
+	Stop;
+	}
+}
+
+Class InfernobleDeathDebrisSpawner : Actor
+{
+	States
+	{
+	Spawn:
+	TNT1 A 0 NoDelay A_CheckSightOrRange(2000,"Null");
+	TNT1 AAAAAAAAAAAAAAAAAA 1
+		{
+		A_Warp(AAPTR_MASTER,0,0,0);
+		A_SpawnItemEx("InfernobleDeathDebris",0,0,random(10,50),frandom(2,5),0,frandom(-2,4),random(0,360));
+		A_SpawnItemEx("InfernobleDeathDebris",0,0,random(10,50),frandom(2,5),0,frandom(-2,4),random(0,360));
+		}
+	Stop;
+	}
+}
+
+Class InfernobleDeathDebris : Actor
+{
+  Default
+  {
+  Mass 200;
+  Gravity 0.15;
+  +CORPSE;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay { frame = random(0,6); }
+	PDEB "#" 10;
+	Wait;
+  Crash:
+	PDEB "#" 1500 A_Stop;
+	PDEB "#" 10 A_FadeOut(0.1);
+	Goto Crash+1;
+	}
+}

@@ -1,0 +1,244 @@
+//
+
+
+Class NewPlasmaBall : PandProjectile
+{
+  Default
+  {
+  Radius 6;
+  Height 8;
+  Speed 25;
+  DamageFunction 28;
+  Damagetype "Plasma";
+  Renderstyle "Add";
+  PandProjectile.ParticleColors "E8FAFE", "72DCF8", "32B3EE", "1746C1";
+  Scale 1.1;
+  Alpha 1.0;
+  +FORCEXYBILLBOARD;
+  +ROLLSPRITE;
+  PandProjectile.FireSound "weapons/plasmaf";
+  DeathSound "weapons/plasmax";
+  Decal "PlasmaScorch1";
+  }
+  
+  States
+  {
+  Spawn:
+	PLSS XXXYYY 1 Bright Light("PLASMABALL") 
+		{
+		A_SpawnItemEx("PlasmaLightningTrail",0,0,0,0,0,0,0,0,220);
+		A_SpawnItemEx("PlasmaBallTrail",frandom(-1,1),frandom(-1,1),frandom(-1,1),frandom(-0.5,0.5),frandom(-0.5,0.5),frandom(-0.5,0.5));
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,10,frandom(5,10),0,frandom(-8,0),frandom(-5,5),frandom(-5,5),frandom(-4,0),frandom(-1,1),0,0,0,0,1.0,-1,-0.75);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.4);
+		A_SetRoll(random(0,360));
+		A_SpawnItemEx("PlasmaExplosionFlare");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	PLSX ABCDEFGHIJKL 2 Bright;
+	Stop;
+	}
+}
+
+Class PlasmaBallTrail : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  +ROLLSPRITE;
+  +FORCEXYBILLBOARD;
+  RenderStyle "Add";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	PLSS Z 1
+		{
+		A_SetScale(Scale.X-0.15);
+		A_FadeOut(0.15);
+		}
+	Wait;
+  	}
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_SetRoll(random(0,360));
+	}
+}
+
+Class NewPlasmaBallNoSound : NewPlasmaBall { Default { PandProjectile.FireSound ""; } }
+
+Class WeakPlasmaBall : NewPlasmaBall
+{
+  Default
+  {
+  Speed 30;
+  Scale 1.0;
+  DamageFunction 18;
+  PandProjectile.FireSound "Plasma/OverFire1";
+  }
+  
+  States
+  {
+  Spawn:
+	PLP2 AAABBB 1 Bright Light("PLASMABALL") 
+		{
+		A_SpawnItemEx("PlasmaLightningTrail",0,0,0,0,0,0,0,0,220);
+		A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,10,frandom(5,10),0,frandom(-8,0),frandom(-3,3),frandom(-3,3),frandom(-4,0),frandom(-1,1),0,0,0,0,1.0,-1,-0.75);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetRoll(random(0,360));
+		A_SpawnItemEx("PlasmaExplosionFlare");
+		for(user_fx = 0;user_fx<=20;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	PLSX ABCDEFGHIJKL 2 Bright;
+	Stop;
+	}
+}
+
+Class RedWeakPlasmaBall : WeakPlasmaBall
+{
+  Default
+  {
+  PandProjectile.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  Decal "PlasmaScorchLower";
+  }
+  
+  States
+  {
+  Spawn:
+	PLP5 AAABBB 1 Bright Light("RedPlasma") 
+		{
+		A_SpawnItemEx("RedPlasmaLightningTrail",0,0,0,0,0,0,0,0,220);
+		A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,10,frandom(5,10),0,frandom(-8,0),frandom(-3,3),frandom(-3,3),frandom(-4,0),frandom(-1,1),0,0,0,0,1.0,-1,-0.75);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetRoll(random(0,360));
+		A_SpawnItemEx("RedPlasmaExplosionFlare");
+		for(user_fx = 0;user_fx<=20;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	PLRE ABCDEFGHIJKL 2 Bright;
+	Stop;
+	}
+}
+
+Class OverchargedPlasmaBall : NewPlasmaBall
+{
+  Default
+  {
+  Speed 30;
+  Scale 1.1;
+  DamageFunction 40;
+  PandProjectile.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  PandProjectile.FireSound "Plasma/OverFire2";
+  DeathSound "Plasma/OverHit";
+  +FORCERADIUSDMG;
+  Decal "PlasmaScorchLower";
+  }
+  
+  States
+  {
+  Spawn:
+	PLP3 AAABBB 1 Bright Light("RedPlasma") 
+		{
+		A_SpawnItemEx("RedPlasmaLightningTrail",0,0,0,0,0,0,0,0,220);
+		A_SpawnItemEx("OverchargedPlasmaBallTrail",frandom(-1,1),frandom(-1,1),frandom(-1,1),frandom(-0.5,0.5),frandom(-0.5,0.5),frandom(-0.5,0.5));
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,10,frandom(5,10),0,frandom(-8,0),frandom(-5,5),frandom(-5,5),frandom(-4,0),frandom(-1,1),0,0,0,0,1.0,-1,-0.75);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.4);
+		A_SetRoll(random(0,360));
+		A_SpawnItemEx("RedPlasmaExplosionFlare");
+		A_Explode(15,40,0,0,20);
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	PLRE ABCDEFGHIJKL 2 Bright;
+	Stop;
+	}
+}
+
+Class OverchargedPlasmaBallTrail : PlasmaBallTrail
+{
+  Default
+  {
+  Scale 1.25;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	PLRB C 1
+		{
+		A_SetScale(Scale.X-0.15);
+		A_FadeOut(0.15);
+		}
+	Wait;
+  	}
+}
+
+Class PlasmaOverchargeShockwave : PandProjectile
+{
+  Default
+  {
+  Radius 10;
+  Height 4;
+  Speed 0;
+  Renderstyle "Add";
+  PandProjectile.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  PandProjectile.StatusEffect "PandEMPGiver";
+  PandProjectile.StatusEffectAmount 50;
+  Alpha 1.0;
+  Scale 0.4;
+  +FLATSPRITE;
+  +THRUACTORS;
+  +BRIGHT;
+  +FORCERADIUSDMG;
+  Damagetype "Plasma";
+  SeeSound "Plasma/Overcharge";
+  }
+  
+  int xpldamage;
+  int xplradius;
+  
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		xpldamage = 100;
+		xplradius = 150;
+		for(user_fx = 0;user_fx<=100;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(20,24),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(4,20),0,frandom(-2,2),0,0,0,1,-1,-1);
+		}
+  SpawnLoop:
+	PLP4 A 1
+		{
+		A_Explode(xpldamage,xplradius,0);
+		xpldamage = xpldamage*0.8;
+		xplradius = xplradius+20;
+		A_SetScale(Scale.X+0.15);
+		A_FadeOut(0.035);
+		}
+	Wait;
+	}
+}

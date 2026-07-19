@@ -1,0 +1,37 @@
+// SUAB horror fold — dedicated spawners (ednums 1112–1124, clear of GC bosses at 1080–1099)
+
+ACTOR BVCH_SuabBurrowerSpawner : RandomSpawner 1112
+{
+	DropItem "BVCH_Burrower", 255, 1
+}
+
+ACTOR BVCH_SuabSinSpawner : RandomSpawner 1113
+{
+	DropItem "Pulsedemon", 255, 1
+}
+
+ACTOR BVCH_SuabPhantasmSpawner : RandomSpawner 1120
+{
+	DropItem "BVCH_Phantasm", 255, 1
+}
+
+ACTOR BVCH_SuabBloodfiendSpawner : RandomSpawner 1121
+{
+	DropItem "BVCH_Bloodfiend", 255, 1
+}
+
+ACTOR BVCH_SuabLividusSpawner : RandomSpawner 1122
+{
+	DropItem "BVCH_Lividus", 255, 1
+}
+
+ACTOR BVCH_SuabMandingoSpawner : RandomSpawner 1123
+{
+	DropItem "BVCH_Mandingo", 255, 1
+}
+
+ACTOR BVCH_SuabGorePoolSpawner : RandomSpawner 1124
+{
+	DropItem "BVCH_BFSpawner", 255, 1
+	DropItem "BVCH_BFSpawner2", 255, 1
+}

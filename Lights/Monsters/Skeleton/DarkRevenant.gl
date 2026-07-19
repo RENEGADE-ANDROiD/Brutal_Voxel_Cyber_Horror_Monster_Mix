@@ -1,0 +1,19 @@
+Object DarkRevenantTracer
+{
+Frame GFABA { Light BARONBALL }
+Frame GFABB { Light BARONBALL }
+
+Frame GFBXA { Light BARONBALL_X1 }
+Frame GFBXB { Light BARONBALL_X2 }
+Frame GFBXC { Light BARONBALL_X3 }
+}
+
+Object DarkRevenantTracer2
+{
+Frame FCFBA { Light DarkImpBall }
+Frame FCFBB { Light DarkImpBall }
+
+Frame FCXPA { Light DarkImpBall2 }
+Frame FCXPB { Light DarkImpBall3 }
+Frame FCXPC { Light DarkImpBall4 }
+}

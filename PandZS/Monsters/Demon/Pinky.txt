@@ -1,0 +1,63 @@
+Class NewDemon : PandMonster
+{
+  Default
+  {
+  Health 150;
+  PainChance 180;
+  Speed 10;
+  Radius 30;
+  Height 56;
+  Mass 400;
+  Gibhealth 20;
+  +DONTHARMSPECIES;
+  +NOINFIGHTSPECIES;
+  Species "Pinky";
+  DamageFactor "Pinky", 0;
+  PainChance "Pinky", 0;
+  SeeSound "demon/sight";
+  AttackSound "demon/melee";
+  PainSound "demon/pain";
+  DeathSound "demon/death";
+  ActiveSound "demon/active";
+  HitObituary "%o was bit by a demon.";
+  Tag "Demon";
+  PandMonster.MenuPic "SARGA1";
+  PandMonster.MenuSpecies "Demon";
+  }
+  
+  States
+  {
+  Spawn:
+    SARG A 10 A_Look();
+    Loop;
+  See:
+    SARG AABBCCDD 2 Fast A_Chase();
+    Loop;
+  Melee:
+    SARG EF 4 Fast A_FaceTarget();
+    SARG G 8 Fast A_CustomMeleeAttack(20);
+    Goto See;
+  Pain:
+    SARG H 2 Fast;
+    SARG H 2 Fast A_Pain;
+    Goto See;
+  Death:
+    SARG I 8;
+    SARG J 8 A_Scream;
+    SARG K 4;
+    SARG L 4 A_NoBlocking();
+    SARG M 4;
+    SARG N -1;
+    Stop;
+  XDeath:
+	SARX A 4 A_PandGib;
+	SARX B 4 A_XScream;
+	SARX C 4 A_NoBlocking();
+	SARX DEFGHI 4;
+	SARX J -1;
+	Stop;
+  Raise:
+    SARG NMLKJI 5;
+    Goto See;
+	}
+}

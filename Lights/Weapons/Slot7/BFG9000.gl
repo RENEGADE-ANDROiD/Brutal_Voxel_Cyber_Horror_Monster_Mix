@@ -1,0 +1,117 @@
+FlickerLight BFGBALL
+{
+Color 0.5 1.0 0.5
+Size 100
+SecondarySize 115
+Chance 0.5
+}
+
+PointLight BFGBALL_X1
+{
+Color 0.5 1.0 0.5
+Size 120
+}
+
+PointLight BFGBALL_X2
+{
+Color 0.6 1.0 0.6
+Size 156
+}
+
+PointLight BFGBALL_X3
+{
+Color 0.7 1.0 0.7
+Size 180
+}
+
+PointLight BFGBALL_X4
+{
+Color 0.4 0.7 0.4
+Size 84
+}
+
+PointLight BFGBALL_X5
+{
+Color 0.1 0.3 0.1
+Size 72
+}
+
+
+
+FlickerLight RBFGBALL
+{
+Color 1.0 0.5 0.5
+Size 100
+SecondarySize 115
+Chance 0.5
+}
+
+PointLight RBFGBALL_X1
+{
+Color 1.0 0.5 0.5
+Size 120
+}
+
+PointLight RBFGBALL_X2
+{
+Color 1.0 0.6 0.6
+Size 156
+}
+
+PointLight RBFGBALL_X3
+{
+Color 1.0 0.7 0.7
+Size 180
+}
+
+PointLight RBFGBALL_X4
+{
+Color 0.7 0.4 0.4
+Size 84
+}
+
+PointLight RBFGBALL_X5
+{
+Color 0.3 0.1 0.1
+Size 72
+}
+
+
+
+FlickerLight BBFGBALL
+{
+Color 0.5 0.5 1.0
+Size 100
+SecondarySize 115
+Chance 0.5
+}
+
+PointLight BBFGBALL_X1
+{
+Color 0.5 0.5 1.0
+Size 120
+}
+
+PointLight BBFGBALL_X2
+{
+Color 0.6 0.6 1.0
+Size 156
+}
+
+PointLight BBFGBALL_X3
+{
+Color 0.7 0.7 1.0
+Size 180
+}
+
+PointLight BBFGBALL_X4
+{
+Color 0.4 0.4 0.7
+Size 84
+}
+
+PointLight BBFGBALL_X5
+{
+Color 0.1 0.1 0.3
+Size 72
+}

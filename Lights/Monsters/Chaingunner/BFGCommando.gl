@@ -1,0 +1,15 @@
+Pointlight BFGZombieAttack1
+{
+Color 0.1 1.0 0.1
+Offset 0 28 0
+Size 32
+}
+
+FlickerLight2 BFGZombieAttack2
+{
+Color 0.1 1.0 0.1
+Size 72
+SecondarySize 84
+Interval 1
+Offset 0 40 0
+}

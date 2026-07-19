@@ -1,0 +1,94 @@
+Object Arachnophyte
+{
+Frame APITA { Light AviatorWalk }
+Frame APITB { Light AviatorWalk }
+Frame APITN { Light AviatorWalk }
+Frame APITE { Light AviatorWalk }
+Frame APITC { Light AviatorAttack }
+Frame APITD { Light AviatorAttack }
+Frame APITF { Light AviatorDeath1 }
+Frame APITG { Light AviatorDeath2 }
+Frame APITH { Light AviatorDeath3 }
+Frame APITI { Light AviatorDeath4 }
+Frame APITJ { Light AviatorDeath5 }
+Frame APITK { Light AviatorDeath6 }
+
+Frame API2A { Light AviatorWalk }
+Frame API2B { Light AviatorWalk }
+Frame API2N { Light AviatorWalk }
+Frame API2E { Light AviatorWalk }
+Frame API2C { Light AviatorAttack2 }
+Frame API2D { Light AviatorAttack2 }
+Frame API2F { Light AviatorDeath1 }
+
+Frame API0 { Light AviatorWalk }
+}
+
+FlickerLight AviatorWalk
+{
+Color 1.0 0.8 0.2
+Size 90
+SecondarySize 100
+Chance 0.3
+Offset 0 40 0
+}
+
+FlickerLight AviatorAttack
+{
+Color 1.0 0.8 0.2
+Size 120
+SecondarySize 135
+Chance 0.3
+Offset 0 40 0
+}
+
+FlickerLight AviatorAttack2
+{
+Color 1.0 0.2 0.2
+Size 120
+SecondarySize 135
+Chance 0.3
+Offset 0 40 0
+}
+
+PointLight AviatorDeath1
+{
+Color 1.0 0.8 0.2
+Size 110
+Offset 0 40 0
+}
+
+PointLight AviatorDeath2
+{
+Color 1.0 0.8 0.2
+Size 120
+Offset 0 40 0
+}
+
+PointLight AviatorDeath3
+{
+Color 1.0 0.8 0.2
+Size 135
+Offset 0 40 0
+}
+
+PointLight AviatorDeath4
+{
+Color 1.0 0.8 0.2
+Size 115
+Offset 0 40 0
+}
+
+PointLight AviatorDeath5
+{
+Color 1.0 0.8 0.2
+Size 100
+Offset 0 40 0
+}
+
+PointLight AviatorDeath6
+{
+Color 1.0 0.8 0.2
+Size 80
+Offset 0 40 0
+}

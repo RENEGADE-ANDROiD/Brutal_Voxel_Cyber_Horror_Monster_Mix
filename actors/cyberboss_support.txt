@@ -1,0 +1,127 @@
+// Minimal support actors for Baalgar Demon boss fold
+
+ACTOR FastCyberBalls : Rocket
+{
+	Speed 40
+	Damage 30
+	Scale 0.8
+}
+
+ACTOR CyberStomp
+{
+	Radius 12
+	Height 8
+	+MISSILE
+	Speed 15
+	Damage 50
+	DamageType Stomp
+	-NOGRAVITY
+	+EXTREMEDEATH
+	States
+	{
+	Spawn:
+		TNT1 A 10
+		Stop
+	Death:
+		TNT1 A 0 A_Explode(64, 128, 0)
+		TNT1 A 0 A_PlaySound("CLAP")
+		Stop
+	}
+}
+
+ACTOR CyberStepAttack
+{
+	+NOINTERACTION
+	States
+	{
+	Spawn:
+		TNT1 A 0 Radius_Quake(6, 25, 0, 22, 0)
+		TNT1 A 0 A_Explode(128, 192, 0)
+		TNT1 A 0 A_PlaySound("CLAP")
+		TNT1 A 1
+		Stop
+	}
+}
+
+ACTOR RocketTrailSparks : BVCH_NullFX {}
+
+ACTOR ObeliskExplode
+{
+	+NOINTERACTION
+	States
+	{
+	Spawn:
+		TNT1 A 0 A_Explode(48, 96, 0)
+		Stop
+	}
+}
+
+ACTOR BVCH_PlasmaSmoke : BVCH_NullFX {}
+
+ACTOR HugeWallChunk : BVCH_NullFX {}
+ACTOR BigWallChunk : BVCH_NullFX {}
+
+ACTOR BVCH_DetectFloorCrater : BVCH_NullFX {}
+ACTOR BVCH_DetectCeilCrater : BVCH_NullFX {}
+ACTOR BVCH_ExplosionFlareSpawner : BVCH_NullFX {}
+ACTOR LiquidExplosionEffectSpawner : BVCH_NullFX {}
+ACTOR ExplosionSmokeFast22 : BVCH_NullFX {}
+ACTOR MediumExplosionFlames : BVCH_NullFX {}
+ACTOR PBExplosionparticles : BVCH_NullFX {}
+ACTOR PBExplosionparticles2 : BVCH_NullFX {}
+ACTOR PBExplosionparticles3 : BVCH_NullFX {}
+ACTOR CyberDRocketExplosion : BVCH_NullFX {}
+ACTOR NewRocketExploFX : BVCH_NullFX {}
+ACTOR BVCH_ExplosionParticleHeavy : BVCH_NullFX {}
+ACTOR ExplosionParticleVeryFast : BVCH_NullFX {}
+ACTOR SuperExpensiveParticleSpawner : BVCH_NullFX {}
+ACTOR ZombieRocketExplosion : BVCH_NullFX {}
+ACTOR BVCH_RidiculousExplosionSpawner : BVCH_NullFX {}
+ACTOR ExplosionSpawner : BVCH_NullFX {}
+ACTOR UltraGoreSpawner : BVCH_NullFX {}
+ACTOR BVCH_MuchMeatDeath : BVCH_NullFX {}
+ACTOR GrowingBloodPool : BVCH_NullFX {}
+
+// PB gore death stubs for CyberDemonBoss
+ACTOR CyberDemonBossHeadExplode : BVCH_NullFX {}
+ACTOR XDeathHeadCyberdemonBoss : BVCH_NullFX {}
+ACTOR XDeathCyberDemonBossGun : BVCH_NullFX {}
+ACTOR XDeathCyberDemonBossArm : BVCH_NullFX {}
+ACTOR XDeathCyberDemonBossTorso : BVCH_NullFX {}
+ACTOR XDeathCyberDemonBossLeg1 : BVCH_NullFX {}
+ACTOR XDeathCyberDemonBossLeg2 : BVCH_NullFX {}
+ACTOR Instestin : BVCH_NullFX {}
+ACTOR brutal_FlyingBlood : BVCH_NullFX {}
+ACTOR BVCH_XDeath1 : BVCH_NullFX {}
+ACTOR RipHalfCyberDemonBossUpper : BVCH_NullFX {}
+ACTOR RipHalfCyberDemonBossLowerGib : BVCH_NullFX {}
+ACTOR Big_Blood : BVCH_NullFX {}
+ACTOR FrozenCyberDemonBoss : BVCH_NullFX {}
+ACTOR BlackHoledCyberDemonBoss : BVCH_NullFX {}
+ACTOR LilCyberDemonBoss : BVCH_NullFX {}
+ACTOR BurningCyberDemonBoss : BVCH_NullFX {}
+ACTOR IncinerateDyingCyberDemonBoss : BVCH_NullFX {}
+ACTOR DisintegrateDyingCyberDemonBoss : BVCH_NullFX {}
+ACTOR PlasmaDyingCyberDemonBoss : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX01 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX02 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX03 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX04 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX05 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX06 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX07 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX08 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX09 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX10 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX11 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX12 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX13 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX14 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX15 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX16 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX17 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX18 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX19 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX20 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX21 : BVCH_NullFX {}
+ACTOR CyberDemonBossShrinkFX22 : BVCH_NullFX {}

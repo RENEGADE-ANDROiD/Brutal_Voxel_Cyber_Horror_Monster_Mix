@@ -1,0 +1,599 @@
+Class Dreamweaver : Terminator //I dreamt about a fucking blue Terminator, one year later and it's in Pandemonia now
+{
+  Default
+  {
+  Health 7000;
+  Speed 15;
+  Obituary "%o was oxidized by the Dreamweaver.";
+  +MISSILEEVENMORE;
+  DamageFactor "Plasma", 0.5;
+  DamageFactor "Explosive", 1.5;
+  PainChance "Plasma", 5;
+  DropItem "PandNewCellPack", 256, 100;
+  DropItem "PandNewCellPack", 128, 100;
+  DropItem "DemonicEssence", 256, 80;
+  DropItem "PandArmorReconstructionKit", 128;
+  DropItem "WeaponSupplyKit", 128;
+  DropItem "DustEnlightener", 256;
+  DropItem "DustPlasmaRepeater", 256;
+  DropItem "PandSuperSphere", 128;
+  BloodColor "Blue";
+  StencilColor "Blue";
+  SeeSound "Dreamweaver/Sight";
+  ActiveSound "Dreamweaver/Active";
+  PainSound "Dreamweaver/Pain";
+  DeathSound "Dreamweaver/Death";
+  PandMonster.TagColor "[o7]";
+  Tag "Dreamweaver";
+  PandMonster.MenuPic "DRWVA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"...What the hell is this? Definitely not an ordinary Terminator, swapping its abilities for more ethereal, otherworldly attacks. Still retains its BFG, allowing it to fire a straight-up BFG 9000. Its teleportation technology has been upgraded to an instant contact laser, giving it the power to move almost anywhere.
+
+This thing gives off the vibe that some demented creator dreamt about it, and decided to conjure it just for the fun of it.";
+return minfo;
+}
+
+  bool phase;
+  int rush;
+  States
+  {
+  Spawn:
+	DRWV A 10 A_Look;
+	Loop;
+  See:
+	DRWV AABB 3 DreamweaverChase();
+	TNT1 A 0 A_StartSound("Terminator/Walk");
+	DRWV CCDD 3 DreamweaverChase();
+	TNT1 A 0 A_StartSound("Terminator/Walk");
+	Loop;
+  Missile:
+	TNT1 A 0
+		{
+		if(phase)
+			DreamweaverParticles();
+		A_SetRenderStyle(1,STYLE_Normal);
+		phase = false;
+		rush = 0;
+		}
+	TNT1 A 0 A_Jump(256,"TeleportLaser","Repeater","BFG9000","FlowerProjectiles","BigBall","Laser");
+  Repeater:
+	TNT1 A 0 A_StartSound("Repeater/Spinup",5);
+	DRWV GG 12 A_FaceTarget;
+  RepeaterLoop:
+	DRWV HI 2 Bright Light("PlasmaZombieAttack")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("DreamweaverRepeaterPlasma",50,-24,frandom(-6,6));
+		}
+	TNT1 A 0 A_MonsterRefire(128,"Done");
+	Loop;
+  Done:
+	DRWV G 33 A_StartSound("Repeater/Spindown",7);
+	Goto See;
+  BFG9000:
+	TNT1 A 0 A_StartSound("BFG9000/Charge",5);
+	DRWV JJJ 10 A_FaceTarget;
+	DRWV K 20 Bright Light("PlasmaZombieAttack")
+		{
+		A_FaceTarget();
+		A_StartSound("BFG9000/Fire",1);
+		A_SpawnProjectile("BlueBFGBall",46,-24);
+		}
+	TNT1 A 0 A_JumpIf(teleporter,"Teleport");
+	Goto See;
+  FlowerProjectiles:
+	TNT1 A 0 { attackloop = 0; }
+	DRWV E 15 A_FaceTarget;
+  FlowerProjectilesLoop:
+	DRWV F 4 Bright Light("PlasmaZombieAttack")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("DreamweaverFlower",46,24,random(-18,18),CMF_OFFSETPITCH,frandom(-1,1));
+		attackloop++;
+		}
+	DRWV E 2 A_FaceTarget;
+	TNT1 A 0 A_JumpIf(attackloop >= 6,"FlowerProjectilesEnd");
+	Loop;
+  FlowerProjectilesEnd:
+	DRWV E 20;
+	Goto See;
+  BigBall:
+	TNT1 A 0 A_StartSound("Dreamweaver/BigCharge",7);
+	DRWV EEE 10 A_FaceTarget;
+	DRWV F 10 Bright Light("PlasmaZombieAttack")
+		{
+		A_SpawnProjectile("DreamweaverExplosiveBall",46,24);
+		A_FaceTarget();
+		}
+	DRWV E 20;
+	Goto See;
+  RedoTeleportLaser:
+	TNT1 A 0 
+		{
+		teleporter = 0;
+		A_RemoveMaster(RMVF_EVERYTHING);
+		}
+  TeleportLaser:
+	//TNT1 A 0 A_JumpIf(teleporter == 1,"Rockets");
+	TNT1 A 0 A_JumpIf(teleporter,"Teleport");
+	DRWV JJ 10 A_FaceTarget;
+	TNT1 A 0 A_MonsterRefire(0,"See");
+	DRWV K 10 
+		{
+		A_StartSound("Terminator/Shot",1);
+		A_BetterRailgun(0,-24,0,0,RGF_SILENT|RGF_NOPIERCING,1,0,"RailTargetPuff",0,0,0,0,3.0,0,"DreamweaverLaserTrail",4);
+		A_SpawnItemEx("HackyTeleportingBullshit",0,0,0,0,0,0,0,SXF_ISTRACER);
+		A_Warp(AAPTR_TARGET,0,0,0,0,WARPF_NOCHECKPOSITION);
+		A_SpawnItemEx("DreamweaverTeleportBall",0,-24,46,frandom(15,20),0,frandom(4,8),0,SXF_ISMASTER);
+		A_Warp(AAPTR_TRACER,0,0,0,0,WARPF_NOCHECKPOSITION);
+		teleporter = 1;
+		}
+	DRWV J 20;
+	TNT1 A 0 A_Jump(128,"Teleport");
+	Goto See;
+  Teleport:
+	TNT1 A 0 A_Warp(AAPTR_MASTER,0,0,8,0,WARPF_TESTONLY,"TeleportContinue");
+	DRWV L 30 A_Pain;
+	Goto RedoTeleportLaser;
+  TeleportContinue:
+	TNT1 A 0
+		{
+		A_UnSetShootable();
+		A_SpawnItemEx("DreamweaverTeleportEffect",0,0,32);
+		}
+	DRWV LLLLLLLLLL 1 A_SetRenderStyle(Alpha-0.1,STYLE_TRANSLUCENT);
+	TNT1 A 0 
+		{
+		A_Warp(AAPTR_MASTER,0,0,8);
+		A_RemoveMaster(RMVF_EVERYTHING);
+		teleporter = 0;
+		A_SpawnItemEx("DreamweaverTeleportEffect",0,0,32);
+		}
+	DRWV LLLLLLLLLL 1 A_SetRenderStyle(Alpha+0.1,STYLE_TRANSLUCENT);
+	DRWV L 5 A_SetShootable;
+	TNT1 A 0 A_CheckLOF("BFG9000",CLOFF_SKIPOBSTACLES,400);
+	Goto See;
+  Laser:
+	TNT1 A 0 A_StartSound("Dreamweaver/Charge",1);
+	DRWV EEE 10 A_FaceTarget;
+	TNT1 A 0 { attackloop = 0; }
+  LaserLoop:
+	DRWV F 8 Bright 
+		{
+		A_FaceTarget(2,180);
+		A_StartSound("Dreamweaver/Laser",1);
+		A_BetterRailgun(0,22,"","",RGF_SILENT,1,0,"RailPuff",0,0,0,0,8.0,0,"DreamweaverLaserTrail2",6,0,0,3.0);
+		A_BetterRailgun(60,22,"","",RGF_SILENT,1,0,"RailTargetPuff",spawnofs_z:6);
+		attackloop++;
+		}
+	DRWV EEEEEEEEE 1 A_FaceTarget(2,180);
+	TNT1 A 0 A_JumpIf(attackloop >= 3,"FlowerProjectilesEnd");
+	Loop;
+  Pain:
+	TNT1 A 0 
+		{
+		if(phase)
+			DreamweaverParticles();
+		A_SetRenderStyle(1,STYLE_Normal);
+		phase = false;
+		rush = 0;
+		A_StopSound(7);
+		A_StopSound(6);
+		}
+	DRWV L 3;
+	DRWV L 3 A_Pain;
+	TNT1 A 0 A_JumpIf(teleporter,"Teleport");
+	Goto See;
+  Death:
+	TNT1 A 0 
+		{
+		if(phase)
+			DreamweaverParticles();
+		A_SetRenderStyle(1,STYLE_Normal);
+		phase = false;
+		rush = 0;
+		A_StopSound(7);
+		A_StopSound(6);
+		A_RemoveMaster(RMVF_EVERYTHING);
+		}
+	DRWV LL 6 A_SpawnItemEx("DreamweaverDeathExplosionSpawner");
+	TNT1 A 0 A_Scream;
+	DRWV LLLLLLLLLLLLLLLLL 6 A_SpawnItemEx("DreamweaverDeathExplosionSpawner");
+	DRWV M 6;
+	DRWV N 4;
+	DRWV OPQ 4 Bright;
+	DRWV R 4 Bright 
+		{
+		A_QuakeEx(8,8,8,30,0,1500,"none",0,0,0,0,1000);
+		A_FaceTarget();
+		A_SpawnItemEx("DreamweaverShockwave",0,0,25);
+		A_SpawnItemEx("DreamweaverShockwave",0,0,25);
+		A_SpawnItemEx("BlueBossDeathExplodeLargeTrail",0,0,100,0,0,10);
+		A_SpawnItemEx("DreamweaverHead",15,0,90,10,0,0,-170);
+		A_SpawnItemEx("DreamweaverShoulder",60,0,75,8,0,0,-70);
+		A_SpawnItemEx("DreamweaverArm",60,0,0,3,0,0,-90);
+		A_PandGibExplosion();
+		}
+	DRWV STUV 4 Bright A_PandBossGib();
+	DRWV W 4;
+	DRWV X 6 A_Fall;
+	DRWV Y 6;
+	DRWV Z 6 A_StartSound("Terminator/Walk");
+	DRWV [ -1;
+	Stop;
+	}
+
+  void DreamweaverChase()
+	{
+	if(random(1,80) == 1 && !rush)
+		{
+		DreamweaverParticles();
+		A_SetRenderStyle(0,STYLE_None);
+		phase = true;
+		rush = 100;
+		}
+	if(rush)
+		{
+		A_SpawnItemEx("GenericPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+		A_SetTics(1);
+		rush--;
+		}
+	if(rush == 1)
+		{
+		if(phase)
+			DreamweaverParticles();
+		A_SetRenderStyle(1,STYLE_Normal);
+		phase = false;
+		}
+	A_Chase();
+	}
+
+  void DreamweaverParticles()
+	{
+	for(int a = 0;a<=30;a++)
+		A_SpawnParticle("00D4FF",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(20,30),random(0,360),frandom(0,25),0,frandom(10,90),frandom(0,7),0,frandom(-4,8),0,0,0,1,-1,-1);
+	}
+}
+
+Class DreamweaverRepeaterPlasma : RepeaterPlasma
+{
+  Default
+  {
+  PandProjectile.ParticleColors "E8FAFE", "72DCF8", "32B3EE", "1746C1";
+  }
+  States
+  {
+  Spawn:
+	DSRP AABB 1 Light("PLASMABALL")
+		{
+		A_SpawnItemEx("PlasmaLightningTrail",0,0,0,0,0,0,0,0,220);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,10,frandom(5,10),0,frandom(-8,0),frandom(-5,5),frandom(-5,5),frandom(-4,0),frandom(-1,1),0,0,0,0,1.0,-1,-0.75);
+		}
+	Loop;
+  Spawn:
+	DSRP AAABBB 1 Bright Light("PLASMABALL") 
+		{
+		A_SpawnItemEx("PlasmaLightningTrail",0,0,0,0,0,0,0,0,220);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,10,frandom(5,10),0,frandom(-8,0),frandom(-5,5),frandom(-5,5),frandom(-4,0),frandom(-1,1),0,0,0,0,1.0,-1,-0.75);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.4);
+		A_SetRoll(random(0,360));
+		A_SpawnItemEx("PlasmaExplosionFlare");
+		bPAINLESS = true;
+		A_Explode(20,80,0);
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	DSRP HIJ 5 Light("PLASMA_X3");
+	Stop;
+	}
+}
+
+Class DreamweaverFlower : PandProjectile
+{
+  Default
+  {
+  Radius 18;
+  Height 13;
+  DamageFunction (32);
+  Scale 0.25;
+  Speed 11;
+  Renderstyle "Add";
+  Bouncetype "Hexen";
+  BounceCount 4;
+  PandProjectile.ParticleColors "E8FAFE", "72DCF8", "32B3EE", "1746C1";
+  Decal "Scorch";
+  +SEEKERMISSILE;
+  +FORCERADIUSDMG;
+  +ROLLSPRITE;
+  +BRIGHT;
+  Damagetype "Plasma";
+  SeeSound "Dreamweaver/Fire";
+  BounceSound "Dreamweaver/Fire";
+  DeathSound "Dreamweaver/FlowerX";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+	DRFL AAAAAAAAAAAAAAAAAAAA 1 Light("BBFGBALL")
+		{
+		A_SetRoll(roll+15,SPF_INTERPOLATE);
+		A_SpawnItemEx("DreamweaverFlowerTrail",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERROLL);
+		A_ChangeVelocity(1,frandom(-2,2),frandom(-1,1),CVF_RELATIVE);
+		}
+	TNT1 A 0 
+		{
+		A_SeekerMissile(90,90,SMF_CURSPEED);
+		A_ScaleVelocity(3.0);
+		}
+  Spawn2:
+	DRFL A 1 Light("BBFGBALL")
+		{
+		A_SetRoll(roll+15,SPF_INTERPOLATE);
+		A_SpawnItemEx("DreamweaverFlowerTrail",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERROLL);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_Explode(64,120);
+		for(user_fx = 0;user_fx<=45;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(16,20),random(0,360),frandom(0,8),0,frandom(-8,8),frandom(0,10),0,frandom(-10,10),0,0,0,1,-1,-1.2);
+		}
+	DRFL A 1 Light("BBFGBALL_X3")
+		{
+		A_FadeOut();
+		A_SetScale(Scale.X+0.05);
+		A_SetRoll(roll+15,SPF_INTERPOLATE);
+		}
+	Wait;
+	}
+}
+
+Class DreamweaverFlowerTrail : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +ROLLSPRITE;
+  +BRIGHT;
+  Renderstyle "Add";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	"----" A 1
+		{
+		A_FadeOut(0.05);
+		A_SetScale(Scale.X-0.01);
+		}
+	Goto Spawn+1;
+	}
+}
+
+Class DreamweaverExplosiveBall : PandProjectile
+{
+  Default
+  {
+  Radius 16;
+  Height 10;
+  DamageFunction (100);
+  Scale 1.6;
+  Speed 12;
+  Renderstyle "Add";
+  PandProjectile.ParticleColors "E8FAFE", "72DCF8", "32B3EE", "1746C1";
+  Damagetype "Explosive";
+  Decal "HugeScorch";
+  SeeSound "Dreamweaver/BigBall";
+  DeathSound "Dreamweaver/BigExplode";
+  +BRIGHT;
+  +FORCERADIUSDMG;
+  +SEEKERMISSILE;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 A_StartSound("Dreamweaver/BallIdle",1,CHANF_OVERLAP);
+	DSTR AAABBBCCCDDD 1 Light("BBFGBALL")
+		{
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,15,frandom(14,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-8,8),frandom(-8,8),frandom(-8,8),0,0,0,1.0,-1,-1);
+		A_SeekerMissile(1,5,SMF_PRECISE);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(3.0);
+		A_Explode(400,550,0,0,200);
+		A_QuakeEx(7,7,7,28,0,800,0,0,0,0,0,300);
+		for(user_fx = 0;user_fx<=80;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),frandom(0,360),frandom(0,30),0,frandom(-30,30),frandom(4,18),0,frandom(-18,18),-0.1,0,-0.08,1,-1,-0.4);
+		for(user_fx = 0;user_fx<=40;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(55,70),frandom(26,32),frandom(0,360),frandom(0,15),0,frandom(-15,15),frandom(0,10),0,frandom(-6,10),-0.1,0,-0.4,1,-1,-0.4);
+		}
+	DRBX ABCDE 3 Light("BBFGBALL_X1");
+	DRBX FGHIJKLM 3 Light("BBFGBALL_X3");
+	DRBX NOPQRS 3 Light("BBFGBALL_X5");
+	Stop;
+	}
+}
+
+Class HackyTeleportingBullshit : Actor
+{
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	Stop;
+	}
+}
+
+Class DreamweaverTeleportBall : TerminatorTeleportBall
+{
+  Default
+  {
+  +FLATSPRITE;
+  +SEEKERMISSILE;
+  PandProjectile.ParticleColors "E8FAFE", "72DCF8", "32B3EE", "1746C1";
+  }
+  States
+  {
+  Death:
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		bNOCLIP = true; //adding +NOCLIP to the class itself caused really weird problems
+		A_SetScale(3.0);
+		//A_GiveToTarget("TerminatorTeleportToken");
+		A_Warp(AAPTR_DEFAULT,0,0,-1000,0,WARPF_NOCHECKPOSITION); //to make it teleport immediately to the ground
+		}
+	DSTR AAAAABBBBBCCCCCDDDDD 1 Light("BBFGBALL")
+		{
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,25,frandom(15,16),random(0,360),frandom(0,20),0,frandom(0,4),0,0,frandom(2,3),0,0,0,1,-1,-1);
+		}
+	Goto Death+1;
+	}
+}
+
+Class DreamweaverLaserTrail : Actor
+{
+  Default
+  {
+  RenderStyle "Add";
+  Alpha 0.75;
+  +ROLLSPRITE;
+  +NOINTERACTION;
+  +BRIGHT;
+  }
+  States
+  {
+  Spawn:
+	RAFX C 1
+		{
+		A_FadeOut(0.1);
+		A_SetRoll(random(0,360));
+		}
+	Wait;
+	}
+}
+
+Class DreamweaverLaserTrail2 : RailgunFX
+{
+  Default
+  {
+  Scale 2.0;
+  }
+}
+
+Class DreamweaverTeleportEffect : TerminatorTeleportEffect
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Monster/Teleport",1);
+	TNT1 A 1
+		{
+		if(fxloop == 10) SetStateLabel("Null");
+		A_Warp(AAPTR_MASTER);
+		fxloop++;
+		A_SpawnItemEx("BlueBFGLightningTrail",0,0,42);
+		A_SpawnItemEx("BlueBFGLightningTrail",0,0,42);
+		}
+	Goto Spawn+1;
+	}
+}
+
+Class DreamweaverArm : TerminatorArm
+{
+  States
+  {
+  Spawn:
+	DARM A 5;
+	DARM B 5 A_Fall ;
+	DARM CDE 5;
+	DARM F -1;
+	Stop;
+	}
+}
+
+Class DreamweaverHead : TerminatorHead
+{
+  Default
+  {
+  Translation "176:191=197:207", "16:47=197:207";
+  }
+  States
+  {
+  Spawn:
+	DHAD DEFGHABC 2 A_SpawnItemEx("PandFlyingBlood",frandom(-2,2),frandom(-2,2),frandom(-2,2),0,0,0,0,SXF_TRANSFERTRANSLATION);
+	Loop;
+  Death:
+	DHAD I -1;
+	Loop;
+    }
+}
+
+Class DreamweaverShoulder : TerminatorShoulder
+{
+  States
+  {
+  Spawn:
+	DSHO ABCDEFGH 2;
+	Loop;
+  Death:
+	DSHO I -1;
+	Loop;
+    }
+}
+
+Class DreamweaverShockwave : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +FLATSPRITE;
+  Renderstyle "Add";
+  }
+  States
+  {
+  Spawn:
+	DSHK A 1
+		{
+		A_SetScale(Scale.X+0.15);
+		A_FadeOut(0.03);
+		}
+	Wait;
+	}
+}
+
+Class DreamweaverGhost : GenericRushGhost
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "Stencil";
+  StencilColor "Blue";
+  Alpha 0.9;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 3;
+	"----" A 2 A_FadeOut;
+	Goto Spawn+1;
+	}
+}

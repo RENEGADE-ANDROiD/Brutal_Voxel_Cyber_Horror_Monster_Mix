@@ -1,0 +1,374 @@
+Class FireProjectileExplode : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAA 0 A_SpawnItemEx("FireProjectileTrail",random(-3,3),random(-3,3),random(-3,3),random(-2,2),random(-2,2),frandom(-2,5));
+	TNT1 AA 0 A_SpawnItemEx("FireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,5));
+	Stop;
+	}
+}
+
+Class FireProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAAAAAAAA 0 A_SpawnItemEx("FireProjectileTrail",random(-4,4),random(-4,4),random(-4,4),random(-3,3),random(-3,3),frandom(-2,5));
+	TNT1 AAA 0 A_SpawnItemEx("FireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,6));
+	TNT1 AAAA 2 A_SpawnItemEx("FireProjectileTrail2",0,0,0,frandom(-2,2),frandom(-2,2),frandom(-2,2));
+	Stop;
+	}
+}
+
+Class GreenFireProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAA 0 A_SpawnItemEx("GreenFireProjectileTrail",random(-3,3),random(-3,3),random(-3,3),random(-2,2),random(-2,2),frandom(-2,5));
+	TNT1 AA 0 A_SpawnItemEx("GreenFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,5));
+	Stop;
+	}
+}
+
+Class GreenFireProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAAAAAAAA 0 A_SpawnItemEx("GreenFireProjectileTrail",random(-4,4),random(-4,4),random(-4,4),random(-3,3),random(-3,3),frandom(-2,5));
+	TNT1 AAA 0 A_SpawnItemEx("GreenFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,6));
+	TNT1 AAAA 2 A_SpawnItemEx("GreenFireProjectileTrail2",0,0,0,frandom(-2,2),frandom(-2,2),frandom(-2,2));
+	Stop;
+	}
+}
+
+Class RedFireProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAA 0 A_SpawnItemEx("RedFireProjectileTrail",random(-3,3),random(-3,3),random(-3,3),random(-2,2),random(-2,2),frandom(-2,5));
+	TNT1 AA 0 A_SpawnItemEx("RedFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,5));
+	Stop;
+	}
+}
+
+Class RedFireProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAAAAAAAA 0 A_SpawnItemEx("RedFireProjectileTrail",random(-4,4),random(-4,4),random(-4,4),random(-3,3),random(-3,3),frandom(-2,5));
+	TNT1 AAA 0 A_SpawnItemEx("RedFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,6));
+	TNT1 AAAA 2 A_SpawnItemEx("RedFireProjectileTrail2",0,0,0,frandom(-2,2),frandom(-2,2),frandom(-2,2));
+	Stop;
+	}
+}
+
+Class BlueFireProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAA 0 A_SpawnItemEx("BlueFireProjectileTrail",random(-3,3),random(-3,3),random(-3,3),random(-2,2),random(-2,2),frandom(-2,5));
+	TNT1 AA 0 A_SpawnItemEx("BlueFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,5));
+	Stop;
+	}
+}
+
+Class BlueFireProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAAAAAAAA 0 A_SpawnItemEx("BlueFireProjectileTrail",random(-4,4),random(-4,4),random(-4,4),random(-3,3),random(-3,3),frandom(-2,5));
+	TNT1 AAA 0 A_SpawnItemEx("BlueFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,6));
+	TNT1 AAAA 2 A_SpawnItemEx("BlueFireProjectileTrail2",0,0,0,frandom(-2,2),frandom(-2,2),frandom(-2,2));
+	Stop;
+	}
+}
+
+Class YellowFireProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAA 0 A_SpawnItemEx("YellowFireProjectileTrail",random(-3,3),random(-3,3),random(-3,3),random(-2,2),random(-2,2),frandom(-2,5));
+	TNT1 AA 0 A_SpawnItemEx("YellowFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,5));
+	Stop;
+	}
+}
+
+Class YellowFireProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAAAAAAAA 0 A_SpawnItemEx("YellowFireProjectileTrail",random(-4,4),random(-4,4),random(-4,4),random(-3,3),random(-3,3),frandom(-2,5));
+	TNT1 AAA 0 A_SpawnItemEx("YellowFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,6));
+	TNT1 AAAA 2 A_SpawnItemEx("YellowFireProjectileTrail2",0,0,0,frandom(-2,2),frandom(-2,2),frandom(-2,2));
+	Stop;
+	}
+}
+
+Class WhiteFireProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAA 0 A_SpawnItemEx("WhiteFireProjectileTrail",random(-3,3),random(-3,3),random(-3,3),random(-2,2),random(-2,2),frandom(-2,5));
+	TNT1 AA 0 A_SpawnItemEx("WhiteFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,5));
+	Stop;
+	}
+}
+
+Class WhiteFireProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAAAAAAAA 0 A_SpawnItemEx("WhiteFireProjectileTrail",random(-4,4),random(-4,4),random(-4,4),random(-3,3),random(-3,3),frandom(-2,5));
+	TNT1 AAA 0 A_SpawnItemEx("WhiteFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,6));
+	TNT1 AAAA 2 A_SpawnItemEx("WhiteFireProjectileTrail2",0,0,0,frandom(-2,2),frandom(-2,2),frandom(-2,2));
+	Stop;
+	}
+}
+
+Class PurpleFireProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAA 0 A_SpawnItemEx("PurpleFireProjectileTrail",random(-3,3),random(-3,3),random(-3,3),random(-2,2),random(-2,2),frandom(-2,5));
+	TNT1 AA 0 A_SpawnItemEx("PurpleFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,5));
+	Stop;
+	}
+}
+
+Class PurpleFireProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAAAAAAAAAAA 0 A_SpawnItemEx("PurpleFireProjectileTrail",random(-4,4),random(-4,4),random(-4,4),random(-3,3),random(-3,3),frandom(-2,5));
+	TNT1 AAA 0 A_SpawnItemEx("PurpleFireProjectileTrail2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(0,6));
+	TNT1 AAAA 2 A_SpawnItemEx("PurpleFireProjectileTrail2",0,0,0,frandom(-2,2),frandom(-2,2),frandom(-2,2));
+	Stop;
+	}
+}
+
+
+
+// Electric Shits
+
+Class LightningProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAA 0 A_SpawnItemEx("PurpleCacoLightningExplode");
+	TNT1 AAAA 5 
+		{
+		A_SpawnItemEx("LightningProjectileExplodeJunk2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("PurpleCacoLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class LightningProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAA 0 A_SpawnItemEx("PurpleCacoLightningExplode");
+	TNT1 AAAAAAA 4
+		{
+		A_SpawnItemEx("LightningProjectileExplodeJunk2Large",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("PurpleCacoLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class BlueLightningProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAA 0 A_SpawnItemEx("BlueLightningExplode");
+	TNT1 AAAA 5
+		{
+		A_SpawnItemEx("BlueLightningProjectileExplodeJunk2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("BlueLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class BlueLightningProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAA 0 A_SpawnItemEx("BlueLightningExplode");
+	TNT1 AAAAAAA 4
+		{
+		A_SpawnItemEx("BlueLightningProjectileExplodeJunk2Large",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("BlueLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class GreenLightningProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAA 0 A_SpawnItemEx("GreenLightningExplode");
+	TNT1 AAAA 5
+		{
+		A_SpawnItemEx("GreenLightningProjectileExplodeJunk2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("GreenLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class GreenLightningProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAA 0 A_SpawnItemEx("GreenLightningExplode");
+	TNT1 AAAAAAA 4
+		{
+		A_SpawnItemEx("GreenLightningProjectileExplodeJunk2Large",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("GreenLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class YellowLightningProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAA 0 A_SpawnItemEx("YellowLightningExplode");
+	TNT1 AAAA 5
+		{
+		A_SpawnItemEx("YellowLightningProjectileExplodeJunk2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("YellowLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class YellowLightningProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAA 0 A_SpawnItemEx("YellowLightningExplode");
+	TNT1 AAAAAAA 4
+		{
+		A_SpawnItemEx("YellowLightningProjectileExplodeJunk2Large",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("YellowLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class RedLightningProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAA 0 A_SpawnItemEx("RedLightningExplode");
+	TNT1 AAAA 5
+		{
+		A_SpawnItemEx("LightningProjectileExplodeJunk2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("RedLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class RedLightningProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAA 0 A_SpawnItemEx("RedLightningExplode");
+	TNT1 AAAAAAA 4
+		{
+		A_SpawnItemEx("LightningProjectileExplodeJunk2Large",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("RedLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class WhiteLightningProjectileExplode : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAA 0 A_SpawnItemEx("WhiteLightningExplode");
+	TNT1 AAAA 5
+		{
+		A_SpawnItemEx("WhiteLightningProjectileExplodeJunk2",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("WhiteLightningExplode");
+		}
+	Stop;
+	}
+}
+
+Class WhiteLightningProjectileExplodeLarge : FireProjectileExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAAAA 0 A_SpawnItemEx("WhiteLightningExplode");
+	TNT1 AAAAAAA 4
+		{
+		A_SpawnItemEx("WhiteLightningProjectileExplodeJunk2Large",0,0,0,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("WhiteLightningExplode");
+		}
+	Stop;
+	}
+}

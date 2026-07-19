@@ -1,0 +1,461 @@
+Class AeonstaveNoCharge : Inventory { Default { Inventory.MaxAmount 1; } }
+
+Class AeonstaveCharge : Ammo { Default { Inventory.MaxAmount 40; } }
+
+Class AeonstaveProj : ChaosWarriorProjectile
+{
+  Default
+  {
+  DamageFunction 40;
+  SeeSound "";
+  DeathSound "Darkvile/LiteExplode";
+  +FORCERADIUSDMG;
+  }
+  States
+  {
+	Death:
+	TNT1 A 0 
+		{
+		A_Explode(60,60,0,0,40);
+		A_SpawnItemEx("GreenLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	CHIB DEFGH 4 Bright Light("BARONBALL_X1");
+	Stop;
+	}
+}
+
+Class AeonstaveProj2 : HollowSuperBall
+{
+  Default
+  {
+  Radius 12;
+  Height 14;
+  Speed 70;
+  DamageFunction 40;
+  Scale 0.65;
+  +FORCERADIUSDMG;
+  }
+  int loop;
+  States
+  {
+  Spawn:
+	HLLL AABBCCDDEE 1 Bright Light("BARONBALL")
+		{
+		A_SpawnItemEx("ChaosImpBallTrail",random(-14,14),random(-14,14),random(-14,14),frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-3,3),frandom(-3,3),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		if(loop >= 5)
+			SetStateLabel("Death2");
+		loop++;
+		A_Explode(10,60,0,0,30);
+		}
+	HLLL ABCDE 1 Bright Light("BARONBALL")
+		{
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-3,3),frandom(0,3),0,frandom(-3,3),0,0,0,1,-1,-1.2);
+		}
+	Loop;
+  Death2:
+	TNT1 A 0 
+		{
+		A_SetScale(1.2);
+		A_SpawnItemEx("GreenLightningProjectileExplodeLarge");
+		A_Explode(80,100,0,0,40);
+		A_QuakeEx(4,4,4,12,0,900,0,QF_SCALEDOWN,0,0,0,300);
+		A_StartSound("HadesSphere/Explode",1);
+		for(user_fx = 0;user_fx<=40;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(14,20),frandom(16,20),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,8),0,frandom(-8,8),0,0,0,1,-1,-0.75);
+		}
+	HLXP ABCDEF 5 Bright Light("BARONBALL_X1");
+	Stop;
+	}
+}
+
+Class AeonstaveExplosiveProj : CryptekEnergyBall
+{
+  Default
+  {
+  Speed 60;
+  DamageFunction (200);
+  +FORCERADIUSDMG;
+  SeeSound "Cryptek/ElectricFire";
+  DeathSound "BFG2/Explode";
+  }
+  States
+  {
+  Spawn:
+	BFGB A 1 Bright Light("BFG10k")
+		{
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(10,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-1);
+		A_SpawnItemEx("BFGLightningTrail",0,0,0,0,0,0,0,0,220);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		A_SetScale(1.0);
+		A_Explode(300,160,0,0,100);
+		A_QuakeEx(6,6,6,16,0,1200,0,0,0,0,0,400);
+		A_SpawnItemEx("BFG10kLightningExplode");
+		for(user_fx = 0;user_fx<=50;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(15,20),frandom(0,360),frandom(0,20),0,frandom(-20,20),frandom(0,12),0,frandom(-12,12),-0.1,0,-0.05,1,-1,-0.4);
+		}
+	TNT1 AAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-10,10),random(-10,10),random(-10,10),frandom(-6,6),frandom(-6,6),frandom(-6,6));
+	GBFB DDD 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB EEE 1 Bright Light("BFG10k_X2") A_SetScale(Scale.X+0.06);
+	GBFB FFF 1 Bright Light("BFG10k_X3") A_SetScale(Scale.X+0.06);
+	GBFB GGG 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB HHH 1 Bright Light("BFG10k_X4") A_SetScale(Scale.X+0.06);
+	GBFB III 1 Bright Light("BFG10k_X5") A_SetScale(Scale.X+0.06);
+	Stop;
+	}
+}
+
+Class AeonstaveExplosiveProj2 : AeonstaveExplosiveProj
+{
+  Default
+  {
+  PandProjectile.FireSound "";
+  }
+  States
+  {
+  Spawn:
+	BFGB A 1 Bright Light("BFG10k")
+		{
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(10,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-1);
+		A_SpawnItemEx("BFGBallTrail",frandom(-2,2),frandom(-2,2),frandom(-2,2),frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("BFGTrailParticle",frandom(-25,25),frandom(-25,25),frandom(-25,25),vel.x*0.5,vel.y*0.5,vel.z*0.5,0,SXF_ABSOLUTEVELOCITY,128);
+		A_SpawnItemEx("BFGLightningTrail",0,0,0,0,0,0,0,0,220);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		A_SetScale(1.0);
+		A_Explode(300,160,0,0,100);
+		A_QuakeEx(6,6,6,16,0,1200,0,0,0,0,0,400);
+		A_SpawnItemEx("BFG10kLightningExplode");
+		A_SpawnItemEx("AeonstaveLightningStrike",0,0,0,0,0,0,0,SXF_TRANSFERPOINTERS|SXF_NOCHECKPOSITION);
+		for(user_fx = 0;user_fx<=50;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(15,20),frandom(0,360),frandom(0,20),0,frandom(-20,20),frandom(0,12),0,frandom(-12,12),-0.1,0,-0.05,1,-1,-0.4);
+		}
+	TNT1 AAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-10,10),random(-10,10),random(-10,10),frandom(-6,6),frandom(-6,6),frandom(-6,6));
+	GBFB DDD 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB EEE 1 Bright Light("BFG10k_X2") A_SetScale(Scale.X+0.06);
+	GBFB FFF 1 Bright Light("BFG10k_X3") A_SetScale(Scale.X+0.06);
+	GBFB GGG 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB HHH 1 Bright Light("BFG10k_X4") A_SetScale(Scale.X+0.06);
+	GBFB III 1 Bright Light("BFG10k_X5") A_SetScale(Scale.X+0.06);
+	Stop;
+	}
+}
+
+Class AeonstaveLightningStrike : CryptekLightningStrike
+{
+  Default
+  {
+  //+FLOORHUGGER;
+  +FORCERADIUSDMG;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		if((ceilingz - pos.z) < 500)
+			secheight = ceilingz - pos.z;
+		else
+			secheight = 500;
+		A_Explode(200,120,0,0,30);
+		A_StartSound("Cryptek/Lightning",1);
+		A_SpawnItemEx("CryptekLightningEffect");
+		A_QuakeEx(7,7,7,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		A_SpawnItemEx("BFGLightningExplode");
+		for(user_fx = 0;user_fx<=70;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),random(0,360),frandom(0,30),0,frandom(0,30),frandom(4,18),0,frandom(0,18),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 AAAAAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-20,20),random(-20,20),random(0,20),frandom(-13,13),frandom(-13,13),frandom(0,13));
+	CLT0 ABCDEFGHI 2 Light("BFGBALL");
+	TNT1 A 16;
+	TNT1 A 1
+		{
+		if(raintimer >= 80)
+			Destroy();
+		raintimer++;
+		for(int a = 0;a<3;a++)
+			A_SpawnItemEx("BeholderStormBolt",frandom(0,100),0,frandom(-8,-6)+secheight,frandom(0,6),0,frandom(-40,-35),random(0,360),SXF_ORIGINATOR|SXF_TRANSFERPOINTERS);
+		}
+	Wait;
+  	}
+}
+
+Class AeonstaveLightningStrike2 : AeonstaveLightningStrike
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_Explode(350,120,0,0,30);
+		A_StartSound("Cryptek/Lightning",1);
+		A_SpawnItemEx("CryptekLightningEffect");
+		A_QuakeEx(7,7,7,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		A_SpawnItemEx("BFGLightningExplode");
+		for(user_fx = 0;user_fx<=40;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),random(0,360),frandom(0,30),0,frandom(0,30),frandom(4,18),0,frandom(0,18),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	CLT0 ABCDEFGHI 2 Light("BFGBALL");
+	Stop;
+  	}
+}
+
+Class AeonstaveSuperBall : CryptekBigEnergyBall
+{
+  Default
+  {
+  Speed 10;
+  Scale 0.45;
+  DamageFunction (200);
+  MaxTargetRange 64;
+  +SEEKERMISSILE;
+  +EXTREMEDEATH;
+  +HITTRACER;
+  +DONTREFLECT;
+  PandProjectile.FireSound "BFG/Fire";
+  DeathSound "";
+  }
+
+  int projloop;
+  actor trail;
+
+  States
+  {
+  Spawn:
+	BFGB A 1 Bright Light("BFG10k") 
+		{
+		if(projloop < 90 && projloop > 60)
+			A_ScaleVelocity(0.9);
+		else if(projloop >= 90)
+			A_ScaleVelocity(1.2);
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(10,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-1);
+		if(projloop < 90 && target && !(target is "PlayerPawn"))
+			A_SeekerMissile(2,2,SMF_CURSPEED|SMF_PRECISE);
+		else if(target && target is "PlayerPawn")
+			A_SeekerMissile(2,2,SMF_CURSPEED|SMF_PRECISE);
+		if(tracer)
+			A_SpawnProjectile("AeonstaveHomingFlux2",0,0,frandom(-8,8),CMF_TRACKOWNER|CMF_OFFSETPITCH,frandom(-5,5),AAPTR_TRACER);
+		else
+			A_SpawnProjectile("AeonstaveHomingFlux2",0,0,frandom(-8,8),CMF_TRACKOWNER|CMF_AIMDIRECTION,frandom(-5,5));
+		A_SpawnItemEx("AeonstaveHomingFlux",0,0,0,frandom(-8,8),frandom(-8,8),frandom(-8,8),0,SXF_SETTARGET);
+		A_SpawnItemEx("BFGTrailParticle",frandom(-40,40),frandom(-40,40),frandom(-40,40),frandom(-5,5),frandom(-5,5),frandom(-5,5),0,0);
+		A_SpawnItemEx("BFGBallTrail",-8,frandom(-2,2),frandom(-2,2));
+		projloop++;
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_StartSound("BFG/Explode",1,CHANF_OVERLAP,attenuation:0.3);
+		A_SetScale(1.5);
+		A_QuakeEx(9,9,9,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		if(trail)
+			trail.Destroy();
+		A_SpawnItemEx("AeonstaveExplodeEffect");
+		A_SpawnItemEx("BFGExplosionFlare");
+		A_SpawnItemEx("BFGExplosionFlare");
+		A_SpawnItemEx("BFGLightningExplode");
+		A_SpawnItemEx("BFGLightningExplode");
+		A_Explode(500,500,0);
+		A_SpawnItemEx("AeonstaveLightningStrike2",0,0,0,0,0,0,0,SXF_SETTARGET|SXF_NOCHECKPOSITION);
+		for(user_fx = 0;user_fx<=80;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),frandom(0,360),frandom(0,30),0,frandom(-30,30),frandom(4,18),0,frandom(-18,18),-0.1,0,-0.08,1,-1,-0.4);
+		for(user_fx = 0;user_fx<=40;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(55,70),frandom(26,32),frandom(0,360),frandom(0,15),0,frandom(-15,15),frandom(0,10),0,frandom(-6,10),-0.1,0,-0.4,1,-1,-0.4);
+		}
+    PBX1 A 8 Bright Light("BFGBALL_X1") SuperBallLightning;
+	PBX1 B 8 Bright Light("BFGBALL_X2") SuperBallLightning;
+    PBX1 C 8 Bright Light("BFGBALL_X3") SuperBallLightning;
+    PBX1 D 8 Bright Light("BFGBALL_X1") SuperBallLightning;
+	PBX1 E 8 Bright Light("BFGBALL_X4") SuperBallLightning;
+	PBX1 F 8 Bright Light("BFGBALL_X5") SuperBallLightning;
+	TNT1 A 0
+		{
+		if(target && !(target is "PlayerPawn"))
+			Destroy();
+		}
+	TNT1 AAAAAAAAAA 10
+		{
+		if(tracer)
+			{
+			SetOrigin(tracer.pos,false);
+			A_SpawnItemEx("AeonstaveLightningStrike2",0,0,0,0,0,0,0,SXF_SETTARGET|SXF_NOCHECKPOSITION);
+			}
+		}
+    Stop;
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_SeekerMissile(40,40,SMF_LOOK|SMF_CURSPEED);
+	trail = Spawn("AeonstaveTrailEffect",pos);
+	trail.master = self;
+	}
+
+  void SuperBallLightning()
+	{
+	if(target && target is "PlayerPawn")
+		A_SpawnItemEx("AeonstaveLightningStrike2",frandom(0,500),0,0,0,0,0,random(0,360),SXF_SETTARGET|SXF_NOCHECKPOSITION);
+	else
+		A_SpawnItemEx("EcclesiarchLightningStrikeAlt",frandom(0,500),0,0,0,0,0,random(0,360),SXF_SETTARGET|SXF_NOCHECKPOSITION);
+	}
+}
+
+Class AeonstaveExplodeEffect : PandFX
+{
+  Default
+  {
+  +PANDFX.DONTCHOKE;
+  +NOINTERACTION;
+  +ROLLSPRITE;
+  +BRIGHT;
+  Renderstyle "Add";
+  Scale 0.4;
+  }
+
+  States
+  {
+  Spawn:
+	CCLG "#" 1
+		{
+		A_SetRoll(random(0,360));
+		frame = random(0,2);
+		A_SetScale(Scale.X+0.12);
+		A_FadeOut(0.04);
+		}
+	Wait;
+  	}
+}
+
+Class AeonstaveTrailEffect : AeonstaveExplodeEffect
+{
+  Default
+  {
+  Scale 0.36;
+  }
+
+  States
+  {
+  Spawn:
+	CCLG "#" 1
+		{
+		if(!master) Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		A_SetRoll(random(0,360));
+		frame = random(0,2);
+		}
+	Wait;
+  	}
+}
+
+Class AeonstaveHomingFlux : MonolithHomingFlux
+{
+  Default
+  {
+  DamageFunction (25);
+  MaxTargetRange 12;
+  Speed 8;
+  SeeSound ""; //SeeSound "Monolith/Flux";
+  }
+  States
+  {
+  Spawn:
+	MNB2 AABBAABBAABBAABBAABBAABB 1 Light("BARONBALL") 
+		{
+		A_ChangeVelocity(frandom(-2,2),frandom(-2,2),frandom(-2,2),0);
+		A_SpawnItemEx("MonolithHomingFluxTrail");
+		for(user_fx = 0;user_fx<1;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	TNT1 A 0 A_SeekerMissile(90,90,SMF_LOOK|SMF_CURSPEED);
+	TNT1 AAAA 0 A_SeekerMissile(90,90,SMF_LOOK|SMF_PRECISE|SMF_CURSPEED);
+	TNT1 A 0 A_ChangeVelocity(vel.x*2,vel.y*2,vel.z*2);
+  SpawnLoop:
+	MNB2 AAABBB 1 Light("BARONBALL")
+		{
+		A_SpawnItemEx("MonolithHomingFluxTrail");
+		for(user_fx = 0;user_fx<2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	Loop;
+	}
+}
+
+Class AeonstaveHomingFlux2 : MonolithHomingFlux
+{
+  Default
+  {
+  DamageFunction (25);
+  Speed 65;
+  SeeSound ""; //SeeSound "Monolith/Flux";
+  }
+  States
+  {
+  Spawn:
+	MNB2 AAABBB 1 Light("BARONBALL")
+		{
+		A_ChangeVelocity(1,frandom(-0.6,0.6),frandom(-0.6,0.6),CVF_RELATIVE);
+		A_SpawnItemEx("MonolithHomingFluxTrail");
+		for(user_fx = 0;user_fx<2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	Loop;
+	}
+}
+
+Class AeonstaveChargeEffect1 : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1 NoDelay
+		{
+		for(int a = 0;a<3;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(15,20),frandom(10,15),random(0,360),frandom(0,20),0,frandom(10,60),frandom(0,1),0,frandom(-1,1),0,0,0,1,-1,-1);
+		A_SpawnItemEx("BFGTrailParticle",frandom(-20,20),frandom(-20,20),frandom(5,60),vel.x*0.9,vel.y*0.9,vel.z*0.9,0,SXF_ABSOLUTEVELOCITY);
+		//A_SpawnItemEx("MonolithSmoke",random(-40,40),random(-40,40),random(10,110),frandom(-1,1),frandom(-1,1),frandom(-0.5,0.5));
+		}
+	Stop;
+	}
+}
+
+Class AeonstaveChargeEffect2 : AeonstaveChargeEffect1
+{
+  States
+  {
+  Spawn:
+	TNT1 A 1 NoDelay
+		{
+		for(int a = 0;a<50;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),random(0,360),frandom(0,20),0,frandom(10,60),frandom(0,5),0,frandom(-5,5),0,0,0,1,-1,-1);
+		for(int a = 0;a<7;a++)
+			A_SpawnItemEx("BFGExplosionParticle",frandom(-20,20),frandom(-20,20),frandom(5,60),frandom(-8,8),frandom(-8,8),frandom(-8,8));
+		//A_SpawnItemEx("MonolithSmoke",random(-40,40),random(-40,40),random(10,110),frandom(-1,1),frandom(-1,1),frandom(-0.5,0.5));
+		}
+	Stop;
+	}
+}

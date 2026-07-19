@@ -1,0 +1,58 @@
+Class AugmentedArachnotron : NewArachnotron
+{
+  Default
+  {
+  Health 800;
+  DropItem "DustPlasmaRepeater", 40;
+  DropItem "NewCell", 128, 20;
+  DropItem "NewCell", 64, 20;
+  DamageFactor "Bullet", 0.75;
+  DamageFactor "Plasma", 1.2;
+  Bloodcolor "FF C8 3F";
+  Obituary "%o was toasted by an Augmented Arachnotron.";
+  PandMonster.TagColor "[i6]";
+  Tag "Augmented Arachnotron";
+  PandMonster.MenuPic "BSP2A1D1";
+  }
+  States
+  {
+  Spawn:
+	BSP2 A 10 A_Look;
+	Loop;
+  See:
+	BSP2 A 20;
+	BSP2 A 3 A_BabyMetal;
+	BSP2 ABBCC 3 A_Chase();
+	BSP2 D 3 A_BabyMetal;
+	BSP2 DEEFF 3 A_Chase();
+	Goto See+1;
+  Missile:
+	BSP2 A 20 Bright A_FaceTarget;
+	BSP2 G 2 Bright Light("ZOMBIEATK") A_SpawnProjectile("RepeaterPlasma",20,-8,frandom(-2,2),CMF_OFFSETPITCH,frandom(-1,1));
+	BSP2 R 2 Bright;
+	BSP2 H 2 Bright Light("ZOMBIEATK") A_SpawnProjectile("RepeaterPlasma",20,8,frandom(-2,2),CMF_OFFSETPITCH,frandom(-1,1));
+	BSP2 Q 2 Bright;
+	BSP2 H 1 Bright A_SpidRefire;
+	Goto Missile+1;
+  Pain:
+	BSP2 I 3;
+	BSP2 I 3 A_Pain;
+	Goto See+1;
+  Death:
+	BSP2 J 20 A_Scream;
+	BSP2 K 6
+		{
+		A_NoBlocking();
+		A_SpawnItemEx("NormalBossDeathExplode",0,0,32);
+		A_PandSmallGib();
+		}
+	BSP2 LM 6;
+	TNT1 A 0 A_StartSound("MetalThud");
+	BSP2 NO 6;
+	BSP2 P -1 A_BossDeath;
+	Stop;
+  Raise:
+	BSP2 PONMLKJ 5;
+	Goto See+1;
+	}
+}

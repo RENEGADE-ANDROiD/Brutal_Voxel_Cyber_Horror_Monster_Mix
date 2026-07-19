@@ -1,0 +1,85 @@
+Class NewPainElemental : PandMonster
+{
+  Default
+  {
+  Health 400;
+  Radius 31;
+  Height 56;
+  Mass 400;
+  Speed 8;
+  PainChance 128;
+  +NOINFIGHTSPECIES;
+  +DONTHARMSPECIES;
+  +FLOAT;
+  +NOGRAVITY;
+  +DONTGIB;
+  SeeSound "pain/sight";
+  PainSound "pain/pain";
+  DeathSound "pain/death";
+  ActiveSound "pain/active";
+  Species "Elemental";
+  DamageFactor "Elemental", 0;
+  PainChance "Elemental", 0;
+  Obituary "%o got chomped by a Pain Elemental.";
+  Tag "Pain Elemental";
+  PandMonster.MenuPic "PAINA1";
+  PandMonster.MenuSpecies "Pain Elemental";
+  }
+  
+  States
+  {
+  Spawn:
+	PAIN A 10 A_Look();
+	Loop;
+  See:
+	PAIN AABBCC 3 A_Chase();
+	Loop;
+  Melee:
+	PAIN E 4 A_FaceTarget();
+	PAIN FE 6 A_FaceTarget();
+	PAIN D 6 A_CustomMeleeAttack(30,"Cacodemon/Melee");
+	Goto See;
+  Missile:
+	PAIN DE 5 A_FaceTarget();
+	PAIN F 5 Bright A_FaceTarget();
+	PAIN F 5 Bright A_PainAttack("NewLostSoul");
+	Goto See;
+  Pain:
+	PAIN G 6;
+	PAIN G 6 A_Pain;
+	Goto See;
+  Death:
+	PAIN H 8 Bright;
+	PAIN I 8 Bright A_Scream;
+	PAIN JK 8 Bright A_SpawnItemEx("PainElementalExplosion",0,0,32);
+	PAIN L 8 Bright 
+		{
+		A_PainDie("NewLostSoul");
+		A_PandSmallGib();
+		}
+	PAIN M 8 Bright;
+	Stop;
+  Raise:
+	Stop;
+	}
+}
+
+Class PainElementalExplosion : PandParticle
+{
+  Default
+  {
+  PandParticle.ParticleColors "FFFF8C", "FF5A10", "FFE74E", "FFAF31";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1 NoDelay
+		{
+		A_SpawnItemEx("FireProjectileExplodeLarge");
+		A_QuakeEx(3,3,3,18,0,900,0,QF_SCALEDOWN,0,0,0,300);
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(14,20),frandom(16,20),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,8),0,frandom(-8,8),0,0,0,1,-1,-0.75);
+		}
+	Stop;
+	}
+}

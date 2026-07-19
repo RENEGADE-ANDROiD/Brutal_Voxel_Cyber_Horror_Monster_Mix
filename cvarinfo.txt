@@ -1,0 +1,208 @@
+// NashGore compatibility cvars
+server bool nashgore_permanentgore = true;
+server int nashgore_maxgore = 2600;
+server float nashgore_bloodmult = 1.5;
+server bool nashgore_spriteblood = false;
+server bool nashgore_bloodspurt = true;
+server int nashgore_gibtype = 0;
+server float nashgore_gibmult = 1.8;
+server int nashgore_corpseblood = 1;
+server int nashgore_footprints = 1;
+server int nashgore_footprinttype = 0;
+server bool nashgore_bloodtrail = true;
+server bool nashgore_deathflip = true;
+server bool nashgore_squish = true;
+server bool nashgore_icedeath = true;
+server bool nashgore_splat = true;
+server bool nashgore_gibbablecorpses = true;
+server float nashgore_bloodimpactsoundvolume = 1.0;
+server bool nashgore_precisefloatcheck = false;
+server bool nashgore_slaughtermapmode = false;
+server int nashgore_bloodtype = 0;
+
+// BVCH God Complex Enemies
+server bool bvch_gc_enabled = true;
+server bool bvch_gc_toohoo = false;
+server float bvch_gc_damage_scale = 0.60;
+server float bvch_gc_toohoo_damage_scale = 0.40;
+
+// Cyberaugumented fold
+server bool cyberaugumented_noenemyannouncements = false;
+server bool dcy_intro = true;
+
+server bool sv_allowdash = true;
+server bool sv_allowdoublejump = true;
+
+nosave server bool sv_dcy_progressivespawns = true;
+server float sv_dcy_progression = 1.500;
+
+server float sv_dashpower = 32;
+server int sv_dashpowerup = 8;
+
+server bool dcy_soulcount = true;
+server bool dcy_rescount = true;
+
+server int sv_dashcooldown = 35;
+
+server bool sv_effectchoker = false;
+
+user bool cl_allowdashsound = true;
+user bool cl_allowdjumpsound = true;
+
+user bool cl_hudshake = true;
+
+user int cl_dashsoundtype = 0;
+user int cl_djumpsoundtype = 0;
+
+user int cl_effectdistance = 1000;
+
+user bool cl_dcy_mapname = true;
+user bool cl_dcy_hud_level = true;
+user bool cl_dcy_alarmsound = true;
+
+user bool dcy_readsound = true;
+
+server bool dcy_tracker = true;
+server bool dcy_completionist = true;
+
+server int dcy_liquids = 1;
+
+nosave server bool dcy_ios = true;
+nosave server bool dcy_wolfensteinspawns = true;
+nosave server bool dcy_keenspawns = true;
+nosave server bool dcy_vanillaspawns = false;
+
+server bool dcy_wolfensteincutscene = true;
+
+server bool dcy_gibbing = true;
+server int dcy_gibtime = 2000;
+
+//Replacements
+nosave server bool dcy_monsters = true;
+nosave server bool dcy_props = true;
+server bool dcy_tpfx = true;
+nosave server int dcy_zombieman = 1;
+nosave server int dcy_shotgunner = 1;
+nosave server int dcy_chaingunner = 1;
+nosave server int dcy_imp = 1;
+nosave server int dcy_soul = 1;
+nosave server int dcy_pinky = 1;
+nosave server int dcy_spectre = 1;
+nosave server int dcy_caco = 1;
+nosave server int dcy_pain = 1;
+nosave server int dcy_revenant = 1;
+nosave server int dcy_fatso = 1;
+nosave server int dcy_arachno = 1;
+nosave server int dcy_knight = 1;
+nosave server int dcy_baron = 1;
+nosave server int dcy_vile = 1;
+nosave server int dcy_cyber = 1;
+nosave server int dcy_mastermind = 1;
+nosave server int dcy_nazi = 1;
+nosave server int dcy_ios2 = 1;
+
+// BVCH Enemy Spawn Options (per-enemy toggles + pack masters)
+// Toggle via Options > Monster Pack Options > Enemy Spawn Options
+server bool bvch_pack_dcy = true;
+server bool bvch_pack_horror = true;
+server bool bvch_spawn_AutoZombieMan = true;
+server bool bvch_spawn_zombiemarine = true;
+server bool bvch_spawn_ChainsawZombie = true;
+server bool bvch_spawn_PyroZombie = true;
+server bool bvch_spawn_MechaZombie = true;
+server bool bvch_spawn_ZombieFlame = true;
+server bool bvch_spawn_DCY_Contaminated = true;
+server bool bvch_spawn_DCY_Transmuter = true;
+server bool bvch_spawn_Carcass = true;
+server bool bvch_spawn_Blot = true;
+server bool bvch_spawn_BloodGhost = true;
+server bool bvch_spawn_Fleshspawn = true;
+server bool bvch_spawn_BVCH_Phantasm = true;
+server bool bvch_spawn_BVCH_Roach = true;
+server bool bvch_spawn_BVCH_Pitkis = true;
+server bool bvch_spawn_BVCH_SleepingFormer = true;
+server bool bvch_spawn_BVCH_SleepingShotgunner = true;
+server bool bvch_spawn_Spectre = true;
+server bool bvch_spawn_PossessedGibs = true;
+server bool bvch_spawn_BVCH_BFSpawner = true;
+server bool bvch_spawn_BVCH_Burster = true;
+server bool bvch_spawn_fasterShotgunGuy = true;
+server bool bvch_spawn_DCY_AutomatonSupervisor = true;
+server bool bvch_spawn_Imp = true;
+server bool bvch_spawn_BVCH_ArgentDevil = true;
+server bool bvch_spawn_BVCH_Bloodfiend = true;
+server bool bvch_spawn_BVCH_Turmoil = true;
+server bool bvch_spawn_DCY_Manes = true;
+server bool bvch_spawn_Watcher = true;
+server bool bvch_spawn_Harvester = true;
+server bool bvch_spawn_Ghorul = true;
+server bool bvch_spawn_Scoundrel = true;
+server bool bvch_spawn_HekNight = true;
+server bool bvch_spawn_Reven = true;
+server bool bvch_spawn_Marauder = true;
+server bool bvch_spawn_ObsidianRavager = true;
+server bool bvch_spawn_BVCH_Famine = true;
+server bool bvch_spawn_Pestilence = true;
+server bool bvch_spawn_PandSentinel = true;
+server bool bvch_spawn_AncientGladiator = true;
+server bool bvch_spawn_HellRazer = true;
+server bool bvch_spawn_Carrionnette = true;
+server bool bvch_spawn_ZSpecOpsRailgun = true;
+server bool bvch_spawn_Mancubus = true;
+server bool bvch_spawn_CyberMancubus = true;
+server bool bvch_spawn_Ogre = true;
+server bool bvch_spawn_Pustule1 = true;
+server bool bvch_spawn_Pustule2 = true;
+server bool bvch_spawn_HaywireTurret = true;
+server bool bvch_spawn_DCY_RadiationCorpulence = true;
+server bool bvch_spawn_DCY_IonArachnotron = true;
+server bool bvch_spawn_BVCH_Burrower = true;
+server bool bvch_spawn_BVCH_Golem = true;
+server bool bvch_spawn_HFHellsmith = true;
+server bool bvch_spawn_DCY_Fusillade = true;
+server bool bvch_spawn_ChaosObserver = true;
+server bool bvch_spawn_Vile = true;
+server bool bvch_spawn_Pulsedemon = true;
+server bool bvch_spawn_BVCH_Lividus = true;
+server bool bvch_spawn_Moloch = true;
+server bool bvch_spawn_BVCH_Mandingo = true;
+server bool bvch_spawn_Overlord = true;
+server bool bvch_spawn_DCY_Overdemoniac = true;
+server bool bvch_spawn_Machina = true;
+server bool bvch_spawn_BVCH_DD_Terminator = true;
+server bool bvch_spawn_WhiteCHaingunner = true;
+server bool bvch_spawn_ZSpecOpsMachinegun = true;
+server bool bvch_spawn_ZSpecOpsShotgun = true;
+server bool bvch_spawn_DCY_Nullifier = true;
+server bool bvch_spawn_plasmazombieman = true;
+server bool bvch_spawn_Seraph = true;
+server bool bvch_spawn_BVCH_T850 = true;
+server bool bvch_spawn_BVCH_CheelloCyberdemon = true;
+server bool bvch_spawn_BVCH_CyberDemonBoss = true;
+server bool bvch_spawn_BVCH_VoxelCacodemon = true;
+server bool bvch_spawn_newcaco = true;
+server bool bvch_spawn_DCY_Wretched = true;
+server bool bvch_spawn_Glaucoma = true;
+server bool bvch_spawn_PlasmaticCacodemon = true;
+server bool bvch_spawn_BVCH_ArgentWatcher = true;
+server bool bvch_spawn_newbaron = true;
+server bool bvch_spawn_BVCH_CheelloBaronOfHell = true;
+server bool bvch_spawn_PredatorSpectre = true;
+server bool bvch_spawn_Faceless = true;
+server bool bvch_spawn_SpiderMastermind = true;
+server bool bvch_spawn_newSpiderMastermind = true;
+server bool bvch_spawn_BVCH_CheelloSpiderMastermind = true;
+server bool bvch_spawn_Pinky = true;
+server bool bvch_spawn_BVCH_DD_Pinky = true;
+server bool bvch_spawn_Venor = true;
+server bool bvch_spawn_ChaosFlayer = true;
+server bool bvch_spawn_PandMauler = true;
+server bool bvch_spawn_NewPainElemental = true;
+server bool bvch_spawn_HadesElemental = true;
+server bool bvch_spawn_DarkElemental = true;
+server bool bvch_spawn_ChaosBeholder = true;
+server bool bvch_spawn_AutomatonElemental = true;
+server bool bvch_spawn_NewLostSoul = true;
+server bool bvch_spawn_SoullessDrone = true;
+server bool bvch_spawn_Netherling = true;
+server bool bvch_spawn_WolfensteinSS = true;

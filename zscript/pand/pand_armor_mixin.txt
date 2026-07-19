@@ -1,0 +1,9 @@
+Mixin Class PandArmorShit
+{
+  void RemoveArmorTraces()
+  {
+    Owner.TakeInventory("BasicArmor", 1000);
+    Owner.TakeInventory("PandBasicArmor", 1000);
+    Owner.GiveInventory("ArmorFuckerUpper", 1);
+  }
+}

@@ -1,0 +1,19 @@
+Object ArachnoscorcherFireball
+{
+Frame MANFA { Light FATBALL }
+Frame MANFB { Light FATBALL }
+Frame MANFK { Light FATBALL_X1 }
+Frame MANFL { Light FATBALL_X1 }
+Frame MANFM { Light FATBALL_X1 }
+Frame MANFN { Light FATBALL_X1 }
+Frame MANFO { Light FATBALL_X2 }
+Frame MANFP { Light FATBALL_X2 }
+Frame MANFQ { Light FATBALL_X2 }
+Frame MANFR { Light FATBALL_X2 }
+Frame MANFS { Light FATBALL_X2 }
+Frame MANFT { Light FATBALL_X3 }
+Frame MANFU { Light FATBALL_X3 }
+Frame MANFV { Light FATBALL_X3 }
+Frame MANFW { Light FATBALL_X3 }
+Frame MANFX { Light FATBALL_X3 }
+}

@@ -1,0 +1,9 @@
+Object DarkCacodemonBall
+{
+Frame DBL2A { Light BARONBALL    }
+Frame DBL2B { Light BARONBALL    }
+
+Frame DBL2C { Light BARONBALL_X1 }
+Frame DBL2D { Light BARONBALL_X2 }
+Frame DBL2E { Light BARONBALL_X3 }
+}

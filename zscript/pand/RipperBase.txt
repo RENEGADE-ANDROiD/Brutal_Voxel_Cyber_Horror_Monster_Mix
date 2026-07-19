@@ -1,0 +1,40 @@
+Class RipperProjectile : PandProjectile
+{
+  private int pripflags;
+  flagdef ForceRip: pripflags, 0;
+
+  Array<Actor> hitlist;
+  override int specialMissileHit(Actor victim) 
+	{
+	if(!victim) return -1;
+	if(!target) return -1;
+	if(!target.GetSpecies()) return -1;
+	if(victim.bISMONSTER == false && victim.bNOBLOCKMONST == false) return -1;
+	if(victim == target) return 1;
+	if(victim.GetSpecies() == target.GetSpecies()) return 1;
+	if(hitlist.Find (victim) == hitlist.Size()) 
+		{
+		double ang = target ? target.angleTo(self) : 0;
+		victim.damageMobj(self, target, GetMissileDamage(0,0), damagetype);
+		if(bBLOODLESSIMPACT == false || victim.bNOBLOOD == false) { victim.spawnLineAttackBlood(target, pos, ang, GetMissileDamage(0,0), GetMissileDamage(0,0)); }
+		hitlist.Push (victim);
+		}
+	if(victim.bDONTRIP == 1 && bFORCERIP == 0) return 0;
+	return 1;
+	}
+}
+
+//all of this still needs work
+Class BouncyRipperProjctile : RipperProjectile
+{
+  Default
+  {
+  +USEBOUNCESTATE;
+  +BOUNCEONACTORS;
+  }
+	
+  void D_ClearHitlist()
+	{
+	hitlist.Clear();
+	}
+}

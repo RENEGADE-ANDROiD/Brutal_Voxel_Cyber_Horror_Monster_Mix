@@ -1,0 +1,107 @@
+flickerlight ARCHATK1
+{
+Color 1.0 1.0 0.4
+Size 48
+SecondarySize 56
+Chance 0.3
+Offset 0 80 0
+}
+
+flickerlight ARCHATK2
+{
+Color 1.0 1.0 0.4
+Size 58
+SecondarySize 64
+Chance 0.3
+Offset 0 80 0
+}
+
+flickerlight ARCHATK3
+{
+Color 1.0 1.0 0.4
+Size 66
+SecondarySize 72
+Chance 0.3
+Offset 0 64 0
+}
+
+flickerlight ARCHATK4
+{
+Color 1.0 1.0 0.4
+Size 76
+SecondarySize 82
+Chance 0.3
+Offset 0 48 0
+}
+
+flickerlight ARCHATK5
+{
+Color 1.0 1.0 0.4
+Size 84
+SecondarySize 90
+Chance 0.3
+Offset 0 40 0
+}
+
+flickerlight ARCHATK6
+{
+Color 0.7 0.7 0.3
+Size 78
+SecondarySize 86
+Chance 0.3
+Offset 0 40 0
+}
+
+flickerlight ARCHATK7
+{
+Color 0.3 0.3 0.1
+Size 66
+SecondarySize 74
+Chance 0.3
+Offset 0 40 0
+}
+
+pulselight ARCHRES
+{
+Color 0.6 0.3 0.3
+Size 65
+SecondarySize 80
+Interval 0.5
+Offset 0 36 0
+}
+
+Object NewArchvile
+{
+Frame VILEH { Light ARCHATK1 }
+Frame VILEI { Light ARCHATK2 }
+Frame VILEJ { Light ARCHATK3 }
+Frame VILEK { Light ARCHATK4 }
+Frame VILEL { Light ARCHATK4 }
+Frame VILEM { Light ARCHATK4 }
+Frame VILEN { Light ARCHATK5 }
+Frame VILEO { Light ARCHATK6 }
+Frame VILEP { Light ARCHATK7 }
+
+Frame VIL2A { Light ARCHRES }
+Frame VIL2B { Light ARCHRES }
+Frame VIL2C { Light ARCHRES }
+}
+
+flickerlight ARCHFIRE
+{
+Color 1.0 1.0 0.5
+Size 60
+SecondarySize 70
+Chance 0.3
+Offset 0 32 0
+}
+
+Object NewArchvileFire
+{
+Frame FRTF { Light ARCHFIRE }
+}
+
+Object ArchvileFireHit
+{
+Frame VLFX { Light ARCHFIRE }
+}

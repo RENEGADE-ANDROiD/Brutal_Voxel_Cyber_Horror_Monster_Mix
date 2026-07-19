@@ -1,0 +1,167 @@
+Class Crackodemon : NewCacodemon
+{
+  Default
+  {
+  Health 700;
+  DamageFactor "Plasma", 0.65;
+  Obituary "%o was fried by a Crackodemon.";
+  HitObituary "%o was crounched by a Crackodemon.";
+  SeeSound "Crackodemon/Sight";
+  DropItem "LesserDemonicEssence", 128, 20;
+  PandMonster.TagColor "[l5]";
+  Tag "Crackodemon";
+  PandMonster.MenuPic "HED9A1";
+  }
+  States
+  {
+  Spawn:
+	HED9 A 10 A_Look;
+	Loop;
+  See:
+	HED9 A 3 A_Chase();
+	Loop;
+  Melee:
+	HED9 C 4 A_FaceTarget;
+	HED9 DC 6 A_FaceTarget;
+	HED9 B 6 A_CustomMeleeAttack(38,"Cacodemon/Melee");
+	Goto See;
+  Missile:
+	TNT1 A 0 A_Jump(128,2);
+	TNT1 A 0 A_JumpIfCloser(350,"XenoAttack");
+	TNT1 A 0 A_Jump(64,"BlueSoul");
+	HED9 BC 5 A_FaceTarget;
+	HED9 D 2 Bright A_SpawnProjectile("CrackodemonBall",22);
+	HED9 D 6 Bright 
+		{
+		A_SpawnProjectile("CrackodemonBall",22,0,-8);
+		A_SpawnProjectile("CrackodemonBall",22,0,8);
+		}
+	Goto See;
+  XenoAttack:
+	TNT1 A 0 A_StartSound("Crackodemon/XenoAttack",1);
+	HED9 BC 8 A_FaceTarget;
+	HED9 DDDDDDDDDDDDDDD 1 Bright 
+		{
+		A_SpawnProjectile("CrackodemonMiniBall",random(10,25),random(-6,6),frandom(-4,4),CMF_OFFSETPITCH,frandom(-2,2));
+		A_FaceTarget();
+		}
+	HED9 CB 4;
+	Goto See;
+  BlueSoul:
+	TNT1 A 0 A_StartSound("caco/sight");
+	HED9 BBCC 8 A_FaceTarget;
+	HED9 D 8 Bright A_SpawnProjectile("CrackodemonSoul",22);
+	HED9 CB 8;
+	Goto See;
+  Pain:
+	HED9 E 3;
+	HED9 E 3 A_Pain;
+	HED9 F 6;
+	Goto See;
+  Death:
+	HED9 G 8;
+	HED9 H 8 A_Scream;
+	HED9 IJ 8;
+	HED9 K 8 A_NoBlocking;
+	HED9 L -1 A_SetFloorClip;
+	Stop;
+  XDeath:
+	HD9X A 4 A_PandGib;
+	HD9X B 4 A_XScream;
+	HD9X C 4;
+	HD9X D 4 A_NoBlocking;
+	HD9X EFGHI 4;
+	HD9X J -1;
+	Stop;
+  Raise:
+	HED9 L 8 A_UnSetFloorClip;
+	HED9 KJIHG 8;
+	Goto See;
+	}
+}
+
+Class CrackodemonBall : CacodemonBall2
+{
+  Default
+  {
+  Speed 25;
+  FastSpeed 40;
+  DamageFunction (30);
+  PandProjectile.ParticleColors "E8FAFE", "72DCF8", "32B3EE", "1746C1";
+  Scale 1.15;
+  }
+  States
+  {
+  Spawn:
+	CRAC AABB 2 Bright 
+		{
+		A_SpawnItemEx("BlueLightningProjectileTrail",frandom(-3,3),frandom(-3,3),frandom(-3,3),frandom(-2,2),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("PlasmaLightningTrail",0,0,0,0,0,0,0,0,192);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+		Loop;
+	Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("BlueLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	CRAC CDE 4 bright;
+	Stop;
+	}
+}
+
+Class CrackodemonSoul : CrackodemonBall
+{
+  Default
+  {
+  Radius 12;
+  Height 24;
+  Speed 25;
+  FastSpeed 40;
+  DamageFunction (40);
+  Scale 1.4;
+  SeeSound "CrackoSoul/Sight";
+  DeathSound "CrackoSoul/Explode";
+  }
+  States
+  {
+  Spawn:
+	CRAS AAAABBBB 1 Bright A_SpawnItemEx("BlueFireProjectileTrail2",-8,0,8,frandom(-4,0),frandom(-1,1),frandom(0,5));
+	Loop;
+  Death:
+	TNT1 A 0 A_SpawnItemEx("BlueLightningProjectileExplodeLarge");
+	CRAS C 6 Bright A_Explode(40,64);
+	CRAS DEF 6 Bright;
+	Stop;
+	}
+}
+
+Class CrackodemonMiniBall : PandProjectile
+{
+  Default
+  {
+  Radius 4;
+  Height 6;
+  Speed 20;
+  FastSpeed 25;
+  DamageFunction (6);
+  Damagetype "Electric";
+  DeathSound "Darkvile/LiteExplode";
+  Decal "PlasmaScorchLower";
+  RenderStyle "Add";
+  Alpha 1;
+  Scale 0.5;
+  }
+  States
+  {
+  Spawn:
+	CMNB AB 3 Bright;
+	Loop;
+	Death:
+	CMNB CDEFGH 3 Bright;
+	Stop;
+	}
+}

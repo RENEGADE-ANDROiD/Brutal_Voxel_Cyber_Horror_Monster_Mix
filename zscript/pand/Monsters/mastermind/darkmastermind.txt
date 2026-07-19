@@ -1,0 +1,165 @@
+Class DarkMastermindLaser : LaserRifleProjectile
+{
+  Default
+  {
+  Speed 80;
+  DamageFunction 30;
+  PandProjectile.ParticleColors "62FF57", "62FF57", "49D33E", "1D7212";
+  PandProjectile.FireSound "LaserChaingun/Fire";
+  }
+  
+  States
+  {
+  Spawn:
+	TRCR A 1 Light("ARACHPLAS") 
+		{
+		//A_SpawnItemEx("LaserRifleProjectileTrail2",0,0,0,vel.x,vel.y,vel.z,0,SXF_ABSOLUTEVELOCITY);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,15,frandom(6,12),0,frandom(-8,0),0,0,frandom(-4,0),frandom(-2,2),frandom(-2,2),0,0,0,1.0,-1,-0.75);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.4);
+		A_SetRoll(random(0,360));
+		A_SpawnItemEx("GreenPlasmaExplosionFlare");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	APBX ABCDEFGHIJKL 2 Bright;
+	Stop;
+	}
+}
+
+Class DarkMastermindLaserCannon : PandFastProjectile
+{
+  Default
+  {
+  Speed 130;
+  Radius 3;
+  Height 6;
+  DamageFunction 60;
+  Renderstyle "Add";
+  Scale 1.1;
+  PandFastProjectile.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  Decal "BFGLightning";
+  Damagetype "Plasma";
+  MissileType "DarkLaserCannonTrail";
+  MissileHeight 8;
+  +FORCERADIUSDMG;
+  +EXTREMEDEATH;
+  +DONTREFLECT;
+  PandFastProjectile.FireSound "LaserCannon/Fire";
+  DeathSound "LaserCannon/Explode";
+  }
+  States
+  {
+  Spawn:
+	TRCR A 1 Bright Light("BFG10k") A_SpawnItemEx("DarkLaserCannonRing",0,0,0,vel.x,vel.y,vel.z,flags:SXF_ABSOLUTEVELOCITY);
+    Loop;
+  Death:
+	TNT1 A 0
+		{
+		A_SetScale(1.2);
+		bEXTREMEDEATH = false;
+		A_Explode(150,200,0,0,40);
+		A_QuakeEx(6,6,6,16,0,1200,0,0,0,0,0,400);
+		A_SpawnItemEx("BFG10kLightningExplode");
+		for(user_fx = 0;user_fx<=70;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(15,20),frandom(0,360),frandom(0,20),0,frandom(-20,20),frandom(0,12),0,frandom(-12,12),-0.1,0,-0.05,1,-1,-0.4);
+		}
+	TNT1 AAAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-10,10),random(-10,10),random(-10,10),frandom(-8,8),frandom(-8,8),frandom(-8,8));
+	GBFB DDD 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB EEE 1 Bright Light("BFG10k_X2") A_SetScale(Scale.X+0.06);
+    GBFB FFF 1 Bright Light("BFG10k_X3") A_SetScale(Scale.X+0.06);
+    GBFB GGG 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB HHH 1 Bright Light("BFG10k_X4") A_SetScale(Scale.X+0.06);
+	GBFB III 1 Bright Light("BFG10k_X5") A_SetScale(Scale.X+0.06);
+    Stop;
+	}
+
+	override void Effect()
+	{
+	class<Actor> trail = MissileName;
+	if(trail != null)
+		{
+		double hitz = pos.z - 8;
+		if(hitz < floorz)
+			hitz = floorz;
+			// Do not clip this offset to the floor.
+			hitz += MissileHeight;
+			
+			Actor act = Spawn (trail, (pos.xy, hitz), ALLOW_REPLACE);
+			if(act != null)
+			{
+			if(bGetOwner && target != null)
+				act.target = target;
+			else
+				act.target = self;
+				
+			act.angle = angle;
+			act.pitch = pitch;
+			act.vel.x = vel.x;
+			act.vel.y = vel.y;
+			act.vel.z = vel.z;
+			}
+		}
+	}
+}
+
+Class DarkLaserCannonTrail : PandParticle
+{
+  Default
+  {
+  RenderStyle "Add";
+  Alpha 0.75;
+  Scale 1.1;
+  PandParticle.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  +NOINTERACTION;
+  +PANDFX.DONTCHOKE;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_ChangeVelocity(vel.x/100,vel.y/100,vel.z/100,CVF_REPLACE);
+	TRCR A 1 Bright 
+		{
+		A_FadeOut(0.075);
+		if(random(1,4) == 1)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(12,20),0,0,0,0,frandom(-2,2),frandom(-2,2),frandom(-2,2),0,0,0,1,-1,-1);
+		}
+	Wait;
+	}
+}
+
+Class DarkLaserCannonRing : PandFX
+{
+  Default
+  {
+  +FLATSPRITE;
+  +ROLLSPRITE;
+  +NOINTERACTION;
+  +BRIGHT;
+  RenderStyle "Add";
+  Scale 0.02;
+  }
+
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay 
+		{
+		A_ChangeVelocity(vel.x/100,vel.y/100,vel.z/100,CVF_REPLACE);
+		A_FaceMovementDirection();
+		A_SetPitch(pitch+90);
+		A_SetRoll(random(0,360));
+		}
+	LACF A 1 Bright 
+		{
+		A_FadeOut(0.075);
+		A_SetScale(Scale.X+0.03);
+		}
+	Wait;
+	}
+}

@@ -1,0 +1,37 @@
+// Minimal Pand monster replacers for MonstersOnly embed (DECORATE defs not loaded in BVCH mix)
+
+class PandMonsterReplacer : RandomSpawner
+{
+	Default
+	{
+		PandMonsterReplacer.SpawnClass "Nothing";
+	}
+
+	Name sclass;
+	Property SpawnClass : sclass;
+
+	override Name ChooseSpawn()
+	{
+		return sclass;
+	}
+
+	override void Tick()
+	{
+		Super.Tick();
+		if (!tracer || (tracer.health <= 0 && (tracer.CurState.Tics == -1 || !tracer.CurState.NextState)))
+		{
+			A_BossDeath();
+			Destroy();
+		}
+	}
+}
+
+class ZombiemanReplacer : PandMonsterReplacer
+{
+	Default { PandMonsterReplacer.SpawnClass "ZombiemanSpawner"; }
+}
+
+class ShotgunguyReplacer : PandMonsterReplacer
+{
+	Default { PandMonsterReplacer.SpawnClass "ShotgunguySpawner"; }
+}

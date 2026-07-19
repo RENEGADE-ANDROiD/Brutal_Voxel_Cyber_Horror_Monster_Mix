@@ -1,0 +1,231 @@
+Object DarkCyberdemon
+{
+Frame DCYBF { Light BossFireGreen }
+Frame DCYBH { Light BossFireGreen }
+Frame DCYBI { Light BossFireGreen }
+Frame DCYBJ { Light BossFireGreen }
+Frame DCYBK { Light BossFireGreen }
+Frame DCYBL { Light BossFireGreen }
+Frame DCYBM { Light BossFireGreen }
+Frame DCYBN { Light BossFireGreen }
+Frame DCYBO { Light BossFireGreen }
+}
+
+FlickerLight DarkRocket
+{
+Color 0.2 1.0 0.2
+Size 70
+SecondarySize 85
+Chance 0.5
+}
+
+PointLight DarkRocket_X1
+{
+Color 0.4 1.0 0.4
+Size 96
+}
+
+PointLight DarkRocket_X2
+{
+Color 0.2 0.8 0.2
+Size 120
+}
+
+PointLight DarkRocket_X3
+{
+Color 0.1 0.6 0.1
+Size 144
+}
+
+Pointlight DarkCyberTracer1
+{
+Color 0.2 0.7 0.2
+Size 8
+}
+
+Pointlight DarkCyberTracer2
+{
+Color 0.2 0.8 0.2
+Size 16
+}
+
+Pointlight DarkCyberTracer3
+{
+Color 0.35 0.8 0.35
+Size 32
+}
+
+Pointlight DarkCyberTracer4
+{
+Color 0.3 0.8 0.3
+Size 28
+}
+
+Pointlight DarkCyberTracer5
+{
+Color 0.2 0.7 0.2
+Size 24
+}
+
+Pointlight DarkCyberTracer6
+{
+Color 0.2 0.7 0.2
+Size 20
+}
+
+Pointlight DarkCyberTracer7
+{
+Color 0.15 0.6 0.15
+Size 16
+}
+
+Pointlight DarkCyberTracer8
+{
+Color 0.1 0.5 0.1
+Size 12
+}
+
+Pointlight DarkCyberTracer9
+{
+Color 0.0 0.4 0.0
+Size 8
+}
+
+Pointlight DarkCyberTracer10
+{
+Color 0.0 0.3 0.0
+Size 4
+}
+
+Pointlight DarkCyberTracer11
+{
+Color 0.5 0.8 0.5
+Size 48
+}
+
+Pointlight DarkCyberTracer12
+{
+Color 0.75 1.0 0.75
+Size 64
+}
+
+Pointlight DarkCyberTracer13
+{
+Color 0.3 0.8 0.3
+Size 56
+}
+
+Pointlight DarkCyberTracer14
+{
+Color 0.0 0.6 0.0
+Size 48
+}
+
+Pointlight DarkCyberTracer15
+{
+Color 0.0 0.3 0.0
+Size 24
+}
+
+Object DarkCyberdemonFloorFireProj
+{
+Frame GTRAK { Light DarkCyberTracer11 }
+Frame GTRAL { Light DarkCyberTracer12 }
+Frame GTRAM { Light DarkCyberTracer13 }
+Frame GTRAN { Light DarkCyberTracer14 }
+Frame GTRAO { Light DarkCyberTracer15 }
+}
+
+Object DarkCyberdemonFloorFireTrail
+{
+Frame GTRAA { Light DarkCyberTracer1 }
+Frame GTRAB { Light DarkCyberTracer2 }
+Frame GTRAC { Light DarkCyberTracer3 }
+Frame GTRAD { Light DarkCyberTracer4 }
+Frame GTRAE { Light DarkCyberTracer5 }
+Frame GTRAF { Light DarkCyberTracer6 }
+Frame GTRAG { Light DarkCyberTracer7 }
+Frame GTRAH { Light DarkCyberTracer8 }
+Frame GTRAI { Light DarkCyberTracer9 }
+Frame GTRAJ { Light DarkCyberTracer10 }
+}
+
+//Brightmaps
+
+BrightMap Sprite DCYBF1
+{
+Map "brightmaps/doom/CYBRF1.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBF2
+{
+Map "brightmaps/doom/CYBRF2.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBF3
+{
+Map "brightmaps/doom/CYBRF3.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBF4
+{
+Map "brightmaps/doom/CYBRF4.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBF5
+{
+Map "brightmaps/doom/CYBRF5.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBF6
+{
+Map "brightmaps/doom/CYBRF6.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBF7
+{
+Map "brightmaps/doom/CYBRF7.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBF8
+{
+Map "brightmaps/doom/CYBRF8.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBJ0
+{
+Map "brightmaps/doom/CYBRJ0.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBK0
+{
+Map "brightmaps/doom/CYBRK0.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBL0
+{
+Map "brightmaps/doom/CYBRL0.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBM0
+{
+Map "brightmaps/doom/CYBRM0.png"
+Disablefullbright
+}
+
+BrightMap Sprite DCYBN0
+{
+Map "brightmaps/doom/CYBRN0.png"
+Disablefullbright
+}

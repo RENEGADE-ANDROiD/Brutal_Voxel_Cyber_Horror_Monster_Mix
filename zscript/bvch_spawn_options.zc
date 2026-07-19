@@ -1,0 +1,1066 @@
+//===========================================================================
+// BVCH Enemy Spawn Options — CVar-gated RandomSpawner filtering + presets
+// Pattern inspired by Project Brutality menus (pack masters + family bundles),
+// but filtered in ChooseSpawn so RandomSpawner weights renormalize correctly.
+//===========================================================================
+
+class BVCH_SpawnOptions
+{
+	static String CVarFor(Name classname)
+	{
+		return "bvch_spawn_" .. classname;
+	}
+
+	static bool IsWrapper(Name n)
+	{
+		String s = n;
+		if (s.IndexOf("BVCH_GC_Pick_") == 0)
+			return true;
+		if (n == 'BVCH_MixSpecOpsCoreSpawner')
+			return true;
+		return false;
+	}
+
+	static bool IsFallback(Name classname)
+	{
+		if (classname == 'AutoZombieMan') return true;
+		if (classname == 'BVCH_CheelloCyberdemon') return true;
+		if (classname == 'BVCH_DD_Terminator') return true;
+		if (classname == 'BVCH_VoxelCacodemon') return true;
+		if (classname == 'HekNight') return true;
+		if (classname == 'Imp') return true;
+		if (classname == 'Mancubus') return true;
+		if (classname == 'NewLostSoul') return true;
+		if (classname == 'NewPainElemental') return true;
+		if (classname == 'Pinky') return true;
+		if (classname == 'Reven') return true;
+		if (classname == 'Spectre') return true;
+		if (classname == 'SpiderMastermind') return true;
+		if (classname == 'Vile') return true;
+		if (classname == 'WolfensteinSS') return true;
+		if (classname == 'ZSpecOpsMachinegun') return true;
+		if (classname == 'fasterShotgunGuy') return true;
+		if (classname == 'newbaron') return true;
+		return false;
+	}
+
+	static bool IsHorrorVariant(Name classname)
+	{
+		if (classname == 'AncientGladiator') return true;
+		if (classname == 'AutomatonElemental') return true;
+		if (classname == 'BVCH_ArgentDevil') return true;
+		if (classname == 'BVCH_ArgentWatcher') return true;
+		if (classname == 'BVCH_BFSpawner') return true;
+		if (classname == 'BVCH_Bloodfiend') return true;
+		if (classname == 'BVCH_Burrower') return true;
+		if (classname == 'BVCH_Burster') return true;
+		if (classname == 'BVCH_Famine') return true;
+		if (classname == 'BVCH_Golem') return true;
+		if (classname == 'BVCH_Lividus') return true;
+		if (classname == 'BVCH_Mandingo') return true;
+		if (classname == 'BVCH_Phantasm') return true;
+		if (classname == 'BVCH_Pitkis') return true;
+		if (classname == 'BVCH_Roach') return true;
+		if (classname == 'BVCH_SleepingFormer') return true;
+		if (classname == 'BVCH_SleepingShotgunner') return true;
+		if (classname == 'BVCH_T850') return true;
+		if (classname == 'BVCH_Turmoil') return true;
+		if (classname == 'BloodGhost') return true;
+		if (classname == 'Blot') return true;
+		if (classname == 'Carcass') return true;
+		if (classname == 'Carrionnette') return true;
+		if (classname == 'ChainsawZombie') return true;
+		if (classname == 'ChaosBeholder') return true;
+		if (classname == 'ChaosFlayer') return true;
+		if (classname == 'ChaosObserver') return true;
+		if (classname == 'DCY_AutomatonSupervisor') return true;
+		if (classname == 'DCY_Contaminated') return true;
+		if (classname == 'DCY_Fusillade') return true;
+		if (classname == 'DCY_IonArachnotron') return true;
+		if (classname == 'DCY_Manes') return true;
+		if (classname == 'DCY_Nullifier') return true;
+		if (classname == 'DCY_Overdemoniac') return true;
+		if (classname == 'DCY_RadiationCorpulence') return true;
+		if (classname == 'DCY_Transmuter') return true;
+		if (classname == 'DCY_Wretched') return true;
+		if (classname == 'DarkElemental') return true;
+		if (classname == 'Faceless') return true;
+		if (classname == 'Fleshspawn') return true;
+		if (classname == 'Ghorul') return true;
+		if (classname == 'Glaucoma') return true;
+		if (classname == 'HFHellsmith') return true;
+		if (classname == 'HadesElemental') return true;
+		if (classname == 'Harvester') return true;
+		if (classname == 'HaywireTurret') return true;
+		if (classname == 'HellRazer') return true;
+		if (classname == 'Machina') return true;
+		if (classname == 'Marauder') return true;
+		if (classname == 'Moloch') return true;
+		if (classname == 'Netherling') return true;
+		if (classname == 'ObsidianRavager') return true;
+		if (classname == 'Ogre') return true;
+		if (classname == 'Overlord') return true;
+		if (classname == 'PandMauler') return true;
+		if (classname == 'PandSentinel') return true;
+		if (classname == 'Pestilence') return true;
+		if (classname == 'PlasmaticCacodemon') return true;
+		if (classname == 'PossessedGibs') return true;
+		if (classname == 'PredatorSpectre') return true;
+		if (classname == 'Pulsedemon') return true;
+		if (classname == 'Pustule1') return true;
+		if (classname == 'Pustule2') return true;
+		if (classname == 'PyroZombie') return true;
+		if (classname == 'Scoundrel') return true;
+		if (classname == 'Seraph') return true;
+		if (classname == 'SoullessDrone') return true;
+		if (classname == 'Venor') return true;
+		if (classname == 'Watcher') return true;
+		if (classname == 'ZombieFlame') return true;
+		return false;
+	}
+
+	static bool PackDCYEnabled()
+	{
+		let cv = CVar.FindCVar("bvch_pack_dcy");
+		return !cv || cv.GetBool();
+	}
+
+	static bool PackHorrorEnabled()
+	{
+		let cv = CVar.FindCVar("bvch_pack_horror");
+		return !cv || cv.GetBool();
+	}
+
+	static void SetPackBool(String cvarname, bool enabled)
+	{
+		let cv = CVar.FindCVar(cvarname);
+		if (cv)
+			cv.SetBool(enabled);
+	}
+
+	static bool IsSpawnEnabled(Name classname)
+	{
+		if (classname == 'None' || classname == 'Unknown')
+			return false;
+		if (IsWrapper(classname))
+			return true;
+		// PB ReplaceToggle pattern: pool anchors can never be fully muted.
+		if (IsFallback(classname))
+			return true;
+
+		String s = classname;
+		if (s.IndexOf("DCY_") == 0 && !PackDCYEnabled())
+			return false;
+		if (IsHorrorVariant(classname) && !PackHorrorEnabled())
+			return false;
+
+		let cv = CVar.FindCVar(CVarFor(classname));
+		if (!cv)
+			return true;
+		return cv.GetBool();
+	}
+
+	static Name FallbackFor(Name spawner)
+	{
+		String s = spawner;
+		if (s == "BVCH_MixFormerSpawner") return 'AutoZombieMan';
+		if (s == "BVCH_MixZombieSpawner") return 'fasterShotgunGuy';
+		if (s == "BVCH_MixImpSpawner") return 'Imp';
+		if (s == "BVCH_MixKnightSpawner") return 'HekNight';
+		if (s == "BVCH_MixRevenantSpawner") return 'Reven';
+		if (s == "BVCH_MixHeavySpawner") return 'Mancubus';
+		if (s == "BVCH_MixBossSpawner") return 'Vile';
+		if (s == "BVCH_MixSpecOpsSpawner") return 'BVCH_DD_Terminator';
+		if (s == "BVCH_MixSpecOpsCoreSpawner") return 'ZSpecOpsMachinegun';
+		if (s == "BVCH_MixCyberSpawner") return 'BVCH_CheelloCyberdemon';
+		if (s == "BVCH_MixCacoSpawner") return 'BVCH_VoxelCacodemon';
+		if (s == "BVCH_MixBaronSpawner") return 'newbaron';
+		if (s == "BVCH_MixSpectreSpawner") return 'Spectre';
+		if (s == "BVCH_MixSpiderSpawner") return 'SpiderMastermind';
+		if (s == "BVCH_MixDemonSpawner") return 'Pinky';
+		if (s == "BVCH_MixPainElementalSpawner") return 'NewPainElemental';
+		if (s == "BVCH_MixLostSoulSpawner") return 'NewLostSoul';
+		if (s == "BVCH_MixWolfensteinSpawner") return 'WolfensteinSS';
+		return 'Unknown';
+	}
+
+	static void SetEnemy(Name classname, bool enabled)
+	{
+		let cv = CVar.FindCVar("bvch_spawn_" .. classname);
+		if (cv)
+			cv.SetBool(enabled);
+	}
+
+	static void EnableAll()
+	{
+		SetPackBool("bvch_pack_dcy", true);
+		SetPackBool("bvch_pack_horror", true);
+		SetEnemy('AutoZombieMan', true);
+		SetEnemy('zombiemarine', true);
+		SetEnemy('ChainsawZombie', true);
+		SetEnemy('PyroZombie', true);
+		SetEnemy('MechaZombie', true);
+		SetEnemy('ZombieFlame', true);
+		SetEnemy('DCY_Contaminated', true);
+		SetEnemy('DCY_Transmuter', true);
+		SetEnemy('Carcass', true);
+		SetEnemy('Blot', true);
+		SetEnemy('BloodGhost', true);
+		SetEnemy('Fleshspawn', true);
+		SetEnemy('BVCH_Phantasm', true);
+		SetEnemy('BVCH_Roach', true);
+		SetEnemy('BVCH_Pitkis', true);
+		SetEnemy('BVCH_SleepingFormer', true);
+		SetEnemy('BVCH_SleepingShotgunner', true);
+		SetEnemy('Spectre', true);
+		SetEnemy('PossessedGibs', true);
+		SetEnemy('BVCH_BFSpawner', true);
+		SetEnemy('BVCH_Burster', true);
+		SetEnemy('fasterShotgunGuy', true);
+		SetEnemy('DCY_AutomatonSupervisor', true);
+		SetEnemy('Imp', true);
+		SetEnemy('BVCH_ArgentDevil', true);
+		SetEnemy('BVCH_Bloodfiend', true);
+		SetEnemy('BVCH_Turmoil', true);
+		SetEnemy('DCY_Manes', true);
+		SetEnemy('Watcher', true);
+		SetEnemy('Harvester', true);
+		SetEnemy('Ghorul', true);
+		SetEnemy('Scoundrel', true);
+		SetEnemy('HekNight', true);
+		SetEnemy('Reven', true);
+		SetEnemy('Marauder', true);
+		SetEnemy('ObsidianRavager', true);
+		SetEnemy('BVCH_Famine', true);
+		SetEnemy('Pestilence', true);
+		SetEnemy('PandSentinel', true);
+		SetEnemy('AncientGladiator', true);
+		SetEnemy('HellRazer', true);
+		SetEnemy('Carrionnette', true);
+		SetEnemy('ZSpecOpsRailgun', true);
+		SetEnemy('Mancubus', true);
+		SetEnemy('CyberMancubus', true);
+		SetEnemy('Ogre', true);
+		SetEnemy('Pustule1', true);
+		SetEnemy('Pustule2', true);
+		SetEnemy('HaywireTurret', true);
+		SetEnemy('DCY_RadiationCorpulence', true);
+		SetEnemy('DCY_IonArachnotron', true);
+		SetEnemy('BVCH_Burrower', true);
+		SetEnemy('BVCH_Golem', true);
+		SetEnemy('HFHellsmith', true);
+		SetEnemy('DCY_Fusillade', true);
+		SetEnemy('ChaosObserver', true);
+		SetEnemy('Vile', true);
+		SetEnemy('Pulsedemon', true);
+		SetEnemy('BVCH_Lividus', true);
+		SetEnemy('Moloch', true);
+		SetEnemy('BVCH_Mandingo', true);
+		SetEnemy('Overlord', true);
+		SetEnemy('DCY_Overdemoniac', true);
+		SetEnemy('Machina', true);
+		SetEnemy('BVCH_DD_Terminator', true);
+		SetEnemy('WhiteCHaingunner', true);
+		SetEnemy('ZSpecOpsMachinegun', true);
+		SetEnemy('ZSpecOpsShotgun', true);
+		SetEnemy('DCY_Nullifier', true);
+		SetEnemy('plasmazombieman', true);
+		SetEnemy('Seraph', true);
+		SetEnemy('BVCH_T850', true);
+		SetEnemy('BVCH_CheelloCyberdemon', true);
+		SetEnemy('BVCH_CyberDemonBoss', true);
+		SetEnemy('BVCH_VoxelCacodemon', true);
+		SetEnemy('newcaco', true);
+		SetEnemy('DCY_Wretched', true);
+		SetEnemy('Glaucoma', true);
+		SetEnemy('PlasmaticCacodemon', true);
+		SetEnemy('BVCH_ArgentWatcher', true);
+		SetEnemy('newbaron', true);
+		SetEnemy('BVCH_CheelloBaronOfHell', true);
+		SetEnemy('PredatorSpectre', true);
+		SetEnemy('Faceless', true);
+		SetEnemy('SpiderMastermind', true);
+		SetEnemy('newSpiderMastermind', true);
+		SetEnemy('BVCH_CheelloSpiderMastermind', true);
+		SetEnemy('Pinky', true);
+		SetEnemy('BVCH_DD_Pinky', true);
+		SetEnemy('Venor', true);
+		SetEnemy('ChaosFlayer', true);
+		SetEnemy('PandMauler', true);
+		SetEnemy('NewPainElemental', true);
+		SetEnemy('HadesElemental', true);
+		SetEnemy('DarkElemental', true);
+		SetEnemy('ChaosBeholder', true);
+		SetEnemy('AutomatonElemental', true);
+		SetEnemy('NewLostSoul', true);
+		SetEnemy('SoullessDrone', true);
+		SetEnemy('Netherling', true);
+		SetEnemy('WolfensteinSS', true);
+	}
+
+	static void ApplyBaseline()
+	{
+		SetPackBool("bvch_pack_dcy", false);
+		SetPackBool("bvch_pack_horror", false);
+		SetEnemy('AutoZombieMan', false);
+		SetEnemy('zombiemarine', false);
+		SetEnemy('ChainsawZombie', false);
+		SetEnemy('PyroZombie', false);
+		SetEnemy('MechaZombie', false);
+		SetEnemy('ZombieFlame', false);
+		SetEnemy('DCY_Contaminated', false);
+		SetEnemy('DCY_Transmuter', false);
+		SetEnemy('Carcass', false);
+		SetEnemy('Blot', false);
+		SetEnemy('BloodGhost', false);
+		SetEnemy('Fleshspawn', false);
+		SetEnemy('BVCH_Phantasm', false);
+		SetEnemy('BVCH_Roach', false);
+		SetEnemy('BVCH_Pitkis', false);
+		SetEnemy('BVCH_SleepingFormer', false);
+		SetEnemy('BVCH_SleepingShotgunner', false);
+		SetEnemy('Spectre', false);
+		SetEnemy('PossessedGibs', false);
+		SetEnemy('BVCH_BFSpawner', false);
+		SetEnemy('BVCH_Burster', false);
+		SetEnemy('fasterShotgunGuy', false);
+		SetEnemy('DCY_AutomatonSupervisor', false);
+		SetEnemy('Imp', false);
+		SetEnemy('BVCH_ArgentDevil', false);
+		SetEnemy('BVCH_Bloodfiend', false);
+		SetEnemy('BVCH_Turmoil', false);
+		SetEnemy('DCY_Manes', false);
+		SetEnemy('Watcher', false);
+		SetEnemy('Harvester', false);
+		SetEnemy('Ghorul', false);
+		SetEnemy('Scoundrel', false);
+		SetEnemy('HekNight', false);
+		SetEnemy('Reven', false);
+		SetEnemy('Marauder', false);
+		SetEnemy('ObsidianRavager', false);
+		SetEnemy('BVCH_Famine', false);
+		SetEnemy('Pestilence', false);
+		SetEnemy('PandSentinel', false);
+		SetEnemy('AncientGladiator', false);
+		SetEnemy('HellRazer', false);
+		SetEnemy('Carrionnette', false);
+		SetEnemy('ZSpecOpsRailgun', false);
+		SetEnemy('Mancubus', false);
+		SetEnemy('CyberMancubus', false);
+		SetEnemy('Ogre', false);
+		SetEnemy('Pustule1', false);
+		SetEnemy('Pustule2', false);
+		SetEnemy('HaywireTurret', false);
+		SetEnemy('DCY_RadiationCorpulence', false);
+		SetEnemy('DCY_IonArachnotron', false);
+		SetEnemy('BVCH_Burrower', false);
+		SetEnemy('BVCH_Golem', false);
+		SetEnemy('HFHellsmith', false);
+		SetEnemy('DCY_Fusillade', false);
+		SetEnemy('ChaosObserver', false);
+		SetEnemy('Vile', false);
+		SetEnemy('Pulsedemon', false);
+		SetEnemy('BVCH_Lividus', false);
+		SetEnemy('Moloch', false);
+		SetEnemy('BVCH_Mandingo', false);
+		SetEnemy('Overlord', false);
+		SetEnemy('DCY_Overdemoniac', false);
+		SetEnemy('Machina', false);
+		SetEnemy('BVCH_DD_Terminator', false);
+		SetEnemy('WhiteCHaingunner', false);
+		SetEnemy('ZSpecOpsMachinegun', false);
+		SetEnemy('ZSpecOpsShotgun', false);
+		SetEnemy('DCY_Nullifier', false);
+		SetEnemy('plasmazombieman', false);
+		SetEnemy('Seraph', false);
+		SetEnemy('BVCH_T850', false);
+		SetEnemy('BVCH_CheelloCyberdemon', false);
+		SetEnemy('BVCH_CyberDemonBoss', false);
+		SetEnemy('BVCH_VoxelCacodemon', false);
+		SetEnemy('newcaco', false);
+		SetEnemy('DCY_Wretched', false);
+		SetEnemy('Glaucoma', false);
+		SetEnemy('PlasmaticCacodemon', false);
+		SetEnemy('BVCH_ArgentWatcher', false);
+		SetEnemy('newbaron', false);
+		SetEnemy('BVCH_CheelloBaronOfHell', false);
+		SetEnemy('PredatorSpectre', false);
+		SetEnemy('Faceless', false);
+		SetEnemy('SpiderMastermind', false);
+		SetEnemy('newSpiderMastermind', false);
+		SetEnemy('BVCH_CheelloSpiderMastermind', false);
+		SetEnemy('Pinky', false);
+		SetEnemy('BVCH_DD_Pinky', false);
+		SetEnemy('Venor', false);
+		SetEnemy('ChaosFlayer', false);
+		SetEnemy('PandMauler', false);
+		SetEnemy('NewPainElemental', false);
+		SetEnemy('HadesElemental', false);
+		SetEnemy('DarkElemental', false);
+		SetEnemy('ChaosBeholder', false);
+		SetEnemy('AutomatonElemental', false);
+		SetEnemy('NewLostSoul', false);
+		SetEnemy('SoullessDrone', false);
+		SetEnemy('Netherling', false);
+		SetEnemy('WolfensteinSS', false);
+		SetEnemy('AutoZombieMan', true);
+		SetEnemy('BVCH_CheelloBaronOfHell', true);
+		SetEnemy('BVCH_CheelloCyberdemon', true);
+		SetEnemy('BVCH_CheelloSpiderMastermind', true);
+		SetEnemy('BVCH_CyberDemonBoss', true);
+		SetEnemy('BVCH_DD_Pinky', true);
+		SetEnemy('BVCH_DD_Terminator', true);
+		SetEnemy('BVCH_VoxelCacodemon', true);
+		SetEnemy('CyberMancubus', true);
+		SetEnemy('HekNight', true);
+		SetEnemy('Imp', true);
+		SetEnemy('Mancubus', true);
+		SetEnemy('MechaZombie', true);
+		SetEnemy('NewLostSoul', true);
+		SetEnemy('NewPainElemental', true);
+		SetEnemy('Pinky', true);
+		SetEnemy('Reven', true);
+		SetEnemy('Spectre', true);
+		SetEnemy('SpiderMastermind', true);
+		SetEnemy('Vile', true);
+		SetEnemy('WhiteCHaingunner', true);
+		SetEnemy('WolfensteinSS', true);
+		SetEnemy('ZSpecOpsMachinegun', true);
+		SetEnemy('ZSpecOpsRailgun', true);
+		SetEnemy('ZSpecOpsShotgun', true);
+		SetEnemy('fasterShotgunGuy', true);
+		SetEnemy('newSpiderMastermind', true);
+		SetEnemy('newbaron', true);
+		SetEnemy('newcaco', true);
+		SetEnemy('plasmazombieman', true);
+		SetEnemy('zombiemarine', true);
+	}
+
+	static void ApplyHorrorOff()
+	{
+		EnableAll();
+		SetPackBool("bvch_pack_horror", false);
+		SetEnemy('AncientGladiator', false);
+		SetEnemy('AutomatonElemental', false);
+		SetEnemy('BVCH_ArgentDevil', false);
+		SetEnemy('BVCH_ArgentWatcher', false);
+		SetEnemy('BVCH_BFSpawner', false);
+		SetEnemy('BVCH_Bloodfiend', false);
+		SetEnemy('BVCH_Burrower', false);
+		SetEnemy('BVCH_Burster', false);
+		SetEnemy('BVCH_Famine', false);
+		SetEnemy('BVCH_Golem', false);
+		SetEnemy('BVCH_Lividus', false);
+		SetEnemy('BVCH_Mandingo', false);
+		SetEnemy('BVCH_Phantasm', false);
+		SetEnemy('BVCH_Pitkis', false);
+		SetEnemy('BVCH_Roach', false);
+		SetEnemy('BVCH_SleepingFormer', false);
+		SetEnemy('BVCH_SleepingShotgunner', false);
+		SetEnemy('BVCH_T850', false);
+		SetEnemy('BVCH_Turmoil', false);
+		SetEnemy('BloodGhost', false);
+		SetEnemy('Carcass', false);
+		SetEnemy('Blot', false);
+		SetEnemy('Carrionnette', false);
+		SetEnemy('ChainsawZombie', false);
+		SetEnemy('ChaosBeholder', false);
+		SetEnemy('ChaosFlayer', false);
+		SetEnemy('ChaosObserver', false);
+		SetEnemy('DCY_AutomatonSupervisor', false);
+		SetEnemy('DCY_Contaminated', false);
+		SetEnemy('DCY_Fusillade', false);
+		SetEnemy('DCY_IonArachnotron', false);
+		SetEnemy('DCY_Manes', false);
+		SetEnemy('DCY_Nullifier', false);
+		SetEnemy('DCY_Overdemoniac', false);
+		SetEnemy('DCY_RadiationCorpulence', false);
+		SetEnemy('DCY_Transmuter', false);
+		SetEnemy('DCY_Wretched', false);
+		SetEnemy('DarkElemental', false);
+		SetEnemy('Faceless', false);
+		SetEnemy('Fleshspawn', false);
+		SetEnemy('Ghorul', false);
+		SetEnemy('Glaucoma', false);
+		SetEnemy('HFHellsmith', false);
+		SetEnemy('HadesElemental', false);
+		SetEnemy('Harvester', false);
+		SetEnemy('HaywireTurret', false);
+		SetEnemy('HellRazer', false);
+		SetEnemy('Machina', false);
+		SetEnemy('Marauder', false);
+		SetEnemy('Moloch', false);
+		SetEnemy('Netherling', false);
+		SetEnemy('ObsidianRavager', false);
+		SetEnemy('Ogre', false);
+		SetEnemy('Overlord', false);
+		SetEnemy('PandMauler', false);
+		SetEnemy('PandSentinel', false);
+		SetEnemy('Pestilence', false);
+		SetEnemy('PlasmaticCacodemon', false);
+		SetEnemy('PossessedGibs', false);
+		SetEnemy('PredatorSpectre', false);
+		SetEnemy('Pulsedemon', false);
+		SetEnemy('Pustule1', false);
+		SetEnemy('Pustule2', false);
+		SetEnemy('PyroZombie', false);
+		SetEnemy('Scoundrel', false);
+		SetEnemy('Seraph', false);
+		SetEnemy('SoullessDrone', false);
+		SetEnemy('Venor', false);
+		SetEnemy('Watcher', false);
+		SetEnemy('ZombieFlame', false);
+	}
+
+	static void ApplyFullMix()
+	{
+		EnableAll();
+	}
+
+	static void FamilyOn_BVCH_MixFormerSpawner()
+	{
+		SetEnemy('AutoZombieMan', true);
+		SetEnemy('zombiemarine', true);
+		SetEnemy('ChainsawZombie', true);
+		SetEnemy('PyroZombie', true);
+		SetEnemy('MechaZombie', true);
+		SetEnemy('ZombieFlame', true);
+		SetEnemy('DCY_Contaminated', true);
+		SetEnemy('DCY_Transmuter', true);
+		SetEnemy('Carcass', true);
+		SetEnemy('Blot', true);
+		SetEnemy('BloodGhost', true);
+		SetEnemy('Fleshspawn', true);
+		SetEnemy('BVCH_Phantasm', true);
+		SetEnemy('BVCH_Roach', true);
+		SetEnemy('BVCH_Pitkis', true);
+		SetEnemy('BVCH_SleepingFormer', true);
+		SetEnemy('BVCH_SleepingShotgunner', true);
+		SetEnemy('Spectre', true);
+		SetEnemy('PossessedGibs', true);
+		SetEnemy('BVCH_BFSpawner', true);
+		SetEnemy('BVCH_Burster', true);
+	}
+
+	static void FamilyOff_BVCH_MixFormerSpawner()
+	{
+		SetEnemy('AutoZombieMan', true);
+		SetEnemy('zombiemarine', false);
+		SetEnemy('ChainsawZombie', false);
+		SetEnemy('PyroZombie', false);
+		SetEnemy('MechaZombie', false);
+		SetEnemy('ZombieFlame', false);
+		SetEnemy('DCY_Contaminated', false);
+		SetEnemy('DCY_Transmuter', false);
+		SetEnemy('Carcass', false);
+		SetEnemy('Blot', false);
+		SetEnemy('BloodGhost', false);
+		SetEnemy('Fleshspawn', false);
+		SetEnemy('BVCH_Phantasm', false);
+		SetEnemy('BVCH_Roach', false);
+		SetEnemy('BVCH_Pitkis', false);
+		SetEnemy('BVCH_SleepingFormer', false);
+		SetEnemy('BVCH_SleepingShotgunner', false);
+		SetEnemy('Spectre', false);
+		SetEnemy('PossessedGibs', false);
+		SetEnemy('BVCH_BFSpawner', false);
+		SetEnemy('BVCH_Burster', false);
+	}
+
+	static void FamilyOn_BVCH_MixZombieSpawner()
+	{
+		SetEnemy('fasterShotgunGuy', true);
+		SetEnemy('DCY_AutomatonSupervisor', true);
+		SetEnemy('DCY_Transmuter', true);
+		SetEnemy('AutoZombieMan', true);
+		SetEnemy('zombiemarine', true);
+		SetEnemy('ChainsawZombie', true);
+		SetEnemy('PyroZombie', true);
+		SetEnemy('MechaZombie', true);
+		SetEnemy('ZombieFlame', true);
+		SetEnemy('Blot', true);
+		SetEnemy('BloodGhost', true);
+		SetEnemy('Fleshspawn', true);
+		SetEnemy('BVCH_Phantasm', true);
+		SetEnemy('BVCH_Roach', true);
+		SetEnemy('BVCH_Pitkis', true);
+		SetEnemy('BVCH_SleepingFormer', true);
+		SetEnemy('BVCH_SleepingShotgunner', true);
+		SetEnemy('Spectre', true);
+		SetEnemy('PossessedGibs', true);
+		SetEnemy('BVCH_BFSpawner', true);
+		SetEnemy('BVCH_Burster', true);
+	}
+
+	static void FamilyOff_BVCH_MixZombieSpawner()
+	{
+		SetEnemy('fasterShotgunGuy', true);
+		SetEnemy('DCY_AutomatonSupervisor', false);
+		SetEnemy('DCY_Transmuter', false);
+		SetEnemy('AutoZombieMan', false);
+		SetEnemy('zombiemarine', false);
+		SetEnemy('ChainsawZombie', false);
+		SetEnemy('PyroZombie', false);
+		SetEnemy('MechaZombie', false);
+		SetEnemy('ZombieFlame', false);
+		SetEnemy('Blot', false);
+		SetEnemy('BloodGhost', false);
+		SetEnemy('Fleshspawn', false);
+		SetEnemy('BVCH_Phantasm', false);
+		SetEnemy('BVCH_Roach', false);
+		SetEnemy('BVCH_Pitkis', false);
+		SetEnemy('BVCH_SleepingFormer', false);
+		SetEnemy('BVCH_SleepingShotgunner', false);
+		SetEnemy('Spectre', false);
+		SetEnemy('PossessedGibs', false);
+		SetEnemy('BVCH_BFSpawner', false);
+		SetEnemy('BVCH_Burster', false);
+	}
+
+	static void FamilyOn_BVCH_MixImpSpawner()
+	{
+		SetEnemy('Imp', true);
+		SetEnemy('BVCH_ArgentDevil', true);
+		SetEnemy('BVCH_Bloodfiend', true);
+		SetEnemy('BVCH_Turmoil', true);
+		SetEnemy('DCY_Manes', true);
+		SetEnemy('Watcher', true);
+		SetEnemy('Harvester', true);
+		SetEnemy('Ghorul', true);
+		SetEnemy('Scoundrel', true);
+	}
+
+	static void FamilyOff_BVCH_MixImpSpawner()
+	{
+		SetEnemy('Imp', true);
+		SetEnemy('BVCH_ArgentDevil', false);
+		SetEnemy('BVCH_Bloodfiend', false);
+		SetEnemy('BVCH_Turmoil', false);
+		SetEnemy('DCY_Manes', false);
+		SetEnemy('Watcher', false);
+		SetEnemy('Harvester', false);
+		SetEnemy('Ghorul', false);
+		SetEnemy('Scoundrel', false);
+	}
+
+	static void FamilyOn_BVCH_MixDemonSpawner()
+	{
+		SetEnemy('Pinky', true);
+		SetEnemy('BVCH_DD_Pinky', true);
+		SetEnemy('PredatorSpectre', true);
+		SetEnemy('Venor', true);
+		SetEnemy('DCY_Fusillade', true);
+		SetEnemy('ChaosFlayer', true);
+		SetEnemy('PandMauler', true);
+	}
+
+	static void FamilyOff_BVCH_MixDemonSpawner()
+	{
+		SetEnemy('Pinky', true);
+		SetEnemy('BVCH_DD_Pinky', false);
+		SetEnemy('PredatorSpectre', false);
+		SetEnemy('Venor', false);
+		SetEnemy('DCY_Fusillade', false);
+		SetEnemy('ChaosFlayer', false);
+		SetEnemy('PandMauler', false);
+	}
+
+	static void FamilyOn_BVCH_MixSpectreSpawner()
+	{
+		SetEnemy('Spectre', true);
+		SetEnemy('PredatorSpectre', true);
+		SetEnemy('BloodGhost', true);
+		SetEnemy('BVCH_Phantasm', true);
+		SetEnemy('Faceless', true);
+	}
+
+	static void FamilyOff_BVCH_MixSpectreSpawner()
+	{
+		SetEnemy('Spectre', true);
+		SetEnemy('PredatorSpectre', false);
+		SetEnemy('BloodGhost', false);
+		SetEnemy('BVCH_Phantasm', false);
+		SetEnemy('Faceless', false);
+	}
+
+	static void FamilyOn_BVCH_MixCacoSpawner()
+	{
+		SetEnemy('BVCH_VoxelCacodemon', true);
+		SetEnemy('newcaco', true);
+		SetEnemy('DCY_Wretched', true);
+		SetEnemy('Glaucoma', true);
+		SetEnemy('PlasmaticCacodemon', true);
+		SetEnemy('BVCH_ArgentWatcher', true);
+	}
+
+	static void FamilyOff_BVCH_MixCacoSpawner()
+	{
+		SetEnemy('BVCH_VoxelCacodemon', true);
+		SetEnemy('newcaco', false);
+		SetEnemy('DCY_Wretched', false);
+		SetEnemy('Glaucoma', false);
+		SetEnemy('PlasmaticCacodemon', false);
+		SetEnemy('BVCH_ArgentWatcher', false);
+	}
+
+	static void FamilyOn_BVCH_MixKnightSpawner()
+	{
+		SetEnemy('HekNight', true);
+		SetEnemy('Reven', true);
+		SetEnemy('Marauder', true);
+		SetEnemy('ObsidianRavager', true);
+		SetEnemy('BVCH_Famine', true);
+		SetEnemy('Pestilence', true);
+		SetEnemy('PandSentinel', true);
+		SetEnemy('AncientGladiator', true);
+	}
+
+	static void FamilyOff_BVCH_MixKnightSpawner()
+	{
+		SetEnemy('HekNight', true);
+		SetEnemy('Reven', false);
+		SetEnemy('Marauder', false);
+		SetEnemy('ObsidianRavager', false);
+		SetEnemy('BVCH_Famine', false);
+		SetEnemy('Pestilence', false);
+		SetEnemy('PandSentinel', false);
+		SetEnemy('AncientGladiator', false);
+	}
+
+	static void FamilyOn_BVCH_MixRevenantSpawner()
+	{
+		SetEnemy('Reven', true);
+		SetEnemy('HellRazer', true);
+		SetEnemy('Carrionnette', true);
+		SetEnemy('ZSpecOpsRailgun', true);
+	}
+
+	static void FamilyOff_BVCH_MixRevenantSpawner()
+	{
+		SetEnemy('Reven', true);
+		SetEnemy('HellRazer', false);
+		SetEnemy('Carrionnette', false);
+		SetEnemy('ZSpecOpsRailgun', false);
+	}
+
+	static void FamilyOn_BVCH_MixHeavySpawner()
+	{
+		SetEnemy('Mancubus', true);
+		SetEnemy('CyberMancubus', true);
+		SetEnemy('Ogre', true);
+		SetEnemy('Pustule1', true);
+		SetEnemy('Pustule2', true);
+		SetEnemy('HaywireTurret', true);
+		SetEnemy('DCY_RadiationCorpulence', true);
+		SetEnemy('DCY_IonArachnotron', true);
+		SetEnemy('BVCH_Burrower', true);
+		SetEnemy('BVCH_Golem', true);
+		SetEnemy('HFHellsmith', true);
+		SetEnemy('DCY_Fusillade', true);
+		SetEnemy('ChaosObserver', true);
+	}
+
+	static void FamilyOff_BVCH_MixHeavySpawner()
+	{
+		SetEnemy('Mancubus', true);
+		SetEnemy('CyberMancubus', false);
+		SetEnemy('Ogre', false);
+		SetEnemy('Pustule1', false);
+		SetEnemy('Pustule2', false);
+		SetEnemy('HaywireTurret', false);
+		SetEnemy('DCY_RadiationCorpulence', false);
+		SetEnemy('DCY_IonArachnotron', false);
+		SetEnemy('BVCH_Burrower', false);
+		SetEnemy('BVCH_Golem', false);
+		SetEnemy('HFHellsmith', false);
+		SetEnemy('DCY_Fusillade', false);
+		SetEnemy('ChaosObserver', false);
+	}
+
+	static void FamilyOn_BVCH_MixBaronSpawner()
+	{
+		SetEnemy('newbaron', true);
+		SetEnemy('BVCH_CheelloBaronOfHell', true);
+		SetEnemy('Marauder', true);
+	}
+
+	static void FamilyOff_BVCH_MixBaronSpawner()
+	{
+		SetEnemy('newbaron', true);
+		SetEnemy('BVCH_CheelloBaronOfHell', false);
+		SetEnemy('Marauder', false);
+	}
+
+	static void FamilyOn_BVCH_MixSpecOpsSpawner()
+	{
+		SetEnemy('BVCH_DD_Terminator', true);
+		SetEnemy('WhiteCHaingunner', true);
+	}
+
+	static void FamilyOff_BVCH_MixSpecOpsSpawner()
+	{
+		SetEnemy('BVCH_DD_Terminator', true);
+		SetEnemy('WhiteCHaingunner', false);
+	}
+
+	static void FamilyOn_BVCH_MixSpecOpsCoreSpawner()
+	{
+		SetEnemy('ZSpecOpsMachinegun', true);
+		SetEnemy('ZSpecOpsShotgun', true);
+		SetEnemy('DCY_Nullifier', true);
+		SetEnemy('WhiteCHaingunner', true);
+		SetEnemy('plasmazombieman', true);
+		SetEnemy('Seraph', true);
+		SetEnemy('fasterShotgunGuy', true);
+		SetEnemy('MechaZombie', true);
+		SetEnemy('BVCH_T850', true);
+	}
+
+	static void FamilyOff_BVCH_MixSpecOpsCoreSpawner()
+	{
+		SetEnemy('ZSpecOpsMachinegun', true);
+		SetEnemy('ZSpecOpsShotgun', false);
+		SetEnemy('DCY_Nullifier', false);
+		SetEnemy('WhiteCHaingunner', false);
+		SetEnemy('plasmazombieman', false);
+		SetEnemy('Seraph', false);
+		SetEnemy('fasterShotgunGuy', false);
+		SetEnemy('MechaZombie', false);
+		SetEnemy('BVCH_T850', false);
+	}
+
+	static void FamilyOn_BVCH_MixBossSpawner()
+	{
+		SetEnemy('Vile', true);
+		SetEnemy('Pulsedemon', true);
+		SetEnemy('BVCH_Lividus', true);
+		SetEnemy('Moloch', true);
+		SetEnemy('BVCH_Mandingo', true);
+		SetEnemy('Overlord', true);
+		SetEnemy('Marauder', true);
+		SetEnemy('DCY_Overdemoniac', true);
+		SetEnemy('Machina', true);
+	}
+
+	static void FamilyOff_BVCH_MixBossSpawner()
+	{
+		SetEnemy('Vile', true);
+		SetEnemy('Pulsedemon', false);
+		SetEnemy('BVCH_Lividus', false);
+		SetEnemy('Moloch', false);
+		SetEnemy('BVCH_Mandingo', false);
+		SetEnemy('Overlord', false);
+		SetEnemy('Marauder', false);
+		SetEnemy('DCY_Overdemoniac', false);
+		SetEnemy('Machina', false);
+	}
+
+	static void FamilyOn_BVCH_MixPainElementalSpawner()
+	{
+		SetEnemy('NewPainElemental', true);
+		SetEnemy('HadesElemental', true);
+		SetEnemy('DarkElemental', true);
+		SetEnemy('ChaosBeholder', true);
+		SetEnemy('AutomatonElemental', true);
+	}
+
+	static void FamilyOff_BVCH_MixPainElementalSpawner()
+	{
+		SetEnemy('NewPainElemental', true);
+		SetEnemy('HadesElemental', false);
+		SetEnemy('DarkElemental', false);
+		SetEnemy('ChaosBeholder', false);
+		SetEnemy('AutomatonElemental', false);
+	}
+
+	static void FamilyOn_BVCH_MixLostSoulSpawner()
+	{
+		SetEnemy('NewLostSoul', true);
+		SetEnemy('SoullessDrone', true);
+		SetEnemy('Netherling', true);
+	}
+
+	static void FamilyOff_BVCH_MixLostSoulSpawner()
+	{
+		SetEnemy('NewLostSoul', true);
+		SetEnemy('SoullessDrone', false);
+		SetEnemy('Netherling', false);
+	}
+
+	static void FamilyOn_BVCH_MixCyberSpawner()
+	{
+		SetEnemy('BVCH_CheelloCyberdemon', true);
+		SetEnemy('BVCH_CyberDemonBoss', true);
+	}
+
+	static void FamilyOff_BVCH_MixCyberSpawner()
+	{
+		SetEnemy('BVCH_CheelloCyberdemon', true);
+		SetEnemy('BVCH_CyberDemonBoss', false);
+	}
+
+	static void FamilyOn_BVCH_MixSpiderSpawner()
+	{
+		SetEnemy('SpiderMastermind', true);
+		SetEnemy('newSpiderMastermind', true);
+		SetEnemy('BVCH_CheelloSpiderMastermind', true);
+	}
+
+	static void FamilyOff_BVCH_MixSpiderSpawner()
+	{
+		SetEnemy('SpiderMastermind', true);
+		SetEnemy('newSpiderMastermind', false);
+		SetEnemy('BVCH_CheelloSpiderMastermind', false);
+	}
+
+	static void FamilyOn_BVCH_MixWolfensteinSpawner()
+	{
+		SetEnemy('WolfensteinSS', true);
+		SetEnemy('BVCH_T850', true);
+	}
+
+	static void FamilyOff_BVCH_MixWolfensteinSpawner()
+	{
+		SetEnemy('WolfensteinSS', true);
+		SetEnemy('BVCH_T850', false);
+	}
+
+}
+
+class BVCH_MixSpawnerBase : RandomSpawner
+{
+	override Name ChooseSpawn()
+	{
+		DropItem di = GetDropItems();
+		if (!di)
+			return BVCH_SpawnOptions.FallbackFor(GetClassName());
+
+		Array<Name> names;
+		Array<int> weights;
+		int total;
+
+		for (DropItem item = di; item != null; item = item.Next)
+		{
+			if (item.Name == 'None')
+				continue;
+
+			bool passChance = (item.Probability >= 255) || (random[bvchspawn]() < item.Probability);
+			if (!passChance)
+				continue;
+
+			if (!BVCH_SpawnOptions.IsSpawnEnabled(item.Name))
+				continue;
+
+			int w = item.Amount;
+			if (w < 1) w = 1;
+			names.Push(item.Name);
+			weights.Push(w);
+			total += w;
+		}
+
+		if (total <= 0 || names.Size() == 0)
+			return BVCH_SpawnOptions.FallbackFor(GetClassName());
+
+		int pick = random[bvchspawn](1, total);
+		for (int i = 0; i < names.Size(); i++)
+		{
+			pick -= weights[i];
+			if (pick <= 0)
+				return names[i];
+		}
+		return names[names.Size() - 1];
+	}
+}
+
+class BVCH_SpawnMenuHandler : StaticEventHandler
+{
+	override void NetworkProcess(ConsoleEvent e)
+	{
+		if (e.Name == 'bvch_show_monpack' || e.Name == 'bvch_gc_menu')
+			Menu.SetMenu("BVCHMonsterOptions");
+		else if (e.Name == 'bvch_show_gcopts')
+			Menu.SetMenu("BVCHGCOptions");
+		else if (e.Name == 'bvch_show_spawns')
+			Menu.SetMenu("BVCHSpawnOptions");
+		else if (e.Name == 'bvch_spawn_all_on')
+			BVCH_SpawnOptions.EnableAll();
+		else if (e.Name == 'bvch_spawn_baseline')
+			BVCH_SpawnOptions.ApplyBaseline();
+		else if (e.Name == 'bvch_spawn_horror_off')
+			BVCH_SpawnOptions.ApplyHorrorOff();
+		else if (e.Name == 'bvch_spawn_full')
+			BVCH_SpawnOptions.ApplyFullMix();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixFormerSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixFormerSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixFormerSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixFormerSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixZombieSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixZombieSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixZombieSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixZombieSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixImpSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixImpSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixImpSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixImpSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixDemonSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixDemonSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixDemonSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixDemonSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixSpectreSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixSpectreSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixSpectreSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixSpectreSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixCacoSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixCacoSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixCacoSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixCacoSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixKnightSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixKnightSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixKnightSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixKnightSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixRevenantSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixRevenantSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixRevenantSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixRevenantSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixHeavySpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixHeavySpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixHeavySpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixHeavySpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixBaronSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixBaronSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixBaronSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixBaronSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixSpecOpsSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixSpecOpsSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixSpecOpsSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixSpecOpsSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixSpecOpsCoreSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixSpecOpsCoreSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixSpecOpsCoreSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixSpecOpsCoreSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixBossSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixBossSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixBossSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixBossSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixPainElementalSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixPainElementalSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixPainElementalSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixPainElementalSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixLostSoulSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixLostSoulSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixLostSoulSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixLostSoulSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixCyberSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixCyberSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixCyberSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixCyberSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixSpiderSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixSpiderSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixSpiderSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixSpiderSpawner();
+		else if (e.Name == 'bvch_spawn_fam_on_BVCH_MixWolfensteinSpawner')
+			BVCH_SpawnOptions.FamilyOn_BVCH_MixWolfensteinSpawner();
+		else if (e.Name == 'bvch_spawn_fam_off_BVCH_MixWolfensteinSpawner')
+			BVCH_SpawnOptions.FamilyOff_BVCH_MixWolfensteinSpawner();
+	}
+}

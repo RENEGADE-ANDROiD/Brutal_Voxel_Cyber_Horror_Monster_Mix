@@ -1,0 +1,12 @@
+// ProSurv Burster support (folded)
+ACTOR BVCH_DeadShamblerSplattered
+{
+	+NOINTERACTION
+	States
+	{
+	Spawn:
+		ZSHA S 1
+		ZSHA S -1
+		Stop
+	}
+}

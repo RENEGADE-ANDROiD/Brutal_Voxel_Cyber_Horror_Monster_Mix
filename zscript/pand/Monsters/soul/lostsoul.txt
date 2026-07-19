@@ -1,0 +1,122 @@
+Class NewLostSoul : PandMonster
+{
+  Default
+  {
+  Health 60;
+  Radius 16;
+  Height 56;
+  Mass 50;
+  Speed 4;
+  DamageFunction 18;
+  PainChance 256;
+  Scale 0.75;
+  +FLOAT;
+  +NOGRAVITY;
+  +MISSILEMORE;
+  +DONTFALL;
+  +NOICEDEATH;
+  +NOBLOOD;
+  +DONTGIB;
+  +PANDMONSTER.NOAUGMENTS;
+  //+BRIGHT;
+  Species "Soul";
+  AttackSound "skull/melee";
+  PainSound "skull/pain";
+  DeathSound "skull/death";
+  ActiveSound "skull/active";
+  Obituary "%o was rammed by a lost soul.";
+  Tag "Lost Soul";
+  PandMonster.MenuPic "SKULA1";
+  PandMonster.MenuSpecies "Lost Soul";
+  }
+  
+  int soul_firespawned;
+  
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay 
+		{
+		A_SpawnItemEx("LostSoulFireSpawner",0,0,0,0,0,0,0,SXF_SETMASTER);
+		soul_firespawned = 1;
+		}
+  Idle:
+	SKUL AB 2 A_Look();
+	Loop;
+  See:
+	SKUL AB 2 A_Chase();
+	Loop;
+  Missile:
+	TNT1 A 0
+		{
+		if(!soul_firespawned)
+			{
+			A_SpawnItemEx("LostSoulFireSpawner",0,0,0,0,0,0,0,SXF_SETMASTER);
+			soul_firespawned = 1;
+			}
+		}
+	SKUL C 12 A_FaceTarget();
+	SKUL C 2 A_SkullAttack;
+  MissileLoop:
+	SKUL DC 2;	
+	Loop;
+  Pain:
+	SKUL E 4 A_Pain;
+	Goto See;
+  Death:
+	TNT1 A 0 A_RemoveChildren(1,RMVF_EVERYTHING);
+	SKUL F 4;
+	SKUL G 4
+		{
+		A_SpawnItemEx("LostSoulExplosion",0,0,12);
+		A_Scream();
+		}
+	SKUL H 4 A_NoBlocking();
+	SKUL IJK 4 A_SetRenderstyle(alpha-0.1,STYLE_ADD);
+	Stop;
+	}
+}
+
+Class LostSoulFireSpawner : PandParticle
+{
+  Default
+  {
+  PandParticle.ParticleColors "FFEBDB", "FFA35B", "FF5F5F", "FF0000";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1 
+		{
+		if(!master || master.bISMONSTER == false)
+			Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		if(random(1,4) == 1)
+			A_SpawnItemEx("FireProjectileTrail2",random(-9,-6),frandom(-3,3),random(12,18),frandom(-0.7,-0.3),0,frandom(1,2),random(-40,40));
+		else
+			A_SpawnItemEx("FireProjectileTrail",random(-9,-6),frandom(-3,3),random(12,18),frandom(-0.7,-0.3),0,frandom(1,2),random(-40,40));
+		A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(12,18),frandom(8,14),random(-40,40),random(-9,-6),frandom(-3,3),random(12,18),frandom(-0.7,-0.3),0,frandom(1,2),0,0,0.4,1,-1,-1);
+		}
+	Loop;
+	}
+}
+
+Class LostSoulExplosion : PandParticle
+{
+  Default
+  {
+  PandParticle.ParticleColors "FFFF8C", "FF5A10", "FFE74E", "FFAF31";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1 NoDelay
+		{
+		A_SpawnItemEx("FireProjectileExplode");
+		A_QuakeEx(2,2,2,10,0,400,0,QF_SCALEDOWN,0,0,0,100);
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(8,12),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-0.75);
+		}
+	Stop;
+	}
+}

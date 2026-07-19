@@ -1,0 +1,219 @@
+Class Arachknight : NewArachnotron
+{
+  Default
+  {
+  Health 900;
+  Speed 16;
+  Scale 1.1;
+  PainChance 30;
+  +MISSILEMORE;
+  +PANDMONSTER.DROPSIDEGRADE;
+  Obituary "%o was vaporized by an Arachknight.";
+  DamageFactor "Plasma", 0.5;
+  SeeSound "Arachknight/Sight";
+  ActiveSound "Arachknight/Active";
+  PainSound "Arachknight/Pain";
+  DeathSound "Arachknight/Death";
+  DropItem "NewCell", 128, 20;
+  DropItem "NewCell", 64, 20;
+  DropItem "LesserDemonicEssence", 200, 20;
+  DropItem "PlasmaRifleSidegrade1", 40;
+  PandMonster.TagColor "[d4]";
+  Tag "Arachknight";
+  PandMonster.MenuPic "ARAKA1D1";
+  }
+  int overchargemeter;
+  States
+  {
+  Spawn:
+    ARAK A 10 A_Look;
+    Loop;
+  See:
+	TNT1 A 0 
+		{
+		if(!CountInv("ArachknightOvercharge"))
+			bALWAYSFAST = false;
+		bNOPAIN = false;
+		bSLIDESONWALLS = false;
+		}
+    TNT1 A 0 A_StartSound("Arachknight/Walk");
+    ARAK AABBCC 3 
+		{
+		A_Chase();
+		A_Recoil(-1);
+		if(random(1,30) == 1)
+			SetStateLabel("Jump");
+		}
+    TNT1 A 0 A_StartSound("Arachknight/Walk");
+    ARAK DDEEFF 3
+		{
+		A_Chase();
+		A_Recoil(-1);
+		if(random(1,30) == 1)
+			SetStateLabel("Jump");
+		}
+	Loop;
+  Jump:
+	ARAK A 4
+		{
+		if(random(0,1) && target && CheckSight(target))
+			{
+			A_FaceTarget();
+			A_StartSound("Arachknight/Attack",2);
+			}
+		}
+	ARAK A 7
+		{
+		A_StartSound("Arachknight/Walk",4);
+		bNOPAIN = true;
+		bSLIDESONWALLS = true;
+		A_FaceTarget();
+		ThrustThingZ(0,35,0,0);
+		A_Dash(random(16,20),angle);
+		}
+	ARAK B 7 A_JumpIf(vel.z == 0,"CheckAttack");
+	Goto MidJump;
+  JumpRandom:
+	ARAK A 7
+		{
+		bNOPAIN = true;
+		bSLIDESONWALLS = true;
+		A_FaceTarget();
+		ThrustThingZ(0,30,0,0);
+		A_Dash(random(16,20),angle+random(0,360));
+		}
+	ARAK B 7 A_JumpIf(vel.z == 0,"CheckAttack");
+	Goto MidJump;
+  MidJump:
+	ARAK CDE 5 A_JumpIf(vel.z == 0,"CheckAttack");
+	TNT1 A 0 A_StartSound("Arachknight/Walk",4);
+  EndJump:
+	ARAK F 5;
+	TNT1 A 0 A_JumpIf(vel.z == 0,"CheckAttack");
+	TNT1 A 0 ThrustThing(random(0,360)*256/360,2,0,0); //tries to prevent getting stuck
+	Loop;
+  CheckAttack:
+	TNT1 A 0 A_JumpIf(target && Distance3D(target) <= 400 && CheckSight(target),"CloseRange");
+	Goto See;
+  Missile:
+	TNT1 A 0 A_JumpIf(target && Distance3D(target) <= 400 && random(1,2) == 1,"CloseRange");
+	ARAK A 15 Bright A_FaceTarget;
+  PlasmaLoop:
+	TNT1 A 0
+		{
+		if(CountInv("ArachknightOvercharge")) { SetStateLabel("OverchargedPlasmaLoop"); }
+		if(overchargemeter >= 50) { SetStateLabel("Overcharge"); }
+		}
+	ARAK Q 1 Bright Light("PlasmaZombieAttack");
+	ARAK R 2 Bright Light("PlasmaZombieAttack")
+		{
+		A_SpawnProjectile("WeakPlasmaBall",22,0,frandom(-2,2));
+		overchargemeter++;
+		}
+	TNT1 A 0 A_MonsterRefire(128,"See");
+	Loop;
+  OverchargedPlasmaLoop:
+	TNT1 A 0
+		{
+		if(CountInv("ArachknightOvercharge") == 0) SetStateLabel("PlasmaLoop");
+		}
+	ARAK S 1 Bright Light("LaserRifleZombieAttack");
+	ARAK T 2 Bright Light("LaserRifleZombieAttack") A_SpawnProjectile("OverchargedPlasmaBall",22,0,frandom(-2,2));
+	TNT1 A 0 A_MonsterRefire(128,"See");
+	Loop;
+  Overcharge:
+	ARAK S 5 Bright A_FaceTarget;
+	ARAK T 10 Bright
+		{
+		A_SpawnProjectile("PlasmaOverchargeShockwave",5);
+		A_GiveInventory("ArachknightOvercharge");
+		A_SpawnItemEx("ArachknightOverchargeController",0,0,0,0,0,0,0,SXF_SETMASTER|SXF_NOCHECKPOSITION);
+		overchargemeter = 0;
+		bALWAYSFAST = true;
+		}
+	TNT1 A 0 A_MonsterRefire(0,"See");
+	Goto OverchargedPlasmaLoop;
+  CloseRange:
+	ARAK S 10 Bright
+		{
+		A_FaceTarget();
+		attackloop = 0;
+		}
+  CloseRangeLoop:
+	ARAK T 5 Bright
+		{
+		if(attackloop >= 3)
+			{
+			SetStateLabel("See");
+			return;
+			}
+		CrossShot();
+		attackloop++;
+		}
+	ARAK S 5 Bright A_FaceTarget();
+	Loop;
+  Pain:
+    ARAK I 3;
+    ARAK I 3 A_Pain;
+	TNT1 A 0 A_Jump(40,"JumpRandom");
+    Goto See;
+  Death:
+    ARAK J 20 A_Scream;
+    ARAK K 6
+		{
+		A_NoBlocking();
+		A_SpawnItemEx("NormalBossDeathExplode",0,0,32);
+		A_PandSmallGib();
+		}
+    ARAK LMNO 6;
+    ARAK P -1 A_BossDeath;
+    Stop;
+  Raise:
+    ARAK PONMLKJ 5;
+    Goto See;
+	}
+
+  void CrossShot(double aofs = 0)
+	{
+	A_SpawnProjectile("WidowBigShot",24,0,aofs,CMF_AIMOFFSET);
+	A_SpawnProjectile("WidowSmallShot",17,6,aofs,CMF_AIMOFFSET);
+	A_SpawnProjectile("WidowSmallShot",17,-6,aofs,CMF_AIMOFFSET);
+	A_SpawnProjectile("WidowSmallShot",21,4,aofs,CMF_AIMOFFSET);
+	A_SpawnProjectile("WidowSmallShot",21,-4,aofs,CMF_AIMOFFSET);
+	A_SpawnProjectile("WidowSmallShot",30,6,aofs,CMF_AIMOFFSET);
+	A_SpawnProjectile("WidowSmallShot",30,-6,aofs,CMF_AIMOFFSET);
+	A_SpawnProjectile("WidowSmallShot",26,4,aofs,CMF_AIMOFFSET);
+	A_SpawnProjectile("WidowSmallShot",26,-4,aofs,CMF_AIMOFFSET);
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	overchargemeter = random(30,45);
+	}
+}
+
+Class ArachknightOvercharge : Cooldown { Default { Powerup.Duration -7; } }
+
+Class ArachknightOverchargeController : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +NOTONAUTOMAP;
+  +NOTIMEFREEZE;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1
+	{
+		A_StartSound("Plasma/OverLoop",1,CHANF_LOOPING);
+		if(CountInv("ArachknightOvercharge",AAPTR_MASTER))
+			A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		A_StopSound(1);
+		SetStateLabel("Null");
+	}
+	Wait;
+	}
+}

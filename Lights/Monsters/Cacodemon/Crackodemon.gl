@@ -1,0 +1,120 @@
+FlickerLight CrackoBall1
+{
+Color 0.0 0.0 1.0
+Size 40
+SecondarySize 46
+Chance 0.5
+}
+
+Pointlight CrackoBall2
+{
+Color 0.1 0.1 1.0
+Size 50
+}
+
+Pointlight CrackoBall3
+{
+Color 0.0 0.0 0.7
+Size 60
+}
+
+Pointlight CrackoBall4
+{
+Color 0.0 0.0 0.5
+Size 70
+}
+
+Object CrackodemonBall
+{
+Frame CRACA { Light CrackoBall1 }
+Frame CRACB { Light CrackoBall1 }
+Frame CRACC { Light CrackoBall2 }
+Frame CRACD { Light CrackoBall3 }
+Frame CRACE { Light CrackoBall4 }
+}
+
+Flickerlight2 BlueLostSoul1
+{
+Color 0.0 0.0 0.5
+Size 64
+SecondarySize 80
+Interval 1.4
+}
+
+Pointlight BlueLostSoul2
+{
+Color 0.0 0.0 0.5
+Size 72
+}
+
+Pointlight BlueLostSoul3
+{
+Color 0.0 0.0 1.0
+Size 96
+}
+
+Pointlight BlueLostSoul4
+{
+Color 0.0 0.0 0.7
+Size 64
+}
+
+Pointlight BlueLostSoul5
+{
+Color 0.0 0.0 0.3
+Size 40
+}
+
+Object CrackodemonSoul
+{
+Frame CRASA { Light BlueLostSoul1 }
+Frame CRASB { Light BlueLostSoul1 }
+Frame CRASC { Light BlueLostSoul2 }
+Frame CRASD { Light BlueLostSoul3 }
+Frame CRASE { Light BlueLostSoul4 }
+Frame CRASF { Light BlueLostSoul5 }
+}
+
+FlickerLight BMINIBALL
+{
+Color 0.0 0.0 1.0
+Size 28
+SecondarySize 34
+Chance 0.5
+}
+
+PointLight BMINIBALL_X1
+{
+Color 0.0 0.0 1.0
+Size 32
+}
+
+PointLight BMINIBALL_X2
+{
+Color 0.0 0.0 1.0
+Size 40
+}
+
+PointLight BMINIBALL_X3
+{
+Color 0.0 0.0 1.0
+Size 32
+}
+
+PointLight BMINIBALL_X4
+{
+Color 0.0 0.0 1.0
+Size 16
+}
+
+Object CrackodemonMiniBall
+{
+Frame CMNBA { Light BMINIBALL }
+Frame CMNBB { Light BMINIBALL }
+
+Frame CMNBC { Light BMINIBALL_X1 }
+Frame CMNBD { Light BMINIBALL_X2 }
+Frame CMNBE { Light BMINIBALL_X2 }
+Frame CMNBF { Light BMINIBALL_X3 }
+Frame CMNBG { Light BMINIBALL_X4 }
+}

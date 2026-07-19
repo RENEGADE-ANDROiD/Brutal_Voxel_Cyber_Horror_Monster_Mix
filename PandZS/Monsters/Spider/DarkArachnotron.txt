@@ -1,0 +1,107 @@
+Class DarkArachnotron : NewArachnotron
+{
+  Default
+  {
+  Health 600;
+  Speed 14;
+  Bloodcolor "DarkGreen";
+  Obituary "%o was taken out back by a Dark Arachnotron.";
+  SeeSound "Arachnoscorcher/Sight";
+  ActiveSound "Arachnoscorcher/Active";
+  DeathSound "Arachnoscorcher/Death";
+  DropItem "NewCell", 128, 20;
+  PandMonster.TagColor "[a2]";
+  Tag "Dark Arachnotron";
+  PandMonster.MenuPic "DSPIA1D1";
+  }
+  States
+  {
+  Spawn:
+    DSPI A 10 A_Look;
+    Loop;
+  See:
+    DSPI A 3 A_BabyMetal;
+    DSPI ABBCC 3 A_Chase();
+    DSPI D 3 A_BabyMetal;
+    DSPI DEEFF 3 A_Chase();
+    Loop;
+  Missile:
+	TNT1 A 0 A_Jump(128,"Dash");
+  MissileContinue:
+	DSPI G 20 Bright A_FaceTarget();
+	DSPI H 4 Bright Light("BFGZombieAttack1")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("GreenLaserRifleProjectile",20,0);
+		}
+	DSPI G 3 Bright;
+	TNT1 A 0 A_MonsterRefire(64,"Dash2");
+	Goto MissileContinue+1;
+  Dash2:
+	TNT1 A 0 A_Jump(128,"See");
+  Dash:
+	DSPI AABBCCDDEEFFAABBCCDDEEFFAABBCCDDEEFF 1
+		{
+		A_SpawnItemEx("GenericRushGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+		A_Chase(null,null);
+		}
+	TNT1 A 0 A_JumpIf(target && CheckSight(target),"MissileContinue");
+	Goto See;
+  Pain:
+    DSPI I 3;
+    DSPI I 3 A_Pain;
+    Goto See+1;
+  Death:
+    DSPI J 20 A_Scream;
+    DSPI K 6
+		{
+		A_NoBlocking();
+		A_SpawnItemEx("GreenBossDeathExplode",0,0,32);
+		A_PandSmallGib();
+		}
+	DSPI LM 6;
+	TNT1 A 0 A_StartSound("MetalThud");
+	DSPI NO 6;
+    DSPI P -1 A_BossDeath;
+    Stop;
+  Raise:
+    DSPI PONMLKJ 5;
+    Goto See+1;
+	}
+}
+
+Class GreenLaserRifleProjectile : LaserRifleProjectile
+{
+  Default
+  {
+  PandProjectile.ParticleColors "62FF57", "62FF57", "49D33E", "1D7212";
+  }
+  
+  States
+  {
+  Spawn:
+	TRCR A 1 Bright Light("ARACHPLAS") 
+		{
+		A_SpawnItemEx("GreenLaserRifleProjectileTrail2",0,0,0,vel.x,vel.y,vel.z,0,SXF_ABSOLUTEVELOCITY);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,15,frandom(6,12),0,frandom(-8,0),0,0,frandom(-4,0),frandom(-2,2),frandom(-2,2),0,0,0,1.0,-1,-0.75);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.4);
+		A_SetRoll(random(0,360));
+		A_SpawnItemEx("GreenPlasmaExplosionFlare");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	APBX ABCDEFGHIJKL 2 Bright;
+	Stop;
+	}
+}
+
+Class GreenLaserRifleProjectileTrail2 : LaserRifleProjectileTrail2
+{
+
+}

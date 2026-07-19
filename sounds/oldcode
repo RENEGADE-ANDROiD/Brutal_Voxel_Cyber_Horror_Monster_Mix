@@ -1,0 +1,44 @@
+ACTOR HellRazer
+{
+//$Category Monsters
+//$Title Hell Razer
+  Health 160
+  Radius 20
+  Height 56
+  Mass 150
+  Speed 8
+  PainChance 120
+  Monster
+  +FLOORCLIP
+  SeeSound "HellRazer/grunt"
+  PainSound "HellRazer/pain"
+  DeathSound "HellRazer/death"
+  ActiveSound "HellRazer/grunt"
+  Obituary "%o was vaporized by a Hell Razer."
+  States
+  {
+  Spawn:
+    HLRZ AB 10 A_Look
+    Loop
+  See:
+    HLRZ AABBCCDD 3 A_Chase
+    Loop
+  Missile:
+    HLRZ EF 8 A_FaceTarget
+    HLRZ F 8 light("PLASMABALL2") A_CustomRailgun (random(3,5)*5, 0, "D10000", "FFB4B4",RGF_FULLBRIGHT)
+    Goto See
+  Pain:
+    HLRZ G 2
+    HLRZ G 2 A_Pain
+    Goto See
+  Death:
+    HLRZ H 8
+    HLRZ I 8 A_Scream
+    HLRZ J 6
+    HLRZ K -1 A_NoBlocking
+    Stop
+  Raise:
+    HLRZ KJIH 8
+    Goto See
+  }
+}

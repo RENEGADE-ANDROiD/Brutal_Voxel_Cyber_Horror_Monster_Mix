@@ -1,0 +1,355 @@
+Class Nethersyst : NewCacodemon
+{
+  Default
+  {
+  Health 700;
+  Speed 15;
+  Scale 0.9;
+  Painchance 60;
+  BloodColor "5900ff";
+  StencilColor "2d0080";
+  BloodType "PandBloodGlowing";
+  Renderstyle "Translucent";
+  Alpha 0.2;
+  DamageFactor "Plasma", 0.2;
+  +MISSILEMORE;
+  +DONTGIB;
+  Obituary "%o was charged up by a Nethersyst.";
+  HitObituary "%o was bit into two halves by a Nethersyst.";
+  SeeSound "Nethersyst/Sight";
+  ActiveSound "Nethersyst/Active";
+  PainSound "Nethersyst/Pain";
+  DeathSound "Nethersyst/Death";
+  DropItem "LesserDemonicEssence", 200, 20;
+  PandMonster.TagColor "[w6]";
+  Tag "Nethersyst";
+  PandMonster.MenuPic "NSYSA1";
+  }
+  int phased;
+  int atk;
+  States
+  {
+  Spawn:
+	NSYS A 10 A_Look;
+	Loop;
+  See:
+	TNT1 A 0 A_JumpIf(phased,"PhaseSeeLoop");
+	NSYS A 2 
+		{
+		A_Chase();
+		A_Recoil(-1);
+		if(random(1,15) == 1)
+			{
+			vel.x += frandom(-2.0,2.0);
+			vel.y += frandom(-2.0,2.0);
+			vel.z += frandom(-2.0,2.0);
+			}
+		}
+	TNT1 A 0 A_Jump(3,"GoPhase");
+	Loop;
+  PhaseSee:
+	TNT1 A 0 { bNOPAIN = false; }
+	NSYS AAAAAAAAAAAAAAA 1 
+		{
+		A_Chase(null,null);
+		A_Recoil(-0.75);
+		if(random(1,15) == 1)
+			{
+			vel.x += frandom(-2.0,2.0);
+			vel.y += frandom(-2.0,2.0);
+			vel.z += frandom(-2.0,2.0);
+			}
+		A_SpawnItemEx("GenericPhaseGhost",0,0,0,frandom(0,1),frandom(-1,1),frandom(-1,1),0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+		}
+  PhaseSeeLoop:
+	NSYS A 1 
+		{
+		A_Chase();
+		A_Recoil(-0.75);
+		if(random(1,15) == 1)
+			{
+			vel.x += frandom(-2.0,2.0);
+			vel.y += frandom(-2.0,2.0);
+			vel.z += frandom(-2.0,2.0);
+			}
+		A_SpawnItemEx("GenericPhaseGhost",0,0,0,frandom(0,1),frandom(-1,1),frandom(-1,1),0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+		}
+	Loop;
+  GoPhase:
+	TNT1 A 0 A_JumpIf(phased == 1,"See");
+	NSYS A 8
+		{
+		A_Stop();
+		phased = 1;
+		bNOPAIN = true;
+		A_FaceTarget();
+		A_StartSound("PhaseImp/Teleport");
+		}
+	NSYS AAAAAAAA 1
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("GenericPhaseGhost",0,0,0,frandom(0,1),frandom(-1,1),frandom(-1,1),0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+		A_SetRenderStyle(Alpha-0.1,STYLE_Translucent);
+		}
+	Goto PhaseSee;
+  Melee:
+	NSYS C 0 
+		{
+		if(phased)
+			{
+			phased = 0;
+			A_SetRenderStyle(1.0,STYLE_NORMAL);
+			for(int a = 0;a < 360;a += 60)
+				A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,a,SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+			}
+		}
+	NSYS C 4 
+		{
+		A_FaceTarget();
+		A_Recoil(-5);
+		}
+	NSYS DC 6
+		{
+		A_FaceTarget();
+		A_Recoil(-5);
+		}
+	NSYS B 6 A_CustomMeleeAttack(50,"Cacodemon/Melee");
+	Goto See;
+  Missile:
+	NSYS B 0 
+		{
+		A_FaceTarget();
+		if(phased)
+			{
+			phased = 0;
+			A_SetRenderStyle(1.0,STYLE_NORMAL);
+			for(int a = 0;a < 360;a += 60)
+				A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,a,SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+			}
+		if(random(0,1)) A_Dash(15,angle+(frandom(-45,45)));
+		atk = random(1,6);
+		}
+	TNT1 A 0 A_Jump(128,"SpiritBalls");
+  Normal:
+	TNT1 A 0 A_StartSound("Nethersyst/Sight",2,CHANF_OVERLAP,1.0,ATTN_NORM,0.9);
+	NSYS BC 8 A_FaceTarget;
+	NSYS DDDD 6
+		{
+		A_SetTics(atk);
+		A_FaceTarget();
+		A_SpawnProjectile("NethersystBall",32,15,0);
+		A_SpawnProjectile("NethersystBall",32,-15,0);
+		}
+	NSYS CB 5;
+	TNT1 A 0 A_Jump(128,"GoPhase");
+	Goto See;
+  SpiritBalls:
+	TNT1 A 0 A_StartSound("Nethersyst/Active",2,CHANF_OVERLAP,1.0,ATTN_NORM,0.8);
+	NSYS BC 11 A_FaceTarget;
+	NSYS D 6
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("NethersystSpiritBall",32,15,-5);
+		A_SpawnProjectile("NethersystSpiritBall",32,-15,5);
+		}
+	NSYS D 6
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("NethersystSpiritBall",32,15,-15);
+		A_SpawnProjectile("NethersystSpiritBall",32,-15,15);
+		}
+	NSYS D 6
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("NethersystSpiritBall",32,15,-25);
+		A_SpawnProjectile("NethersystSpiritBall",32,-15,25);
+		}
+	NSYS CB 5;
+	TNT1 A 0 A_Jump(128,"GoPhase");
+	Goto See;
+  Pain:
+	NSYS E 0 
+		{
+		if(phased)
+			{
+			phased = 0;
+			A_SetRenderStyle(1.0,STYLE_NORMAL);
+			for(int a = 0;a < 360;a += 60)
+				A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,a,SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+			}
+		}
+	NSYS E 3;
+	NSYS E 9 A_Pain;
+	TNT1 A 0 A_Jump(128,"GoPhase");
+	Goto See;
+  XDeath:
+  Death:
+	NSYS F 5;
+	NSYS G 5
+		{
+		A_PandSmallGibGlowing();
+		A_PandSmallGibGlowing();
+		A_StartSound("NethersystSmall/Death",2,pitch:0.7);
+		}
+	NSYS HI 5;
+	TNT1 A 0 
+		{
+		A_StartSound("Nethersyst/Death",2,CHANF_OVERLAP);
+		A_NoBlocking();
+		}
+	NSYS JJKKLLMMNN 2 A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,random(0,360),SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+	TNT1 A 0 A_SetFloorClip();
+	NSYS OOOOOOOOOO 1 A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,random(0,360),SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+	NSYS O 1
+		{
+		A_FadeOut(0.1);
+		A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,random(0,360),SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+		}
+	Wait;
+  Raise:
+	Stop;
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(!IsFrozen() && Alpha > 0.2 && Health > 0)
+		{
+		A_SpawnItemEx("RagePhaseGhost",-1,0,0,-0.2,0,0.5,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+		}
+	A_ScaleVelocity(0.9);
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	phased = 1;
+	}
+}
+
+Class NethersystBall : CacodemonBall2
+{
+  Default
+  {
+  Speed 35;
+  FastSpeed 45;
+  DamageFunction 20;
+  Damagetype "Plasma";
+  //+PIERCEARMOR;
+  PandProjectile.ParticleColors "E8FAFE", "72DCF8", "32B3EE", "1746C1";
+  }
+  States
+  {
+  Spawn:
+	MBA2 AABB 1 Bright 
+		{
+		A_Weave(2,2,1,1);
+		A_SpawnItemEx("BlueLightningProjectileTrail",frandom(-3,3),frandom(-3,3),frandom(-3,3),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,128);
+		A_SpawnItemEx("PlasmaLightningTrail",0,0,0,0,0,0,0,0,210);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+		Loop;
+	Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("BlueLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=20;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	DKB1 CDE 4 Bright;
+	Stop;
+	}
+}
+
+Class NethersystSpiritBall : PhaseImpBall
+{
+  Default
+  {
+  Speed 50;
+  FastSpeed 50;
+  DamageFunction 15;
+  Damagetype "Plasma";
+  +PIERCEARMOR;
+  +SEEKERMISSILE;
+  PandProjectile.ParticleColors "8F8FFF", "FF7BFF", "FF00FF", "9F009B";
+  PandProjectile.StatusEffect "PandCurseGiver";
+  PandProjectile.StatusEffectAmount 200;
+  SeeSound "Cacodemon/Ball";
+  Scale 1.2;
+  }
+  int bbb;
+  States
+  {
+  Spawn:
+	NSYB AABB 1 Bright 
+		{
+		if(GetAge() % 20 == 0 && GetAge() > 0)
+			{
+			A_FaceTracer(40,40);
+			Vel3DFromAngle(60,angle,pitch);
+			}
+		else A_ScaleVelocity(0.8);
+		A_Weave(3,2,2,2);
+		A_SpawnItemEx("NethersystSpiritTrail",flags:SXF_TRANSFERSCALE);
+		A_SpawnParticleEx(GetParticleColor(),picnum,STYLE_ADD,SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(2,4),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+		Loop;
+	Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.0);
+		A_SpawnItemEx("PurpleLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=20;user_fx++)
+			A_SpawnParticleEx(GetParticleColor(),picnum,STYLE_ADD,SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(6,10),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	NSYB HIJ 4 Bright;
+	Stop;
+	}
+}
+
+Class NethersystSpiritTrail : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "Add";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	NSYB CCDDEEFFGG 1 Bright A_SetScale(Scale.X-0.05);
+	Stop;
+	}
+}
+
+Class NethersystGhostEffect : GenericRushGhost
+{
+  Default
+  {
+  Renderstyle "AddStencil";
+  Alpha 1.0;
+  }
+  States
+  {
+  Spawn:
+	#### # 1 A_FadeOut(0.1);
+	Wait;
+	}
+
+  static const color OoohColors[] =
+  {
+  "Blue", 
+  "Purple", 	
+  "Pink",
+  "Red",
+  "Magenta"
+  };
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	SetShade(OoohColors[random(0,4)]);
+	}
+}

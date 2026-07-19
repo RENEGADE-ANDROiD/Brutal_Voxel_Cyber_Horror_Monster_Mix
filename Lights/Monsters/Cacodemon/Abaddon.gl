@@ -1,0 +1,37 @@
+Object AbaddonSmallBall
+{
+Frame ABBLA { Light DiabloistFlare1 }
+Frame ABBLB { Light DiabloistFlare1 }
+Frame ABBLC { Light DiabloistFlare1 }
+
+Frame ABBLD { Light DiabloistFlare2 }
+Frame ABBLE { Light DiabloistFlare3 }
+Frame ABBLF { Light DiabloistFlare4 }
+Frame ABBLG { Light DiabloistFlare5 }
+Frame ABBLH { Light DiabloistFlare6 }
+}
+
+Object AbaddonBall
+{
+Frame ABB2A { Light AfritBall1 }
+Frame ABB2B { Light AfritBall1 }
+Frame ABB2C { Light AfritBall1 }
+
+Frame ABB2D { Light AfritBall2 }
+Frame ABB2E { Light AfritBall2 }
+Frame ABB2F { Light AfritBall3 }
+Frame ABB2G { Light AfritBall3 }
+Frame ABB2H { Light AfritBall4 }
+Frame ABB2I { Light AfritBall4 }
+}
+
+Object AbaddonBigBall
+{
+Frame CORB { Light Comet1 }
+Frame BAXPA { Light Comet1 }
+Frame BAXPB { Light Comet2 }
+Frame BAXPC { Light Comet3 }
+Frame BAXPD { Light Comet4 }
+Frame BAXPE { Light Comet5 }
+Frame BAXPF { Light Comet6 }
+}

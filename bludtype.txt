@@ -1,0 +1,28 @@
+// NashGore custom blood actor overrides for TC compatibility
+// These names are safe to list even if a given class is missing in some loads.
+
+XBlood
+BlueBlood
+GreenBlood
+BloodTrail
+csh_visual_BloodSplat
+csh_visual_LargeBloodSplatter
+csh_visual_SmallBloodSplatter
+
+// Harvested from ProjectBrutality2022 blood overrides
+Brutal_Blood
+Blue_Blood
+Green_Blood
+Red_Blood
+CyberDemon_Blood
+RevenantBlood
+DeadBlood
+Player_Blood
+GreenBloodTrails
+SawBlood
+PB_SawBlood
+PB_GunshotBlood
+BloodSPlatterReplacer
+NashGoreBlood
+NashGoreBlood_Blue
+NashGoreBlood_Green

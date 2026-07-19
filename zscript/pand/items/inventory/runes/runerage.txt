@@ -1,0 +1,79 @@
+Class RageRune : BaseRune
+{
+  Default
+  {
+  Inventory.PickupMessage "Rage Rune";
+  Inventory.Icon "RURGZ0";
+  StencilColor "Red";
+  BaseRune.RunePowerToken "RageRunePower";
+  PandInventory.Description "Lasts for the duration of the level\nOverall weapon speed is much faster\n";
+  Tag "Rage Rune";
+  }
+
+override string Pand_ItemInfo()
+{
+let minfo =
+"\c[i5]Runes\c- are very strong sources of power that enhance the user's capabilities for an extended period of time.
+
+The \c[i5]Rage Rune\c- enhances the user's neurotic and muscular functions, allowing them to use weapons at a much more efficient speed. Somehow, it also increases the efficiency of a weapon's mechanical workings as well.";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+	RURG AABBCCDDEEFFGGHH 1 A_SpawnItemEx("PowerupPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+	Loop;
+	}
+
+  override void GiveRuneEffect(bool alteffect)
+	{
+	Owner.GiveInventory("RageRunePower",1);
+	PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"BIGFONT2","\cj- \cdRage Rune \cj-",(240,120),(480,360),time:(0.2,3,0.5),id:11);
+	if(alteffect)
+		{
+		Owner.GiveInventory("RageRunePower2",1);
+		PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT","Increased movement speed\nSeeker missiles ignore you",(240,140),(480,360),0,time:(0.2,3,0.5),id:12);
+		return;
+		}
+	PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT","Overall weapon speed is much faster",(240,130),(480,360),time:(0.2,3,0.5),id:12);
+	}
+}
+
+Class RageRunePower : Powerup
+{
+  Default
+  {
+  Powerup.Duration 0x7FFFFFFF;
+  Tag "RunePower";
+  Inventory.AltHUDIcon "RURGA0";
+  }
+
+  override void DetachFromOwner()
+	{
+	Super.DetachFromOwner();
+	}
+}
+
+Class RageRunePower2 : PowerSpeed
+{
+  Default
+  {
+  Powerup.Duration 0x7FFFFFFF;
+  Speed 1.2;
+  Tag "RunePower";
+  Inventory.AltHUDIcon "RURGA0";
+  }
+
+  override void AttachToOwner(actor other)
+	{
+	other.bCANTSEEK = true;
+	Super.AttachToOwner(other);
+	}
+
+  override void DetachFromOwner()
+	{
+	Owner.bCANTSEEK = false;
+	Super.DetachFromOwner();
+	}
+}

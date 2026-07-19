@@ -1,0 +1,31 @@
+// Baalgar Demon (CyberDemonBoss) compatibility helpers for BVCH pack
+
+class BVCH_CyberBossCompat
+{
+	static clearscope int RoomHeight(Actor mo)
+	{
+		if (!mo) return 256;
+		return int(mo.ceilingz - mo.floorz);
+	}
+}
+
+class BVCH_NullFX : Actor
+{
+	Default
+	{
+		+NOINTERACTION
+		+NOGRAVITY
+	}
+	States
+	{
+	Spawn:
+		TNT1 A 1;
+		Stop;
+	Death:
+		TNT1 A 1;
+		Stop;
+	XDeath:
+		TNT1 A 1;
+		Stop;
+	}
+}

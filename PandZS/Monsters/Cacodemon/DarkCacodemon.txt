@@ -1,0 +1,99 @@
+Class DarkCacodemon : NewCacodemon
+{
+  Default
+  {
+  Health 450;
+  BloodColor "DarkGreen";
+  Obituary "%o was electrocuted by a Dark Cacodemon.";
+  HitObituary "%o became a Dark Cacodemon's lunch.";
+  PandMonster.TagColor "[a2]";
+  Tag "Dark Cacodemon";
+  PandMonster.MenuPic "DCACA1";
+  }
+  States
+  {
+  Spawn:
+	DCAC A 10 A_Look;
+	Loop;
+  See:
+	DCAC A 3 A_Chase();
+	Loop;
+  Melee:
+	DCAC C 4 A_FaceTarget;
+	DCAC DC 6 A_FaceTarget;
+	DCAC B 6 A_CustomMeleeAttack(30,"Cacodemon/Melee");
+	Goto See;
+  Missile:
+	TNT1 A 0 A_Jump(100,"Spread");
+	DCAC BC 5 A_FaceTarget;
+	DCAC D 5 Bright A_SpawnProjectile("DarkCacodemonBall",22);
+	DCAC C 5 A_FaceTarget;
+	DCAC D 5 Bright A_SpawnProjectile("DarkCacodemonBall",22);
+	Goto See;
+  Spread:
+	DCAC BC 8 A_FaceTarget;
+	DCAC D 2 Bright A_SpawnProjectile("DarkCacodemonBall",22);
+	DCAC D 6 Bright 
+		{
+		A_SpawnProjectile("DarkCacodemonBall",22,0,-6);
+		A_SpawnProjectile("DarkCacodemonBall",22,0,6);
+		}
+	Goto See;
+  Pain:
+	DCAC E 3;
+	DCAC E 3 A_Pain;
+	DCAC F 6;
+	Goto See;
+  Death:
+	DCAC G 8;
+	DCAC H 8 A_Scream;
+	DCAC IJ 8;
+	DCAC K 8 A_NoBlocking;
+	DCAC L -1 A_SetFloorClip;
+	Stop;
+  XDeath:
+	DCAX A 4 A_PandGib;
+	DCAX B 4 A_XScream;
+	DCAX C 4;
+	DCAX D 4 A_NoBlocking;
+	DCAX EFGHI 4;
+	DCAX J -1;
+	Stop;
+  Raise:
+	DCAC L 8 A_UnSetFloorClip;
+	DCAC KJIHG 8;
+	Goto See;
+	}
+}
+
+Class DarkCacodemonBall : CacodemonBall2
+{
+  Default
+  {
+  Speed 20;
+  FastSpeed 35;
+  PandProjectile.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  DamageFunction (25);
+  }
+  States
+  {
+  Spawn:
+	DBL2 AABB 2 Bright 
+		{
+		A_SpawnItemEx("GreenLightningProjectileTrail",frandom(-3,3),frandom(-3,3),frandom(-3,3),frandom(-2,2),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("GreenPlasmaLightningTrail",0,0,0,0,0,0,0,0,192);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("GreenLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	DBL2 CDE 4 bright;
+	Stop;
+	}
+}

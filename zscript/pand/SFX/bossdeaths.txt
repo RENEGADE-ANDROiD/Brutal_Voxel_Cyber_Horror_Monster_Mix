@@ -1,0 +1,321 @@
+Class CyberdemonDeathExplosionSpawner : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  }
+  States
+  {
+  Spawn:
+	TNT1 AAA 1 
+		{
+		A_SpawnItemEx("NormalBossDeathExplode",random(0,60),0,random(20,92),0,0,0,random(0,360));
+		A_SetTics(random(1,6));
+		}
+	Stop;
+	}
+}
+
+Class DarkCyberdemonDeathExplosionSpawner : CyberdemonDeathExplosionSpawner
+{
+  States
+  {
+  Spawn:
+	TNT1 AAA 1
+		{
+		A_SpawnItemEx("GreenBossDeathExplode",random(0,60),0,random(20,92),0,0,0,random(0,360));
+		A_SetTics(random(1,6));
+		}
+	Stop;
+	}
+}
+
+Class TerminatorDeathExplosionSpawner : CyberdemonDeathExplosionSpawner
+{
+  States
+  {
+  Spawn:
+	TNT1 AAA 1
+		{
+		A_SpawnItemEx("NormalBossDeathExplode",random(0,50),0,random(20,65),0,0,0,random(0,360));
+		A_SetTics(random(1,6));
+		}
+	Stop;
+	}
+}
+
+Class DreamweaverDeathExplosionSpawner : CyberdemonDeathExplosionSpawner
+{
+  States
+  {
+  Spawn:
+	TNT1 AAA 1
+		{
+		A_SpawnItemEx("BlueBossDeathExplode",random(0,50),0,random(20,65),0,0,0,random(0,360));
+		A_SetTics(random(1,6));
+		}
+	Stop;
+	}
+}
+
+Class MastermindDeathExplosionSpawner : CyberdemonDeathExplosionSpawner
+{
+  States
+  {
+  Spawn:
+	TNT1 AAA 1
+		{
+		A_SpawnItemEx("NormalBossDeathExplode",random(0,80),0,random(20,92),0,0,0,random(0,360));
+		A_SetTics(random(1,6));
+		}
+	Stop;
+	}
+}
+
+Class BlueMastermindDeathExplosionSpawner : CyberdemonDeathExplosionSpawner
+{
+  States
+  {
+  Spawn:
+	TNT1 AAA 1
+		{
+		A_SpawnItemEx("BlueBossDeathExplode",random(0,80),0,random(20,92),0,0,0,random(0,360));
+		A_SetTics(random(1,6));
+		}
+	Stop;
+	}
+}
+
+Class GreenMastermindDeathExplosionSpawner : CyberdemonDeathExplosionSpawner
+{
+  States
+  {
+  Spawn:
+	TNT1 AAA 1
+		{
+		A_SpawnItemEx("GreenBossDeathExplode",random(0,80),0,random(20,92),0,0,0,random(0,360));
+		A_SetTics(random(1,6));
+		}
+	Stop;
+	}
+}
+
+Class NormalBossDeathExplode : PandProjectile
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  Renderstyle "Add";
+  PandProjectile.ParticleColors "FFFFFF", "FB642F", "FFBA38", "FB642F";
+  Alpha 1.0;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Boss/Explosion",1);
+	TNT1 A 0
+		{
+		for(user_fx = 0;user_fx<=35;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(3,8),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,5),0,frandom(-5,5),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	TNT1 A 0 A_QuakeEx(2,2,2,12,0,500,0,QF_SCALEDOWN,0,0,0,200);
+	BAXP AB 3 Bright Light("MROCKET_X1");
+	BAXP CD 3 Bright Light("MROCKET_X2");
+	BAXP EF 3 Bright Light("MROCKET_X3");
+	Stop;
+	}
+}
+
+Class NormalBossDeathExplodeLarge : NormalBossDeathExplode
+{
+  Default
+  {
+  Scale 1.5;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("BigRocket/Explosion",1);
+	TNT1 A 0
+		{
+		for(user_fx = 0;user_fx<=120;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(30,50),frandom(16,30),frandom(0,360),frandom(0,60),0,frandom(-60,60),frandom(6,24),0,frandom(-24,24),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 A 0 A_QuakeEx(9,9,9,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+	BXP1 ABCDEFGH 1 Light("BigRocket_X1");
+	BXP1 IJKLMNOP 2 Light("BigRocket_X2");
+	BXP1 QRSTUVWX 2 Light("BigRocket_X2");
+	Stop;
+	}
+}
+
+/*Class HugeDeathExplosion : NormalBossDeathExplodeLarge
+{
+  Default
+  {
+  Scale 6.0;
+  +FORCEYBILLBOARD;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_StartSound("BigRocket/Explosion",1,0,1,0.5,pitch:0.8);
+		for(user_fx = 0;user_fx<=120;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(30,50),frandom(16,30),frandom(0,360),frandom(0,60),0,frandom(-60,60),frandom(6,24),0,frandom(-24,24),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 A 0 A_QuakeEx(10,10,10,70,0,5000,0,QF_SCALEDOWN,0,0,0,2000);
+	BGX0 ABCDEFGHIJ 10 Bright;
+	Stop;
+	}
+}*/
+
+Class HugeDeathExplosion : NormalBossDeathExplodeLarge
+{
+  Default
+  {
+  Scale 4.0;
+  +FORCEYBILLBOARD;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_StartSound("BigRocket/Explosion",1,0,1,0.5,pitch:0.8);
+		for(user_fx = 0;user_fx<=120;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(30,50),frandom(16,30),frandom(0,360),frandom(0,60),0,frandom(-60,60),frandom(6,24),0,frandom(-24,24),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 A 0 A_QuakeEx(10,10,10,70,0,5000,0,QF_SCALEDOWN,0,0,0,2000);
+	DKXP ABCDEFGHIJKLMNOPQRSTU 4 Bright;
+	Stop;
+	}
+}
+
+Class GreenBossDeathExplode : NormalBossDeathExplode
+{
+  Default
+  {
+  PandProjectile.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Boss/Explosion",1);
+	TNT1 A 0
+		{
+		for(user_fx = 0;user_fx<=35;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(3,8),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,5),0,frandom(-5,5),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	TNT1 A 0 A_QuakeEx(2,2,2,12,0,500,0,QF_SCALEDOWN,0,0,0,200);
+	BGXP AB 3 Bright; //Light("MROCKET_X1");
+	BGXP CD 3 Bright; //Light("MROCKET_X2");
+	BGXP EF 3 Bright; //Light("MROCKET_X3");
+	Stop;
+	}
+}
+
+Class GreenBossDeathExplodeLarge : NormalBossDeathExplodeLarge
+{
+  Default
+  {
+  PandProjectile.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("BigRocket/Explosion",1);
+	TNT1 A 0
+		{
+		for(user_fx = 0;user_fx<=120;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(30,50),frandom(16,30),frandom(0,360),frandom(0,60),0,frandom(-60,60),frandom(6,24),0,frandom(-24,24),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 A 0 A_QuakeEx(9,9,9,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+	BXP2 ABCDEFGH 1; //Light("BigRocket_X1");
+	BXP2 IJKLMNOP 2; //Light("BigRocket_X2");
+	BXP2 QRSTUVWX 2; //Light("BigRocket_X2");
+	Stop;
+	}
+}
+
+Class BlueBossDeathExplode : NormalBossDeathExplode
+{
+  Default
+  {
+  PandProjectile.ParticleColors "FFFFFF", "A5F8FF", "8CE4FF", "2EB7FB";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Boss/Explosion",1);
+	TNT1 A 0
+		{
+		for(user_fx = 0;user_fx<=35;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(3,8),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,5),0,frandom(-5,5),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	TNT1 A 0 A_QuakeEx(2,2,2,12,0,500,0,QF_SCALEDOWN,0,0,0,200);
+	BBXP AB 3 Bright; //Light("MROCKET_X1")
+	BBXP CD 3 Bright; //Light("MROCKET_X2")
+	BBXP EF 3 Bright; //Light("MROCKET_X3")
+	Stop;
+	}
+}
+
+Class BlueBossDeathExplodeLarge : NormalBossDeathExplodeLarge
+{
+  Default
+  {
+  PandProjectile.ParticleColors "FFFFFF", "A5F8FF", "8CE4FF", "2EB7FB";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("BigRocket/Explosion",1);
+	TNT1 A 0
+		{
+		for(user_fx = 0;user_fx<=120;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(30,50),frandom(16,30),frandom(0,360),frandom(0,60),0,frandom(-60,60),frandom(6,24),0,frandom(-24,24),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 A 0 A_QuakeEx(9,9,9,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+	BXP3 ABCDEFGH 1; //Light("BigRocket_X1")
+	BXP3 IJKLMNOP 2; //Light("BigRocket_X2")
+	BXP3 QRSTUVWX 2; //Light("BigRocket_X2")
+	Stop;
+	}
+}
+
+Class BlueBossDeathExplodeLargeTrail : BlueBossDeathExplode
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0;
+	TNT1 AAA 10 A_SpawnItemEx("BlueBossDeathExplodeLarge");
+	Stop;
+	}
+}
+
+Class RedBossDeathExplode : NormalBossDeathExplode
+{
+  Default
+  {
+  PandProjectile.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Boss/Explosion",1);
+	TNT1 A 0
+		{
+		for(user_fx = 0;user_fx<=35;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(3,8),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,5),0,frandom(-5,5),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	TNT1 A 0 A_QuakeEx(2,2,2,12,0,500,0,QF_SCALEDOWN,0,0,0,200);
+	BRXP AB 3 Bright; //Light("MROCKET_X1");
+	BRXP CD 3 Bright; //Light("MROCKET_X2");
+	BRXP EF 3 Bright; //Light("MROCKET_X3");
+	Stop;
+	}
+}

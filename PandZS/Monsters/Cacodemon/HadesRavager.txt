@@ -1,0 +1,935 @@
+Class HadesRavager : NewCacodemon
+{
+  Default
+  {
+  Health 3000;
+  Scale 1.15;
+  Speed 14;
+  Painchance 25;
+  PainChance "Beam", 0;
+  PainChance "Fire", 10;
+  DamageFactor "Beam", 0.5;
+  DamageFactor "Chaos", 0.4;
+  DamageFactor "Plasma", 0.5;
+  DamageFactor "Bullet", 1.4;
+  RadiusDamageFactor 0.4;
+  BloodColor "Red";
+  StencilColor "Red";
+  BloodType "PandBloodGlowing";
+  +MISSILEMORE;
+  +MISSILEEVENMORE;
+  +BOSS;
+  +PANDMONSTER.MIDTIERBOSS;
+  +PANDMONSTER.PANDBOSS;
+  +PANDMONSTER.DROPSIDEGRADE;
+  +NORADIUSDMG;
+  +DONTGIB;
+  DropItem "DemonicEssence", 256, 80;
+  DropItem "DemonicEssence", 128, 80;
+  DropItem "RandomSidegradeBoss", 128;
+  DropItem "RandomSidegrade", 256;
+  DropItem "Backpack", 256;
+  DropItem "DoubleDamageSphere", 256;
+  Obituary "%o became bait for the Hades Ravager.";
+  HitObituary "%o had %p energy sapped by the Hades Ravager.";
+  SeeSound "Ravager/Sight";
+  ActiveSound "Ravager/Active";
+  PainSound "Ravager/Pain";
+  DeathSound "Ravager/Death";
+  PandMonster.TagColor "[i7]";
+  Tag "Hades Ravager";
+  PandMonster.MenuPic "REMOA1";
+  PandMonster.MenuTitle "\c[i7]Vampiric Energy";
+  }
+
+  bool mad;
+  int tier;
+
+  States
+  {
+  Spawn:
+    REMO A 10 A_Look;
+    Loop;
+  See:
+	TNT1 A 0 A_JumpIf(mad,"SpeedBuff");
+    REMO A 3 
+		{
+		if(random(1,50) == 1)
+			{
+			A_Stop();
+			let ch = random(0,1);
+			A_SpawnItemEx("RavagerDashEffect");
+			for(int a = 0;a<=20;a++)
+				{
+				if(ch)
+					A_Chase(null,null);
+				else
+					A_Wander();
+				A_SpawnItemEx("EcclesiarchDashGhost",flags:SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSCALE);
+				for(int a = 0;a<2;a++)
+					A_SpawnParticle("FF0000",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(10,18),random(0,360),frandom(0,20),0,frandom(5,65),frandom(0,2),0,frandom(-2,2),0,0,0,1,-1,-1);
+				}
+			A_SpawnItemEx("RavagerDashEffect",flags:SXF_SETMASTER);
+			}
+		A_Chase();
+		A_Recoil(-1);
+		}
+    Loop;
+
+  SpeedBuffed:
+	TNT1 A 0
+		{
+		A_StartSound("Ravager/Attack2",2);
+		double sndpitch = 1.2;
+		if(tier <= 0)
+			{
+			GiveInventory("HadesRavagerSpeed",1);
+			}
+		else if(tier == 1)
+			{
+			GiveInventory("HadesRavagerSpammy",1);
+			let lepowerup = Powerup(FindInventory("HadesRavagerSpeed"));
+			if(lepowerup)
+				lepowerup.EffectTics = 0x7FFFFFFF;
+			sndpitch = 1.0;
+			}
+		else if(tier == 2)
+			{
+			tier++;
+			let lepowerup = Powerup(FindInventory("HadesRavagerSpammy"));
+			if(lepowerup)
+				lepowerup.EffectTics = 0x7FFFFFFF;
+			sndpitch = 0.8;
+			A_StartSound("Ravager/Sight",2,attenuation:0,pitch:0.9);
+			}
+		A_StartSound("Heresiarch/Teleport",77,attenuation:0.6,pitch:sndpitch);
+		A_SpawnItemEx("RavagerBuffEffect",0,0,32);
+		mad = false;
+		bNOPAIN = true;
+		A_KillChildren("Normal",KILS_KILLMISSILES,"HadesRavagerSphereShield");
+		for(int a = 0;a < 360;a += 90)
+			A_SpawnItemEx("HadesRavagerSphereShield",angle:a,flags:SXF_SETMASTER);
+		}
+	REMO BC 8;
+	REMO D 30;
+	REMO CB 8;
+	TNT1 A 0
+		{
+		bNOPAIN = false;
+		}
+	Goto See;
+
+  Melee:
+  Missile:
+	TNT1 A 0
+		{
+		attackloop = 0;
+		if(random(1,4) == 1) A_StartSound("Ravager/Attack",2);
+		if(random(1,2) == 1)
+			Vel3DFromAngle(frandom(10,15),angle+frandom(-90,90),frandom(-10,10));
+		if(target && Distance3D(target) < 500 && random(1,3) == 1)
+			SetStateLabel("CloseRange");
+		}
+	TNT1 A 0
+		{
+		if(Health < 2000 && tier == 0 && random(0,1))
+			SetStateLabel("VampireBeam");
+		if(Health < 1500 && tier == 1 && random(0,1))
+			SetStateLabel("VampireBeam");
+		}
+	TNT1 A 0 A_Jump(128,"VampireBeam","LightningBarrage","HadesBolts","HadesZapper");
+	Goto Normal;
+  Normal:
+	TNT1 A 0
+		{
+		attackloop = 0;
+		}
+	REMO BC 8 A_FaceTarget;
+	REMO D 3
+		{
+		if(attackloop > 15)
+			{
+			SetStateLabel("Done");
+			return;
+			}
+		A_FaceTarget();
+		attackloop++;
+		if(tier >= 2)
+			A_SpawnProjectileSpeed("HadesBall",22,frandom(-12,12),frandom(-8,8),CMF_OFFSETPITCH,frandom(-3,3),projspeed:1.5);
+		A_SpawnProjectileSpeed("HadesBall",22,frandom(-12,12),frandom(-8,8),CMF_OFFSETPITCH,frandom(-3,3),projspeed:1.5);
+		}
+	Wait;
+
+  Done:
+	REMO CB 6;
+	Goto See;
+
+  VampireBeam:
+	TNT1 A 0 
+		{
+		if(tier >= 3)
+			{
+			SetStateLabel("LightningBarrage");
+			return;
+			}
+		A_FaceTarget();
+		A_StartSound("Ravager/Attack2",2);
+		A_StartSound("Hollow/Charge",1,CHANF_OVERLAP,1.0,0.6,0.75);
+		}
+	REMO BBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCC 1
+		{
+		A_FaceTarget(2,180);
+		A_SpawnItemEx("RedBFGLightningTrail",0,0,42);
+		A_SpawnItemEx("RedBFGLightningTrail",0,0,42);
+		}
+	REMO C 1
+		{
+		A_FaceTarget(2,180);
+		//I HATE RAILGUNS I HATE RAILGUNS
+		let it = ThinkerIterator.Create('HadesRavagerSphereShield');
+		HadesRavagerSphereShield mo;
+		while((mo = HadesRavagerSphereShield(it.Next())))
+			{
+			if(mo.master == self)
+				{
+				mo.A_UnSetShootable();
+				mo.A_ChangeLinkFLags(0);
+				}
+			}
+		}
+	REMO D 1
+		{
+		A_FaceTarget(2,180);
+		A_StartSound("Myrkura/Laser",1,pitch:1.2);
+		A_CustomRailgun(40,0,0,0,RGF_SILENT|RGF_NOPIERCING,0,0,"RavagerBeamPuff",0,0,0,0,10.0,0,"RavagerBeamTrail",4);
+		A_CustomRailgun(0,0,"","",RGF_SILENT|RGF_NOPIERCING,0,0,"RailTargetPuff",0,0,0,0,100.0,0,"RavagerBeamTrail2",0);
+		}
+	REMO D 20
+		{
+		//the fact I have to do this makes me wanna kms
+		let it = ThinkerIterator.Create('HadesRavagerSphereShield');
+		HadesRavagerSphereShield mo;
+		while((mo = HadesRavagerSphereShield(it.Next())))
+			{
+			if(mo.master == self)
+				{
+				mo.A_SetShootable();
+				mo.A_ChangeLinkFLags(1);
+				}
+			}
+		}
+	Goto See;
+
+  HadesBolts:
+	REMO BC 12 A_FaceTarget;
+  HadesBoltsLoop:
+	REMO D 15
+		{
+		if(attackloop >= 4)
+			{
+			SetStateLabel("Done");
+			return;
+			}
+		A_FaceTarget();
+		if(tier >= 2)
+			{
+			A_SpawnProjectileSpeed("HadesBolt",22,0,0,projspeed:1.5);
+			A_SpawnProjectileSpeed("HadesBoltSmall",22,0,5,projspeed:1.5);
+			A_SpawnProjectileSpeed("HadesBoltSmall",22,0,-5,projspeed:1.5);
+			A_SpawnProjectileSpeed("HadesBoltSmall",22,0,10,projspeed:1.5);
+			A_SpawnProjectileSpeed("HadesBoltSmall",22,0,-10,projspeed:1.5);
+			}
+		else
+			{
+			A_SpawnProjectileSpeed("HadesBolt",22,0,0,projspeed:1.5);
+			A_SpawnProjectileSpeed("HadesBoltSmall",22,0,8,projspeed:1.5);
+			A_SpawnProjectileSpeed("HadesBoltSmall",22,0,-8,projspeed:1.5);
+			}
+		attackloop++;
+		}
+	Loop;
+
+  LightningBarrage:
+	TNT1 A 0 
+		{
+		A_StartSound("Hollow/Charge",1,attenuation:0.5,pitch:0.75);
+		}
+	REMO BBCC 8 A_FaceTarget;
+	REMO D 20
+		{
+		A_StartSound("ChaosImp/ElectricFire",1,CHANF_OVERLAP,1.0,0.6,0.75);
+		A_StartSound("ChaosImp/ElectricFire",1,CHANF_OVERLAP,1.0,0.6,0.75);
+		if(tier >= 2)
+			{
+			A_SpawnProjectile("RavagerLightningSpawner",0,0,-20);
+			A_SpawnProjectile("RavagerLightningSpawner",0,0,20);
+			}
+		A_SpawnProjectile("RavagerLightningSpawner",0,0,0);
+		}
+	REMO CB 10;
+	Goto See;
+
+  HadesZapper:
+	TNT1 A 0 
+		{
+		A_StartSound("Hollow/Charge",1);
+		}
+	REMO BBCC 8 A_FaceTarget;
+	REMO DDDDDD 8
+		{
+		A_FaceTarget();
+		if(tier >= 2)
+			A_SpawnProjectileSpeed("HadesZapperLightning",0,0,frandom(-30,30),projspeed:1.2);
+		else
+			A_SpawnProjectile("HadesZapperLightning",0,0,frandom(-30,30));
+		}
+	REMO CB 10;
+	Goto See;
+
+  CloseRange:
+	REMO BBCC 5 A_FaceTarget();
+	TNT1 A 0 A_StartSound("Cryptek/ElectricFire",1,CHANF_OVERLAP,pitch:0.8);
+  CloseRangeLoop:
+	REMO D 1
+		{
+		A_FaceTarget(180,180);
+		Vel3DFromAngle(10,angle,pitch);
+		A_StartSound("Railgun/Impact",1,CHANF_OVERLAP,pitch:frandom(0.95,1.05));
+		A_CustomRailgun(10,frandom(-10,10),"","",RGF_SILENT|RGF_NOPIERCING,1,30.0,"RavagerPuff",12,6,frandom(500,550),0,8.0,0,"RedRailBeamFX",frandom(-5,5),0,0,3.0);
+		attackloop++;
+		}
+	TNT1 A 0 A_MonsterRefire(128,"CloseRangeDone");
+	TNT1 A 0 A_JumpIf(target && Distance3D(target) > 700 && attackloop > 10,"CloseRangeDone");
+	TNT1 A 0 A_JumpIf(attackloop >= 55,"CloseRangeDone");
+	Loop;
+  CloseRangeDone:
+	REMO CCBB 5;
+	Goto See;
+
+  Pain:
+    REMO E 3;
+    REMO E 9 A_Pain;
+    Goto See;
+  XDeath:
+  Death:
+    REMO E 5 A_KillChildren("Normal",KILS_KILLMISSILES,"HadesRavagerSphereShield");
+    REMO E 5
+		{
+		A_StartSound("Heresiarch/Teleport",77,attenuation:0.6);
+		A_SpawnItemEx("RavagerBuffEffect",0,0,32);
+		A_Scream();
+		A_RemoveChildren(1,RMVF_EVERYTHING);
+		}
+	REMO FFGG 5 A_PandSmallGib;
+	TNT1 A 0 A_RemoveLight("HadesLight");
+    REMO H 10 A_NoBlocking;
+    REMO IJ 10;
+    REMO K -1 A_SetFloorClip;
+    Stop;
+  Raise:
+    Stop;
+	}
+
+  override int DamageMobj(Actor inflictor, Actor source, int damage, Name mod, int flags, double angle)
+	{
+	if(source && damage >= 0 && source.Species != Species)
+		{
+		GiveInventory("RavagerPainSpeed",1);
+		}
+	return Super.DamageMobj(inflictor,source,damage,mod,flags,angle);
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	A_ScaleVelocity(0.95);
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_AttachLight("HadesLight",DynamicLight.PulseLight,"FF3E3E",64,128,0,(0,0,0),1.5);
+	A_SpawnItemEx("HadesRavagerEffectSpawner",0,0,0,0,0,0,0,SXF_SETMASTER);
+	}
+}
+
+Class RavagerLightningSpawner : PandProjectile
+{
+  Default
+  {
+  Radius 8;
+  Height 8;
+  Speed 25;
+  Renderstyle "Add";
+  Scale 0.7;
+  +THRUACTORS;
+  +FLOORHUGGER;
+  +FLATSPRITE;
+  PandProjectile.FireSound "ChaosImp/ElectricFire";
+  PandProjectile.FireSoundPitch 0.7;
+  }
+  States
+  {
+  Spawn: 
+	HTF0 ABCABC 1;
+  SpawnLoop:
+	HTF0 ABCABCABC 1;
+	TNT1 A 0 A_SpawnProjectile("HadesLightningStrike",0,0,0,CMF_AIMDIRECTION|CMF_TRACKOWNER);
+	Loop;
+  Death:  
+	TNT1 A 1;
+	Stop;
+  	}
+}
+
+Class HadesRavagerSphereShield : Actor
+{
+  Default
+  {
+  Radius 30;
+  Height 60;
+  Health 300;
+  Scale 0.85;
+  RadiusDamageFactor 0.2;
+  Renderstyle "Translucent";
+  Species "Caco";
+  +NOGRAVITY;
+  +DONTTHRUST;
+  +NOBLOOD;
+  +THRUSPECIES;
+  +SOLID;
+  +SHOOTABLE;
+  +BRIGHT;
+  Tag "Hades Sphere";
+  }
+
+  States
+  {
+  Spawn:
+	HSPH AABBCCDD 2 A_SpawnItemEx("HadesSphereTrail");
+	Loop;
+  Death:
+	TNT1 A 10
+		{
+		let proj = A_SpawnProjectile("HadesSphere",0,0,0,CMF_AIMDIRECTION);
+		if(proj && master && master.target)
+			proj.tracer = master.target;
+		}
+	Stop;
+  }
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(master && Health > 0)
+		A_Warp(AAPTR_MASTER,100,0,15,-5,WARPF_USECALLERANGLE|WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_StartSound("ChaosImp/ElectricFire",1);
+	}
+
+  override bool CanCollideWith(Actor other, bool passive)
+	{
+	if(!other || !master || other is "PlayerPawn") return false;
+	if(other.target && other.bNOBLOCKMAP == true && other.target.GetSpecies() == master.GetSpecies()) return false;
+	if(other.GetSpecies() == "HSphere") return false;
+	if(other.bNOBLOCKMAP && other.target && other.target == master) return false;
+	if(other == master) return false;
+    return true;
+	}
+}
+
+Class HadesLightningStrike : CryptekLightningStrike
+{
+  Default
+  {
+  +SEEKERMISSILE;
+  -FORCEXYBILLBOARD;
+  +FORCEYBILLBOARD;
+  +BRIGHT;
+  +OLDRADIUSDMG;
+  PandProjectile.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  DamageType "Plasma";
+  Renderstyle "Add";
+  Scale 2.0;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_Explode(100,120,0,0,30);
+		A_StartSound("Cryptek/Lightning",1);
+		A_SpawnItemEx("HadesLightningEffect");
+		A_QuakeEx(7,7,7,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		A_SpawnItemEx("RedBFGLightningExplode");
+		for(user_fx = 0;user_fx<=50;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),random(0,360),frandom(0,30),0,frandom(0,30),frandom(4,18),0,frandom(0,18),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	RLT0 ABCDEFGHI 2 Light("RBFGBALL");
+	Stop;
+  	}
+}
+
+Class HadesLightningEffect : CryptekLightningEffect
+{
+  Default
+  {
+  PandParticle.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  }
+  States
+  {
+  Spawn:
+	RLT9 AABBCCDDEEFFGG 1
+		{
+		for(user_fx = 0;user_fx<=10;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(18,24),random(0,360),frandom(0,8),0,frandom(0,500),frandom(0,8),0,frandom(-1,1),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	Stop;
+  	}
+
+  override void Tick()
+	{
+	Actor.Tick();
+	}
+}
+
+Class HadesZapperLightning : PandProjectile
+{
+  Default
+  {
+  Radius 8;
+  Height 8;
+  Speed 15;
+  Alpha 0.5;
+  Renderstyle "Add";
+  Scale 0.7;
+  +FORCERADIUSDMG;
+  +SEEKERMISSILE;
+  +THRUACTORS;
+  +FLOORHUGGER;
+  +FORCEYBILLBOARD;
+  +OLDRADIUSDMG;
+  +BRIGHT;
+  PandProjectile.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  SeeSound "ChaosImp/ElectricFire";
+  }
+  int fxloop;
+  States
+  {
+  Spawn: 
+	RLT9 ABCD 1
+		{
+		if(fxloop >= 200)
+			{
+			SetStateLabel("Death");
+			return;
+			}
+		A_FadeIn(0.1,FTF_CLAMP);
+		if(GetAge() > 25)
+			A_SeekerMissile(4,4,SMF_CURSPEED);
+		if(tracer && Distance3D(tracer) < 40)
+			{
+			A_SeekerMissile(180,180,SMF_CURSPEED);
+			fxloop += 4;
+			}
+		A_Explode(3,20,0);
+		fxloop++;
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(10,20),random(0,360),frandom(0,8),0,frandom(0,200),frandom(0,8),0,frandom(-1,1),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	Loop;
+  Death:  
+	RLT9 ABCDEFG 1 A_ScaleVelocity(0.8);
+	Stop;
+  	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_StartSound("HadesSphere/Loop",7,CHANF_LOOPING,1.0,0.75,0.8);
+	}
+}
+
+Class RavagerPuff : RedRailBeamPuff
+{
+  Default
+  {
+  +THRUSPECIES;
+  +MTHRUSPECIES;
+  DamageType "Caco";
+  Species "Caco";
+  }
+}
+
+Class RavagerBeamTrail : MyrkuraLaserTrail
+{
+  Default
+  {
+  RenderStyle "Add";
+  Scale 0.6;
+  }
+  States
+  {
+  Spawn:
+	SPKR A 1
+		{
+		A_FadeOut(0.05);
+		A_SetScale(Scale.X-0.03,Scale.Y-0.06);
+		if(Scale.Y <= 0)
+			Destroy();
+		}
+	Loop;
+	}
+}
+
+Class RavagerBeamTrail2 : RavagerBeamTrail
+{
+  Default
+  {
+  Scale 0.05;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+	HTF0 ABC 1
+		{
+		A_SetScale(Scale.X+0.075);
+		A_FadeOut(0.1);
+		}
+	Wait;
+	}
+}
+
+Class RavagerBeamPuff : Actor
+{
+  Default
+  {
+  +PUFFGETSOWNER;
+  +HITTRACER;
+  +ALWAYSPUFF;
+  +ALLOWTHRUFLAGS;
+  +THRUSPECIES;
+  +MTHRUSPECIES;
+  Species "Caco";
+  DamageType "Caco";
+  }
+
+  States
+  {
+  XDeath:
+  Spawn:
+	TNT1 A 0 NoDelay;
+	TNT1 A 10
+		{
+		if(target)
+			{
+			A_FaceTarget(180,180);
+			for(int a = 0;a < 4;a++)
+				{
+				let bb = Spawn("MyrkuraDeathParticle",pos);
+				bb.Vel3DFromAngle(frandom(5,8),angle+frandom(-8,8),pitch+frandom(-4,4));
+				}
+			}
+		if(tracer && target)
+			{
+			let proj = Spawn("RavagerBuffGiver",(tracer.pos.xy,tracer.pos.z+40));
+			if(proj)
+				{
+				proj.A_SetScale(tracer.Scale.x);
+				proj.tracer = target;
+				proj.target = tracer;
+				proj.sprite = tracer.sprite;
+				proj.frame = tracer.frame;
+				proj.A_Face(proj.tracer,180,180);
+				proj.Vel3DFromAngle(20,proj.angle,proj.pitch);
+				}
+			}
+		}
+	Stop;
+  	}
+}
+
+Class RavagerBuffGiver : Actor
+{
+  Default
+  {
+  Projectile;
+  Radius 10;
+  Height 30;
+  Speed 20;
+  +SEEKERMISSILE;
+  +HITTRACER;
+  +THRUSPECIES;
+  Renderstyle "AddShaded";
+  StencilColor "Red";
+  }
+
+  States
+  {
+  Spawn:
+	#### # 1
+		{
+		A_SeekerMissile(180,180,SMF_PRECISE);
+		let trail = Spawn("BrightSphereEffect",pos);
+		if(trail)
+			{
+			trail.angle = angle;
+			trail.WorldOffset = WorldOffset;
+			trail.sprite = sprite;
+			trail.frame = frame;
+			trail.A_SetRenderStyle(0.5,STYLE_AddShaded);
+			trail.SetShade("Red");
+			}
+		}
+	Loop;
+  Death:
+	#### # 1 A_FadeOut();
+	Wait;
+  XDeath:
+	TNT1 A 0
+		{
+		if(tracer && HadesRavager(tracer))
+			{
+			let redboi = HadesRavager(tracer);
+			redboi.mad = true;
+			if(redboi.Health >= 0 && !redboi.bNOPAIN)
+				redboi.SetStateLabel("SpeedBuffed");
+			}
+		}
+	Goto Death;
+  	}
+
+  override bool CanCollideWith(Actor other, bool passive)
+	{
+	if(other is "HadesRavager") return true;
+	else return false;
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	WorldOffset = (0,0,-20);
+	}
+}
+
+Class HadesRavagerSpeed : Powerup
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Powerup.Duration -30;
+  }
+
+  state prevState;
+
+  override void InitEffect()
+	{
+	Super.InitEffect();
+	if(Owner && HadesRavager(Owner))
+		{
+		Owner.A_StartSound("AbyssalRegen/Pickup",20,attenuation:0.4);
+		let rav = HadesRavager(Owner);
+		rav.tier++;
+		}
+	}
+
+  override void DoEffect()
+	{
+	Super.DoEffect();
+	if(!owner)
+		return;
+	if(owner.tics <= 0) 
+		return;
+	if(owner.Health <= 0)
+		{
+		Destroy();
+		return;
+		}
+    if(prevState != owner.curState)
+		owner.A_SetTics(int(owner.tics * 0.65));
+    prevState = owner.curState;
+	if(EffectTics == 105)
+		Owner.A_StartSound("AbyssalRegen/Warn",20,attenuation:0.4);
+	if(!IsFrozen())
+		Owner.A_SpawnItemEx("DoomsphereEffect2",random(0,20),0,random(0,64),frandom(2,4),0,frandom(-4,4),random(0,360));
+	}
+
+  override void EndEffect()
+	{
+	Super.EndEffect();
+	if(Owner && HadesRavager(Owner))
+		{
+		let rav = HadesRavager(Owner);
+		rav.tier--;
+		}
+	}
+
+  override void OwnerDied()
+  	{
+	Destroy();
+  	}
+}
+
+Class HadesRavagerSpammy : Powerup
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Powerup.Duration -30;
+  }
+
+  state prevState;
+
+  override void InitEffect()
+	{
+	Super.InitEffect();
+	if(Owner && HadesRavager(Owner))
+		{
+		Owner.A_StartSound("DoubleSphere/Pickup",20,attenuation:0.4);
+		let rav = HadesRavager(Owner);
+		rav.tier++;
+		}
+	}
+
+  override void DoEffect()
+	{
+	Super.DoEffect();
+	if(EffectTics == 105 && Owner)
+		Owner.A_StartSound("DoubleSphere/Warn",20,attenuation:0.4);
+	if(!owner || IsFrozen())
+		return;
+	Owner.A_SpawnItemEx("RagePhaseGhost",-1,0,0,-0.2,0,0.5,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+	}
+
+  override void EndEffect()
+	{
+	Super.EndEffect();
+	if(Owner && HadesRavager(Owner))
+		{
+		let rav = HadesRavager(Owner);
+		rav.tier--;
+		}
+	}
+
+  override void OwnerDied()
+  	{
+	Destroy();
+  	}
+}
+
+Class RavagerBuffEffect : PandParticle
+{
+  Default
+  {
+  Renderstyle "Add";
+  Scale 0.2;
+  PandParticle.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  }
+
+  States
+  {
+  Spawn:
+	HTF0 ABC 1
+		{
+		roll = random(0,360);
+		A_SetScale(Scale.x+0.05);
+		A_FadeOut(0.05);
+		}
+	Wait;
+  	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_AttachLight("HereLight",DynamicLight.PulseLight,"FF3E3E",80,300,0,(0,0,0),2.0);
+	A_QuakeEx(3,3,3,35,0,1500,0,QF_SCALEDOWN,0,0,0,500);
+	for(user_fx = 0;user_fx<=60;user_fx++)
+		A_SpawnParticleEx(GetParticleColor(),picnum,STYLE_Add,SPF_FULLBRIGHT|SPF_RELATIVE,random(30,50),frandom(10,20),frandom(0,360),frandom(0,60),0,frandom(-40,40),frandom(6,16),0,frandom(-16,16),-0.1,0,-0.08,1,-1,-0.4);
+	}
+}
+
+Class HadesRavagerEffectSpawner : SoullessDroneEffectSpawner
+{
+  States
+  {
+  Spawn:
+	TNT1 A 1 
+		{
+		if(!master || master.bISMONSTER == false)
+			Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		A_SpawnItemEx("DoomsphereEffect1",random(-40,40),random(-40,40),random(0,64),frandom(-1,1),frandom(-1,1),frandom(-1,1),0,0,200);
+		A_SpawnItemEx("DoomsphereEffect2",random(-20,20),random(-20,20),random(0,64),0,0,0,0,0,64);
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(8,14),random(0,360),frandom(0,18),frandom(-10,10),random(5,64),frandom(0,5),frandom(-5,5),frandom(-5,5),0,0,0.4,1,-1,-1);
+		}
+	Loop;
+	}
+}
+
+Class RavagerDashEffect : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  }
+  int fxloop;
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Ecclesiarch/Dash",1,pitch:1.15);
+	TNT1 A 1
+		{
+		if(fxloop == 4)
+			SetStateLabel("Null");
+		A_Warp(AAPTR_MASTER,0,0,32);
+		fxloop++;
+		A_SpawnItemEx("RedBFGLightningTrail",0,0,random(10,90));
+		for(int a = 0;a<=5;a++)
+			A_SpawnParticle("FF0000",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),random(0,360),frandom(0,20),0,frandom(10,65),frandom(0,4),0,frandom(-3,5),0,0,0,1,-1,-1);
+		}
+	Goto Spawn+1;
+	}
+}
+
+Class RavagerPainSpeed : Powerup
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Powerup.Duration -1;
+  }
+
+  state prevState;
+
+  override void DoEffect()
+	{
+	Super.DoEffect();
+	if(!owner)
+		return;
+	if(owner.tics <= 0) 
+		return;
+	if(owner.Health <= 0)
+		{
+		Destroy();
+		return;
+		}
+    if(prevState != owner.curState)
+		owner.A_SetTics(int(owner.tics * 0.25));
+    prevState = owner.curState;
+	owner.A_SpawnItemEx("LightningProjectileExplodeJunk2",frandom(0,30),0,frandom(0,70),0,0,0,random(0,360));
+	}
+
+  override void OwnerDied()
+  	{
+	Destroy();
+  	}
+}

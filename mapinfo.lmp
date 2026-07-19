@@ -1,0 +1,21 @@
+GameInfo
+{
+	AddEventHandlers = "CheelloVoxHandler", "BVCH_GC_MenuHandler", "BVCH_SpawnMenuHandler", "BVCH_GC_DamageHandler", "CheelloVoxWeaponsHandler", "wallsEventHandler", "NashGoreHandler", "NashGoreVoxelsHandler", "BVCH_CorpseReplaceHandler"
+}
+DoomEdNums
+{
+	1024 = HellRazer
+	1028 = PossessedGibs
+	1029 = Venor
+	1030 = HaywireTurret
+	1032 = ObsidianRavager
+	1033 = HFHellsmith
+	1035 = Overlord
+	1045 = BloodGhost
+	1048 = Fleshspawn
+	1049 = PyroZombie
+	1050 = Watcher
+	1051 = ZSpecOpsMachinegun
+	1052 = ZSpecOpsRailgun
+	1053 = ZSpecOpsShotgun
+}

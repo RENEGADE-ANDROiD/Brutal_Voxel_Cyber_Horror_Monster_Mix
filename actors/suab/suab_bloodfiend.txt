@@ -1,0 +1,293 @@
+ACTOR BVCH_Bloodfiend 1115
+{
+    Health 65
+    Radius 20
+    Height 56
+    Mass 100
+    Speed 8
+	Painchance 204
+	Bloodcolor Yellow
+    Monster
+    +FLOORCLIP
+    -QUICKTORETALIATE
+	+DONTHURTSPECIES
+    SeeSound "DormRSWMZombie/Sight"
+    PainSound "RSWMZombie/Pain"
+    DeathSound "RSWMZombie/Death"
+    ActiveSound "imp/active"
+    HitObituary "%o was overwhelmed by a Bloodfiend!"
+    Obituary "A Bloodfiend's remains ate through %o's flesh!"
+    States
+    {
+    Spawn:
+        BZRD A 0 NoDelay
+        TNT1 A 0 A_ChangeFlag("SOLID", 0)
+        TNT1 A 0 A_ChangeFlag("SHOOTABLE", 0)
+        Goto Idle
+
+    Idle:
+        BZRD N 4 A_Look
+        Loop
+
+    Look:
+        TNT1 A 0 A_Jump(15, "Looking")
+        BZRD NN 3 A_Look
+        TNT1 A 0 A_Recoil(-0.001)
+        BZRD NN 3 A_Look
+        TNT1 A 0 A_Recoil(-0.001)
+        TNT1 A 0 A_JumpIfTargetInLOS("Spotted", 150, JLOSF_DEADNOJUMP)
+        Loop
+
+    Looking:
+        BZRD NOPQ 3 A_FaceTarget
+        TNT1 A 0 A_ChangeFlag("NOPAIN", 0)
+        TNT1 A 0 A_ChangeFlag("SOLID", 1)
+        TNT1 A 0 A_ChangeFlag("SHOOTABLE", 1)
+        BZRD AABB 3 A_Look
+        TNT1 A 0 A_JumpIfTargetInLOS("Spotted", 150, JLOSF_DEADNOJUMP)
+        BZRD CCDD 3 A_Look
+        TNT1 A 0 A_JumpIfTargetInLOS("Spotted", 150, JLOSF_DEADNOJUMP)
+        Loop
+
+    Spotted:
+        BZRD NNNN 3 A_Chase
+        BZRD NOPQ 3 A_FaceTarget
+        TNT1 A 0 A_ChangeFlag("SOLID", 1)
+        TNT1 A 0 A_ChangeFlag("SHOOTABLE", 1)
+        BZRD RST 3 A_FaceTarget
+        Goto See
+
+	See:
+		BZRD NOPQRST 3 A_FaceTarget
+		Goto See2
+
+    See2:
+		TNT1 A 0 A_ChangeFlag("NOPAIN", 0)
+        BZRD AABB 3 A_Chase
+        BZRD B 0 A_SpawnItem("BVCH_HumanishStep", 0, 0, 0, 0)
+        BZRD CCDD 3 A_Chase
+	    BZRD D 0 A_SpawnItem("BVCH_HumanishStep", 0, 0, 0, 0)
+        TNT1 A 0 A_Jump(15, "Slide")
+        Loop
+
+    Melee:
+    Missile:
+        BZRD EF 8 A_FaceTarget
+        BZRD G 6 A_CustomComboAttack("BVCH_GoreShot", 36, 3 * random(4, 7), "imp/melee")
+        TNT1 A 0 A_Jump(100, "Slide")
+        Goto See2
+
+    Slide:
+        TNT1 A 0 A_ChangeFlag("SHOOTABLE", 0)
+        TNT1 A 0 A_PlaySound("BVCH_Bloodfiend/Slide", CHAN_BODY)
+        BZRD TSRQPON 2
+        TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", 1, random(-6, 6), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+        TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundStain", 1, random(-8, 8), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+        BZRD N 1 A_Wander
+        TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-3, 3), random(-3, 3), 1, random(0, 4), random(-2, 2), 0, 0, SXF_NOCHECKPOSITION)
+        TNT1 A 0 A_SpawnItemEx("BVCH_BMTrail", random(-4, 4), random(-4, 4), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION, 80)
+        BZRD N 1 A_Wander
+        TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundStain", random(-3, 3), random(-3, 3), 1, random(0, 4), random(-1, 1), 0, 0, SXF_NOCHECKPOSITION)
+        BZRD N 1 A_Wander
+        TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-3, 3), random(-3, 3), 1, random(0, 4), random(-2, 2), 0, 0, SXF_NOCHECKPOSITION)
+        BZRD N 1 A_Wander
+        TNT1 A 0 A_SpawnItemEx("BVCH_BMTrail", random(-4, 4), random(-4, 4), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION, 80)
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        BZRD N 1 A_Wander
+        TNT1 A 0 A_ChangeFlag("SHOOTABLE", 1)
+        BZRD NOPQRST 3
+        TNT1 A 0 A_FaceTarget
+        Goto See2
+
+    Pain:
+        BZRD H 2
+        BZRD H 2 A_Pain
+        TNT1 A 0 A_Jump(100, "Slide")
+        Goto See2
+
+    Death:
+        BZRD I 8
+        BZRD J 8 A_Scream
+        BZRD K 6
+        BZRD L 6 A_NoBlocking
+        BZRD L 0 A_SpawnItem("BVCH_BodyCrash", 0, 0, 0, 0)
+        TNT1 AAAAAAA 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-7, 7), random(-7, 7), 1, random(-5, 5), random(-5, 5), 0, 0, SXF_NOCHECKPOSITION)
+        TNT1 AAAAAAA 0 A_SpawnItemEx("BVCH_RedGroundStain", random(-7, 7), random(-7, 7), 1, random(-5, 5), random(-5, 5), 0, 0, SXF_NOCHECKPOSITION)
+        BZRD M -1
+        Stop
+    }
+}
+
+ACTOR BVCH_BFSpawner 1118
+{
+   Radius 23
+   Height 12
+   Mass 60
+  MONSTER
+  -COUNTKILL
+  -SOLID
+  +AMBUSH
+  +LOOKALLAROUND
+	Scale 1.2
+   States
+   {
+   Spawn:
+      BZRD M 1 A_Look
+      TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundStain", random(-4, 4), random(-4, 4), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+      Loop
+   See:
+      goto death
+   Death:
+      BZRD M 1 A_jump(255,"Spawn1","Spawn2","Spawn3")
+   Spawn1:
+	  BZRD M 100
+      TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-6, 6), random(-6, 6), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+      BZRD M 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD M 15
+      BZRD M 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD M 8
+	  BZRD M -1
+	  Stop
+   Spawn2:
+	  BZRD M 100
+      TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-6, 6), random(-6, 6), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+      BZRD M 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD M 15
+      BZRD M 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD M 50
+      BZRD M 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD M 15
+      BZRD M 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD M 8
+	  BZRD M -1
+	  Stop
+	Spawn3:
+	  BZRD M 100
+      TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-6, 6), random(-6, 6), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+      BZRD M 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD M 15
+      BZRD M 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD M 50
+      BZRD M 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD M 15
+      BZRD M 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD M 50
+      BZRD M 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD M 15
+      BZRD M 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD M 8
+	  BZRD M -1
+	  Stop
+   }
+}
+
+ACTOR BVCH_BFSpawner2 1119
+{
+   Radius 23
+   Height 12
+   Mass 60
+  MONSTER
+  -COUNTKILL
+  -SOLID
+  +AMBUSH
+  +LOOKALLAROUND
+	Scale 1.2
+   States
+   {
+   Spawn:
+      BZRD N 1 A_Look
+      TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundStain", random(-4, 4), random(-4, 4), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+      Loop
+   See:
+      goto death
+   Death:
+      BZRD N 1 A_jump(255,"Spawn1","Spawn2","Spawn3")
+   Spawn1:
+	  BZRD N 100
+      TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-6, 6), random(-6, 6), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+      BZRD N 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD N 15
+      BZRD N 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD N 8
+	  BZRD N -1
+	  Stop
+   Spawn2:
+	  BZRD N 100
+      TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-6, 6), random(-6, 6), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+      BZRD N 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD N 15
+      BZRD N 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD N 50
+      BZRD N 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD N 15
+      BZRD N 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD N 8
+	  BZRD N -1
+	  Stop
+	Spawn3:
+	  BZRD N 100
+      TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-6, 6), random(-6, 6), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+      BZRD N 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD N 15
+      BZRD N 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD N 50
+      BZRD N 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD N 15
+      BZRD N 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD N 50
+      BZRD N 11 A_SpawnItem("BVCH_Hellfire",0,0,0)
+      BZRD N 15
+      BZRD N 0 A_SpawnItem("BVCH_Bloodfiend",1,0,0)
+	  BZRD N 8
+	  BZRD N -1
+	  Stop
+   }
+}

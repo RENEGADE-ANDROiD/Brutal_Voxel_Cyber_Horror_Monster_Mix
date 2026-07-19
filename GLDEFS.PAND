@@ -1,0 +1,553 @@
+
+
+// Pand-Anarchy Harvester lights
+Pointlight HarvesterBall1
+{
+Color 1.0 0.8 0.3
+Size 40
+}
+
+Pointlight HarvesterBall2
+{
+Color 1.0 0.8 0.3
+Size 44
+}
+
+Pointlight HarvesterBall3
+{
+Color 1.0 0.8 0.3
+Size 48
+}
+
+Pointlight HarvesterBall4
+{
+Color 1.0 0.8 0.3
+Size 36
+}
+
+Pointlight HarvesterBall5
+{
+Color 1.0 0.8 0.3
+Size 32
+}
+
+Pointlight HarvesterBall6
+{
+Color 1.0 0.8 0.3
+Size 28
+}
+
+Pointlight HarvesterBall7
+{
+Color 1.0 0.8 0.3
+Size 24
+}
+
+Pointlight HarvesterBall8
+{
+Color 1.0 0.8 0.3
+Size 20
+}
+
+Pointlight HarvesterBall9
+{
+Color 1.0 0.8 0.3
+Size 16
+}
+
+Object HarvesterBall
+{
+Frame SHBAA { Light HarvesterBall1 }
+Frame SHBAB { Light HarvesterBall1 }
+Frame SHBAC { Light HarvesterBall2 }
+Frame SHBAD { Light HarvesterBall3 }
+Frame SHBAE { Light HarvesterBall2 }
+Frame SHBAF { Light HarvesterBall1 }
+Frame SHBAG { Light HarvesterBall4 }
+Frame SHBAH { Light HarvesterBall5 }
+Frame SHBAI { Light HarvesterBall6 }
+Frame SHBAJ { Light HarvesterBall7 }
+Frame SHBAK { Light HarvesterBall8 }
+Frame SHBAL { Light HarvesterBall9 }
+}
+
+Object HarvesterBall2
+{
+Frame SHBAA { Light HarvesterBall1 }
+Frame SHBAB { Light HarvesterBall1 }
+Frame SHBAC { Light HarvesterBall2 }
+Frame SHBAD { Light HarvesterBall3 }
+Frame SHBAE { Light HarvesterBall2 }
+Frame SHBAF { Light HarvesterBall1 }
+Frame SHBAG { Light HarvesterBall4 }
+Frame SHBAH { Light HarvesterBall5 }
+Frame SHBAI { Light HarvesterBall6 }
+Frame SHBAJ { Light HarvesterBall7 }
+Frame SHBAK { Light HarvesterBall8 }
+Frame SHBAL { Light HarvesterBall9 }
+}
+
+
+PointLight HarvesterX_1
+{
+Offset 0 34 0
+Color 1.0 1.0 0.0
+Size 8
+}
+
+PointLight HarvesterX_2
+{
+Offset 0 35 0
+Color 1.0 1.0 0.0
+Size 12
+}
+
+PointLight HarvesterX_3
+{
+Offset 0 35 0
+Color 1.0 1.0 0.0
+Size 16
+}
+
+PointLight HarvesterX_4
+{
+Offset 0 35 0
+Color 1.0 1.0 0.0
+Size 20
+}
+
+PointLight HarvesterX_5
+{
+Offset 0 35 0
+Color 1.0 1.0 0.0
+Size 24
+}
+
+PointLight HarvesterX_6
+{
+Offset 0 35 0
+Color 1.0 1.0 0.0
+Size 32
+}
+
+PointLight HarvesterX_7
+{
+Offset 0 35 0
+Color 1.0 1.0 0.0
+Size 40
+}
+
+PointLight HarvesterX_8
+{
+Offset 0 35 0
+Color 1.0 1.0 0.0
+Size 58
+}
+
+PointLight HarvesterX_9
+{
+Offset 0 35 0
+Color 1.0 1.0 0.0
+Size 20
+}
+
+Object Harvester
+{
+Frame HARVE { Light HarvesterX_1 }
+Frame HARVF { Light HarvesterX_2 }
+Frame HARVG { Light HarvesterX_3 }
+Frame HARVH { Light HarvesterX_4 }
+Frame HARVI { Light HarvesterX_5 }
+Frame HARVJ { Light HarvesterX_6 }
+Frame HARVK { Light HarvesterX_7 }
+Frame HARVL { Light HarvesterX_8 }
+Frame HARVM { Light HarvesterX_9 }
+}
+
+Pointlight HarvesterGhost1
+{
+Color 1.0 1.0 0.0
+Size 8
+Offset 0 4 0
+}
+
+Pointlight HarvesterGhost2
+{
+Color 1.0 1.0 0.0
+Size 16
+Offset 0 8 0
+}
+
+Pointlight HarvesterGhost3
+{
+Color 1.0 1.0 0.0
+Size 24
+Offset 0 32 0
+}
+
+Pointlight HarvesterGhost4
+{
+Color 0.6 0.6 0.0
+Size 24
+Offset 0 48 0
+}
+
+Pointlight HarvesterGhost5
+{
+Color 0.4 0.4 0.0
+Size 16
+Offset 0 56 0
+}
+
+Object HarvesterSoul
+{
+Frame SHGHA { Light HarvesterGhost1 }
+Frame SHGHB { Light HarvesterGhost2 }
+Frame SHGHC { Light HarvesterGhost3 }
+Frame SHGHD { Light HarvesterGhost4 }
+Frame SHGHE { Light HarvesterGhost5 }
+}
+
+//Brightmaps
+
+BrightMap Sprite HARVE1
+{
+Map "Brightmaps/Harvester/BMHARVE1"
+DisableFullBright
+}
+
+BrightMap Sprite HARVE2E8
+{
+Map "Brightmaps/Harvester/BMHARVE2"
+DisableFullBright
+}
+
+BrightMap Sprite HARVE3E7
+{
+Map "Brightmaps/Harvester/BMHARVE3"
+DisableFullBright
+}
+
+BrightMap Sprite HARVE4E6
+{
+Map "Brightmaps/Harvester/BMHARVE4"
+DisableFullBright
+}
+
+BrightMap Sprite HARVE5
+{
+Map "Brightmaps/Harvester/BMHARVE5"
+DisableFullBright
+}
+
+BrightMap Sprite HARVF1
+{
+Map "Brightmaps/Harvester/BMHARVF1"
+DisableFullBright
+}
+
+BrightMap Sprite HARVF2F8
+{
+Map "Brightmaps/Harvester/BMHARVF2"
+DisableFullBright
+}
+
+BrightMap Sprite HARVF3F7
+{
+Map "Brightmaps/Harvester/BMHARVF3"
+DisableFullBright
+}
+
+BrightMap Sprite HARVF4F6
+{
+Map "Brightmaps/Harvester/BMHARVF4"
+DisableFullBright
+}
+
+BrightMap Sprite HARVF5
+{
+Map "Brightmaps/Harvester/BMHARVF5"
+DisableFullBright
+}
+
+BrightMap Sprite HARVG1
+{
+Map "Brightmaps/Harvester/BMHARVG1"
+DisableFullBright
+}
+
+BrightMap Sprite HARVG2G8
+{
+Map "Brightmaps/Harvester/BMHARVG2"
+DisableFullBright
+}
+
+BrightMap Sprite HARVG3G7
+{
+Map "Brightmaps/Harvester/BMHARVG3"
+DisableFullBright
+}
+
+BrightMap Sprite HARVG4G6
+{
+Map "Brightmaps/Harvester/BMHARVG4"
+DisableFullBright
+}
+
+BrightMap Sprite HARVG5
+{
+Map "Brightmaps/Harvester/BMHARVG5"
+DisableFullBright
+}
+
+BrightMap Sprite HARVH1
+{
+Map "Brightmaps/Harvester/BMHARVH1"
+DisableFullBright
+}
+
+BrightMap Sprite HARVH2H8
+{
+Map "Brightmaps/Harvester/BMHARVH2"
+DisableFullBright
+}
+
+BrightMap Sprite HARVH3H7
+{
+Map "Brightmaps/Harvester/BMHARVH3"
+DisableFullBright
+}
+
+BrightMap Sprite HARVH4H6
+{
+Map "Brightmaps/Harvester/BMHARVH4"
+DisableFullBright
+}
+
+BrightMap Sprite HARVH5
+{
+Map "Brightmaps/Harvester/BMHARVH5"
+DisableFullBright
+}
+
+BrightMap Sprite HARVI1
+{
+Map "Brightmaps/Harvester/BMHARVI1"
+DisableFullBright
+}
+
+BrightMap Sprite HARVI2I8
+{
+Map "Brightmaps/Harvester/BMHARVI2"
+DisableFullBright
+}
+
+BrightMap Sprite HARVI3I7
+{
+Map "Brightmaps/Harvester/BMHARVI3"
+DisableFullBright
+}
+
+BrightMap Sprite HARVI4I6
+{
+Map "Brightmaps/Harvester/BMHARVI4"
+DisableFullBright
+}
+
+BrightMap Sprite HARVI5
+{
+Map "Brightmaps/Harvester/BMHARVI5"
+DisableFullBright
+}
+
+BrightMap Sprite HARVJ1
+{
+Map "Brightmaps/Harvester/BMHARVJ1"
+DisableFullBright
+}
+
+BrightMap Sprite HARVJ2J8
+{
+Map "Brightmaps/Harvester/BMHARVJ2"
+DisableFullBright
+}
+
+BrightMap Sprite HARVJ3J7
+{
+Map "Brightmaps/Harvester/BMHARVJ3"
+DisableFullBright
+}
+
+BrightMap Sprite HARVJ4J6
+{
+Map "Brightmaps/Harvester/BMHARVJ4"
+DisableFullBright
+}
+
+BrightMap Sprite HARVJ5
+{
+Map "Brightmaps/Harvester/BMHARVJ5"
+DisableFullBright
+}
+
+BrightMap Sprite HARVK1
+{
+Map "Brightmaps/Harvester/BMHARVK1"
+DisableFullBright
+}
+
+BrightMap Sprite HARVK2K8
+{
+Map "Brightmaps/Harvester/BMHARVK2"
+DisableFullBright
+}
+
+BrightMap Sprite HARVK3K7
+{
+Map "Brightmaps/Harvester/BMHARVK3"
+DisableFullBright
+}
+
+BrightMap Sprite HARVK4K6
+{
+Map "Brightmaps/Harvester/BMHARVK4"
+DisableFullBright
+}
+
+BrightMap Sprite HARVK5
+{
+Map "Brightmaps/Harvester/BMHARVK5"
+DisableFullBright
+}
+
+BrightMap Sprite HARVL1
+{
+Map "Brightmaps/Harvester/BMHARVL1"
+DisableFullBright
+}
+
+BrightMap Sprite HARVL2L8
+{
+Map "Brightmaps/Harvester/BMHARVL2"
+DisableFullBright
+}
+
+BrightMap Sprite HARVL3L7
+{
+Map "Brightmaps/Harvester/BMHARVL3"
+DisableFullBright
+}
+
+BrightMap Sprite HARVL4L6
+{
+Map "Brightmaps/Harvester/BMHARVL4"
+DisableFullBright
+}
+
+BrightMap Sprite HARVL5
+{
+Map "Brightmaps/Harvester/BMHARVL5"
+DisableFullBright
+}
+
+BrightMap Sprite HARVM1
+{
+Map "Brightmaps/Harvester/BMHARVM1"
+DisableFullBright
+}
+
+BrightMap Sprite HARVM2M8
+{
+Map "Brightmaps/Harvester/BMHARVM2"
+DisableFullBright
+}
+
+BrightMap Sprite HARVM3M7
+{
+Map "Brightmaps/Harvester/BMHARVM3"
+DisableFullBright
+}
+
+BrightMap Sprite HARVM4M6
+{
+Map "Brightmaps/Harvester/BMHARVM4"
+DisableFullBright
+}
+
+BrightMap Sprite HARVM5
+{
+Map "Brightmaps/Harvester/BMHARVM5"
+DisableFullBright
+}
+
+// Forlorn Future T850 + Argent Watcher
+// Forlorn Future T850 / Argent Watcher
+pointlight REDPLASMA
+{
+	color 1.0 0.1 0.0
+	size 42
+	attenuate 1
+}
+
+flickerlight REDPLASMA_X1
+{
+	color 0.9 0.2 0.2
+	size 48
+	secondarySize 54
+	chance 0.4
+	attenuate 1
+}
+
+flickerlight REDPLASMA_X2
+{
+	color 0.6 0.2 0.2
+	size 60
+	secondarySize 66
+	chance 0.4
+	attenuate 1
+}
+
+flickerlight REDPLASMA_X3
+{
+	color 0.2 0.0 0.0
+	size 12
+	secondarySize 24
+	chance 0.4
+	attenuate 1
+}
+
+flickerlight REDPLASMA_X4
+{
+	color 0.1 0.0 0.0
+	size 8
+	secondarySize 16
+	chance 0.4
+	attenuate 1
+}
+
+flickerlight REDEXP_X1
+{
+	color 1.0 0.7 0.5
+	size 96
+	secondarySize 108
+	chance 0.3
+	attenuate 1
+}
+
+flickerlight REDEXP_X2
+{
+	color 0.5 0.3 0.2
+	size 120
+	secondarySize 132
+	chance 0.3
+	attenuate 1
+}
+
+flickerlight REDEXP_X3
+{
+	color 0.3 0.1 0.1
+	size 144
+	secondarySize 156
+	chance 0.3
+	attenuate 1
+}

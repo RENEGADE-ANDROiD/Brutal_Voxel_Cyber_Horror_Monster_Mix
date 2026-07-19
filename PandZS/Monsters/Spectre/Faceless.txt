@@ -1,0 +1,214 @@
+Class Faceless : NewSpectre
+{
+  Default
+  {
+  Health 220;
+  Speed 11;
+  Painchance 55;
+  MaxTargetRange 500;
+  +MISSILEMORE;
+  RadiusDamageFactor 0.8;
+  DamageFactor "Fire", 1.5;
+  Obituary "%o lost %p soul to a Faceless.";
+  HitObituary "%o became one with a Faceless.";
+  SeeSound "Faceless/Sight";
+  ActiveSound "Faceless/Active";
+  PainSound "Faceless/Pain";
+  AttackSound "Faceless/Attack";
+  DeathSound "Faceless/Death";
+  PandMonster.TagColor "[t6]";
+  DropItem "LesserDemonicEssence", 200, 20;
+  Tag "Faceless";
+  PandMonster.MenuPic "FACEA1";
+  }
+
+  States
+  {
+  Spawn:
+    FACE A 10 
+		{
+		A_Look();
+		}
+    Loop;
+  See:
+	FACE AABBCCDD 2 Fast
+		{
+		if(Alpha > 0.15)
+			A_FadeOut(0.05,0);
+		if(CountInv("FacelessSpeed"))
+			{
+			A_SetTics(1);
+			}
+		A_Recoil(-1);
+		A_Chase();
+		}
+	Loop;
+  Melee:
+  Missile:
+	FACE E 10 
+		{
+		A_StartSound("Faceless/Attack",2);
+		FacelessFadeIn();
+		A_FaceTarget();
+		}
+	FACE F 10 A_LobProjectile("FacelessGhost",2,0,0,CMF_AIMOFFSET);
+	FACE G 10;
+	Goto See;
+  Pain:
+    FACE H 2 Fast FacelessFadeIn();
+    FACE H 2 Fast A_Pain;
+    Goto See;
+  Death:
+    FACE I 8 FacelessFadeIn();
+    FACE J 8 A_Scream;
+    FACE K 4;
+    FACE L 4 A_NoBlocking;
+    FACE M 4;
+    FACE N -1;
+    Stop;
+  XDeath:
+	FACX A 4 
+		{
+		A_PandGib();
+		FacelessFadeIn();
+		}
+	FACX B 4 A_XScream;
+	FACX C 4 A_NoBlocking;
+	FACX DEFGHI 4;
+	FACX J -1;
+	Stop;
+  Raise:
+    FACE NMLKJI 5;
+	TNT1 A 0 A_SetRenderStyle(0.2,STYLE_Translucent);
+    Goto See;
+	}
+
+  override int DamageMobj(Actor inflictor, Actor source, int damage, Name mod, int flags, double angle)
+	{
+	if(source && damage >= 0 && source.Species != Species)
+		{
+		GiveInventory("FacelessSpeed",1);
+		A_FadeIn(0.05,FTF_CLAMP);
+		}
+	return Super.DamageMobj(inflictor,source,damage,mod,flags,angle);
+	}
+
+  void FacelessFadeIn(int frm = -1)
+	{
+	if(Alpha >= 1.0) return;
+	A_SetRenderStyle(1.0,STYLE_Normal);
+	for(int a = 0;a < 360;a += 45)
+		{
+		let face = Spawn("GenericRushGhost",pos);
+		if(face)
+			{
+			face.sprite = GetSpriteIndex("FACE");
+			face.A_SetRenderStyle(0.5,STYLE_Shaded);
+			face.SetShade("AAAAAA");
+			if(frm != -1) face.frame = frame;
+			face.Vel3DFromAngle(15,a,0);
+			face.angle = angle;
+			}
+		}
+	}
+
+  void FacelessFadeOut(int frm = -1)
+	{
+	if(Alpha == 0.1) return;
+	A_SetRenderStyle(0.1,STYLE_Translucent);
+	for(int a = 0;a < 360;a += 45)
+		{
+		let face = Spawn("GenericRushGhost",pos);
+		if(face)
+			{
+			face.sprite = GetSpriteIndex("FACE");
+			if(frm != -1) face.frame = frame;
+			face.Vel3DFromAngle(15,a,0);
+			face.angle = angle;
+			}
+		}
+	}
+}
+
+Class FacelessGhost : PandProjectile
+{
+  Default
+  {
+  Radius 20;
+  Height 40;
+  Speed 35;
+  FastSpeed 45;
+  DamageFunction (14);
+  //Damagetype "Melee";
+  +FORCEPAIN;
+  +MTHRUSPECIES;
+  -NOGRAVITY;
+  Renderstyle "Translucent";
+  Alpha 0.7;
+  }
+  States
+  {
+  Spawn:
+    FACE F 15;
+	TNT1 A 0
+		{
+		bTHRUACTORS = true;
+		}
+	FACE F 1
+		{
+		A_FadeOut(0.05);
+		A_ScaleVelocity(0.8);
+		}
+    Wait;
+  Death:
+	FACE G 10 { bNOGRAVITY = true; }
+	FACE G 1 A_FadeOut(0.05);
+	Wait;
+	}
+
+  override int DoSpecialDamage(actor target, int damage, name damagetype)
+	{
+	target.A_SetBlend("Black",0.7,18);
+	return Super.DoSpecialDamage(target,damage,damagetype);
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	//WorldOffset = (0,0,-20);
+	}
+}
+
+Class FacelessSpeed : Powerup
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Powerup.Duration -3;
+  }
+
+  state prevState;
+
+  override void DoEffect()
+	{
+	Super.DoEffect();
+	if(!owner)
+		return;
+	if(owner.tics <= 0) 
+		return;
+	if(owner.Health <= 0)
+		{
+		Destroy();
+		return;
+		}
+    if(prevState != owner.curState)
+		owner.A_SetTics(int(owner.tics * 0.88));
+    prevState = owner.curState;
+	}
+
+  override void OwnerDied()
+  	{
+	Destroy();
+  	}
+}

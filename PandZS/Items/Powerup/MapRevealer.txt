@@ -1,0 +1,67 @@
+Class PandAllMap : PandInventory
+{
+  Default
+  {
+  +COUNTITEM;
+  +INVENTORY.FANCYPICKUPSOUND;
+  +INVENTORY.ALWAYSPICKUP;
+  Inventory.MaxAmount 0;
+  Inventory.PickupSound "Map/Pickup";
+  Inventory.PickupMessage "Computer Area Map!";
+  }
+  States
+  {
+  Spawn:
+	PMA0 A 30;
+	PMA0 BCDE 5 Bright;
+	Loop;
+	}
+
+  override bool TryPickup (in out Actor toucher)
+	{
+	level.allmap = true;
+	GoAwayAndDie();
+	return true;
+	}
+}
+
+class PandMapScanner : PandInventory
+{
+  Default
+  {
+  +COUNTITEM
+  +INVENTORY.AUTOACTIVATE
+  +INVENTORY.ALWAYSPICKUP
+  Inventory.PickupSound "Map/Pickup";
+  Inventory.PickupMessage "Computer Area Map - Scanner Module!";
+  }
+
+  States
+  {
+  Spawn:
+	PMA9 ABCD 6 Bright;
+	Loop;
+	}
+	
+  override bool Use(bool pickup)
+	{
+	if(!Owner)
+		return true;
+	level.allmap = true;
+	Owner.GiveInventory("PandScannerGiver",1);
+	Owner.A_SetBlend("White",1.0,20,"White");
+	return true;
+	}
+}
+
+Class PandScannerGiver : PandPowerupGiver
+{
+  Default
+  {
+  Powerup.Duration -60;
+  Powerup.Type "PowerScanner";
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Tag "\ccScan";
+  }
+}

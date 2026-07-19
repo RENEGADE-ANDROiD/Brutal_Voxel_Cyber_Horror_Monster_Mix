@@ -1,0 +1,118 @@
+ACTOR BVCH_T850 : WolfensteinSS
+{
+  Health 100
+  Radius 20
+  Height 56
+  Speed 10
+  PainChance 170
+  Monster
+  +MISSILEMORE
+  +FLOORCLIP
+  BloodColor "Black"
+  SeeSound "T850/sight"
+  PainSound "T850/pain"
+  DeathSound "T850/death"
+  ActiveSound "T850/active"
+  Obituary "%o saw a forlorn future and died to the T850."
+
+  var int user_terminatorattack;
+  var int user_frozenhealth;
+  States
+  {
+  Spawn:
+	TNT1 A 0 A_Jump(128,"Spawn2")
+    T850 Y 10 A_Look
+    Goto Spawn+1
+  Spawn2:
+    T850 Z 10 A_Look
+	Loop
+  See:
+    TNT1 A 0 A_SetUserVar("user_terminatorattack",0)
+    T850 AABB 3 A_Chase
+	TNT1 A 0 A_SpawnItemEx("BVCH_T850FootStep",0,0,0,0,0,-10,0,SXF_SETMASTER,0)
+	T850 CCDD 3 A_Chase
+	TNT1 A 0 A_SpawnItemEx("BVCH_T850FootStep",0,0,0,0,0,-10,0,SXF_SETMASTER,0)
+    Goto See+1
+  Missile:
+    TNT1 A 0 A_Jump(128,"Shotgun")
+    T850 E 10 A_FaceTarget
+    TNT1 A 0 A_JumpIf(user_terminatorattack >= 10,"See")
+    T850 F 8 A_SpawnProjectile("BVCH_TerminatorPlasma",50,0,frandom(-8,8),CMF_OFFSETPITCH,frandom(-3,3))
+    TNT1 A 0 A_SetUserVar("user_terminatorattack",user_terminatorattack+1)
+    T850 E 1 A_MonsterRefire(128,"See")
+    Goto Missile+2
+  Shotgun:
+    TNT1 A 0 A_StartSound("phased/pickup",4,CHANF_OVERLAP)
+    T850 E 15 A_FaceTarget
+	TNT1 AAA 0 A_SpawnProjectile("BVCH_TerminatorPlasma",28,9,frandom(-8,8),CMF_OFFSETPITCH,frandom(-4,4))
+    T850 F 8
+	T850 E 10
+	Goto See
+  Pain:
+    T850 G 3
+    T850 G 3 A_Pain
+    Goto See
+  Pain.Ice:
+    TNT1 A 0 A_SetUserVar("user_frozenhealth",health)
+    T850 G 2 A_Pain
+	TNT1 A 0 A_ChangeFlag("NOPAIN",true)
+	TNT1 A 0 A_SetTranslation("Frozen")
+    T850 GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG 2 A_JumpIf(health<user_frozenhealth,"Defrost")
+  Defrost:
+    TNT1 A 0 A_SpawnItemEx("BVCH_FrozenFiend",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION)
+    T850 G 1 A_SetUserVar(user_frozenhealth,0)
+	T850 G 1 A_SetTranslation("Normal")
+	CYFN A 1 A_ChangeFlag("NOPAIN",false)
+	Goto See
+  Death:
+    T850 H 5 A_JumpIf(user_frozenhealth>1,"XDeathIce")
+    T850 I 5 A_Scream
+    T850 J 5 A_NoBlocking
+    T850 K 5
+    T850 L 5
+	T850 M -1
+    Stop
+  XDeath:
+    T850 N 5 A_JumpIf(user_frozenhealth>1,"XDeathIce")
+    T850 O 5 A_NoBlocking
+    T850 P 5 A_SpawnItemEx("BVCH_BossDeathExplode",0,0,35)
+    T850 QRSTU 5
+    T850 V -1
+    Stop
+  Ice:
+    TNT1 A 0 A_SetTranslation("Frozen")
+    T850 G 5 A_FreezeDeath
+    T850 G 1 A_FreezeDeathChunks
+    Wait
+  XDeathIce:
+	T850 G 1 A_Burst("IceChunk")
+	Wait
+  }
+}
+
+ACTOR BVCH_TerminatorPlasma : FastProjectile
+{
+  Radius 13
+  Height 8
+  Speed 50
+  Damage (15)
+  Projectile
+  RenderStyle Add
+  Scale 1
+  Alpha 1
+  +BRIGHT
+  SeeSound "phased/fire"
+  DeathSound "impact/argent"
+  Obituary "$OB_MPPLASMARIFLE"
+  Decal RailScorchLower
+  States
+  {
+  Spawn:
+   TRC3 A 1 A_SpawnParticle("Purple",SPF_FULLBRIGHT|SPF_RELATIVE,20,frandom(5,10),frandom(0,360),0,frandom(-1,1),frandom(-1,1),0,0,0,0,frandom(-0.1,0.1),frandom(-0.1,0.1),1,-1,-0.2)
+   Loop
+  Death:
+   TNT1 A 0 A_SetRoll(random(0,360))
+   SPUF ABCDEFGHIJK 1
+   Stop
+  }
+}

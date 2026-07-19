@@ -1,0 +1,25 @@
+decal TurretPlasmaScorch1
+{
+	pic PLASMA1
+	shade "00 00 00"
+	x-scale 0.3
+	y-scale 0.3
+	randomflipx
+	randomflipy
+}
+
+decal TurretPlasmaScorch2
+{
+	pic PLASMA2
+	shade "00 00 00"
+	x-scale 0.3
+	y-scale 0.3
+	randomflipx
+	randomflipy
+}
+
+decalgroup TurretPlasmaScorch
+{
+	TurretPlasmaScorch1	1
+	TurretPlasmaScorch2	1
+}

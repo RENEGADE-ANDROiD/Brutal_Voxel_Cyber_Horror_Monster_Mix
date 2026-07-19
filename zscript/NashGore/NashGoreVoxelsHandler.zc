@@ -1,0 +1,9 @@
+class NashGoreVoxelsHandler : EventHandler
+{
+    override void WorldLoaded(WorldEvent e)
+    {
+        let eh = NashGoreHandler(EventHandler.Find("NashGoreHandler"));
+        if (eh)
+            eh.SetHasVoxels(true);
+    }
+}

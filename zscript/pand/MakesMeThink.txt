@@ -1,0 +1,139 @@
+Class PandGlobalVariables : Thinker
+{
+  int GameLevel;
+	int Power;
+	int Shield;
+	int PowerSpawned;
+	int ShieldSpawned;
+  int BossChance;
+  int PickedBoss;
+  int BeatRoast;
+  int BeatMyrkura;
+  int SpawnEventActive;
+
+  bool GotBlueCard;
+  bool GotBlueSkull;
+  bool GotRedCard;
+  bool GotRedSkull;
+  bool GotYellowCard;
+  bool GotYellowSkull;
+
+  bool GotShotgun;
+  bool GotSSG;
+  bool GotAutoShotgun;
+  bool GotAssaultRifle;
+  bool GotNailgun;
+  bool GotRocketLauncher;
+  bool GotGrenadeLauncher;
+  bool GotPlasmaRifle;
+  bool GotPlasmaRepeater;
+  bool GotRailgun;
+  bool GotBFG9000;
+  int GotChaosWeapon;
+  int GotAeonstave;
+  bool GotConvergence;
+  bool GotShoulderCannon;
+
+  int GotArcaneWeapon; //FOR INSURRECTION
+  int GotMagicWeapon;
+
+  bool MonstersOnly; //MONSTERS ONLY
+  bool AnarchyMonsters;
+  bool Insurrection;
+
+  bool ForceChaosEvent;
+  bool KilledEcclesiarch;
+
+  bool GotBackSidegrades;
+
+  int GotPrincesSeal;
+
+  int KilledLowTier;
+  int KilledMidTier;
+  int KilledHighTier;
+  int KilledSuperTier;
+
+  bool Final_HellShowdown;
+  bool Final_Slaughterfest;
+  bool Final_Prismatic;
+  bool Final_HellTomb;
+  bool Final_Chaos;
+  bool Final_Abyss;
+  bool Final_Outer;
+  int Final_Count;
+
+  PandGlobalVariables Init()
+	{
+	ChangeStatNum(STAT_STATIC);
+	return self;
+	}
+	
+  static PandGlobalVariables Get()
+	{
+    let it = ThinkerIterator.Create('PandGlobalVariables', STAT_STATIC);
+    PandGlobalVariables cur, prev = null;
+   
+    while((cur = PandGlobalVariables(it.Next())) != null)
+		{
+        if (prev != null)
+			{
+            prev.Destroy();
+			}
+        prev = cur;
+		}
+   
+    if(prev == null)
+		{
+        prev = new('PandGlobalVariables').Init();
+		} 
+   
+    return prev;
+	}
+}
+
+//Debug actors
+Class GameLevelIncreaser : Actor
+{
+	mixin PandIncreaseGameLevel;
+	override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	let g = PandGlobalVariables.Get();
+	if(g)
+		{
+		A_IncreaseGameLevel(1);
+		Console.Printf("Game level: %d", g.GameLevel);
+		}
+	Destroy();
+	}
+}
+
+Class GameLevelDecreaser : Actor
+{
+	override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	let g = PandGlobalVariables.Get();
+	if(g)
+		{
+		g.GameLevel--;
+		Console.Printf("Game level: %d", g.GameLevel);
+		}
+	Destroy();
+	}
+}
+
+Class BeatRoastIncreaser : Actor
+{
+	override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	let g = PandGlobalVariables.Get();
+	if(g)
+		{
+		g.BeatRoast++;
+		Console.Printf("Rockerstockers Beat: %d", g.BeatRoast);
+		}
+	Destroy();
+	}
+}

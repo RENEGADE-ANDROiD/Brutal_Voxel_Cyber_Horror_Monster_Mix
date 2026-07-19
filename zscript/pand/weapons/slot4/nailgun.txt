@@ -1,0 +1,90 @@
+
+Class NailBlood : PandFlyingBloodTrail
+{
+  Default
+  {
+  Scale 0.5;
+  Gravity 0.5;
+  +ROLLSPRITE;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+	BTRL ABCD 4 A_FadeOut(0.15);
+	Stop;
+	}
+}
+
+Class NailTrail : Actor
+{
+  Default
+  {
+  Scale 0.8;
+  RenderStyle "Translucent";
+  Alpha 0.5;
+  +NOINTERACTION;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	NAIL A 1 A_FadeOut(0.1);
+	Wait;
+	}
+}
+
+
+Class NailgunAtomShot : PandProjectile
+{
+  Default
+  {
+  Height 6;
+  Radius 3;
+  Speed 35;
+  Renderstyle "Add";
+  DamageFunction 26;
+  Decal "BulletChip";
+  Damagetype "Bullet";
+  BounceType "Hexen";
+  WallBounceFactor 1.0;
+  BounceFactor 1.0;
+  BounceCount 4;
+  PandProjectile.FireSound "AtomShot/Fire";
+  PandProjectile.FireSound2 "Nailgun/Fire2";
+  +USEBOUNCESTATE;
+  +BLOODSPLATTER;
+  }
+  States
+  {
+  Spawn:
+    TRCR A 1 Bright Light("SparkLight") A_SpawnItemEx("CasingSmoke");
+    Loop;
+  Bounce:	//ZDoom bouncing can suck my nailgun
+	TNT1 A 0 
+		{
+		if(random(0,1))
+			A_StartSound("Weapon/Ricochet",2,CHANF_OVERLAP,0.7,pitch:1.1);
+		}
+	Goto Spawn;
+  Death:
+    TNT1 A 1 A_SpawnItemEx("PandBulletPuff");
+    Stop;
+  XDeath:
+    TNT1 A 1;
+    Stop;
+    }
+  
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	BounceCount = random(3,5);
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(!vel.x && !vel.y && !vel.z)
+		Destroy();
+	}
+}

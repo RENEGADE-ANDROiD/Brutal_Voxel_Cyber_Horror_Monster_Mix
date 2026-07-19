@@ -1,0 +1,3146 @@
+// 	#include "models/nashgore/BloodSpot/_materials.txt"
+// 	#include "models/nashgore/CorpseBlood/_materials.txt"
+// 	#include "models/nashgore/Footprint/_materials.txt"
+
+//===========================================================================
+//
+// WALLS AND FLATS SHARED BETWEEN DOOM 1 AND DOOM 2
+//
+// Materials that are exclusive to a specific game (either Doom 1 or Doom 2
+// specific) must go in their respective places under the "filter" folder,
+// not in this file. That includes the GLDEFS file, as well as the actual
+// textures inside "materials/heightTex".
+//
+//===========================================================================
+
+//===========================================================================
+//
+// WALLS
+//
+//===========================================================================
+
+material texture "BIGDOOR2"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/BIGDOOR2.png"
+}
+
+material texture "BIGDOOR4"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/BIGDOOR4.png"
+}
+
+material texture "BIGDOOR7"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/BIGDOOR7.png"
+}
+
+
+material texture "COMPTALL"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/COMPTALL.png"
+}
+
+material texture "EXITDOOR"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/EXITDOOR.png"
+}
+
+
+material texture "PLAT1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/PLAT1.png"
+}
+
+material texture "ROCKRED1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/ROCKRED1.png"
+}
+
+material texture "ROCKRED2"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/ROCKRED1.png"
+}
+
+material texture "ROCKRED3"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/ROCKRED1.png"
+}
+
+material texture "SKSPINE1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/SKSPINE1.png"
+}
+
+
+material texture "SUPPORT2"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/SUPPORT2.png"
+}
+
+material texture "SP_DUDE1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/SP_DUDE1.png"
+}
+
+material texture "SP_FACE1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/SP_FACE1.png"
+}
+
+material texture "SP_ROCK1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/SP_ROCK1.png"
+}
+
+material texture "SW1SATYR"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/SW1SATYR.png"
+}
+
+material texture "SW1SKIN"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/SW1SKIN.png"
+}
+
+material texture "SW2SATYR"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/SW2SATYR.png"
+}
+
+material texture "SW2SKIN"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/SW2SKIN.png"
+}
+
+material texture "WOOD4"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/WOOD4.png"
+}
+
+material texture "WOODGARG"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/walls/WOODGARG.png"
+}
+
+//===========================================================================
+//
+// FLATS
+//
+//===========================================================================
+
+
+material texture "MFLR8_4"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/MFLR8_4.png"
+}
+
+material texture "sflr6_1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/sflr6_1.png"
+}
+
+material texture "sflr6_4"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/sflr6_4.png"
+}
+
+material texture "sflr7_1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/sflr7_1.png"
+}
+
+material texture "sflr7_4"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/sflr7_4.png"
+}
+
+material texture "NUKAGE1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/NUKAGE1.png"
+}
+
+material texture "NUKAGE2"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/NUKAGE2.png"
+}
+
+material texture "NUKAGE3"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/NUKAGE3.png"
+}
+
+material texture "BLOOD1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/BLOOD1.png"
+}
+
+material texture "BLOOD2"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/BLOOD2.png"
+}
+
+material texture "BLOOD3"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/BLOOD3.png"
+}
+
+material texture "FWATER1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/FWATER1.png"
+}
+
+material texture "FWATER2"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/FWATER2.png"
+}
+
+material texture "FWATER3"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/FWATER3.png"
+}
+
+material texture "FWATER4"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/FWATER4.png"
+}
+
+material texture "LAVA1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/LAVA1.png"
+}
+
+material texture "LAVA2"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/LAVA2.png"
+}
+
+material texture "LAVA3"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/LAVA3.png"
+}
+
+material texture "LAVA4"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/LAVA4.png"
+}
+
+material texture "FLOOR4_8"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/FLOOR4_8.png"
+}
+
+material texture "FLOOR5_1"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/FLOOR5_1.png"
+}
+
+material texture "FLOOR5_2"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/FLOOR5_2.png"
+}
+
+material texture "FLOOR5_3"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/FLOOR5_3.png"
+}
+
+material texture "MFLR8_3"
+{
+	shader "shaders/CheelloVoxelShader.fp"
+	texture heightTex "materials/heightTex/flats/MFLR8_3.png"
+}
+
+///////////////////////////D16 Cyberdemon///////////////////////////////////////////////////////////
+BrightMap Sprite HIBDA0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDA0.png" DisableFullBright }
+BrightMap Sprite HIBDB0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDB0.png" DisableFullBright }
+BrightMap Sprite HIBDC0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDC0.png" DisableFullBright }
+BrightMap Sprite HIBDD0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDD0.png" DisableFullBright }
+BrightMap Sprite HIBDE0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDE0.png" DisableFullBright }
+BrightMap Sprite HIBDF0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDF0.png" DisableFullBright }
+BrightMap Sprite HIBDG0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDG0.png" DisableFullBright }
+BrightMap Sprite HIBDH0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDH0.png" DisableFullBright }
+BrightMap Sprite HIBDI0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDI0.png" DisableFullBright }
+BrightMap Sprite HIBDJ0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDJ0.png" DisableFullBright }
+BrightMap Sprite HIBDK0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDK0.png" DisableFullBright }
+BrightMap Sprite HIBDL0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDL0.png" DisableFullBright }
+BrightMap Sprite HIBDM0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDM0.png" DisableFullBright }
+BrightMap Sprite HIBDN0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDN0.png" DisableFullBright }
+BrightMap Sprite HIBDO0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDO0.png" DisableFullBright }
+BrightMap Sprite HIBDP0	{ MAP "brightmaps/D16Cyberdemon/BMHIBDP0.png" DisableFullBright }
+BrightMap Sprite HIBRA1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRA1.png" DisableFullBright }
+BrightMap Sprite HIBRA2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRA2.png" DisableFullBright }
+BrightMap Sprite HIBRA3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRA3.png" DisableFullBright }
+BrightMap Sprite HIBRA4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRA4.png" DisableFullBright }
+BrightMap Sprite HIBRA5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRA5.png" DisableFullBright }
+BrightMap Sprite HIBRA6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRA6.png" DisableFullBright }
+BrightMap Sprite HIBRA7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRA7.png" DisableFullBright }
+BrightMap Sprite HIBRA8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRA8.png" DisableFullBright }
+BrightMap Sprite HIBRB1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRB1.png" DisableFullBright }
+BrightMap Sprite HIBRB2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRB2.png" DisableFullBright }
+BrightMap Sprite HIBRB3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRB3.png" DisableFullBright }
+BrightMap Sprite HIBRB4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRB4.png" DisableFullBright }
+BrightMap Sprite HIBRB5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRB5.png" DisableFullBright }
+BrightMap Sprite HIBRB6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRB6.png" DisableFullBright }
+BrightMap Sprite HIBRB7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRB7.png" DisableFullBright }
+BrightMap Sprite HIBRB8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRB8.png" DisableFullBright }
+BrightMap Sprite HIBRC1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRC1.png" DisableFullBright }
+BrightMap Sprite HIBRC2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRC2.png" DisableFullBright }
+BrightMap Sprite HIBRC3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRC3.png" DisableFullBright }
+BrightMap Sprite HIBRC4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRC4.png" DisableFullBright }
+BrightMap Sprite HIBRC5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRC5.png" DisableFullBright }
+BrightMap Sprite HIBRC6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRC6.png" DisableFullBright }
+BrightMap Sprite HIBRC7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRC7.png" DisableFullBright }
+BrightMap Sprite HIBRC8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRC8.png" DisableFullBright }
+BrightMap Sprite HIBRD1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRD1.png" DisableFullBright }
+BrightMap Sprite HIBRD2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRD2.png" DisableFullBright }
+BrightMap Sprite HIBRD3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRD3.png" DisableFullBright }
+BrightMap Sprite HIBRD4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRD4.png" DisableFullBright }
+BrightMap Sprite HIBRD5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRD5.png" DisableFullBright }
+BrightMap Sprite HIBRD6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRD6.png" DisableFullBright }
+BrightMap Sprite HIBRD7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRD7.png" DisableFullBright }
+BrightMap Sprite HIBRD8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRD8.png" DisableFullBright }
+BrightMap Sprite HIBRE1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRE1.png" DisableFullBright }
+BrightMap Sprite HIBRE2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRE2.png" DisableFullBright }
+BrightMap Sprite HIBRE3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRE3.png" DisableFullBright }
+BrightMap Sprite HIBRE4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRE4.png" DisableFullBright }
+BrightMap Sprite HIBRE5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRE5.png" DisableFullBright }
+BrightMap Sprite HIBRE6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRE6.png" DisableFullBright }
+BrightMap Sprite HIBRE7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRE7.png" DisableFullBright }
+BrightMap Sprite HIBRE8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRE8.png" DisableFullBright }
+BrightMap Sprite HIBRF1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRF1.png" DisableFullBright }
+BrightMap Sprite HIBRF2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRF2.png" DisableFullBright }
+BrightMap Sprite HIBRF3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRF3.png" DisableFullBright }
+BrightMap Sprite HIBRF4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRF4.png" DisableFullBright }
+BrightMap Sprite HIBRF5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRF5.png" DisableFullBright }
+BrightMap Sprite HIBRF6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRF6.png" DisableFullBright }
+BrightMap Sprite HIBRF7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRF7.png" DisableFullBright }
+BrightMap Sprite HIBRF8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRF8.png" DisableFullBright }
+BrightMap Sprite HIBRG1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRG1.png" DisableFullBright }
+BrightMap Sprite HIBRG2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRG2.png" DisableFullBright }
+BrightMap Sprite HIBRG3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRG3.png" DisableFullBright }
+BrightMap Sprite HIBRG4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRG4.png" DisableFullBright }
+BrightMap Sprite HIBRG5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRG5.png" DisableFullBright }
+BrightMap Sprite HIBRG6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRG6.png" DisableFullBright }
+BrightMap Sprite HIBRG7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRG7.png" DisableFullBright }
+BrightMap Sprite HIBRG8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRG8.png" DisableFullBright }
+BrightMap Sprite HIBRH1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRH1.png" DisableFullBright }
+BrightMap Sprite HIBRH2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRH2.png" DisableFullBright }
+BrightMap Sprite HIBRH3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRH3.png" DisableFullBright }
+BrightMap Sprite HIBRH4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRH4.png" DisableFullBright }
+BrightMap Sprite HIBRH5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRH5.png" DisableFullBright }
+BrightMap Sprite HIBRH6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRH6.png" DisableFullBright }
+BrightMap Sprite HIBRH7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRH7.png" DisableFullBright }
+BrightMap Sprite HIBRH8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRH8.png" DisableFullBright }
+BrightMap Sprite HIBRI1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRI1.png" DisableFullBright }
+BrightMap Sprite HIBRI2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRI2.png" DisableFullBright }
+BrightMap Sprite HIBRI3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRI3.png" DisableFullBright }
+BrightMap Sprite HIBRI4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRI4.png" DisableFullBright }
+BrightMap Sprite HIBRI5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRI5.png" DisableFullBright }
+BrightMap Sprite HIBRI6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRI6.png" DisableFullBright }
+BrightMap Sprite HIBRI7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRI7.png" DisableFullBright }
+BrightMap Sprite HIBRI8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRI8.png" DisableFullBright }
+BrightMap Sprite HIBRJ1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRJ1.png" DisableFullBright }
+BrightMap Sprite HIBRJ2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRJ2.png" DisableFullBright }
+BrightMap Sprite HIBRJ3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRJ3.png" DisableFullBright }
+BrightMap Sprite HIBRJ4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRJ4.png" DisableFullBright }
+BrightMap Sprite HIBRJ5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRJ5.png" DisableFullBright }
+BrightMap Sprite HIBRJ6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRJ6.png" DisableFullBright }
+BrightMap Sprite HIBRJ7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRJ7.png" DisableFullBright }
+BrightMap Sprite HIBRJ8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRJ8.png" DisableFullBright }
+BrightMap Sprite HIBRK1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRK1.png" DisableFullBright }
+BrightMap Sprite HIBRK2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRK2.png" DisableFullBright }
+BrightMap Sprite HIBRK3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRK3.png" DisableFullBright }
+BrightMap Sprite HIBRK4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRK4.png" DisableFullBright }
+BrightMap Sprite HIBRK5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRK5.png" DisableFullBright }
+BrightMap Sprite HIBRK6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRK6.png" DisableFullBright }
+BrightMap Sprite HIBRK7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRK7.png" DisableFullBright }
+BrightMap Sprite HIBRK8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRK8.png" DisableFullBright }
+BrightMap Sprite HIBRL1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRL1.png" DisableFullBright }
+BrightMap Sprite HIBRL2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRL2.png" DisableFullBright }
+BrightMap Sprite HIBRL3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRL3.png" DisableFullBright }
+BrightMap Sprite HIBRL4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRL4.png" DisableFullBright }
+BrightMap Sprite HIBRL5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRL5.png" DisableFullBright }
+BrightMap Sprite HIBRL6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRL6.png" DisableFullBright }
+BrightMap Sprite HIBRL7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRL7.png" DisableFullBright }
+BrightMap Sprite HIBRL8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRL8.png" DisableFullBright }
+BrightMap Sprite HIBRM1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRM1.png" DisableFullBright }
+BrightMap Sprite HIBRM2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRM2.png" DisableFullBright }
+BrightMap Sprite HIBRM3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRM3.png" DisableFullBright }
+BrightMap Sprite HIBRM4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRM4.png" DisableFullBright }
+BrightMap Sprite HIBRM5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRM5.png" DisableFullBright }
+BrightMap Sprite HIBRM6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRM6.png" DisableFullBright }
+BrightMap Sprite HIBRM7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRM7.png" DisableFullBright }
+BrightMap Sprite HIBRM8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRM8.png" DisableFullBright }
+BrightMap Sprite HIBRN1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRN1.png" DisableFullBright }
+BrightMap Sprite HIBRN2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRN2.png" DisableFullBright }
+BrightMap Sprite HIBRN3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRN3.png" DisableFullBright }
+BrightMap Sprite HIBRN4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRN4.png" DisableFullBright }
+BrightMap Sprite HIBRN5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRN5.png" DisableFullBright }
+BrightMap Sprite HIBRN6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRN6.png" DisableFullBright }
+BrightMap Sprite HIBRN7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRN7.png" DisableFullBright }
+BrightMap Sprite HIBRN8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRN8.png" DisableFullBright }
+BrightMap Sprite HIBRO1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRO1.png" DisableFullBright }
+BrightMap Sprite HIBRO2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRO2.png" DisableFullBright }
+BrightMap Sprite HIBRO3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRO3.png" DisableFullBright }
+BrightMap Sprite HIBRO4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRO4.png" DisableFullBright }
+BrightMap Sprite HIBRO5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRO5.png" DisableFullBright }
+BrightMap Sprite HIBRO6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRO6.png" DisableFullBright }
+BrightMap Sprite HIBRO7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRO7.png" DisableFullBright }
+BrightMap Sprite HIBRO8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRO8.png" DisableFullBright }
+BrightMap Sprite HIBRP1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRP1.png" DisableFullBright }
+BrightMap Sprite HIBRP2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRP2.png" DisableFullBright }
+BrightMap Sprite HIBRP3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRP3.png" DisableFullBright }
+BrightMap Sprite HIBRP4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRP4.png" DisableFullBright }
+BrightMap Sprite HIBRP5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRP5.png" DisableFullBright }
+BrightMap Sprite HIBRP6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRP6.png" DisableFullBright }
+BrightMap Sprite HIBRP7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRP7.png" DisableFullBright }
+BrightMap Sprite HIBRP8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRP8.png" DisableFullBright }
+BrightMap Sprite HIBRQ1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRQ1.png" DisableFullBright }
+BrightMap Sprite HIBRQ2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRQ2.png" DisableFullBright }
+BrightMap Sprite HIBRQ3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRQ3.png" DisableFullBright }
+BrightMap Sprite HIBRQ4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRQ4.png" DisableFullBright }
+BrightMap Sprite HIBRQ5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRQ5.png" DisableFullBright }
+BrightMap Sprite HIBRQ6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRQ6.png" DisableFullBright }
+BrightMap Sprite HIBRQ7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRQ7.png" DisableFullBright }
+BrightMap Sprite HIBRQ8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRQ8.png" DisableFullBright }
+BrightMap Sprite HIBRR1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRR1.png" DisableFullBright }
+BrightMap Sprite HIBRR2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRR2.png" DisableFullBright }
+BrightMap Sprite HIBRR3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRR3.png" DisableFullBright }
+BrightMap Sprite HIBRR4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRR4.png" DisableFullBright }
+BrightMap Sprite HIBRR5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRR5.png" DisableFullBright }
+BrightMap Sprite HIBRR6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRR6.png" DisableFullBright }
+BrightMap Sprite HIBRR7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRR7.png" DisableFullBright }
+BrightMap Sprite HIBRR8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRR8.png" DisableFullBright }
+BrightMap Sprite HIBRS1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRS1.png" DisableFullBright }
+BrightMap Sprite HIBRS2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRS2.png" DisableFullBright }
+BrightMap Sprite HIBRS3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRS3.png" DisableFullBright }
+BrightMap Sprite HIBRS4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRS4.png" DisableFullBright }
+BrightMap Sprite HIBRS5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRS5.png" DisableFullBright }
+BrightMap Sprite HIBRS6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRS6.png" DisableFullBright }
+BrightMap Sprite HIBRS7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRS7.png" DisableFullBright }
+BrightMap Sprite HIBRS8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRS8.png" DisableFullBright }
+BrightMap Sprite HIBRT1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRT1.png" DisableFullBright }
+BrightMap Sprite HIBRT2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRT2.png" DisableFullBright }
+BrightMap Sprite HIBRT3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRT3.png" DisableFullBright }
+BrightMap Sprite HIBRT4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRT4.png" DisableFullBright }
+BrightMap Sprite HIBRT5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRT5.png" DisableFullBright }
+BrightMap Sprite HIBRT6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRT6.png" DisableFullBright }
+BrightMap Sprite HIBRT7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRT7.png" DisableFullBright }
+BrightMap Sprite HIBRT8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRT8.png" DisableFullBright }
+BrightMap Sprite HIBRU1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRU1.png" DisableFullBright }
+BrightMap Sprite HIBRU2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRU2.png" DisableFullBright }
+BrightMap Sprite HIBRU3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRU3.png" DisableFullBright }
+BrightMap Sprite HIBRU4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRU4.png" DisableFullBright }
+BrightMap Sprite HIBRU5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRU5.png" DisableFullBright }
+BrightMap Sprite HIBRU6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRU6.png" DisableFullBright }
+BrightMap Sprite HIBRU7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRU7.png" DisableFullBright }
+BrightMap Sprite HIBRU8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRU8.png" DisableFullBright }
+BrightMap Sprite HIBRV1	{ MAP "brightmaps/D16Cyberdemon/BMHIBRV1.png" DisableFullBright }
+BrightMap Sprite HIBRV2	{ MAP "brightmaps/D16Cyberdemon/BMHIBRV2.png" DisableFullBright }
+BrightMap Sprite HIBRV3	{ MAP "brightmaps/D16Cyberdemon/BMHIBRV3.png" DisableFullBright }
+BrightMap Sprite HIBRV4	{ MAP "brightmaps/D16Cyberdemon/BMHIBRV4.png" DisableFullBright }
+BrightMap Sprite HIBRV5	{ MAP "brightmaps/D16Cyberdemon/BMHIBRV5.png" DisableFullBright }
+BrightMap Sprite HIBRV6	{ MAP "brightmaps/D16Cyberdemon/BMHIBRV6.png" DisableFullBright }
+BrightMap Sprite HIBRV7	{ MAP "brightmaps/D16Cyberdemon/BMHIBRV7.png" DisableFullBright }
+BrightMap Sprite HIBRV8	{ MAP "brightmaps/D16Cyberdemon/BMHIBRV8.png" DisableFullBright }
+
+//////////////////////////Rock///////////////////////////////////////////////////////////
+BrightMap Sprite HIBXA0	{ MAP "brightmaps/D16Cyberdemon/Rock/BMHIBXA0.png" DisableFullBright }
+BrightMap Sprite HIBXB0	{ MAP "brightmaps/D16Cyberdemon/Rock/BMHIBXB0.png" DisableFullBright }
+BrightMap Sprite HIBXC0	{ MAP "brightmaps/D16Cyberdemon/Rock/BMHIBXC0.png" DisableFullBright }
+
+//////////////////////////Bolt///////////////////////////////////////////////////////////
+BrightMap Sprite HIBXD0	 { MAP "brightmaps/D16Cyberdemon/Bolt/BMHIBXD0.png" DisableFullBright }
+BrightMap Sprite HIBXE0	 { MAP "brightmaps/D16Cyberdemon/Bolt/BMHIBXE0.png" DisableFullBright }
+BrightMap Sprite HIBXF0	 { MAP "brightmaps/D16Cyberdemon/Bolt/BMHIBXF0.png" DisableFullBright }
+BrightMap Sprite HIBXG0	 { MAP "brightmaps/D16Cyberdemon/Bolt/BMHIBXG0.png" DisableFullBright }
+BrightMap Sprite HIBXH0	 { MAP "brightmaps/D16Cyberdemon/Bolt/BMHIBXH0.png" DisableFullBright }
+BrightMap Sprite HIBXI0	 { MAP "brightmaps/D16Cyberdemon/Bolt/BMHIBXI0.png" DisableFullBright }
+BrightMap Sprite HIBXJ0	 { MAP "brightmaps/D16Cyberdemon/Bolt/BMHIBXJ0.png" DisableFullBright }
+BrightMap Sprite HIBXK0	 { MAP "brightmaps/D16Cyberdemon/Bolt/BMHIBXK0.png" DisableFullBright }
+BrightMap Sprite HIBXL0	 { MAP "brightmaps/D16Cyberdemon/Bolt/BMHIBXL0.png" DisableFullBright }
+
+object BVCH_DevilProjectile
+{
+    frame PLSSA { light PLASMABALL }
+    frame PLSSB { light PLASMABALL }
+    frame PLSEA { light PLASMA_X1 }
+    frame PLSEB { light PLASMA_X2 }
+    frame PLSEC { light PLASMA_X2 }
+    frame PLSED { light PLASMA_X3 }
+    frame PLSEE { light PLASMA_X4 }
+}
+
+PointLight FusCybImplight1
+{
+Color 0.0 0.0 1.0
+Size 84
+}
+
+PointLight FusCybImplight2
+{
+Color 1.0 1.0 0.0
+Size 84
+}
+pointlight IMPROCKET
+{
+    color 1.0 0.7 0.0
+    size 36
+}
+
+flickerlight IMPROCKET_X1
+{
+    color 1.0 0.7 0.0
+    size 44
+    secondarySize 72
+    chance 0.3
+}
+
+flickerlight IMPROCKET_X2
+{
+    color 0.5 0.1 0.0
+    size 60
+    secondarySize 88
+    chance 0.3
+}
+
+flickerlight IMPROCKET_X3
+{
+    color 0.3 0.0 0.0
+    size 76
+    secondarySize 104
+    chance 0.3
+}
+
+object BVCH_DevilProjectile
+{
+    frame IMISA { light IMPROCKET    }
+    frame IMISB { light IMPROCKET_X1 }
+    frame IMISC { light IMPROCKET_X2 }
+    frame IMISD { light IMPROCKET_X3 }
+}
+
+//Dynamic Lights
+
+Flickerlight MolochScorch1
+{
+Color 1.0 0.5 0.0
+Size 24
+SecondarySize 32
+Chance 0.3
+Offset 0 8 0
+}
+
+Flickerlight MolochScorch2
+{
+Color 1.0 0.5 0.0
+Size 28
+SecondarySize 36
+Chance 0.3
+Offset 0 24 0
+}
+
+Flickerlight MolochScorch3
+{
+Color 1.0 0.5 0.0
+Size 32
+SecondarySize 40
+Chance 0.3
+Offset 0 32 0
+}
+
+Pointlight MolochScorch4
+{
+Color 0.8 0.6 0.0
+Size 48
+}
+
+Pointlight MolochScorch5
+{
+Color 1.0 0.8 0.0
+Size 64
+}
+
+Pointlight MolochScorch6
+{
+Color 0.8 0.3 0.0
+Size 56
+}
+
+Pointlight MolochScorch7
+{
+Color 0.6 0.0 0.0
+Size 48
+}
+
+Pointlight MolochScorch8
+{
+Color 0.3 0.0 0.0
+Size 24
+}
+
+Object MolochScorch
+{
+Frame HBFRA { Light MolochScorch1 }
+Frame HBFRB { Light MolochScorch2 }
+Frame HBFRC { Light MolochScorch3 }
+Frame HBFRD { Light MolochScorch4 }
+Frame HBFRE { Light MolochScorch5 }
+Frame HBFRF { Light MolochScorch6 }
+Frame HBFRG { Light MolochScorch7 }
+Frame HBFRH { Light MolochScorch8 }
+}
+
+
+Pointlight MolochThunder1
+{
+Color 0.6 0.6 1.0
+Size 40
+}
+
+Pointlight MolochThunder2
+{
+Color 0.5 0.5 0.9
+Size 40
+}
+
+Pointlight MolochThunder3
+{
+Color 0.6 0.6 1.0
+Size 40
+}
+
+Pointlight MolochThunder4
+{
+Color 0.5 0.5 0.9
+Size 40
+}
+
+Pointlight MolochThunder5
+{
+Color 0.4 0.4 0.8
+Size 40
+}
+
+Pointlight ThunderDeath1
+{
+Color 0.4 0.4 1.4
+Size 30
+}
+
+Pointlight ThunderDeath2
+{
+Color 0.4 0.4 1.3
+Size 27
+}
+
+Pointlight ThunderDeath3
+{
+Color 0.4 0.4 1.2
+Size 24
+}
+
+Pointlight ThunderDeath4
+{
+Color 0.4 0.4 1.1
+Size 21
+}
+
+Pointlight ThunderDeath5
+{
+Color 0.4 0.4 1.0
+Size 18
+}
+
+Pointlight ThunderDeath6
+{
+Color 0.4 0.4 0.9
+Size 15
+}
+
+Object MolochThunderbolt
+{
+Frame ZAP7A { Light MolochThunder1 }
+Frame ZAP7B { Light MolochThunder2 }
+Frame ZAP7C { Light MolochThunder3 }
+Frame ZAP7D { Light MolochThunder4 }
+Frame ZAP7E { Light MolochThunder5 }
+Frame ZAP7F { Light ThunderDeath1 }
+Frame ZAP7G { Light ThunderDeath2 }
+Frame ZAP7H { Light ThunderDeath3 }
+Frame ZAP7I { Light ThunderDeath4 }
+Frame ZAP7J { Light ThunderDeath5 }
+Frame ZAP7K { Light ThunderDeath6 }
+}
+
+Pointlight BoltFlash1
+{
+Color 0.0 0.0 1.7
+Size 28
+}
+
+Pointlight BoltFlash2
+{
+Color 0.0 0.0 1.6
+Size 26
+}
+
+Pointlight BoltFlash3
+{
+Color 0.0 0.0 1.6
+Size 24
+}
+
+Pointlight BoltDeath1
+{
+Color 0.0 0.0 1.4
+Size 20
+}
+
+Pointlight BoltDeath2
+{
+Color 0.0 0.0 1.3
+Size 17
+}
+
+Pointlight BoltDeath3
+{
+Color 0.0 0.0 1.2
+Size 14
+}
+
+Pointlight BoltDeath4
+{
+Color 0.0 0.0 1.1
+Size 11
+}
+
+Pointlight BoltDeath5
+{
+Color 0.0 0.0 1.0
+Size 7
+}
+
+Pointlight BoltDeath6
+{
+Color 0.0 0.0 0.9
+Size 4
+}
+
+Object ThunderFlash
+{
+Frame ZAP6A { Light BoltFlash1 }
+Frame ZAP6B { Light BoltFlash2 }
+Frame ZAP6C { Light BoltFlash3 }
+Frame ZAP1F { Light BoltDeath1 }
+Frame ZAP1E { Light BoltDeath2 }
+Frame ZAP1D { Light BoltDeath3 }
+Frame ZAP1C { Light BoltDeath4 }
+Frame ZAP1B { Light BoltDeath5 }
+Frame ZAP1A { Light BoltDeath6 }
+}
+
+Pointlight HellEmberExplode1
+{
+Color 1.0 0.0 0.0
+Size 24
+}
+
+Pointlight HellEmberExplode2
+{
+Color 1.0 0.4 0.0
+Size 32
+}
+
+Pointlight HellEmberExplode3
+{
+Color 1.0 0.6 0.0
+Size 48
+}
+
+Pointlight HellEmberExplode4
+{
+Color 1.0 0.4 0.0
+Size 56
+Offset 0 16 0
+}
+
+Pointlight HellEmberExplode5
+{
+Color 1.0 0.0 0.0
+Size 64
+Offset 0 24 0
+}
+
+Pointlight HellEmberExplode6
+{
+Color 1.0 0.0 0.0
+Size 56
+Offset 0 32 0
+}
+
+
+Object HellGrenade
+{
+Frame XPL1A { Light HellEmberExplode1 }
+Frame XPL1B { Light HellEmberExplode2 }
+Frame XPL1C { Light HellEmberExplode3 }
+Frame XPL1D { Light HellEmberExplode4 }
+Frame XPL1E { Light HellEmberExplode5 }
+Frame XPL1F { Light HellEmberExplode6 }
+}
+
+Pointlight HellEmber1
+{
+Color 1.0 0.5 0.0
+Size 24
+}
+
+Pointlight HellEmber2
+{
+Color 1.0 0.5 0.0
+Size 24
+}
+
+Pointlight HellEmber3
+{
+Color 1.0 0.5 0.0
+Size 28
+}
+
+Pointlight HellEmber4
+{
+Color 1.0 0.5 0.0
+Size 32
+}
+
+Object HellGrenadeEmber
+{
+Frame BAL3A { Light HellEmber1 }
+Frame BAL3B { Light HellEmber1 }
+Frame BAL3C { Light HellEmber2 }
+Frame BAL3D { Light HellEmber3 }
+Frame BAL3E { Light HellEmber4 }
+}
+
+//Brightmaps
+
+BrightMap Sprite MOLOG1
+{
+Map "Brightmaps/Moloch/BMMOLOG1"
+DisableFullBright
+}
+
+BrightMap Sprite MOLOG2G8
+{
+Map "Brightmaps/Moloch/BMMOLOG2"
+DisableFullBright
+}
+
+BrightMap Sprite MOLOG3G7
+{
+Map "Brightmaps/Moloch/BMMOLOG3"
+DisableFullBright
+}
+
+BrightMap Sprite MOLOI1
+{
+Map "Brightmaps/Moloch/BMMOLOI1"
+DisableFullBright
+}
+
+BrightMap Sprite MOLOI2I8
+{
+Map "Brightmaps/Moloch/BMMOLOI2"
+DisableFullBright
+}
+
+BrightMap Sprite MOLOI3I7
+{
+Map "Brightmaps/Moloch/BMMOLOI3"
+DisableFullBright
+}
+
+
+//GLDefs for Overlord
+
+// [MagicWazard] Note: Some of these light definitions are shared with the
+// Hades Elemental. You don't need to copy them all if you're already using the
+// Hades Elemental!
+Pointlight HadesBall1
+{
+Color 0.8 0.0 0.0
+Size 40
+}
+
+Pointlight HadesBall2
+{
+Color 0.9 0.0 0.0
+Size 48
+}
+
+Pointlight HadesBall3
+{
+Color 0.7 0.0 0.0
+Size 56
+}
+
+Pointlight HadesBall4
+{
+Color 0.6 0.0 0.0
+Size 40
+}
+
+Pointlight HadesBall5
+{
+Color 0.5 0.0 0.0
+Size 32
+}
+
+Pointlight HadesBall6
+{
+Color 0.4 0.0 0.0
+Size 24
+}
+
+Pointlight HadesBall7
+{
+Color 0.3 0.0 0.0
+Size 16
+}
+
+Object HadesBall_OL
+{
+Frame HEFXA { Light HadesBall1 }
+Frame HEFXB { Light HadesBall1 }
+Frame HEFXC { Light HadesBall2 }
+Frame HEFXD { Light HadesBall3 }
+Frame HEFXE { Light HadesBall4 }
+Frame HEFXF { Light HadesBall5 }
+Frame HEFXG { Light HadesBall6 }
+Frame HEFXH { Light HadesBall7 }
+}
+
+Object OverBall
+{
+Frame AFX1A { Light HadesBall1 }
+Frame AFX1B { Light HadesBall1 }
+Frame AFX1C { Light HadesBall1 }
+Frame AFX1D { Light HadesBall2 }
+Frame AFX1E { Light HadesBall3 }
+Frame AFX1F { Light HadesBall4 }
+Frame AFX1G { Light HadesBall5 }
+Frame AFX1H { Light HadesBall6 }
+Frame AFX1I { Light HadesBall7 }
+}
+
+
+Flickerlight2 HadeslightningA
+{
+ Color 1.0 0.0 0.0
+ Offset 0 0 0
+ Size 50
+ SecondarySize 100
+ Interval 0.005
+}
+
+Flickerlight2 HadeslightningB
+{
+ Color 1.0 0.0 0.0
+ Offset 0 0 0
+ Size 80
+ SecondarySize 90
+ Interval 0.005
+}
+
+Flickerlight2 HadeslightningC
+{
+ Color 1.0 0.0 0.0
+ Offset 0 0 0
+ Size 98
+ SecondarySize 138
+ Interval 0.005
+}
+
+Flickerlight2 HadeslightningD
+{
+ Color 1.0 0.0 0.0
+ Offset 0 0 0
+ Size 77
+ SecondarySize 157
+ Interval 0.005
+}
+
+Flickerlight2 HadeslightningE
+{
+ Color 1.0 0.0 0.0
+ Offset 0 0 0
+ Size 72
+ SecondarySize 132
+ Interval 0.005
+}
+
+Object StormBolt
+{
+ Frame LFX2F { Light HadeslightningA }
+ Frame LFX2G { Light HadeslightningB }
+ Frame LFX2H { Light HadeslightningC }
+ Frame LFX2I { Light HadeslightningD }
+ Frame LFX2J { Light HadeslightningE }
+}
+
+
+Pointlight StormShot1
+{
+Color 1.0 0.0 0.0
+Size 64
+}
+
+Object StormShot1
+{
+Frame LFX1S { Light StormShot1 }
+Frame LFX1T { Light StormShot1 }
+Frame LFX1U { Light StormShot1 }
+Frame LFX1V { Light StormShot1 }
+Frame LFX1W { Light StormShot1 }
+}
+
+Pointlight StormShot2
+{
+Color 1.0 0.0 0.0
+Size 96
+}
+
+Object StormShot2
+{
+Frame LFX2K { Light StormShot2 }
+Frame LFX2L { Light StormShot2 }
+Frame LFX2M { Light StormShot2 }
+Frame LFX2N { Light StormShot2 }
+Frame LFX2O { Light StormShot2 }
+}
+
+Pointlight StormLite1A
+{
+Color 1.0 0.0 0.0
+Size 30
+}
+
+Object StormLite1
+{
+Frame DLITA { Light StormLite1A }
+Frame DLITB { Light StormLite1A }
+Frame DLITC { Light StormLite1A }
+}
+
+Pointlight StormLite2A
+{
+Color 1.0 0.0 0.0
+Size 48
+}
+
+Object StormLite2
+{
+Frame LFX1X { Light StormLite2A }
+Frame LFX1Y { Light StormLite2A }
+Frame LFX1Z { Light StormLite2A }
+}
+
+
+//GLDefs for Hades Sphere
+PointLight HadesSphere_1
+{
+Color 1.0 0.0 0.0
+Offset 0 4 0
+Size 10
+}
+
+PointLight HadesSphere_2
+{
+Color 1.0 0.0 0.0
+Offset 0 4 0
+Size 20
+}
+
+PointLight HadesSphere_3
+{
+Color 1.0 0.0 0.0
+Offset 0 4 0
+Size 30
+}
+
+PointLight HadesSphere_4
+{
+Color 1.0 0.0 0.0
+Offset 0 4 0
+Size 40
+}
+
+FlickerLight2 HadesSphere
+{
+Color 1.0 0.0 0.0
+Offset 0 8 0
+Size 50
+SecondarySize 70
+Interval 2.0
+}
+
+Object HadesSphere_OL
+{
+Frame HADEE { Light HadesSphere_1 }
+Frame HADEF { Light HadesSphere_2 }
+Frame HADEG { Light HadesSphere_3 }
+Frame HADEH { Light HadesSphere_4 }
+Frame HADEA { Light HadesSphere }
+Frame HADEB { Light HadesSphere }
+Frame HADEC { Light HadesSphere }
+Frame HADED { Light HadesSphere }
+Frame HADEG { Light HadesSphere }
+}
+
+PointLight HadesBoom_1
+{
+Color 1.0 0.0 0.0
+Offset 0 14 0
+Size 80
+}
+
+PointLight HadesBoom_2
+{
+Color 0.9 0.0 0.0
+Offset 0 14 0
+Size 92
+}
+
+PointLight HadesBoom_3
+{
+Color 0.78 0.0 0.0
+Offset 0 14 0
+Size 96
+}
+
+PointLight HadesBoom_4
+{
+Color 0.56 0.0 0.0
+Offset 0 14 0
+Size 100
+}
+
+PointLight HadesBoom_5
+{
+Color 0.32 0.0 0.0
+Offset 0 14 0
+Size 110
+}
+
+Object HadesSphere_OL
+{
+Frame HADEM { Light HadesBoom_1 }
+Frame HADEN { Light HadesBoom_2 }
+Frame HADEO { Light HadesBoom_3 }
+Frame HADEP { Light HadesBoom_4 }
+Frame HADEQ { Light HadesBoom_5 }
+}
+object HFHSFireWall
+{
+	frame FLA1A { light ARCHFIRE1 }
+	frame FLA1B { light ARCHFIRE1 }
+	frame FLA1C { light ARCHFIRE1 }
+	frame FLA1D { light ARCHFIRE2 }
+	frame FLA1E { light ARCHFIRE2 }
+	frame FLA1F { light ARCHFIRE2 }
+	frame FLA1G { light ARCHFIRE3 }
+	frame FLA1H { light ARCHFIRE3 } 
+	frame FLA1I { light ARCHFIRE3 } 
+	frame FLA1J { light ARCHFIRE4 } 
+	frame FLA1K { light ARCHFIRE4 } 
+	frame FLA1L { light ARCHFIRE4 } 
+	frame FLA1M { light ARCHFIRE5 } 
+	frame FLA1N { light ARCHFIRE5 } 
+	frame FLA1O { light ARCHFIRE5 } 
+	frame FLA1P { light ARCHFIRE6 } 
+	frame FLA1Q { light ARCHFIRE6 } 
+	frame FLA1R { light ARCHFIRE6 } 
+	frame FLA1S { light ARCHFIRE7 } 
+	frame FLA1T { light ARCHFIRE7 } 
+	frame FLA1U { light ARCHFIRE7 } 
+	frame FLA1V { light ARCHFIRE8 } 
+	frame FLA1W { light ARCHFIRE8 } 
+}
+
+pointlight BASILISKBALL
+{
+	color 1.0 0.7 0.4
+	size 64
+	attenuate 1
+}
+
+flickerlight BASILISKBALL_X1
+{
+	color 0.7 0.4 0.25
+	size 80
+	secondarySize 90
+	chance 0.25
+	attenuate 1
+}
+
+flickerlight BASILISKBALL_X2
+{
+	color 0.4 0.2 0.1
+	size 96
+	secondarySize 120
+	chance 0.25
+	attenuate 1
+}
+
+flickerlight BASILISKBALL_X3
+{
+	color 0.2 0.1 0.0
+	size 120
+	secondarySize 132
+	chance 0.25
+	attenuate 1
+}
+
+object HFHSMissile
+{
+	frame MIC2A { light BASILISKBALL    }
+	frame MIC2F { light BASILISKBALL    }
+	frame MIC2G { light BASILISKBALL    }
+
+	frame MIC2H { light BASILISKBALL_X1 }
+	frame MIC2I { light BASILISKBALL_X2 }
+	frame MIC2J { light BASILISKBALL_X3 }
+	frame MIC2K { light BASILISKBALL_X3 }
+	frame MIC2L { light BASILISKBALL_X3 }
+}
+
+object HFSmithshot
+{
+	frame HBA4A { light IMPBALL   }
+	frame HBA4B { light IMPBALL   }
+	frame HBA4C { light IMPBALL   }
+	frame HBA4D { light IMPBALL   }
+
+	frame HDHBE { light ROCKET_X1 }
+	frame HDHBF { light ROCKET_X1 }
+	frame HDHBG { light ROCKET_X1 }
+	frame HDHBH { light ROCKET_X2 }
+	frame HDHBI { light ROCKET_X3 }
+}
+
+object HFSmithshot2
+{
+	frame HBA2A { light IMPBALL    }
+	frame HBA2B { light IMPBALL    }
+	frame HBA2C { light IMPBALL    }
+	frame HBA2D { light IMPBALL    }
+
+	frame HBA2E { light IMPBALL_X1 }
+	frame HBA2F { light IMPBALL_X2 }
+	frame HBA2G { light IMPBALL_X3 }
+	frame HBA2H { light IMPBALL_X3 }
+	frame HBA2I { light IMPBALL_X3 }
+}
+
+pointlight NAIL
+{
+	color 1.0 1.0 1.0
+	size 5 
+	attenuate 1
+}
+
+flickerlight NAIL_X1
+{
+	color 0.7 0.7 0.7
+	size 80
+	secondarySize 90
+	chance 0.25
+	attenuate 1
+}
+
+flickerlight NAIL_X2
+{
+	color 0.4 0.4 0.4
+	size 96
+	secondarySize 120
+	chance 0.25
+	attenuate 1
+}
+
+flickerlight NAIL_X3
+{
+	color 0.2 0.2 0.2
+	size 120
+	secondarySize 132
+	chance 0.25
+	attenuate 1
+}
+
+pointlight YELLOWNAIL
+{
+	color 1.0 1.0 0.0
+	size 0
+	attenuate 1
+}
+
+flickerlight YELLOWNAIL_X1
+{
+	color 0.7 0.7 0.0
+	size 80
+	secondarySize 90
+	chance 0.25
+	attenuate 1
+}
+
+flickerlight YELLOWNAIL_X2
+{
+	color 0.4 0.4 0.0
+	size 96
+	secondarySize 120
+	chance 0.25
+	attenuate 1
+}
+
+flickerlight YELLOWNAIL_X3
+{
+	color 0.2 0.2 0.0
+	size 120
+	secondarySize 132
+	chance 0.25
+	attenuate 1
+}
+
+object HFHSNail
+{
+	frame NAILA { light NAIL    }
+	frame NAILB { light NAIL    }
+	frame NAILC { light NAIL    }
+	frame NAILD { light NAIL_X1 }
+	frame NAILE { light NAIL_X2 }
+	frame NAILF { light NAIL_X3 }
+	frame NAILG { light NAIL_X3 }
+	frame NAILH { light NAIL_X3 }
+	frame NAILI { light NAIL_X3 }
+}
+
+object HFHSNailSpread
+{
+	frame NAILA { light NAIL    }
+	frame NAILB { light NAIL    }
+	frame NAILC { light NAIL    }
+	frame IMFXQ { light YELLOWNAIL_X1 }
+	frame IMFXR { light YELLOWNAIL_X2 }
+	frame IMFXS { light YELLOWNAIL_X3 }
+	frame IMFXT { light YELLOWNAIL_X3 }
+	frame IMFXU { light YELLOWNAIL_X3 }
+	frame IMFXV { light YELLOWNAIL_X3 }
+}
+
+Pointlight HS_HEAL01
+{
+	color 0.0 0.2 0.0
+	size 128
+}
+Pointlight HS_HEAL02
+{
+	color 0.0 0.4 0.0
+	size 128
+}
+Pointlight HS_HEAL03
+{
+	color 0.0 0.6 0.0
+	size 128
+}
+Pointlight HS_HEAL04
+{
+	color 0.0 0.8 0.0
+	size 128
+}
+Pointlight HS_HEAL05
+{
+	color 0.0 1.0 0.0
+	size 128
+}
+
+Pointlight HS_SUMMON01
+{
+	color 0.2 0.0 0.0
+	size 128
+}
+Pointlight HS_SUMMON02
+{
+	color 0.4 0.0 0.0
+	size 128
+}
+Pointlight HS_SUMMON03
+{
+	color 0.6 0.0 0.0
+	size 128
+}
+Pointlight HS_SUMMON04
+{
+	color 0.8 0.0 0.0
+	size 128
+}
+Pointlight HS_SUMMON05
+{
+	color 1.0 0.0 0.0
+	size 128
+}
+
+flickerlight HFHSMITHDEATH_X1
+{
+	color 0.3 0.1 0.0
+	size 110
+	secondarySize 118
+	chance 0.25
+	offset 0 36 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X2
+{
+	color 0.4 0.2 0.0
+	size 112
+	secondarySize 120
+	chance 0.25
+	offset 0 37 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X3
+{
+	color 0.5 0.3 0.0
+	size 116
+	secondarySize 124
+	chance 0.25
+	offset 0 38 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X4
+{
+	color 0.6 0.4 0.1
+	size 120
+	secondarySize 128
+	chance 0.25
+	offset 0 39 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X5
+{
+	color 0.8 0.6 0.2
+	size 136
+	secondarySize 144
+	chance 0.25
+	offset 0 42 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X6
+{
+	color 0.7 0.5 0.2
+	size 140
+	secondarySize 148
+	chance 0.25
+	offset 0 36 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X7
+{
+	color 0.7 0.5 0.2
+	size 148
+	secondarySize 156
+	chance 0.25
+	offset 0 36 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X8
+{
+	color 0.6 0.4 0.1
+	size 152
+	secondarySize 160
+	chance 0.25
+	offset 0 35 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X9
+{
+	color 0.5 0.3 0.0
+	size 152
+	secondarySize 160
+	chance 0.25
+	offset 0 34 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X10
+{
+	color 0.4 0.2 0.0
+	size 152
+	secondarySize 160
+	chance 0.25
+	offset 0 34 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X11
+{
+	color 0.3 0.1 0.0
+	size 152
+	secondarySize 160
+	chance 0.25
+	offset 0 34 0
+	attenuate 1
+}
+flickerlight HFHSMITHDEATH_X12
+{
+	color 0.2 0.05 0.0
+	size 152
+	secondarySize 160
+	chance 0.25
+	offset 0 34 0
+	attenuate 1
+}
+object HFHellSmith
+{
+	frame HSMDB { light HFHSMITHDEATH_X1 }
+	frame HSMDC { light HFHSMITHDEATH_X2 }
+	frame HSMDD { light HFHSMITHDEATH_X3 }
+	frame HSMDE { light HFHSMITHDEATH_X4 }
+	frame HSMDF { light HFHSMITHDEATH_X5 }
+	frame HSMDG { light HFHSMITHDEATH_X5 }
+	frame HSMDH { light HFHSMITHDEATH_X5 }
+	frame HSMDI { light HFHSMITHDEATH_X5 }
+	frame HSMDJ { light HFHSMITHDEATH_X6 }
+	frame HSMDK { light HFHSMITHDEATH_X7 }
+	frame HSMDL { light HFHSMITHDEATH_X8 }
+	frame HSMDM { light HFHSMITHDEATH_X9 }
+	frame HSMDN { light HFHSMITHDEATH_X10 }
+	frame HSMDO { light HFHSMITHDEATH_X11 }
+	frame HSMDP { light HFHSMITHDEATH_X12 }
+}
+//------------------------------------------------------------------------------VENOR
+brightmap sprite VNR2A0
+{
+map BMVNR2A0
+}
+brightmap sprite VNR2B0
+{
+map BMVNR2B0
+}
+brightmap sprite VNR2C0
+{
+map BMVNR2C0
+}
+brightmap sprite VNR2D0
+{
+map BMVNR2D0
+}
+brightmap sprite VNR2E0
+{
+map BMVNR2E0
+}
+brightmap sprite VNR2F0
+{
+map BMVNR2F0
+}
+brightmap sprite VNR2G0
+{
+map BMVNR2G0
+}
+brightmap sprite VNR2H0
+{
+map BMVNR2H0
+}
+brightmap sprite VNR2I0
+{
+map BMVNR2I0
+}
+brightmap sprite VNR2J0
+{
+map BMVNR2J0
+}
+brightmap sprite VNR2K0
+{
+map BMVNR2K0
+}
+brightmap sprite VNR2M0
+{
+map BMVNR2M0
+}
+brightmap sprite VNR2N0
+{
+map BMVNR2N0
+}
+brightmap sprite VNR2O0
+{
+map BMVNR2O0
+}
+brightmap sprite VNR2P0
+{
+map BMVNR2P0
+}
+brightmap sprite VNR2Q0
+{
+map BMVNR2Q0
+}
+Pointlight TpbLight
+{
+color 1.0 0.2 0.2
+size 30
+offset 0 0 0
+dontlightself 1
+}
+Pointlight TpbLightX1
+{
+color 1.0 0.2 0.2
+size 35
+offset 0 0 0
+dontlightself 1
+}
+Pointlight TpbLightX2
+{
+color 0.67 0.1 0.1
+size 35
+offset 0 0 0
+dontlightself 1
+}
+Pointlight TpbLightX3
+{
+color 0.5 0.0 0.0
+size 35
+offset 0 0 0
+dontlightself 1
+}
+
+
+Object TurretPlasmaball
+	{
+	Frame VTPBA	{Light TpbLight}
+	Frame VTPBB	{Light TpbLight}
+	Frame VTPBC	{Light TpbLightX1}
+	Frame VTPBD	{Light TpbLightX2}
+	Frame VTPBE	{Light TpbLightX3}
+	}
+
+
+Pointlight TurretLight
+{
+color 1.0 0.2 0.2
+size 60
+offset 50 0 0
+}
+Pointlight TurretLight2
+{
+color 1.0 0.2 0.2
+size 60
+offset 45 -15 0
+}
+Pointlight TurretLight3
+{
+color 0.3 0.3 0.1
+size 20
+offset 0 0 0
+}
+
+Object HaywireTurret
+	{
+	Frame VHTUB	{Light TurretLight}
+	Frame VHTDB	{Light TurretLight2}
+	Frame VHTUG	{Light TurretLight3}
+	}
+	
+//BRIGHTMAPS
+
+BrightMap Sprite VHTUC0
+{
+Map VHTUC0
+DisableFullBright
+}
+BrightMap Sprite VHTUD0
+{
+Map VHTUD0
+DisableFullBright
+}
+BrightMap Sprite VHTUE0
+{
+Map VHTUE0
+DisableFullBright
+}
+BrightMap Sprite VHTUG0
+{
+Map VHTUG0
+DisableFullBright
+}
+
+BrightMap Sprite VHTUB1
+{
+Map VHTUB1
+DisableFullBright
+}
+BrightMap Sprite VHTUB8B2
+{
+Map VHTUB8B2
+DisableFullBright
+}
+BrightMap Sprite VHTUB7B3
+{
+Map VHTUB7B3
+DisableFullBright
+}
+BrightMap Sprite VHTUB6B4
+{
+Map VHTUB6B4
+DisableFullBright
+}
+BrightMap Sprite VHTUB5
+{
+Map VHTUB5
+DisableFullBright
+}
+
+BrightMap Sprite VHTDB1
+{
+Map VHTDB1
+DisableFullBright
+}
+BrightMap Sprite VHTDB8B2
+{
+Map VHTDB8B2
+DisableFullBright
+}
+BrightMap Sprite VHTDB7B3
+{
+Map VHTDB7B3
+DisableFullBright
+}
+BrightMap Sprite VHTDB6B4
+{
+Map VHTDB6B4
+DisableFullBright
+}
+BrightMap Sprite VHTDB5
+{
+Map VHTDB5
+DisableFullBright
+}
+Pulselight ObsidianGlow
+{
+	color 0.4 0.0 0.0
+	size 16
+	secondarySize 20
+	interval 2.0
+	offset 0 64 0
+}
+
+Pulselight ObsidianProjectileGlowLarge
+{
+	color 1.0 0.0 0.0
+	size 16
+	secondarySize 18
+	interval 2.0
+	offset 0 0 0
+}
+Pulselight ObsidianProjectileGlowSmall
+{
+	color 1.0 0.0 0.0
+	size 10
+	secondarySize 12
+	interval 2.0
+	offset 0 0 0
+}
+
+object ObsidianRavager
+{
+    frame VSTL { light ObsidianGlow }
+}
+
+object ChaosBall
+{
+    frame BAL7 { light ObsidianProjectileGlowLarge }
+}
+object ChaosBarrage
+{
+    frame BAL7 { light ObsidianProjectileGlowSmall }
+}
+
+//Brightmaps
+BrightMap Sprite VSTLA1
+{
+	Map BMVSTLA1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLA2
+{
+	Map BMVSTLA2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLA3
+{
+	Map BMVSTLA3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLA4
+{
+	Map BMVSTLA4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLA5
+{
+	Map BMVSTLA5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLA6
+{
+	Map BMVSTLA6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLA7
+{
+	Map BMVSTLA7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLA8
+{
+	Map BMVSTLA8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLB1
+{
+	Map BMVSTLB1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLB2
+{
+	Map BMVSTLB2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLB3
+{
+	Map BMVSTLB3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLB4
+{
+	Map BMVSTLB4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLB5
+{
+	Map BMVSTLB5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLB6
+{
+	Map BMVSTLB6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLB7
+{
+	Map BMVSTLB7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLB8
+{
+	Map BMVSTLB8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLC1
+{
+	Map BMVSTLC1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLC2
+{
+	Map BMVSTLC2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLC3
+{
+	Map BMVSTLC3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLC4
+{
+	Map BMVSTLC4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLC5
+{
+	Map BMVSTLC5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLC6
+{
+	Map BMVSTLC6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLC7
+{
+	Map BMVSTLC7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLC8
+{
+	Map BMVSTLC8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLD1
+{
+	Map BMVSTLD1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLD2
+{
+	Map BMVSTLD2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLD3
+{
+	Map BMVSTLD3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLD4
+{
+	Map BMVSTLD4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLD5
+{
+	Map BMVSTLD5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLD6
+{
+	Map BMVSTLD6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLD7
+{
+	Map BMVSTLD7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLD8
+{
+	Map BMVSTLD8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLE1
+{
+	Map BMVSTLE1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLE2
+{
+	Map BMVSTLE2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLE3
+{
+	Map BMVSTLE3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLE4
+{
+	Map BMVSTLE4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLE5
+{
+	Map BMVSTLE5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLE6
+{
+	Map BMVSTLE6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLE7
+{
+	Map BMVSTLE7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLE8
+{
+	Map BMVSTLE8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLF1
+{
+	Map BMVSTLF1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLF2
+{
+	Map BMVSTLF2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLF3
+{
+	Map BMVSTLF3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLF4
+{
+	Map BMVSTLF4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLF5
+{
+	Map BMVSTLF5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLF6
+{
+	Map BMVSTLF6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLF7
+{
+	Map BMVSTLF7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLF8
+{
+	Map BMVSTLF8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLG1
+{
+	Map BMVSTLG1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLG2
+{
+	Map BMVSTLG2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLG3
+{
+	Map BMVSTLG3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLG4
+{
+	Map BMVSTLG4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLG5
+{
+	Map BMVSTLG5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLG6
+{
+	Map BMVSTLG6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLG7
+{
+	Map BMVSTLG7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLG8
+{
+	Map BMVSTLG8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLH1
+{
+	Map BMVSTLH1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLH2
+{
+	Map BMVSTLH2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLH3
+{
+	Map BMVSTLH3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLH4
+{
+	Map BMVSTLH4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLH5
+{
+	Map BMVSTLH5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLH6
+{
+	Map BMVSTLH6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLH7
+{
+	Map BMVSTLH7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLH8
+{
+	Map BMVSTLH8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLI1
+{
+	Map BMVSTLI1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLI2
+{
+	Map BMVSTLI2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLI3
+{
+	Map BMVSTLI3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLI4
+{
+	Map BMVSTLI4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLI5
+{
+	Map BMVSTLI5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLI6
+{
+	Map BMVSTLI6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLI7
+{
+	Map BMVSTLI7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLI8
+{
+	Map BMVSTLI8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLJ1
+{
+	Map BMVSTLJ1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLJ2
+{
+	Map BMVSTLJ2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLJ3
+{
+	Map BMVSTLJ3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLJ4
+{
+	Map BMVSTLJ4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLJ5
+{
+	Map BMVSTLJ5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLJ6
+{
+	Map BMVSTLJ6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLJ7
+{
+	Map BMVSTLJ7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLJ8
+{
+	Map BMVSTLJ8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLK1
+{
+	Map BMVSTLK1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLK2
+{
+	Map BMVSTLK2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLK3
+{
+	Map BMVSTLK3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLK4
+{
+	Map BMVSTLK4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLK5
+{
+	Map BMVSTLK5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLK6
+{
+	Map BMVSTLK6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLK7
+{
+	Map BMVSTLK7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLK8
+{
+	Map BMVSTLK8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLL1
+{
+	Map BMVSTLL1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLL2
+{
+	Map BMVSTLL2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLL3
+{
+	Map BMVSTLL3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLL4
+{
+	Map BMVSTLL4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLL5
+{
+	Map BMVSTLL5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLL6
+{
+	Map BMVSTLL6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLL7
+{
+	Map BMVSTLL7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLL8
+{
+	Map BMVSTLL8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLM1
+{
+	Map BMVSTLM1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLM2
+{
+	Map BMVSTLM2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLM3
+{
+	Map BMVSTLM3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLM4
+{
+	Map BMVSTLM4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLM5
+{
+	Map BMVSTLM5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLM6
+{
+	Map BMVSTLM6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLM7
+{
+	Map BMVSTLM7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLM8
+{
+	Map BMVSTLM8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLN1
+{
+	Map BMVSTLN1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLN2
+{
+	Map BMVSTLN2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLN3
+{
+	Map BMVSTLN3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLN4
+{
+	Map BMVSTLN4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLN5
+{
+	Map BMVSTLN5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLN6
+{
+	Map BMVSTLN6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLN7
+{
+	Map BMVSTLN7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLN8
+{
+	Map BMVSTLN8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLO1
+{
+	Map BMVSTLO1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLO2
+{
+	Map BMVSTLO2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLO3
+{
+	Map BMVSTLO3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLO4
+{
+	Map BMVSTLO4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLO5
+{
+	Map BMVSTLO5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLO6
+{
+	Map BMVSTLO6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLO7
+{
+	Map BMVSTLO7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLO8
+{
+	Map BMVSTLO8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLP1
+{
+	Map BMVSTLP1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLP2
+{
+	Map BMVSTLP2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLP3
+{
+	Map BMVSTLP3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLP4
+{
+	Map BMVSTLP4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLP5
+{
+	Map BMVSTLP5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLP6
+{
+	Map BMVSTLP6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLP7
+{
+	Map BMVSTLP7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLP8
+{
+	Map BMVSTLP8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLQ1
+{
+	Map BMVSTLQ1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLQ2
+{
+	Map BMVSTLQ2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLQ3
+{
+	Map BMVSTLQ3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLQ4
+{
+	Map BMVSTLQ4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLQ5
+{
+	Map BMVSTLQ5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLQ6
+{
+	Map BMVSTLQ6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLQ7
+{
+	Map BMVSTLQ7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLQ8
+{
+	Map BMVSTLQ8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLR1
+{
+	Map BMVSTLR1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLR2
+{
+	Map BMVSTLR2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLR3
+{
+	Map BMVSTLR3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLR4
+{
+	Map BMVSTLR4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLR5
+{
+	Map BMVSTLR5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLR6
+{
+	Map BMVSTLR6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLR7
+{
+	Map BMVSTLR7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLR8
+{
+	Map BMVSTLR8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLS1
+{
+	Map BMVSTLS1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLS2
+{
+	Map BMVSTLS2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLS3
+{
+	Map BMVSTLS3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLS4
+{
+	Map BMVSTLS4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLS5
+{
+	Map BMVSTLS5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLS6
+{
+	Map BMVSTLS6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLS7
+{
+	Map BMVSTLS7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLS8
+{
+	Map BMVSTLS8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLT1
+{
+	Map BMVSTLT1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLT2
+{
+	Map BMVSTLT2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLT3
+{
+	Map BMVSTLT3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLT4
+{
+	Map BMVSTLT4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLT5
+{
+	Map BMVSTLT5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLT6
+{
+	Map BMVSTLT6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLT7
+{
+	Map BMVSTLT7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLT8
+{
+	Map BMVSTLT8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLU1
+{
+	Map BMVSTLU1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLU2
+{
+	Map BMVSTLU2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLU3
+{
+	Map BMVSTLU3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLU4
+{
+	Map BMVSTLU4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLU5
+{
+	Map BMVSTLU5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLU6
+{
+	Map BMVSTLU6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLU7
+{
+	Map BMVSTLU7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLU8
+{
+	Map BMVSTLU8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLV1
+{
+	Map BMVSTLV1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLV2
+{
+	Map BMVSTLV2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLV3
+{
+	Map BMVSTLV3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLV4
+{
+	Map BMVSTLV4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLV5
+{
+	Map BMVSTLV5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLV6
+{
+	Map BMVSTLV6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLV7
+{
+	Map BMVSTLV7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLV8
+{
+	Map BMVSTLV8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLW1
+{
+	Map BMVSTLW1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLW2
+{
+	Map BMVSTLW2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLW3
+{
+	Map BMVSTLW3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLW4
+{
+	Map BMVSTLW4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLW5
+{
+	Map BMVSTLW5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLW6
+{
+	Map BMVSTLW6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLW7
+{
+	Map BMVSTLW7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLW8
+{
+	Map BMVSTLW8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLX1
+{
+	Map BMVSTLX1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLX2
+{
+	Map BMVSTLX2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLX3
+{
+	Map BMVSTLX3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLX4
+{
+	Map BMVSTLX4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLX5
+{
+	Map BMVSTLX5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLX6
+{
+	Map BMVSTLX6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLX7
+{
+	Map BMVSTLX7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLX8
+{
+	Map BMVSTLX8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLY1
+{
+	Map BMVSTLY1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLY2
+{
+	Map BMVSTLY2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLY3
+{
+	Map BMVSTLY3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLY4
+{
+	Map BMVSTLY4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLY5
+{
+	Map BMVSTLY5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLY6
+{
+	Map BMVSTLY6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLY7
+{
+	Map BMVSTLY7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLY8
+{
+	Map BMVSTLY8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLZ1
+{
+	Map BMVSTLZ1
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLZ2
+{
+	Map BMVSTLZ2
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLZ3
+{
+	Map BMVSTLZ3
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLZ4
+{
+	Map BMVSTLZ4
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLZ5
+{
+	Map BMVSTLZ5
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLZ6
+{
+	Map BMVSTLZ6
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLZ7
+{
+	Map BMVSTLZ7
+	DisableFullBright
+}
+
+BrightMap Sprite VSTLZ8
+{
+	Map BMVSTLZ8
+	DisableFullBright
+}
+
+BrightMap Sprite VSTKA0
+{
+	Map BMVSTKA0
+	DisableFullBright
+}
+
+BrightMap Sprite VSTKB0
+{
+	Map BMVSTKB0
+	DisableFullBright
+}
+
+BrightMap Sprite VSTKC0
+{
+	Map BMVSTKC0
+	DisableFullBright
+}
+
+BrightMap Sprite VSTKD0
+{
+	Map BMVSTKD0
+	DisableFullBright
+}
+
+BrightMap Sprite VSTKE0
+{
+	Map BMVSTKE0
+	DisableFullBright
+}
+
+BrightMap Sprite VSTKF0
+{
+	Map BMVSTKF0
+	DisableFullBright
+}
+
+// Forlorn Future Devil fold
+// Forlorn Future Devil plasma lights (folded subset)
+
+pointlight GREENPLASMA
+{
+	color 0.1 1.0 0.0
+	size 42
+	attenuate 1
+}
+
+flickerlight GREENPLASMA_X1
+{
+	color 0.2 1.0 0.2
+	size 48
+	secondarySize 54
+	chance 0.4
+	attenuate 1
+}
+
+flickerlight GREENPLASMA_X2
+{
+	color 0.2 0.8 0.2
+	size 60
+	secondarySize 66
+	chance 0.4
+	attenuate 1
+}
+
+flickerlight GREENPLASMA_X3
+{
+	color 0.1 0.5 0.1
+	size 48
+	secondarySize 54
+	chance 0.4
+	attenuate 1
+}
+
+flickerlight GREENPLASMA_X4
+{
+	color 0.0 0.2 0.0
+	size 12
+	secondarySize 24
+	chance 0.4
+	attenuate 1
+}
+
+Object BVCH_DevilProjectile
+{
+	Frame BLL3 { Light GREENPLASMA }
+}
+
+Object BVCH_ArgentDevil
+{
+	Frame CDEVG { Light FusCybImplight1 }
+	Frame CDEVH { Light FusCybImplight2 }
+}

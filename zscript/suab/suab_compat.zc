@@ -1,0 +1,18 @@
+//===========================================================================
+// SUAB fold compatibility for folded blood projectiles
+//===========================================================================
+
+class BVCH_GoreShotBase : Actor
+{
+	action void A_BVCH_GoreSlither()
+	{
+		if (target && vel.Length() > 0)
+		{
+			double ang = VectorAngle(vel.x, vel.y);
+			ang += frandom(-6.0, 6.0);
+			double spd = max(vel.Length(), 1.0);
+			vel.x = cos(ang) * spd;
+			vel.y = sin(ang) * spd;
+		}
+	}
+}

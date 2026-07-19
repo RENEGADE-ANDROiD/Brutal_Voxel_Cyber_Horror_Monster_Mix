@@ -1,0 +1,839 @@
+Class Cryptek : NewArchvile
+{
+  Default
+  {
+  Health 1500;
+  Speed 19;
+  DamageFactor "Chaos", 0.2;
+  DamageFactor "Explosive", 0.7;
+  DamageFactor "Plasma", 1.25;
+  Obituary "%o's atoms were stripped apart by a Cryptek.";
+  SeeSound "Cryptek/Sight";
+  ActiveSound "Cryptek/Active";
+  PainSound "Cryptek/Pain";
+  DeathSound "Cryptek/Death";
+  Bloodcolor "DarkGreen";
+  StencilColor "DarkGreen";
+  DropItem "LesserDemonicEssence", 256, 20;
+  DropItem "LesserDemonicEssence", 256, 20;
+  Species "Vile";
+  Scale 1.1;
+  Tag "Cryptek";
+  PandMonster.MenuPic "CRYPA1D1";
+  }
+  mixin ChaosEnemy;
+  int balls;
+  int predict;
+  int chaosres;
+  int cryptekmode;
+
+  static const name SpawnMode[] =
+	{
+	"Psychomancer",
+	"Plasmancer",
+	"Ethermancer",
+	"Technomancer"
+	};
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Very powerful \c[j5]Chaos\c- casters with a wide range of abilities. Each of them have a choice of a specific path to study, leading to the currently four known variants of \c[j7]Cryptek\c-. All variants can resurrect and cast explosive plasma projectiles.
+
+\c[j5]Psychomancer\c-: Master of influencing the organic mind and psychological warfare. Can 'fake-out' when attacking, teleporting elsewhere to complete its attack.
+
+\c[j5]Plasmancer\c-: Master of raw energy with vastly upgraded plasma capabilities.
+
+\c[j5]Ethermancer\c-: Master of weather and lightning manipulation. Casts down lightning upon their foes.
+
+\c[j5]Technomancer\c-: Master of reinforcing \c[j5]Chaos\c- casters and constructs. Can resurrect a large group while also giving a speed buff to other \c[j5]Chaos\c- forces nearby.";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+    CRYP A 10 A_Look;
+    Loop;
+  See:
+	TNT1 A 0 
+		{
+		if(cryptekmode == 4)
+			A_RadiusGive("CryptekChaosBuffGiver",250,RGF_MONSTERS|RGF_NOSIGHT);
+		}
+	TNT1 A 0 A_Jump(46,"Rush");
+    CRYP AABBCCDDEEFF 2 
+		{
+		if(cryptekmode == 1)
+			{
+			A_SpawnItemEx("GenericPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+			A_SetTics(1);
+			}
+		A_VileChase();
+		}
+    Loop;
+  Rush:
+    CRYP AABBCCDDEEFF 1
+		{
+		A_SpawnItemEx("GenericPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+		A_VileChase();
+		}
+	TNT1 A 0 A_Jump(26,"See");
+    Loop;
+  Missile:
+	TNT1 A 0 { predict = 0; }
+	TNT1 A 0 A_Jump(180,"EnergyBall","BallsPredict");
+	TNT1 A 0 
+		{
+		if(cryptekmode == 1 && random(1,3) == 1)
+			{
+			A_FaceTarget();
+			A_SpawnItemEx("CryptekFakeVileAttack",flags:SXF_TRANSFERPOINTERS);
+			A_SetRenderstyle(0,STYLE_None); //doing this to prevent weird visual bug
+			for(int a = 0;a<=30;a++)
+				{
+				A_Wander();
+				A_SpawnItemEx("GenericPhaseGhost",flags:SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+				}
+			A_SetRenderstyle(1.0,STYLE_Normal);
+			}
+		A_StartSound("Cryptek/Attack",1);
+		}
+    CRYP G 10 Bright A_FaceTarget;
+    CRYP H 8 Bright 
+		{
+		if(cryptekmode == 3)
+			A_VileTarget("CryptekLightningFire");
+		else
+			A_VileTarget("CryptekFire");
+		}
+    CRYP IJKLMN 8 Bright A_FaceTarget;
+    CRYP O 8 Bright 
+		{
+		if(cryptekmode == 3)
+			{
+			A_VileAttack("vile/stop",20,75,120,1.25,"Chaos");
+			if(target && CheckSight(target))
+				A_SpawnProjectile("CryptekLightningStrike",32);
+			}
+		else
+			{
+			A_VileAttack("vile/stop",20,60,70,1.0,"Chaos");
+			if(target && CheckSight(target))
+				A_SpawnProjectile("CryptekElectricField",32);
+			}
+		}
+    CRYP P 20 Bright;
+    Goto See;
+  EnergyBall:
+	TNT1 A 0 
+		{
+		if(cryptekmode == 2)
+			balls = random(0,4);
+		else
+			balls = random(0,2);
+		if(cryptekmode == 1 && random(1,3) == 1)
+			{
+			A_FaceTarget();
+			A_SpawnItemEx("CryptekFakeEnergyBalls",flags:SXF_TRANSFERPOINTERS);
+			A_SetRenderstyle(0,STYLE_None);
+			for(int a = 0;a<=30;a++)
+				{
+				A_Wander();
+				A_SpawnItemEx("GenericPhaseGhost",flags:SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+				}
+			A_SetRenderstyle(1.0,STYLE_Normal);
+			}
+		A_StartSound("Cryptek/Attack",1);
+		}
+	CRYP GHIJKLMN 1 Bright
+		{
+		A_FaceTarget();
+		if(cryptekmode == 2)
+			A_SetTics(3+balls);
+		else
+			A_SetTics(4+(balls*2));
+		}
+	CRYP O 1 
+		{
+		if(balls == 0)
+			{
+			if(predict == 1)
+				{
+				A_InterceptProjectile("CryptekEnergyBall",32);
+				return;
+				}
+			else
+				{
+				A_SpawnProjectile("CryptekEnergyBall",32);
+				return;
+				}
+			}
+		else if(balls == 1)
+			{
+			if(predict == 1)
+				{
+				A_InterceptProjectile("CryptekEnergyBall",32);
+				A_SpawnProjectile("CryptekEnergyBall",32);
+				return;
+				}
+			else
+				{
+				A_SpawnProjectile("CryptekEnergyBall",32,0,-10);
+				A_SpawnProjectile("CryptekEnergyBall",32,0,10);
+				return;
+				}
+			}
+		else if(balls == 2)
+			{
+			if(predict == 1)
+				{
+				A_InterceptProjectile("CryptekEnergyBall",32);
+				A_SpawnProjectile("CryptekEnergyBall",32,0,-15);
+				A_SpawnProjectile("CryptekEnergyBall",32,0,15);
+				return;
+				}
+			else
+				{
+				A_SpawnProjectile("CryptekEnergyBall",32,0,20);
+				A_SpawnProjectile("CryptekEnergyBall",32,0,-20);
+				A_SpawnProjectile("CryptekEnergyBall",32,0,0);
+				return;
+				}
+			}
+		else if(balls == 3)
+			{
+			A_SpawnProjectile("CryptekEnergyBall",32,0,-30);
+			A_SpawnProjectile("CryptekEnergyBall",32,0,30);
+			A_SpawnProjectile("CryptekEnergyBall",32,0,-10);
+			A_SpawnProjectile("CryptekEnergyBall",32,0,10);
+			return;
+			}
+		else if(balls == 4)
+			{
+			A_SpawnProjectile("CryptekEnergyBall",32,0,20);
+			A_SpawnProjectile("CryptekEnergyBall",32,0,-20);
+			A_SpawnProjectile("CryptekEnergyBall",32,0,40);
+			A_SpawnProjectile("CryptekEnergyBall",32,0,-40);
+			A_SpawnProjectile("CryptekEnergyBall",32,0,0);
+			return;
+			}
+		A_SetTics(6+(balls)*2);
+		}
+	CRYP P 1 A_SetTics(10+(balls)*2);
+	Goto See;
+  BallsPredict:
+	TNT1 A 0 A_JumpIf(cryptekmode == 3 || cryptekmode == 2,"AltAttack");
+	TNT1 A 0 A_StartSound("Hollow/Charge",1);
+	CRYP GHIHIHIHIH 2 Bright A_SpawnItemEx("BFGLightningTrail",0,0,32);
+	TNT1 A 0 { predict = 1; }
+	Goto EnergyBall;
+  AltAttack:
+	TNT1 A 0 A_StartSound("Hollow/Charge",1);
+	CRYP GHIHIHIHIH 2 Bright A_SpawnItemEx("BFGLightningTrail",0,0,32);
+	CRYP GHIJKLMN 5 Bright A_FaceTarget;
+	CRYP O 8 Bright 
+		{
+		if(cryptekmode == 2)
+			A_SpawnProjectile("CryptekBigEnergyBall",32);
+		else
+			{
+			A_SpawnProjectile("CryptekEtherstorm",32);
+			A_SpawnItemEx("CryptekEtherStormCast",0,0,32,10);
+			}
+		}
+	CRYP P 18;
+	Goto See;
+  Heal:
+	TNT1 A 0 A_JumpIf(chaosres == 1 || cryptekmode != 4,"HealNormal");
+	TNT1 A 0
+		{
+		bNOPAIN = true;
+		chaosres = 1;
+		A_StartSound("Cryptek/Resurrect",1);
+		A_RadiusGive("RadiusResurrectChaos",2000,RGF_KILLED|RGF_NOSIGHT);
+		}
+	CRY2 AAABBBAAABBBAAABBBAAABBBCCCBBBCCCBBBCCCBBBCCCBBB 1 Bright 
+		{
+		A_SpawnItemEx("BFGLightningTrail",0,0,32);
+		A_SpawnItemEx("BFGLightningTrail",0,0,32);
+		}
+	TNT1 A 0 { bNOPAIN = false; }
+	Goto See;
+  HealNormal:
+    CRY2 ABC 8 Bright;
+    Goto See;
+  Pain:
+    CRYP Q 5;
+    CRYP Q 5 A_Pain;
+    Goto See;
+  XDeath:
+  Death:
+    CRYP Q 7 ChaosDie();
+    CRYP R 7 A_Scream;
+    CRYP S 7 
+		{
+		A_SpawnItemEx("ChaosDeathExplosionEffect",0,0,0,0,0,0,0,SXF_SETMASTER);
+		A_NoBlocking();
+		DropChaoticEssence(256,3);
+		}
+    CRYP TUVWXY 7;
+    CRYP Z -1;
+    Stop;
+	}
+
+  override void PostBeginPlay()
+  {
+  Super.PostBeginPlay();
+  cryptekmode = random(1,4);
+  name cryptektag = GetTag().." \c"..tagcol..SpawnMode[cryptekmode-1].."\c-";
+  SetTag(cryptektag);
+  let sfxtag = "Cryptek"..SpawnMode[cryptekmode-1].."EffectSpawner";
+  A_SpawnItemEx(sfxtag,flags:SXF_SETMASTER);
+  }
+}
+
+Class RadiusResurrectChaos : Inventory
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  }
+
+  override bool Use(bool pickup)
+	{
+	let chaosowner = PandMonster(owner);
+	if(chaosowner && chaosowner.spec2 == "Chaos")
+		{
+		owner.A_RaiseSelf();
+		owner.GiveInventory("CryptekChaosBuffGiver",1);
+		}
+	return true;
+	}
+}
+
+Class CryptekChaosBuffGiver : Inventory
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  }
+
+  override bool Use(bool pickup)
+	{
+	if(Owner is "PandMonster")
+		{
+		let chaosowner = PandMonster(owner);
+		if(chaosowner.spec2 == "Chaos" && owner.bBOSS == false && !(owner is "Cryptek"))
+			owner.GiveInventory("CryptekChaosBuff",1);
+		}
+	return true;
+	}
+}
+
+Class CryptekChaosBuff : Powerup
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Powerup.Duration 0x7FFFFFFD;
+  }
+
+  state prevState;
+
+  override void DoEffect()
+	{
+	Super.DoEffect();
+	if(!owner || !owner.curState || owner.Health <= 0)
+		{
+		Destroy();
+		return;
+		}
+	if(owner.tics <= 0) 
+		return;
+	if(owner && !owner.IsFrozen())
+		owner.A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(12,18),frandom(8,14),random(0,360),random(0,radius),0,random(4,height),frandom(0,0.5),0,frandom(2,5),0,0,0.4,1,-1,-1);
+    if(owner && owner.curState && prevState && prevState != owner.curState)
+		owner.A_SetTics(int(owner.tics / 1.5));
+    prevState = owner.curState;
+	}
+
+  override void OwnerDied()
+  	{
+	Destroy();
+  	}
+}
+
+Class CryptekEnergyBall : PandProjectile
+{
+  Default
+  {
+  Radius 12;
+  Height 12;
+  Speed 25;
+  DamageFunction (40);
+  +FORCEXYBILLBOARD;
+  Scale 0.3;
+  PandProjectile.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  Renderstyle "Add";
+  DamageType "Chaos";
+  Decal "BFGLightning";
+  SeeSound "Cryptek/ElectricFire";
+  DeathSound "BFG2/Explode";
+  }
+  States
+  {
+  Spawn:
+	BFGB A 1 Bright Light("BFG10k")
+		{
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(10,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-1);
+		A_SpawnItemEx("BFGLightningTrail",0,0,0,0,0,0,0,0,220);
+		}
+    Loop;
+  Death:
+	TNT1 A 0
+		{
+		A_SetScale(1.0);
+		A_Explode(100,128);
+		A_QuakeEx(6,6,6,16,0,1200,0,0,0,0,0,400);
+		A_SpawnItemEx("BFG10kLightningExplode");
+		for(user_fx = 0;user_fx<=50;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(15,20),frandom(0,360),frandom(0,20),0,frandom(-20,20),frandom(0,12),0,frandom(-12,12),-0.1,0,-0.05,1,-1,-0.4);
+		}
+	TNT1 AAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-10,10),random(-10,10),random(-10,10),frandom(-6,6),frandom(-6,6),frandom(-6,6));
+	GBFB DDD 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB EEE 1 Bright Light("BFG10k_X2") A_SetScale(Scale.X+0.06);
+    GBFB FFF 1 Bright Light("BFG10k_X3") A_SetScale(Scale.X+0.06);
+    GBFB GGG 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB HHH 1 Bright Light("BFG10k_X4") A_SetScale(Scale.X+0.06);
+	GBFB III 1 Bright Light("BFG10k_X5") A_SetScale(Scale.X+0.06);
+    Stop;
+	}
+}
+
+Class CryptekBigEnergyBall : CryptekEnergyBall
+{
+  Default
+  {
+  Speed 20;
+  Scale 0.45;
+  DamageFunction (60);
+  +SEEKERMISSILE;
+  +EXTREMEDEATH;
+  +FORCERADIUSDMG;
+  PandProjectile.FireSound "BFG/Fire";
+  DeathSound "BFG/Explode";
+  }
+  States
+  {
+  Spawn:
+	BFGB A 1 Bright Light("BFG10k") 
+		{
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(10,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-1);
+		A_SeekerMissile(2,2);
+		A_SpawnItemEx("BFGTrailParticle",frandom(-40,40),frandom(-40,40),frandom(-40,40),frandom(-5,5),frandom(-5,5),frandom(-5,5),0,0);
+		A_SpawnItemEx("BFGBallTrail",-8,frandom(-2,2),frandom(-2,2));
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(1.5);
+		A_QuakeEx(9,9,9,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		A_SpawnItemEx("BFGExplosionFlare");
+		A_SpawnItemEx("BFGExplosionFlare");
+		A_SpawnItemEx("BFGLightningExplode");
+		A_SpawnItemEx("BFGLightningExplode");
+		//A_Explode(140,140);
+		A_BFGSpray("NewBFGBallExtra",30,15,360,400,32,0,BFGF_MISSILEORIGIN);
+		A_BFGSpray("NewBFGBallExtra",70,8,360,900,32,0,BFGF_MISSILEORIGIN);
+		for(user_fx = 0;user_fx<=80;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),frandom(0,360),frandom(0,30),0,frandom(-30,30),frandom(4,18),0,frandom(-18,18),-0.1,0,-0.08,1,-1,-0.4);
+		for(user_fx = 0;user_fx<=40;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(55,70),frandom(26,32),frandom(0,360),frandom(0,15),0,frandom(-15,15),frandom(0,10),0,frandom(-6,10),-0.1,0,-0.4,1,-1,-0.4);
+		}
+    PBX1 A 8 Bright Light("BFGBALL_X1");
+	TNT1 AAAAAAAAAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-20,20),random(-20,20),random(-20,20),frandom(-13,13),frandom(-13,13),frandom(-13,13));
+	PBX1 B 8 Bright Light("BFGBALL_X2");
+    PBX1 C 8 Bright Light("BFGBALL_X3");
+    PBX1 D 8 Bright Light("BFGBALL_X1");
+	PBX1 E 8 Bright Light("BFGBALL_X4");
+	PBX1 F 8 Bright Light("BFGBALL_X5");
+    Stop;
+	}
+}
+
+Class CryptekFire : NewArchvileFire
+{
+  Default
+  {
+  Scale 1.0;
+  }
+  States
+  {
+  Spawn:
+    CRYV A 2 Bright A_StartFire;
+    CRYV BAB 2 Bright A_Fire;
+	TNT1 A 0 A_StartSound("Cryptek/Fire");
+    CRYV C 2 Bright A_Fire;
+    CRYV BCBCDCDCDEDED 2 Bright A_Fire;
+	TNT1 A 0 A_StartSound("Cryptek/Fire");
+    CRYV E 2 Bright A_Fire;
+    CRYV FEFEFGHGHGH 2 Bright A_Fire;
+    Stop;
+	}
+}
+
+Class CryptekEtherStormCast : PandProjectile
+{
+  Default
+  {
+  +NOINTERACTION;
+  PandProjectile.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  }
+
+  States
+  {
+  Spawn:
+	TNT1 A 1
+		{
+		A_FadeOut(0.03);
+		A_ChangeVelocity(0,0,4,CVF_RELATIVE);
+		for(user_fx = 0;user_fx<3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(20,25),frandom(0,360),frandom(0,5),0,frandom(-5,5),frandom(0,8),0,frandom(-8,8),-0.1,0,-0.05,1,-1,-0.4);
+		}
+	Wait;
+  	}
+}
+
+Class CryptekEtherstorm : PandProjectile
+{
+  Default
+  {
+  Renderstyle "Add";
+  Scale -1.5;
+  Speed 20;
+  +BRIGHT;
+  +THRUACTORS;
+  +CEILINGHUGGER;
+  +SEEKERMISSILE;
+  PandProjectile.FireSound "ChaosImp/ElectricFire";
+  SeeSound "Darkvile/LiteFire";
+  DeathSound "Darkvile/LiteExplode";
+  }
+
+  bool lockedon;
+  int deathtimer;
+  States
+  {
+  Spawn:
+	CBF0 AABBCCDD 1
+		{
+		if(tracer && Distance2D(tracer) < 300 && !lockedon)
+			lockedon = true;
+		if(deathtimer >= 100)
+			SetStateLabel("Death");
+		deathtimer++;
+		A_Weave(3,0,3.0,0.0);
+		A_SeekerMissile(2,4);
+		A_SpawnItemEx("MonolithSmokeSmall",frandom(0,8),0,frandom(-4,4),frandom(0,0.2),0,frandom(-0.2,0.2),random(0,360));
+		A_SpawnItemEx("BeholderStormBolt",frandom(0,80),0,frandom(-8,-4),frandom(0,1),0,frandom(-40,-35),random(0,360),SXF_ORIGINATOR|SXF_TRANSFERPOINTERS);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 A_Stop;
+	CBF0 EFGHI 4;
+	Stop;
+	}
+}
+
+Class CryptekElectricField : PandProjectile
+{
+  Default
+  {
+  +SEEKERMISSILE;
+  DamageType "Chaos";
+  PandProjectile.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  Renderstyle "Add";
+  Scale 1.2;
+  }
+  States
+  {
+  Spawn:
+  Death:
+	TNT1 A 0 NoDelay
+		{
+		A_QuakeEx(6,6,6,16,0,1200,0,0,0,0,0,400);
+		A_SpawnItemEx("BFGLightningExplode");
+		A_StartSound("Cryptek/Explode",1);
+		for(user_fx = 0;user_fx<=70;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(15,20),frandom(0,360),frandom(0,20),0,frandom(-20,20),frandom(0,12),0,frandom(-12,12),-0.1,0,-0.05,1,-1,-0.4);
+		}
+	TNT1 AAAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-10,10),random(-10,10),random(-10,10),frandom(-8,8),frandom(-8,8),frandom(-8,8));
+	GBFB DDD 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB EEE 1 Bright Light("BFG10k_X2") A_SetScale(Scale.X+0.06);
+    GBFB FFF 1 Bright Light("BFG10k_X3") A_SetScale(Scale.X+0.06);
+    GBFB GGG 1 Bright Light("BFG10k_X1") A_SetScale(Scale.X+0.06);
+	GBFB HHH 1 Bright Light("BFG10k_X4") A_SetScale(Scale.X+0.06);
+	GBFB III 1 Bright Light("BFG10k_X5") A_SetScale(Scale.X+0.06);
+	TNT1 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 2 Light("BFGBALL") 
+		{
+		A_Explode(2,80,0,0,50);
+		A_SetAngle(random(0,360));
+		A_SpawnItemEx("GreenLightningProjectileExplodeJunk2",random(-80,80),random(-80,80),random(-20,20),0,0,0,0,0,64);
+		for(int a = 0;a < 3;a++)
+			A_SpawnParticleEx("00FF00",TexMan.CheckForTexture("GBFXE0"),STYLE_ADD,SPF_FULLBRIGHT|SPF_RELATIVE|SPF_ROLL,random(8,12),frandom(15,25),random(0,360),frandom(0,80),0,frandom(-20,20),frandom(-1,1),0,frandom(-1,2),0,0,0,1,-1,-0.5,random(0,360));
+		}
+    Stop;
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_Warp(AAPTR_TRACER,0,0,32,0,WARPF_NOCHECKPOSITION);
+	}
+}
+
+Class CryptekLightningFire : NewArchvileFire
+{
+  Default
+  {
+  +THRUACTORS;
+  +FLATSPRITE;
+  +SEEKERMISSILE;
+  PandProjectile.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  }
+  States
+  {
+  Spawn:
+    CRYV A 2 Bright A_StartFire;
+    CRYV BAB 2 Bright A_Fire;
+	TNT1 A 0 A_StartSound("Cryptek/Fire");
+    CRYV C 2 Bright A_Fire;
+    CRYV BCBCDCDCDEDED 2 Bright A_Fire;
+	TNT1 A 0 A_StartSound("Cryptek/Fire");
+    CRYV E 2 Bright A_Fire;
+    CRYV FEFEFGHGHGH 2 Bright A_Fire;
+    Stop;
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(!IsFrozen())
+		{
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,15),frandom(10,14),random(0,360),frandom(0,15),0,frandom(0,8),frandom(0,2),0,frandom(4,8),0,0,0.1,1,-1,-1.3);
+		A_SpawnItemEx("MonolithSmokeSmall",random(0,50),0,random(-5,5),frandom(0,0.5),0,frandom(-0.5,0.5),random(0,360));
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnItemEx("MonolithSmokeSmall",random(0,50),0,random(-5,5)+500,frandom(0,0.5),0,frandom(-0.5,0.5),random(0,360));
+		}
+	}
+}
+
+Class CryptekLightningStrike : PandProjectile
+{
+  Default
+  {
+  +SEEKERMISSILE;
+  -FORCEXYBILLBOARD;
+  +FORCEYBILLBOARD;
+  +BRIGHT;
+  +OLDRADIUSDMG;
+  PandProjectile.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  Damagetype "Chaos";
+  Renderstyle "Add";
+  Scale 2.0;
+  }
+  int raintimer;
+  float secheight;
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		if(tracer) SetOrigin(tracer.pos,false);
+		if((ceilingz - pos.z) < 500)
+			secheight = ceilingz - pos.z;
+		else
+			secheight = 500;
+		A_StartSound("Cryptek/Lightning",1);
+		A_SpawnItemEx("CryptekLightningEffect");
+		A_QuakeEx(7,7,7,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		A_SpawnItemEx("BFGLightningExplode");
+		for(user_fx = 0;user_fx<=70;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),random(0,360),frandom(0,30),0,frandom(0,30),frandom(4,18),0,frandom(0,18),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 AAAAAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-20,20),random(-20,20),random(0,20),frandom(-13,13),frandom(-13,13),frandom(0,13));
+	CLT0 ABCDEFGHI 2 Light("BFGBALL");
+	TNT1 A 16;
+	TNT1 A 1
+		{
+		if(raintimer >= 80)
+			Destroy();
+		raintimer++;
+		A_SpawnItemEx("BeholderStormBolt",frandom(0,80),0,frandom(-8,-6)+secheight,frandom(0,1),0,frandom(-40,-35),random(0,360),SXF_ORIGINATOR|SXF_TRANSFERPOINTERS);
+		}
+	Wait;
+  	}
+}
+
+Class CryptekLightningEffect : PandParticle
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  -FORCEXYBILLBOARD;
+  +FORCEYBILLBOARD;
+  +PANDFX.DONTCHOKE;
+  PandParticle.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  Scale 2.25;
+  }
+  float secheight;
+  States
+  {
+  Spawn:
+	CLT9 AABBCCDDEEFFGG 1
+		{
+		for(user_fx = 0;user_fx<=7;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,30),frandom(18,24),random(0,360),frandom(0,8),0,frandom(0,500),frandom(0,8),0,frandom(-1,1),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 A 20;
+	TNT1 A 80; //lightning rain time
+	Stop;
+  	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	if((ceilingz - pos.z) < 500)
+		secheight = ceilingz - pos.z;
+	else
+		secheight = 500;
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(!IsFrozen())
+		{
+		if(random(1,10) == 1)
+			A_SpawnItemEx("MonolithSmokeSmall",random(0,50),0,random(-5,5)+secheight,frandom(0,0.5),0,frandom(-0.5,0.5),random(0,360));
+		}
+	}
+}
+
+Class CryptekFakeEnergyBalls : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  Scale 1.1;
+  }
+
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Cryptek/Attack",1);
+	CRYP GHIJKLMN 4 Bright;
+	CRYP O 1 Bright A_FadeOut(0.2);
+	Wait;
+  	}
+}
+
+Class CryptekFakeVileAttack : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  Scale 1.1;
+  }
+
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Cryptek/Attack",1);
+	CRYP G 10 Bright;
+    CRYP H 8 Bright;
+    CRYP IJKLMN 8 Bright;
+    CRYP O 1 Bright A_FadeOut(0.2);
+	Wait;
+  	}
+}
+
+Class CryptekPsychomancerEffectSpawner : PandParticle
+{
+  States
+  {
+  Spawn:
+	TNT1 A 1 
+		{
+		if(!master || master.bISMONSTER == false || master.Health <= 0)
+			Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+			A_SpawnItemEx("GreenLightningProjectileExplodeJunk2",frandom(0,30),0,frandom(5,65),0,0,0,random(0,360),failchance:200);
+		}
+	Loop;
+	}
+}
+
+Class CryptekPlasmancerEffectSpawner : PandParticle
+{
+  States
+  {
+  Spawn:
+	TNT1 A 3 
+		{
+		if(!master || master.bISMONSTER == false || master.Health <= 0)
+			Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		if(random(1,4) == 1)
+			A_SpawnItemEx("GreenFireProjectileTrail2",frandom(0,16),0,frandom(4,65),frandom(0,1),0,frandom(0,3),random(0,360));
+		else
+			A_SpawnItemEx("GreenFireProjectileTrail",frandom(0,16),0,frandom(4,65),frandom(0,1),0,frandom(0,3),random(0,360));
+		}
+	Loop;
+	}
+}
+
+Class CryptekEthermancerEffectSpawner : PandParticle
+{
+  States
+  {
+  Spawn:
+	TNT1 A 5 
+		{
+		if(!master || master.bISMONSTER == false || master.Health <= 0)
+			Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		A_SpawnItemEx("MonolithSmokeSmall",frandom(0,5),0,frandom(8,50),frandom(0,0.3),0,frandom(-0.3,0.3),random(0,360));
+		}
+	Loop;
+	}
+}
+
+Class CryptekTechnomancerEffectSpawner : PandParticle
+{
+  Default
+  {
+  PandParticle.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1 
+		{
+		if(!master || master.bISMONSTER == false || master.Health <= 0)
+			Destroy();
+		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(12,18),frandom(8,14),random(0,360),random(0,20),0,random(4,65),frandom(0,0.5),0,frandom(2,5),0,0,0.4,1,-1,-1);
+		}
+	Loop;
+	}
+}

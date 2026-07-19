@@ -1,0 +1,63 @@
+FlickerLight ARACHPLAS
+{
+Color 0.6 1.0 0.4
+Size 40
+SecondarySize 46
+Chance 0.5
+}
+
+PointLight ARACHPLAS_X1
+{
+Color 0.4 0.8 0.3
+Size 56
+}
+
+PointLight ARACHPLAS_X2
+{
+Color 0.6 0.6 0.3
+Size 64
+}
+
+PointLight ARACHPLAS_X3
+{
+Color 0.4 0.4 0.2
+Size 72
+}
+
+PointLight ARACHPLAS_X4
+{
+Color 0.2 0.2 0.1
+Size 60
+}
+
+Object ArachnotronPlasmaBall
+{
+Frame APBXA { Light ARACHPLAS_X1 }
+Frame APBXB { Light ARACHPLAS_X1 }
+Frame APBXC { Light ARACHPLAS_X1 }
+Frame APBXD { Light ARACHPLAS_X2 }
+Frame APBXE { Light ARACHPLAS_X2 }
+Frame APBXF { Light ARACHPLAS_X2 }
+Frame APBXG { Light ARACHPLAS_X3 }
+Frame APBXH { Light ARACHPLAS_X3 }
+Frame APBXI { Light ARACHPLAS_X3 }
+Frame APBXJ { Light ARACHPLAS_X4 }
+Frame APBXK { Light ARACHPLAS_X4 }
+Frame APBXL { Light ARACHPLAS_X4 }
+}
+
+Object ArachnotronPlasmaBallNoSound
+{
+Frame APBXA { Light ARACHPLAS_X1 }
+Frame APBXB { Light ARACHPLAS_X1 }
+Frame APBXC { Light ARACHPLAS_X1 }
+Frame APBXD { Light ARACHPLAS_X2 }
+Frame APBXE { Light ARACHPLAS_X2 }
+Frame APBXF { Light ARACHPLAS_X2 }
+Frame APBXG { Light ARACHPLAS_X3 }
+Frame APBXH { Light ARACHPLAS_X3 }
+Frame APBXI { Light ARACHPLAS_X3 }
+Frame APBXJ { Light ARACHPLAS_X4 }
+Frame APBXK { Light ARACHPLAS_X4 }
+Frame APBXL { Light ARACHPLAS_X4 }
+}

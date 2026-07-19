@@ -1,0 +1,444 @@
+Object HadesBall
+{
+Frame HEFXA { Light RedBaronBall }
+Frame HEFXB { Light RedBaronBall }
+
+Frame HEFXC { Light RedBaronBall_X1 }
+Frame HEFXD { Light RedBaronBall_X1 }
+Frame HEFXE { Light RedBaronBall_X2 }
+Frame HEFXF { Light RedBaronBall_X2 }
+Frame HEFXG { Light RedBaronBall_X3 }
+Frame HEFXH { Light RedBaronBall_X3 }
+}
+
+Object HadesBoltSmall
+{
+Frame HEF2 { Light RedBaronBall }
+
+Frame AGF2C { Light RedBaronBall_X1 }
+Frame AGF2D { Light RedBaronBall_X2 }
+Frame AGF2E { Light RedBaronBall_X3 }
+}
+
+FlickerLight HadesBolt
+{
+Color 1.0 0.1 0.1
+Size 60
+SecondarySize 70
+Chance 0.5
+}
+
+PointLight HadesBolt_X1
+{
+Color 0.9 0.6 0.6
+Size 80
+}
+
+PointLight HadesBolt_X2
+{
+Color 0.6 0.45 0.45
+Size 90
+}
+
+PointLight HadesBolt_X3
+{
+Color 0.3 0.2 0.2
+Size 100
+}
+
+Object HadesBolt
+{
+Frame HEF2 { Light HadesBolt }
+
+Frame HEF3C { Light HadesBolt_X1 }
+Frame HEF3C { Light HadesBolt_X1 }
+Frame HEF3D { Light HadesBolt_X2 }
+Frame HEF3D { Light HadesBolt_X2 }
+Frame HEF3E { Light HadesBolt_X3 }
+Frame HEF3E { Light HadesBolt_X3 }
+}
+
+
+
+
+PointLight HadesSphere_1
+{
+Color 1.0 0.0 0.0
+Offset 0 4 0
+Size 10
+}
+
+PointLight HadesSphere_2
+{
+Color 1.0 0.0 0.0
+Offset 0 4 0
+Size 20
+}
+
+PointLight HadesSphere_3
+{
+Color 1.0 0.0 0.0
+Offset 0 4 0
+Size 30
+}
+
+PointLight HadesSphere_4
+{
+Color 1.0 0.0 0.0
+Offset 0 4 0
+Size 40
+}
+
+FlickerLight2 HadesSphere
+{
+Color 1.0 0.0 0.0
+Offset 0 8 0
+Size 50
+SecondarySize 70
+Interval 2.0
+}
+
+PointLight HadesBoom_1
+{
+Color 1.0 0.0 0.0
+Offset 0 14 0
+Size 80
+}
+
+PointLight HadesBoom_2
+{
+Color 0.9 0.0 0.0
+Offset 0 14 0
+Size 92
+}
+
+PointLight HadesBoom_3
+{
+Color 0.78 0.0 0.0
+Offset 0 14 0
+Size 96
+}
+
+PointLight HadesBoom_4
+{
+Color 0.56 0.0 0.0
+Offset 0 14 0
+Size 100
+}
+
+PointLight HadesBoom_5
+{
+Color 0.32 0.0 0.0
+Offset 0 14 0
+Size 110
+}
+
+Object HadesSphere
+{
+Frame HSPHA { Light HadesSphere }
+Frame HSPHB { Light HadesSphere }
+Frame HSPHC { Light HadesSphere }
+Frame HSPHD { Light HadesSphere }
+Frame HSPHG { Light HadesSphere }
+Frame HSPHE { Light HadesSphere_1 }
+Frame HSPHF { Light HadesSphere_2 }
+Frame HSPHG { Light HadesSphere_3 }
+Frame HSPHH { Light HadesSphere_4 }
+Frame HSPHI { Light HadesBoom_1 }
+Frame HSPHJ { Light HadesBoom_2 }
+Frame HSPHK { Light HadesBoom_3 }
+Frame HSPHL { Light HadesBoom_4 }
+Frame HSPHM { Light HadesBoom_5 }
+}
+
+
+
+
+
+BrightMap Sprite HELEA1
+{
+Map Brightmaps/HadesElemental/BMHELEA1
+DisableFullBright
+}
+
+BrightMap Sprite HELEA2A8
+{
+Map Brightmaps/HadesElemental/BMHELEA2
+DisableFullBright
+}
+
+BrightMap Sprite HELEA3A7
+{
+Map Brightmaps/HadesElemental/BMHELEA3
+DisableFullBright
+}
+
+BrightMap Sprite HELEA4A6
+{
+Map Brightmaps/HadesElemental/BMHELEA4
+DisableFullBright
+}
+
+BrightMap Sprite HELEA5
+{
+Map Brightmaps/HadesElemental/BMHELEA5
+DisableFullBright
+}
+
+BrightMap Sprite HELEB1
+{
+Map Brightmaps/HadesElemental/BMHELEB1
+DisableFullBright
+}
+
+BrightMap Sprite HELEB2B8
+{
+Map Brightmaps/HadesElemental/BMHELEB2
+DisableFullBright
+}
+
+BrightMap Sprite HELEB3B7
+{
+Map Brightmaps/HadesElemental/BMHELEB3
+DisableFullBright
+}
+
+BrightMap Sprite HELEB4
+{
+Map Brightmaps/HadesElemental/BMHELEB4
+DisableFullBright
+}
+
+BrightMap Sprite BMHELEA5
+{
+Map Brightmaps/HadesElemental/BMHELEB5
+DisableFullBright
+}
+
+BrightMap Sprite HELEC1
+{
+Map Brightmaps/HadesElemental/BMHELEC1
+DisableFullBright
+}
+
+BrightMap Sprite HELEC2C8
+{
+Map Brightmaps/HadesElemental/BMHELEC2
+DisableFullBright
+}
+
+BrightMap Sprite HELEC3C7
+{
+Map Brightmaps/HadesElemental/BMHELEC3
+DisableFullBright
+}
+
+BrightMap Sprite HELEC4C6
+{
+Map Brightmaps/HadesElemental/BMHELEC4
+DisableFullBright
+}
+
+BrightMap Sprite HELEC5
+{
+Map Brightmaps/HadesElemental/BMHELEC5
+DisableFullBright
+}
+
+BrightMap Sprite HELED1
+{
+Map Brightmaps/HadesElemental/BMHELED1
+DisableFullBright
+}
+
+BrightMap Sprite HELED2D8
+{
+Map Brightmaps/HadesElemental/BMHELED2
+DisableFullBright
+}
+
+BrightMap Sprite HELED3D7
+{
+Map Brightmaps/HadesElemental/BMHELED3
+DisableFullBright
+}
+
+BrightMap Sprite HELED4D6
+{
+Map Brightmaps/HadesElemental/BMHELED4
+DisableFullBright
+}
+
+BrightMap Sprite HELED5
+{
+Map Brightmaps/HadesElemental/BMHELED5
+DisableFullBright
+}
+
+BrightMap Sprite HELEE1
+{
+Map Brightmaps/HadesElemental/BMHELEE1
+DisableFullBright
+}
+
+BrightMap Sprite HELEE2E8
+{
+Map Brightmaps/HadesElemental/BMHELEE2
+DisableFullBright
+}
+
+BrightMap Sprite HELEE3E7
+{
+Map Brightmaps/HadesElemental/BMHELEE3
+DisableFullBright
+}
+
+BrightMap Sprite HELEE4E6
+{
+Map Brightmaps/HadesElemental/BMHELEE4
+DisableFullBright
+}
+
+BrightMap Sprite HELEE5
+{
+Map Brightmaps/HadesElemental/BMHELEE5
+DisableFullBright
+}
+
+BrightMap Sprite HELEF1
+{
+Map Brightmaps/HadesElemental/BMHELEF1
+DisableFullBright
+}
+
+BrightMap Sprite HELEF2F8
+{
+Map Brightmaps/HadesElemental/BMHELEF2
+DisableFullBright
+}
+
+BrightMap Sprite HELEF3F7
+{
+Map Brightmaps/HadesElemental/BMHELEF3
+DisableFullBright
+}
+
+BrightMap Sprite HELEF4F6
+{
+Map Brightmaps/HadesElemental/BMHELEF4
+DisableFullBright
+}
+
+BrightMap Sprite HELEF5
+{
+Map Brightmaps/HadesElemental/BMHELEF5
+DisableFullBright
+}
+
+BrightMap Sprite HELEG1
+{
+Map Brightmaps/HadesElemental/BMHELEG1
+DisableFullBright
+}
+
+BrightMap Sprite HELEG2G8
+{
+Map Brightmaps/HadesElemental/BMHELEG2
+DisableFullBright
+}
+
+BrightMap Sprite HELEG3G7
+{
+Map Brightmaps/HadesElemental/BMHELEG3
+DisableFullBright
+}
+
+BrightMap Sprite HELEG4G6
+{
+Map Brightmaps/HadesElemental/BMHELEG4
+DisableFullBright
+}
+
+BrightMap Sprite HELEG5
+{
+Map Brightmaps/HadesElemental/BMHELEG5
+DisableFullBright
+}
+
+BrightMap Sprite HELEH1
+{
+Map Brightmaps/HadesElemental/BMHELEH1
+DisableFullBright
+}
+
+BrightMap Sprite HELEH2H8
+{
+Map Brightmaps/HadesElemental/BMHELEH2
+DisableFullBright
+}
+
+BrightMap Sprite HELEH3H7
+{
+Map Brightmaps/HadesElemental/BMHELEH3
+DisableFullBright
+}
+
+BrightMap Sprite HELEH4H6
+{
+Map Brightmaps/HadesElemental/BMHELEH4
+DisableFullBright
+}
+
+BrightMap Sprite HELEH5
+{
+Map Brightmaps/HadesElemental/BMHELEH5
+DisableFullBright
+}
+
+BrightMap Sprite HELEI0
+{
+Map Brightmaps/HadesElemental/BMHELEI0
+DisableFullBright
+}
+
+BrightMap Sprite HELEJ0
+{
+Map Brightmaps/HadesElemental/BMHELEJ0
+DisableFullBright
+}
+
+BrightMap Sprite HELEK0
+{
+Map Brightmaps/HadesElemental/BMHELEK0
+DisableFullBright
+}
+
+BrightMap Sprite HELEL0
+{
+Map Brightmaps/HadesElemental/BMHELEL0
+DisableFullBright
+}
+
+BrightMap Sprite HELEM0
+{
+Map Brightmaps/HadesElemental/BMHELEM0
+DisableFullBright
+}
+
+BrightMap Sprite HELEN0
+{
+Map Brightmaps/HadesElemental/BMHELEN0
+DisableFullBright
+}
+
+BrightMap Sprite HELEO0
+{
+Map Brightmaps/HadesElemental/BMHELEO0
+DisableFullBright
+}
+
+BrightMap Sprite HELEP0
+{
+Map Brightmaps/HadesElemental/BMHELEP0
+DisableFullBright
+}

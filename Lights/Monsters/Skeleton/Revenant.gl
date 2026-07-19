@@ -1,0 +1,35 @@
+FlickerLight TRACER
+{
+Color 1.0 0.5 0.3
+Size 40
+SecondarySize 46
+Chance 0.5
+}
+
+PointLight TRACER_X1
+{
+Color 1.0 0.5 0.2
+Size 50
+}
+
+PointLight TRACER_X2
+{
+Color 0.6 0.3 0.1
+Size 60
+}
+
+PointLight TRACER_X3
+{
+Color 0.3 0.1 0.0
+Size 70
+}
+
+Object RevenantTracer2
+{
+Frame FATBA { Light TRACER }
+Frame FATBB { Light TRACER }
+
+Frame FBXPA { Light TRACER_X1 }
+Frame FBXPB { Light TRACER_X2 }
+Frame FBXPC { Light TRACER_X3 }
+}

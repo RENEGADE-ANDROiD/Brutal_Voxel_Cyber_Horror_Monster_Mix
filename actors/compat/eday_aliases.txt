@@ -1,0 +1,86 @@
+// EDAY / Brutal Doom compatibility aliases for BVCH stack
+// Maps EDAYforCSZ expected class names to BVCH stubs already in the pack.
+
+ACTOR Detect_FloorCrater : BVCH_DetectFloorCrater {}
+ACTOR Detect_CeilCrater : BVCH_DetectCeilCrater {}
+
+ACTOR BD_ExplosionParticles : PBExplosionparticles {}
+ACTOR BD_ExplosionParticles2 : PBExplosionparticles2 {}
+ACTOR BD_ExplosionParticles3 : PBExplosionparticles3 {}
+ACTOR BD_ExplosionParticles4 : PBExplosionparticles3 {}
+ACTOR BD_ExplosionParticlesBig : PBExplosionparticles {}
+ACTOR BD_ExplosionParticleHeavy : BVCH_ExplosionParticleHeavy {}
+ACTOR BD_ExplosionParticleVeryFast : ExplosionParticleVeryFast {}
+
+ACTOR WhiteShockwave : BVCH_NullFX {}
+ACTOR WhiteShockwaveBig : BVCH_NullFX {}
+
+ACTOR ZombiemanTracer : BVCH_GC_MonsterTracer {}
+ACTOR EnemyPlasmaBall : PlasmaBall {}
+
+ACTOR MP40Ammo : Clip {}
+ACTOR ShotgunAmmo : Shell {}
+ACTOR RifleAMmo : Clip {}
+ACTOR SoulAmmo : Soulsphere {}
+
+ACTOR RemoveMarine : CustomInventory { +INVENTORY.ALWAYSPICKUP -INVENTORY.INVBAR }
+ACTOR MediumBloodSpot : BVCH_NullFX {}
+ACTOR muchblood3 : BVCH_NullFX {}
+ACTOR RipGuts : BVCH_NullFX {}
+ACTOR XDeathHalfMarine : BVCH_NullFX {}
+ACTOR BasicMarineGib1 : BVCH_NullFX {}
+ACTOR BasicMarineGib2 : BVCH_NullFX {}
+ACTOR BasicMarineGib3 : BVCH_NullFX {}
+ACTOR BasicMarineGib4 : BVCH_NullFX {}
+ACTOR XDeathArm1 : BVCH_NullFX {}
+ACTOR XDeathBurnedArm : BVCH_NullFX {}
+ACTOR XDeathBurnedLeg : BVCH_NullFX {}
+ACTOR XDeathBurnedSkull : BVCH_NullFX {}
+ACTOR XDeathBurnedMeat : BVCH_NullFX {}
+ACTOR XDeathBurnedMeat2 : BVCH_NullFX {}
+ACTOR XDeathBurnedMeat3 : BVCH_NullFX {}
+ACTOR MarineXDeath : BVCH_NullFX {}
+ACTOR Brutal_FlyingBloodTrail8 : BVCH_NullFX {}
+ACTOR Brutal_FlyingBloodFaster : BVCH_NullFX {}
+ACTOR Brutal_FlyingBloodMuchFaster : BVCH_NullFX {}
+ACTOR Brutal_Blood : BVCH_NullFX {}
+ACTOR Brains4 : BVCH_NullFX {}
+ACTOR Brains5 : BVCH_NullFX {}
+ACTOR SmallBrainPiece : BVCH_NullFX {}
+ACTOR BrainBlood : BVCH_NullFX {}
+ACTOR CrushedRemains : BVCH_NullFX {}
+ACTOR DesintegratedHuman : BVCH_NullFX {}
+ACTOR ExtremePunchedEvilMarine : BVCH_NullFX {}
+
+ACTOR LargeMassWaterImpact : BVCH_NullFX {}
+ACTOR BD_SandDustSmall : BVCH_NullFX {}
+ACTOR TankEngineWeakSpot : BVCH_NullFX {}
+ACTOR KillTreads : BVCH_NullFX {}
+ACTOR EnemyHelicopterRocket : Rocket {}
+ACTOR HeliBase1 : BVCH_NullFX {}
+ACTOR AttackhelicopterGun : Chaingun {}
+ACTOR MechMortar : BVCH_NullFX {}
+ACTOR Ubersoldat : BVCH_NullFX {}
+ACTOR MOtherdemon : BVCH_NullFX {}
+ACTOR VanillaSmallTree : BVCH_NullFX {}
+ACTOR PB_Imp : Imp {}
+
+ACTOR D2Map01DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map02DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map03DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map04DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map05DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map06DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map07DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map09DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map10DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map12DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map15DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map18DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map19DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map20DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map24DecorationSpawn : BVCH_NullFX {}
+ACTOR D2Map25DecorationSpawn : BVCH_NullFX {}
+ACTOR D2ReloadMap20DecorationSpawn : BVCH_NullFX {}
+ACTOR Map13DecorationSpawn : BVCH_NullFX {}
+ACTOR Map16DecorationSpawn : BVCH_NullFX {}

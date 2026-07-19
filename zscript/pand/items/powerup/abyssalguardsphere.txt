@@ -1,0 +1,109 @@
+Class AbyssalGuardsphere : PandInventory
+{
+  Mixin PandSphere;
+  Default
+  {
+  Inventory.PickupSound "AbyssalRegen/Pickup";
+  Inventory.PickupMessage "\c[w9]Abyssal Guardsphere\c-! (\c[g7]50% Resistance \c[l5]+ Status Effect Immunity\c- \c[j1]+ Regen for lost Health and Armor\c-)";
+  PandInventory.ColorTag "[w9]"; 
+  Tag "Abyssal Guardsphere";
+  }
+  States
+  {
+  Spawn:
+    VFRA AABBCCDD 3 Bright Light("SOULSPHERE") A_SpawnItemEx("SphereEffect",0,0,0,0,0,0,0,SXF_TRANSFERSPRITEFRAME);
+    Loop;
+	}
+
+  override bool Use(bool pickup)
+	{
+	if(!Owner)
+		return true;
+	Owner.A_SetBlend("Blue",1.0*(CVar.GetCVar("pan_blendscale",players[consoleplayer]).GetFloat()),20,"DarkBlue");
+	Owner.GiveInventory("PandAbyssalGuard",1);
+	array<string> shit;
+	for(inventory item=Owner.inv;item!=null;item=item.inv)
+		{
+  		if(item.GetTag() == "StatusGiver" || item.GetTag() == "StatusEffect")
+			{
+			shit.Push(item.GetClassName());
+			}
+		}
+	for(int a = 0;a<shit.Size();a++)
+		{
+		let itemdel = Owner.FindInventory(shit[a]);
+		itemdel.DepleteOrDestroy();
+		RemoveInventory(itemdel);
+		}
+	return true;
+	}
+}
+
+Class PandAbyssalGuard : PandPowerupGiver
+{
+  Default
+  {
+  Powerup.Color "00 00 00", 0.0;
+  Powerup.Type "PandPowerAbyssalGuard";
+  Powerup.Duration -45;
+  +INVENTORY.ADDITIVETIME;
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Tag "\c[w9]Guard";
+  }
+}
+
+Class PandPowerAbyssalGuard : Powerup
+{
+  Default
+  {
+  DamageFactor "Normal", 0.5;
+  }
+
+  mixin PandPowerup;
+  int helthregen;
+
+  override void InitEffect()
+	{
+	Super.InitEffect();
+	if(!Owner)
+		return;
+	Owner.A_AttachLightDef("PowerAbyssalGuard","SOULSPHERE");
+	Owner.GiveInventory("DontGiveStatusPls",1);
+	}
+
+  override void DoEffect()
+	{
+	Super.DoEffect();
+	d = EffectTics;
+	PowerupTimer("Abyssal Guard","AbyssalRegen/Warn","DarkBlue","[w9]");
+	Owner.A_SpawnParticle("Blue",SPF_FULLBRIGHT,35,2,0,random(-30,30),random(-30,30),random(0,64),frandom(-0.5,0.5),frandom(-0.5,0.5),frandom(0,3),0,0,0,1,-1,-0.1);
+	if(EffectTics % 3 == 0 && helthregen)
+		{
+		Owner.GiveBody(1,300);
+		if(CountInv("BasicArmor") < 300) Owner.GiveInventory("ArmorBonusArmor",1);
+		helthregen--;
+		}
+	}
+
+  override void EndEffect()
+	{
+	Super.EndEffect();
+  	if(Owner)
+		{
+	  	Owner.A_RemoveLight("PowerAbyssalGuard");
+		Owner.TakeInventory("DontGiveStatusPls",1);
+		}
+	}
+
+  override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
+	{
+	if(passive && damage > 0)
+		{
+		newdamage = max(0, ApplyDamageFactors(GetClass(), damageType, damage, damage / 4));
+		helthregen += newdamage*1.5;
+		}
+	}
+}
+
+Class DontGiveStatusPls : Inventory { Default { Inventory.MaxAmount 99; } }

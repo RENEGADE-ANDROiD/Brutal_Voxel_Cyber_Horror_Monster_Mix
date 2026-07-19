@@ -1,0 +1,79 @@
+flickerlight REDARCHATK1
+{
+Color 1.0 0.4 0.4
+Size 48
+SecondarySize 56
+Chance 0.3
+Offset 0 80 0
+}
+
+flickerlight REDARCHATK2
+{
+Color 1.0 0.4 0.4
+Size 58
+SecondarySize 64
+Chance 0.3
+Offset 0 80 0
+}
+
+flickerlight REDARCHATK3
+{
+Color 1.0 0.4 0.4
+Size 66
+SecondarySize 72
+Chance 0.3
+Offset 0 64 0
+}
+
+flickerlight REDARCHATK4
+{
+Color 1.0 0.4 0.4
+Size 76
+SecondarySize 82
+Chance 0.3
+Offset 0 48 0
+}
+
+flickerlight REDARCHATK5
+{
+Color 1.0 0.4 0.4
+Size 84
+SecondarySize 90
+Chance 0.3
+Offset 0 40 0
+}
+
+flickerlight REDARCHATK6
+{
+Color 0.7 0.3 0.3
+Size 78
+SecondarySize 86
+Chance 0.3
+Offset 0 40 0
+}
+
+flickerlight REDARCHATK7
+{
+Color 0.3 0.1 0.1
+Size 66
+SecondarySize 74
+Chance 0.3
+Offset 0 40 0
+}
+
+Object Machina
+{
+Frame MIALH { Light REDARCHATK1 }
+Frame MIALI { Light REDARCHATK2 }
+Frame MIALJ { Light REDARCHATK3 }
+Frame MIALK { Light REDARCHATK4 }
+Frame MIALL { Light REDARCHATK4 }
+Frame MIALM { Light REDARCHATK4 }
+Frame MIALN { Light REDARCHATK5 }
+Frame MIALO { Light REDARCHATK6 }
+Frame MIALP { Light REDARCHATK7 }
+
+Frame MIA2A { Light ARCHRES }
+Frame MIA2B { Light ARCHRES }
+Frame MIA2C { Light ARCHRES }
+}

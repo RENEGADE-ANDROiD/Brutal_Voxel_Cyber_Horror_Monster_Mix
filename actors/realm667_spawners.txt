@@ -1,0 +1,223 @@
+// Mixed spawners: BVCH roster + Realm667 + SUAB + Cyberaugumented (DCY) variety
+// Tiered pass: baseline BVCH monsters most common, horror variants rarer
+
+ACTOR BVCH_MixFormerSpawner : BVCH_MixSpawnerBase replaces ZombieMan
+{
+	DropItem "AutoZombieMan", 255, 28
+	DropItem "zombiemarine", 255, 9
+	DropItem "ChainsawZombie", 255, 5
+	DropItem "PyroZombie", 255, 5
+	DropItem "MechaZombie", 255, 5
+	DropItem "ZombieFlame", 255, 5
+	DropItem "DCY_Contaminated", 255, 4
+	DropItem "Carcass", 255, 4
+	DropItem "DCY_Transmuter", 255, 3
+	DropItem "Blot", 255, 3
+	DropItem "BloodGhost", 255, 3
+	DropItem "Fleshspawn", 255, 3
+	DropItem "BVCH_Phantasm", 255, 3
+	DropItem "BVCH_Roach", 255, 3
+	DropItem "BVCH_Pitkis", 255, 3
+	DropItem "BVCH_SleepingFormer", 255, 2
+	DropItem "BVCH_SleepingShotgunner", 255, 2
+	DropItem "Spectre", 255, 2
+	DropItem "PossessedGibs", 40, 1
+	DropItem "BVCH_BFSpawner", 255, 1
+	DropItem "BVCH_Burster", 255, 2
+}
+
+ACTOR BVCH_MixZombieSpawner : BVCH_MixSpawnerBase replaces ShotgunGuy
+{
+	DropItem "fasterShotgunGuy", 255, 27
+	DropItem "DCY_AutomatonSupervisor", 255, 4
+	DropItem "DCY_Transmuter", 255, 3
+	DropItem "AutoZombieMan", 255, 5
+	DropItem "zombiemarine", 255, 6
+	DropItem "ChainsawZombie", 255, 4
+	DropItem "PyroZombie", 255, 4
+	DropItem "MechaZombie", 255, 4
+	DropItem "ZombieFlame", 255, 4
+	DropItem "Blot", 255, 3
+	DropItem "BloodGhost", 255, 3
+	DropItem "Fleshspawn", 255, 3
+	DropItem "BVCH_Phantasm", 255, 2
+	DropItem "BVCH_Roach", 255, 2
+	DropItem "BVCH_Pitkis", 255, 2
+	DropItem "BVCH_SleepingFormer", 255, 1
+	DropItem "BVCH_SleepingShotgunner", 255, 1
+	DropItem "Spectre", 255, 1
+	DropItem "PossessedGibs", 40, 1
+	DropItem "BVCH_BFSpawner", 255, 1
+	DropItem "BVCH_Burster", 255, 2
+}
+
+ACTOR BVCH_MixImpSpawner : BVCH_MixSpawnerBase replaces DoomImp
+{
+	DropItem "Imp", 255, 50
+	DropItem "BVCH_ArgentDevil", 255, 18
+	DropItem "BVCH_Bloodfiend", 255, 16
+	DropItem "BVCH_Turmoil", 255, 11
+	DropItem "DCY_Manes", 255, 4
+	DropItem "Watcher", 255, 6
+	DropItem "Harvester", 255, 2
+	DropItem "Ghorul", 40, 1
+	DropItem "Scoundrel", 255, 3
+}
+
+ACTOR BVCH_MixKnightSpawner : BVCH_MixSpawnerBase replaces HellKnight
+{
+	DropItem "HekNight", 255, 40
+	DropItem "Reven", 255, 20
+	DropItem "Marauder", 255, 15
+	DropItem "ObsidianRavager", 255, 15
+	DropItem "BVCH_Famine", 255, 7
+	DropItem "Pestilence", 255, 3
+	DropItem "PandSentinel", 255, 3
+	DropItem "AncientGladiator", 255, 2
+	DropItem "BVCH_GC_Pick_LordAsmodeus", 255, 1
+	DropItem "BVCH_GC_Pick_Heresiarch", 255, 1
+	DropItem "BVCH_GC_Pick_PhaseWarlord", 255, 1
+}
+
+ACTOR BVCH_MixRevenantSpawner : BVCH_MixSpawnerBase replaces Revenant
+{
+	DropItem "Reven", 255, 45
+	DropItem "HellRazer", 255, 15
+	DropItem "Carrionnette", 255, 12
+	DropItem "ZSpecOpsRailgun", 255, 8
+}
+
+ACTOR BVCH_MixHeavySpawner : BVCH_MixSpawnerBase replaces Fatso
+{
+	DropItem "Mancubus", 255, 29
+	DropItem "CyberMancubus", 255, 18
+	DropItem "Ogre", 255, 12
+	DropItem "Pustule1", 255, 10
+	DropItem "Pustule2", 255, 10
+	DropItem "HaywireTurret", 255, 8
+	DropItem "DCY_RadiationCorpulence", 255, 4
+	DropItem "DCY_IonArachnotron", 255, 3
+	DropItem "BVCH_Burrower", 255, 5
+	DropItem "BVCH_Golem", 255, 4
+	DropItem "HFHellsmith", 255, 2
+	DropItem "DCY_Fusillade", 255, 2
+	DropItem "ChaosObserver", 255, 3
+	DropItem "BVCH_GC_Pick_NaziDeathKnight", 255, 2
+	DropItem "BVCH_GC_Pick_SpiderOverlord", 255, 1
+	DropItem "BVCH_GC_Pick_Widowmaker", 255, 1
+}
+
+ACTOR BVCH_MixBossSpawner : BVCH_MixSpawnerBase replaces Archvile
+{
+	DropItem "Vile", 255, 28
+	DropItem "Pulsedemon", 255, 15
+	DropItem "BVCH_Lividus", 255, 15
+	DropItem "Moloch", 255, 12
+	DropItem "BVCH_Mandingo", 255, 10
+	DropItem "Overlord", 255, 10
+	DropItem "Marauder", 255, 5
+	DropItem "DCY_Overdemoniac", 255, 2
+	DropItem "Machina", 255, 3
+	DropItem "BVCH_GC_Pick_Toohoo", 255, 1
+	DropItem "BVCH_GC_Pick_AncientAvenger", 255, 1
+	DropItem "BVCH_GC_Pick_PhaseOverlord", 255, 1
+	DropItem "BVCH_GC_Pick_Arcradimus", 255, 1
+	DropItem "BVCH_GC_Pick_AbyssalSatyr", 255, 1
+}
+
+ACTOR BVCH_MixSpecOpsSpawner : BVCH_MixSpawnerBase replaces ChaingunGuy
+{
+	DropItem "BVCH_DD_Terminator", 255, 50
+	DropItem "WhiteCHaingunner", 255, 12
+	DropItem "BVCH_MixSpecOpsCoreSpawner", 255, 38
+}
+
+ACTOR BVCH_MixSpecOpsCoreSpawner : BVCH_MixSpawnerBase
+{
+	DropItem "ZSpecOpsMachinegun", 255, 18
+	DropItem "ZSpecOpsShotgun", 255, 18
+	DropItem "DCY_Nullifier", 255, 5
+	DropItem "WhiteCHaingunner", 255, 10
+	DropItem "plasmazombieman", 255, 8
+	DropItem "Seraph", 255, 4
+	DropItem "fasterShotgunGuy", 255, 12
+	DropItem "MechaZombie", 255, 5
+	DropItem "BVCH_T850", 255, 3
+	DropItem "BVCH_GC_Pick_AnomalySoldier", 255, 1
+}
+
+ACTOR BVCH_MixCyberSpawner : BVCH_MixSpawnerBase replaces Cyberdemon
+{
+	DropItem "BVCH_CheelloCyberdemon", 255, 45
+	DropItem "BVCH_CyberDemonBoss", 255, 35
+	DropItem "BVCH_GC_Pick_Terminator", 255, 10
+	DropItem "BVCH_GC_Pick_Exos", 255, 10
+}
+
+ACTOR BVCH_MixCacoSpawner : BVCH_MixSpawnerBase replaces Cacodemon
+{
+	DropItem "BVCH_VoxelCacodemon", 255, 55
+	DropItem "newcaco", 255, 45
+	DropItem "DCY_Wretched", 255, 4
+	DropItem "Glaucoma", 255, 2
+	DropItem "PlasmaticCacodemon", 255, 2
+	DropItem "BVCH_ArgentWatcher", 255, 3
+}
+
+ACTOR BVCH_MixBaronSpawner : BVCH_MixSpawnerBase replaces BaronOfHell
+{
+	DropItem "newbaron", 255, 40
+	DropItem "newbaron", 255, 30
+	DropItem "BVCH_CheelloBaronOfHell", 255, 25
+	DropItem "Marauder", 255, 5
+}
+
+ACTOR BVCH_MixSpectreSpawner : BVCH_MixSpawnerBase replaces Spectre
+{
+	DropItem "Spectre", 255, 45
+	DropItem "PredatorSpectre", 255, 20
+	DropItem "BloodGhost", 255, 12
+	DropItem "BVCH_Phantasm", 255, 8
+	DropItem "Faceless", 255, 3
+}
+
+ACTOR BVCH_MixSpiderSpawner : BVCH_MixSpawnerBase replaces SpiderMastermind
+{
+	DropItem "SpiderMastermind", 255, 40
+	DropItem "newSpiderMastermind", 255, 35
+	DropItem "BVCH_CheelloSpiderMastermind", 255, 25
+}
+
+ACTOR BVCH_MixDemonSpawner : BVCH_MixSpawnerBase replaces Demon
+{
+	DropItem "Pinky", 255, 55
+	DropItem "BVCH_DD_Pinky", 255, 20
+	DropItem "PredatorSpectre", 255, 15
+	DropItem "Venor", 255, 5
+	DropItem "DCY_Fusillade", 255, 5
+	DropItem "ChaosFlayer", 255, 3
+	DropItem "PandMauler", 255, 3
+}
+
+ACTOR BVCH_MixPainElementalSpawner : BVCH_MixSpawnerBase replaces PainElemental
+{
+	DropItem "NewPainElemental", 255, 40
+	DropItem "HadesElemental", 255, 3
+	DropItem "DarkElemental", 255, 3
+	DropItem "ChaosBeholder", 255, 3
+	DropItem "AutomatonElemental", 255, 3
+}
+
+ACTOR BVCH_MixLostSoulSpawner : BVCH_MixSpawnerBase replaces LostSoul
+{
+	DropItem "NewLostSoul", 255, 50
+	DropItem "SoullessDrone", 255, 3
+	DropItem "Netherling", 255, 3
+}
+
+ACTOR BVCH_MixWolfensteinSpawner : BVCH_MixSpawnerBase replaces WolfensteinSS
+{
+	DropItem "WolfensteinSS", 255, 50
+	DropItem "BVCH_T850", 255, 3
+}
+

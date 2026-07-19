@@ -1,0 +1,33 @@
+Class CydestructorRage : Powerup
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Powerup.Duration 0x7FFFFFFD;
+  }
+
+  state prevState;
+
+  override void DoEffect()
+	{
+	Super.DoEffect();
+	if(!owner)
+		return;
+	if(owner.tics <= 0) 
+		return;
+	if(owner.Health <= 0)
+		{
+		Destroy();
+		return;
+		}
+    if(prevState != owner.curState)
+		owner.A_SetTics(int(owner.tics * 0.85));
+    prevState = owner.curState;
+	}
+
+  override void OwnerDied()
+  	{
+	Destroy();
+  	}
+}

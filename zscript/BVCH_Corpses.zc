@@ -1,0 +1,415 @@
+//===========================================================================
+//
+// BrutalVoxelCyberHorrorMix - Corpse gibbing, degradation & voxel hitbox upgrades
+//
+//===========================================================================
+
+class BVCH_CorpseGibSound : Actor
+{
+	Default
+	{
+		+NOINTERACTION
+		+NOBLOCKMAP
+		+NOGRAVITY
+	}
+
+	void InitSound(String snd)
+	{
+		A_StartSound(snd, CHAN_AUTO);
+	}
+
+	States
+	{
+	Spawn:
+		TNT1 A 35;
+		Stop;
+	}
+}
+
+class BVCH_CorpseHelper
+{
+	static play void PlayGibSoundAt(Actor mo, String snd = "nashgore/xdeath")
+	{
+		if (!mo)
+			return;
+
+		let emitter = BVCH_CorpseGibSound(Actor.Spawn("BVCH_CorpseGibSound", mo.Pos, NO_REPLACE));
+		if (emitter)
+			emitter.InitSound(snd);
+	}
+
+	static play void SpawnCorpseGibs(Actor mo, String snd = "nashgore/xdeath")
+	{
+		if (!mo)
+			return;
+
+		PlayGibSoundAt(mo, snd);
+		NashGoreGibs.SpawnGibs(mo);
+	}
+
+	static play void ClearGoreCorpseHitbox(Actor mo)
+	{
+		let ng = NashGoreActor.Find(mo);
+		if (!ng)
+			return;
+
+		if (ng.chb)
+			ng.chb.Destroy();
+		ng.spawnedCorpseHitbox = false;
+	}
+
+	static play void SuppressCorpseGore(Actor mo)
+	{
+		if (!mo)
+			return;
+
+		ClearGoreCorpseHitbox(mo);
+
+		let ng = NashGoreActor.Find(mo);
+		if (!ng)
+			return;
+
+		ng.spawnedCorpseHitbox = true;
+		ng.spawnedCorpseBlood = true;
+
+		if (ng.myCorpseBlood)
+		{
+			ng.myCorpseBlood.Destroy();
+			ng.myCorpseBlood = null;
+		}
+	}
+
+	static play void FinalizeVoxelCorpse(Actor mo)
+	{
+		if (!mo)
+			return;
+
+		mo.bSOLID = false;
+		mo.bCORPSE = true;
+		mo.bCOUNTKILL = false;
+		mo.bNOBLOCKMONST = true;
+		mo.bSHOOTABLE = true;
+		mo.A_NoBlocking();
+	}
+
+	static play void SpawnFlatCorpse(Actor mo, Name corpseClass)
+	{
+		if (!mo)
+			return;
+
+		SuppressCorpseGore(mo);
+
+		let corpse = Actor.Spawn(corpseClass, mo.Pos, NO_REPLACE);
+		if (corpse)
+		{
+			corpse.Angle = mo.Angle;
+			corpse.CopyBloodColor(mo);
+			corpse.Translation = mo.Translation;
+			corpse.Scale = mo.Scale;
+		}
+
+		mo.Destroy();
+	}
+}
+
+class BVCH_ExtremeDeathCleaner : Actor
+{
+	Default
+	{
+		+NOINTERACTION
+		+NOGRAVITY
+	}
+
+	States
+	{
+	Spawn:
+		TNT1 A 0
+		{
+			if (master)
+				BVCH_CorpseHelper.SuppressCorpseGore(master);
+		}
+		// Safety: if Extreme left the master upright on a missing voxel frame,
+		// force-remove it after ~1 second instead of leaving a stuck silhouette.
+		TNT1 A 35
+		{
+			if (master && master.Health <= 0)
+				master.Destroy();
+		}
+		TNT1 A 0 A_Remove(AAPTR_DEFAULT);
+		Stop;
+	}
+}
+
+class BVCH_VoxelCorpseHitbox : NashGoreCorpseHitbox
+{
+	int degradeStage;
+	int startHealth;
+	bool finalizedOwner;
+
+	void TryFinalizeOwner()
+	{
+		if (finalizedOwner || !corpseOwner)
+			return;
+
+		BVCH_CorpseHelper.FinalizeVoxelCorpse(corpseOwner);
+		finalizedOwner = true;
+	}
+
+	override void PostBeginPlay()
+	{
+		Super.PostBeginPlay();
+		startHealth = max(Health, 1);
+		TryFinalizeOwner();
+	}
+
+	bool SetDegradeLabel(StateLabel label)
+	{
+		if (!corpseOwner || !corpseOwner.FindState(label))
+			return false;
+
+		corpseOwner.SetStateLabel(label);
+		return true;
+	}
+
+	bool ApplyOwnerDegrade(int stage)
+	{
+		if (!corpseOwner || stage < 1)
+			return false;
+
+		BVCH_CorpseHelper.PlayGibSoundAt(corpseOwner, "nashgore/gibsmall");
+
+		switch (corpseOwner.GetClassName())
+		{
+			case 'AutoZombieMan': case 'MechaZombie': case 'zombiemarine':
+			case 'plasmazombieman': case 'ZombieFodder': case 'ZombieFodderMonster':
+				if (stage == 1) return SetDegradeLabel("BVCH_ZmCorpseVoxArm");
+				return SetDegradeLabel("BVCH_ZmCorpseVoxHS");
+			case 'newImp':
+				if (stage == 1) return SetDegradeLabel("BVCH_ImpCorpseVoxHS");
+				return SetDegradeLabel("BVCH_ImpCorpseVoxScorch");
+			case 'Chaingunner': case 'WhiteCHaingunner':
+				if (stage == 1) return SetDegradeLabel("BVCH_CGCorpseVoxX");
+				return SetDegradeLabel("BVCH_CGCorpseVoxScorch");
+			case 'newShotgunGuy': case 'fasterShotgunGuy': case 'blackShotgunGuy': case 'shotgunHuman':
+				if (stage == 1) return SetDegradeLabel("BVCH_FSGCorpseVoxHS");
+				return SetDegradeLabel("BVCH_FSGCorpseVoxScorch");
+			case 'Pinky':
+				return SetDegradeLabel("BVCH_DemCorpseVoxScorch");
+			case 'newbaron': case 'BVCH_CheelloBaronOfHell':
+				if (stage == 1) return SetDegradeLabel("BVCH_BaronCorpseVoxHS");
+				return SetDegradeLabel("BVCH_BaronCorpseVoxScorch");
+			case 'HekNight':
+				if (stage == 1) return SetDegradeLabel("BVCH_HKCorpseVoxHS");
+				return SetDegradeLabel("BVCH_HKCorpseVoxScorch");
+			case 'Mancubus': case 'CyberMancubus':
+				return SetDegradeLabel("BVCH_CMCorpseVoxScorch");
+			case 'Reven':
+				return SetDegradeLabel("BVCH_RevCorpseVoxScorch");
+			case 'newcaco':
+				return SetDegradeLabel("BVCH_CacoCorpseVoxScorch");
+			case 'DarkFast': case 'DarkImp':
+				if (stage == 1) return SetDegradeLabel("BVCH_DImpCorpseVoxHS");
+				return SetDegradeLabel("BVCH_DImpCorpseVoxScorch");
+			case 'ChainsawZombie':
+				return SetDegradeLabel("BVCH_CSZCorpseVox");
+			case 'ZombieFlame':
+				return SetDegradeLabel("BVCH_ZFCorpseVox");
+			case 'Ogre':
+				return SetDegradeLabel("BVCH_OgreCorpseVox");
+			case 'HellRazer':
+				if (stage == 1) return SetDegradeLabel("BVCH_HRzCorpseVoxScorch");
+				return SetDegradeLabel("BVCH_HRzCorpseVox");
+			case 'BVCH_ArgentDevil':
+				if (stage == 1) return SetDegradeLabel("BVCH_ArgentCorpseVox2");
+				return SetDegradeLabel("BVCH_ArgentCorpseVox");
+			case 'Carrionnette':
+				if (stage == 1) return SetDegradeLabel("BVCH_CarrCorpseVox2");
+				return SetDegradeLabel("BVCH_CarrCorpseVox");
+			case 'Marauder':
+				if (stage == 1) return SetDegradeLabel("BVCH_MaraCorpseVox2");
+				return SetDegradeLabel("BVCH_MaraCorpseVox");
+			case 'ObsidianRavager':
+				if (stage == 1) return SetDegradeLabel("BVCH_ObsCorpseVox2");
+				return SetDegradeLabel("BVCH_ObsCorpseVox");
+			case 'Mimic':
+				return SetDegradeLabel("BVCH_MimicCorpseVox");
+			case 'BVCH_GC_Exos': case 'BVCH_GC_Terminator': case 'BVCH_GC_Arcradimus':
+				return SetDegradeLabel("BVCH_DemCorpseVoxScorch");
+			case 'BVCH_GC_PhaseWarlord': case 'BVCH_GC_LordAsmodeus': case 'BVCH_GC_Heresiarch': case 'BVCH_GC_PhaseOverlord':
+				if (stage == 1) return SetDegradeLabel("BVCH_BaronCorpseVoxHS");
+				return SetDegradeLabel("BVCH_BaronCorpseVoxScorch");
+			case 'BVCH_GC_NaziDeathKnight': case 'BVCH_GC_AncientAvenger': case 'BVCH_GC_AnomalySoldier':
+				if (stage == 1) return SetDegradeLabel("BVCH_CGCorpseVoxX");
+				return SetDegradeLabel("BVCH_CGCorpseVoxScorch");
+			case 'BVCH_GC_Widowmaker': case 'BVCH_GC_SpiderOverlord':
+				return SetDegradeLabel("BVCH_ManCorpseVoxScorch");
+			case 'BVCH_GC_AbyssalSatyr':
+				return SetDegradeLabel("BVCH_BaronCorpseVoxScorch");
+			default:
+				return false;
+		}
+		return false;
+	}
+
+	override void Tick()
+	{
+		TryFinalizeOwner();
+		Super.Tick();
+
+		if (!corpseOwner || !bShootable || degradeStage >= 2)
+			return;
+
+		if (Health <= int(startHealth * 0.33) && degradeStage < 2)
+		{
+			degradeStage = 2;
+			ApplyOwnerDegrade(2);
+		}
+		else if (Health <= int(startHealth * 0.66) && degradeStage < 1)
+		{
+			degradeStage = 1;
+			ApplyOwnerDegrade(1);
+		}
+	}
+
+	States
+	{
+	Death:
+		TNT1 A 20
+		{
+			if (corpseOwner)
+			{
+				if (!corpseOwner.bNoBlood)
+					BVCH_CorpseHelper.SpawnCorpseGibs(corpseOwner);
+
+				corpseOwner.Destroy();
+			}
+		}
+		Stop;
+	}
+}
+
+class BVCH_VoxelCorpseFinalizer : Thinker
+{
+	Actor mo;
+	int ttl;
+
+	override void Tick()
+	{
+		Super.Tick();
+
+		if (!mo || !mo.bISMONSTER || mo.Health > 0)
+		{
+			Destroy();
+			return;
+		}
+
+		if (mo.tics == -1 && !mo.bCORPSE)
+			BVCH_CorpseHelper.FinalizeVoxelCorpse(mo);
+
+		if (mo.bCORPSE || ++ttl > 35 * 5)
+			Destroy();
+	}
+
+	static void Schedule(Actor mo)
+	{
+		if (!mo)
+			return;
+
+		let fin = BVCH_VoxelCorpseFinalizer(new("BVCH_VoxelCorpseFinalizer"));
+		if (fin)
+		{
+			fin.mo = mo;
+			fin.ttl = 0;
+		}
+	}
+}
+
+class BVCH_CorpseReplaceHandler : StaticEventHandler
+{
+	override void CheckReplacement(ReplaceEvent e)
+	{
+		if (e.Replacee == 'NashGoreCorpseHitbox')
+			e.Replacement = 'BVCH_VoxelCorpseHitbox';
+	}
+
+	override void WorldThingDied(WorldEvent e)
+	{
+		if (e.Thing && e.Thing.bISMONSTER)
+			BVCH_VoxelCorpseFinalizer.Schedule(e.Thing);
+	}
+}
+
+class BVCH_CorpseBase : Actor
+{
+	Default
+	{
+		Radius 12;
+		Height 12;
+		Mass 1000;
+		Health 200;
+		PainChance 255;
+		PainSound "nashgore/bullethitflesh";
+		DamageFactor "Crush", 50.0;
+		DamageFactor "Trample", 0.0;
+		+CORPSE
+		+SHOOTABLE
+		+FLOORCLIP
+		+FORCEXYBILLBOARD
+		+NOTELEPORT
+		+MOVEWITHSECTOR
+		-SOLID
+		+NOTARGET
+		+NEVERTARGET
+		+NOBLOCKMONST
+		-COUNTKILL
+		-GHOST
+	}
+
+	action void A_BVCH_CorpsePain()
+	{
+		A_StartSound("nashgore/bullethitflesh", CHAN_BODY);
+		A_SpawnItemEx("NashGoreBloodParticle1", 0, 0, 8,
+			frandom(0, 1.5), frandom(0, 1.5), frandom(0, 2.0),
+			flags: NashGoreBloodBase.BLOOD_FLAGS | SXF_USEBLOODCOLOR,
+			failChance: 96);
+	}
+
+	action void A_BVCH_CorpseGib()
+	{
+		BVCH_CorpseHelper.SpawnCorpseGibs(self);
+		if (random(0, 255) < 96)
+			A_SpawnItemEx("BVCH_SuabGibSpray", 0, 0, 16, vel.x * 0.25, vel.y * 0.25, vel.z * 0.25, 0,
+				SXF_USEBLOODCOLOR | SXF_TRANSFERTRANSLATION | SXF_NOCHECKPOSITION);
+		if (random(0, 255) < 72)
+			A_SpawnItemEx("BVCH_RottGibSpray", 0, 0, 16, vel.x * 0.25, vel.y * 0.25, vel.z * 0.25, 0,
+				SXF_USEBLOODCOLOR | SXF_TRANSFERTRANSLATION | SXF_NOCHECKPOSITION);
+		self.Destroy();
+	}
+
+	action void A_BVCH_CorpseDegrade(string newClass)
+	{
+		let corpse = Actor.Spawn(newClass, self.Pos, NO_REPLACE);
+		if (corpse)
+		{
+			corpse.Angle = self.Angle;
+			corpse.CopyBloodColor(self);
+			corpse.Translation = self.Translation;
+			corpse.Scale = self.Scale;
+		}
+		BVCH_CorpseHelper.SpawnCorpseGibs(self, "nashgore/gibsmall");
+		self.Destroy();
+	}
+
+	States
+	{
+	Spawn:
+		TNT1 A -1;
+		Stop;
+	Pain:
+		TNT1 A 0 A_BVCH_CorpsePain;
+		Goto Spawn;
+	Death:
+		TNT1 A 0 A_BVCH_CorpseGib;
+		Stop;
+	}
+}

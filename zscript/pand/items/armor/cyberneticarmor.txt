@@ -1,0 +1,233 @@
+Class CyberneticArmor : PandBasicArmorPickup
+{
+  Default
+  {
+  Inventory.PickupSound "CyberArmor/Pickup";
+  Inventory.PickupMessage "\ccCybernetic Armor\c-!";
+  Inventory.Icon "CARMA0";
+  Armor.SavePercent 60;
+  Armor.SaveAmount 250;
+  PandBasicArmorPickup.CantBreak true;
+  DamageFactor "Plasma", 0.65;
+  DamageFactor "Bullet", 0.9;
+  Tag "\ccCybernetic Armor";
+  }
+
+override string Pand_ArmorInfo()
+{
+let minfo =
+"Perhaps one of the most expensive armors the UAC makes given the amount of tech in the armor. It is not only made out of advanced alloys that are both durable and lightweight, it also has a built in energy shield that requires cells to power. The forcefield is very sturdy and can outright block most attacks. Natually it is quite rare to find so try to keep it repaired as much you can.
+
+\ctActive Ability\c-: \ccEnergy Shield\c-
+Spawns a reflective plasma shield in front of you that is powered by cells. Each shield recharge requires 60 cells to refill.";
+return minfo;
+}
+  
+  States
+  {
+  Spawn:
+	CARM A -1;
+	Loop;
+	}
+	
+  override void GiveArmorEffect()
+	{
+	Owner.GiveInventory("CyberneticArmorShieldController",1);
+	PandHUDMessageHandler.PlainMsg(Owner.PlayerNumber(),"CONFONT","\ctActive Ability\c-: \ccEnergy Shield\c-\n\nCheck your armor stats menu for ability description!",(240,100),(480,360),0,time:(0.2,7,0.5),id:4);
+	}
+}
+
+Class CyberneticArmorShieldController : Inventory
+{
+  Default
+  {
+  Inventory.MaxAmount 1;
+  Tag "ArmorEffect";
+  CyberneticArmorShieldController.smax 60;
+  }
+  
+  bool ShieldActive;
+  actor shield;
+  int shieldbar;
+  int shieldmax;
+  property smax: shieldmax;
+	
+  override void DoEffect()
+	{
+	if(CountInv("PandBasicArmor") <= 0) return;
+	if(ShieldActive && Owner.CountInv("PandEMPStatusEffect"))
+		{
+		Owner.TakeInventory("ArmorAbilityToken",1);
+		if(shield)
+			shield.SetStateLabel("Death");
+		ShieldActive = false;
+		}
+	if(Owner.CountInv("ArmorAbilityToken"))
+		{
+		if(Owner.CountInv("PandEMPStatusEffect"))
+			{
+			Owner.A_StartSound("world/spark",926);
+			Owner.TakeInventory("ArmorAbilityToken",1);
+			return;
+			}
+		if((shieldbar && ShieldActive == false) || (shieldbar && ShieldActive && !shield))
+			{
+			Owner.TakeInventory("ArmorAbilityToken",1);
+			Owner.A_StartSound("CyberArmor/ShieldStart",11);
+			shield = Owner.Spawn("CyberneticArmorShield",Owner.pos);
+			shield.master = Owner;
+			Owner.A_SetBlend("Green",1.0*(CVar.GetCVar("pan_blendscale",players[consoleplayer]).GetFloat()),20,"LightGreen");
+			ShieldActive = true;
+			}
+		else if(ShieldActive)
+			{
+			Owner.TakeInventory("ArmorAbilityToken",1);
+			if(shield)
+				shield.SetStateLabel("Death");
+			ShieldActive = false;
+			}
+		else if(Owner.CountInv("NewCell") && !shieldbar)
+			{
+			Owner.TakeInventory("ArmorAbilityToken",1);
+			Owner.A_SetBlend("Yellow",0.6*(CVar.GetCVar("pan_blendscale",players[consoleplayer]).GetFloat()),8);
+			Owner.A_StartSound("CellPack/Pickup",11);
+			while(Owner.CountInv("NewCell") && shieldbar < shieldmax)
+				{
+				Owner.TakeInventory("NewCell",1);
+				shieldbar++;
+				}
+			}
+		}
+	}
+	
+  /*override void DoEffect()
+	{
+	if(Owner.CountInv("ArmorAbilityToken"))
+		{
+		if((Owner.CountInv("NewCell") && ShieldActive == false) || (Owner.CountInv("NewCell") && ShieldActive && !shield))
+			{
+			Owner.TakeInventory("ArmorAbilityToken",1);
+			Owner.A_StartSound("CyberArmor/ShieldStart",11);
+			shield = Owner.Spawn("CyberneticArmorShield",Owner.pos);
+			shield.master = Owner;
+			Owner.A_SetBlend("Green",1.0,20,"LightGreen");
+			ShieldActive = true;
+			}
+		else if(ShieldActive)
+			{
+			Owner.TakeInventory("ArmorAbilityToken",1);
+			if(shield)
+				shield.SetStateLabel("Death");
+			ShieldActive = false;
+			}
+		}
+	}*/
+}
+
+Class CyberneticArmorShield : Actor
+{
+  Default
+  {
+  Radius 30;
+  Height 60;
+  Health 1000;
+  Scale 2.0;
+  Renderstyle "Add";
+  Species "Player";
+  +NOBLOOD;
+  +THRUSPECIES;
+  +REFLECTIVE;
+  +MIRRORREFLECT;
+  +FLATSPRITE;
+  +SOLID;
+  +NOGRAVITY;
+  +DONTSPLASH;
+  +BRIGHT;
+  Tag "Shield";
+  }
+  
+  int ticloop;
+  
+  States
+  {
+  Spawn:
+	TNT1 A 1;
+	CAF0 ABCDEFFGGHHIIJJ 1
+		{
+		if(!master) { Destroy(); return; }
+		let ass = master.FindInventory("CyberneticArmorShieldController");
+		let shld = CyberneticArmorShieldController(ass);
+		if(master.CountInv("CyberneticArmorShieldController") == 0 || master.Health <= 0 || (shld && shld.shieldbar == 0) || master.CountInv("PandBasicArmor") <= 0)
+			SetStateLabel("Death");
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom(-45,45),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,40,0,0,0,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+  Spawn2:
+	CAFX A 1 
+		{
+		if(!master) { Destroy(); return; }
+		let ass = master.FindInventory("CyberneticArmorShieldController");
+		let shld = CyberneticArmorShieldController(ass);
+		if(master.CountInv("CyberneticArmorShieldController") == 0 || master.Health <= 0 || (shld && shld.shieldbar == 0) || master.CountInv("PandBasicArmor") <= 0)
+			SetStateLabel("Death");
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom(-45,45),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,40,0,0,0,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		if(!master) { Destroy(); return; }
+		let ass = master.FindInventory("CyberneticArmorShieldController");
+		let shld = CyberneticArmorShieldController(ass);
+		if(shld)
+			shld.ShieldActive = false;
+		bFLATSPRITE = false;
+		A_StartSound("weapons/bfgx",1);
+		}
+	CAF2 AABBCCDDEFGHIJKL 1
+		{
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,10,10,0,frandom(-5,5),frandom(-45,45),frandom(4,56),frandom(-6,6),frandom(-6,6),frandom(-6,6));
+		A_SetScale(Scale.X+0.02);
+		A_FadeOut(0.03);
+		}
+	Wait;
+	}
+	
+  override void Tick()
+	{
+	if(!master)
+		{
+		Super.Tick();
+		return;
+		}
+	let ass = master.FindInventory("CyberneticArmorShieldController");
+	let shld = CyberneticArmorShieldController(ass);
+	ticloop++;
+	if(ticloop >= 10)
+		{
+		if(master && shld && !InStateSequence(CurState,ResolveState("Death")))
+			shld.shieldbar--;
+		ticloop = 0;
+		}
+	Super.Tick();
+	}
+	
+  override void PostBeginPlay()
+	{
+	if(!master) return;
+	let ass = master.FindInventory("CyberneticArmorShieldController");
+	let shld = CyberneticArmorShieldController(ass);
+	A_StartSound("CyberArmor/ShieldLoop",1,CHANF_LOOP);
+	Super.PostBeginPlay();
+	pitch = 270;
+	}
+	
+  override bool CanCollideWith(Actor other, bool passive)
+	{
+	if(!other) return false;
+	if(!other.target) return false;
+	if(other.bNOBLOCKMAP == true && other.target.GetSpecies() == "Player") return false;
+    return true;
+	}
+}

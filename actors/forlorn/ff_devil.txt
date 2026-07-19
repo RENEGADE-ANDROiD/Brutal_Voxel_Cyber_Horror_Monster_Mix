@@ -1,0 +1,177 @@
+ACTOR BVCH_ArgentDevil 1025
+{
+ //$Category Monsters
+ //$Sprite CDEVA1
+ Health 60
+ Radius 20
+ Height 56
+ Mass 100
+ Speed 8
+ PainChance 200
+ Monster
+ +FLOORCLIP
+ //MeleeThreshold 98
+ BloodColor "Red"
+ SeeSound "devil/sight"
+ PainSound "devil/pain"
+ DeathSound "devil/death"
+ ActiveSound "devil/active"
+ Species "Argent"
+ HitObituary "%o was eviscerated by the Argent Devil."
+ Obituary "%o was met with the Argent Devil plasma."
+ Tag "Argent Devil"
+ +MISSILEEVENMORE
+ +MISSILEMORE
+ var int user_frozenhealth;
+  States
+  {
+  Spawn:
+    CDEV A 10 A_Look
+    Loop
+  See:
+    CDEV AABB 3 A_Chase
+	TNT1 A 0 A_SpawnItemEx("BVCH_ImpFootStep",0,0,0,0,0,-10,0,SXF_SETMASTER,0)
+	CDEV CCDD 3 A_Chase
+	TNT1 A 0 A_SpawnItemEx("BVCH_ImpFootStep",0,0,0,0,0,-10,0,SXF_SETMASTER,0)
+    Loop
+  Melee:
+    CDEV WX 8 A_FaceTarget
+    CDEV Y 6 A_CustomMeleeAttack(20,"slash/attack")
+    Goto See
+  Missile:
+	TNT1 A 0 A_JumpIfCloser(250, "JumpSlash")
+    CDEV EFG 5 A_FaceTarget
+	CDEV H 6 A_SpawnProjectile("BVCH_DevilProjectile")
+	Goto See
+  JumpSlash:
+    TNT1 A 0 A_JumpIfCloser(100, "Melee")
+	TNT1 A 0 A_StartSound("spider/step")
+	CDEV W 8 A_FaceTarget
+	TNT1 A 0 A_StartSound("devil/jump")
+	CDEV X 8 {ThrustThingZ(0,30,0,1);A_Recoil (-15);}
+	CDEV YYY 2 A_CustomMeleeAttack(10,"slash/attack") 
+	Goto Missile+1
+  Pain:
+    CDEV I 2
+    CDEV I 2 A_Pain
+    Goto See
+  Pain.Ice:
+    TNT1 A 0 A_SetUserVar("user_frozenhealth",health)
+    CDEV I 2 A_Pain
+	TNT1 A 0 A_ChangeFlag("NOPAIN",true)
+	TNT1 A 0 A_SetTranslation("Frozen")
+    CDEV IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII 2 A_JumpIf(health<user_frozenhealth,"Defrost")
+  Defrost:
+    TNT1 A 0 A_SpawnItemEx("BVCH_FrozenTrooper",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION)
+    CDEV I 1 A_SetUserVar(user_frozenhealth,0)
+	CDEV I 1 A_SetTranslation("Normal")
+	CDEV A 1 A_ChangeFlag("NOPAIN",false)
+	Goto See
+  Death:
+    TNT1 A 0 A_SpawnItemEx("BVCH_ExtremeDeathCleaner", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION | SXF_SETMASTER)
+    CD3V C 8 A_JumpIf(user_frozenhealth>1,"XDeathIce")
+    CD3V D 8 A_Scream
+    CD3V E 6
+    CD3V F 6 A_NoBlocking
+    CD3V G -1
+    Stop
+  Death.Fire:
+    TNT1 A 0 A_SpawnItemEx("BVCH_ExtremeDeathCleaner", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION | SXF_SETMASTER)
+    BURN A 2 Bright A_SpawnItemEx("BVCH_FireDeathEffect",0,0,30,0,0,0,0,SXF_NOCHECKPOSITION)
+    BURN B 2 Bright A_Scream
+    BURN C 2 Bright A_Wander
+    BURN D 2 Bright A_NoBlocking
+    BURN E 4 Bright 
+    BURN FGH 4 Bright A_Wander
+    BURN I 4 Bright 
+    BURN JKL 4 Bright A_Wander
+    BURN M 4 Bright 
+    BURN NOPQPQ 4 Bright
+    BURN RSTU 6 Bright
+    BURN V -1
+    Stop
+  Death.Erase:
+    TNT1 A 0 A_SetTranslation("Normal")
+    ERSD A 5 A_StartSound("death/dissolve",0,CHANF_DEFAULT,0.5,2.0)
+	ERSD B 5 A_Scream
+	ERSD C 5 A_NoBlocking
+	ERSD DEF 5
+	ERSD GHI 4
+	ERSD J 1 A_Fadeout
+	Wait
+
+  XDeath:
+    TNT1 A 0 A_SpawnItemEx("BVCH_ExtremeDeathCleaner", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION | SXF_SETMASTER)
+    CDEV O 5 A_JumpIf(user_frozenhealth>1,"XDeathIce")
+    CDEV P 5 A_XScream
+    CDEV Q 5
+    CDEV R 5 A_NoBlocking
+    CDEV STU 5
+    CDEV V -1
+    Stop
+  Ice:
+    TNT1 A 0 A_SetTranslation("Frozen")
+    CD3V C 5 A_FreezeDeath
+    CD3V C 1 A_FreezeDeathChunks
+    Wait
+  XDeathIce:
+    CDEV I 1 A_Burst("IceChunk")
+	Wait
+  Raise:
+    CDEV A 1 A_SpawnItemEx("TeleportFog", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+    CDEV A 1 A_SetTranslation("Normal")
+	CDEV A 1 A_SetUserVar(user_frozenhealth,0)
+    Goto See
+  BVCH_ArgentCorpseVox:
+    CD3V G -1
+    Stop
+  BVCH_ArgentCorpseVox2:
+    CD3V F -1
+    Stop
+  }
+}
+
+ACTOR BVCH_DevilProjectile : DoomImpBall
+{
+ Radius 13
+ Height 8
+ Speed 15
+ FastSpeed 20
+ Damage (15)
+ Decal BVCH_DevilPlasmaScorch
+ SeeSound "devil/attack"
+ DeathSound "projectile/plasma/impact"
+ +ROLLCENTER
+ +ROLLSPRITE
+ +BRIGHT
+  States
+  {
+  Spawn:
+	TNT1 A 0 A_Jump(256,"Ball1","Ball2","Ball3","Ball4")
+	Loop
+  Ball1:  
+	TNT1 A 0 A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,20,frandom(5,10),frandom(0,360),0,frandom(-5,5),frandom(-5,5),0,0,0,-0.1,0,-0.05,1,-1,-0.2)
+	BLL3 A 1 {A_SpawnItemEx("BVCH_ProjectileTrail",0,0,0,0,frandom(-1,1),frandom(-1,1),0,SXF_TRANSFERSPRITEFRAME); A_SetRoll(random(0,360),SPF_INTERPOLATE);}
+    Loop
+  Ball2:
+    TNT1 A 0 A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,10,frandom(5,10),frandom(0,360),0,frandom(-5,5),frandom(-5,5),0,0,0,-0.1,0,-0.05,1,-1,-0.2)
+    BLL3 B 1 {A_SpawnItemEx("BVCH_ProjectileTrail",0,0,0,0,frandom(-1,1),frandom(-1,1),0,SXF_TRANSFERSPRITEFRAME); A_SetRoll(random(0,360),SPF_INTERPOLATE);}
+	Loop
+  Ball3:
+    TNT1 A 0 A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,10,frandom(5,10),frandom(0,360),0,frandom(-5,5),frandom(-5,5),0,0,0,-0.1,0,-0.05,1,-1,-0.2)
+    BLL3 C 1 {A_SpawnItemEx("BVCH_ProjectileTrail",0,0,0,0,frandom(-1,1),frandom(-1,1),0,SXF_TRANSFERSPRITEFRAME); A_SetRoll(random(0,360),SPF_INTERPOLATE);}
+	Loop
+  Ball4:
+    TNT1 A 0 A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,10,frandom(5,10),frandom(0,360),0,frandom(-5,5),frandom(-5,5),0,0,0,-0.1,0,-0.05,1,-1,-0.2)
+	BLL3 D 1 {A_SpawnItemEx("BVCH_ProjectileTrail",0,0,0,0,frandom(-1,1),frandom(-1,1),0,SXF_TRANSFERSPRITEFRAME); A_SetRoll(random(0,360),SPF_INTERPOLATE);}
+	Loop
+  Death:
+    TNT1 A 0 A_ChangeFlag(ROLLSPRITE,false)
+	TNT1 AAAAAAAAAAAA 0 A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,20,frandom(5,10),frandom(0,360),0,0,0,frandom(0,8),0,frandom(-8,8),-0.1,0,-0.05,1,-1,-0.2)
+    SPR3 ABC 1 Light("GREENPLASMA_X1")
+	SPR3 DEF 1 Light("GREENPLASMA_X2")
+	SPR3 GHI 1 Light("GREENPLASMA_X3")
+	SPR3 JKL 1 Light("GREENPLASMA_X4")
+	Stop
+  }
+}

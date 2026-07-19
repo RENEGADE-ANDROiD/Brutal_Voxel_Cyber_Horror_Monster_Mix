@@ -1,0 +1,1754 @@
+Class PandMonster : Actor
+{
+  Default
+  {
+  Monster;
+  +FLOORCLIP;
+  +SEEFRIENDLYMONSTERS;
+  TeleFogSourceType "EnemyTeleportFog";
+  TeleFogDestType "EnemyTeleportFog";
+  PandMonster.Species2 "None";
+  PandMonster.TagColor "j"; //white
+  PandMonster.ExtraDrops "null";
+  PandMonster.AnarchicDrops "null";
+  PandMonster.AnarchicLevel 1;
+  PandMonster.MenuPic "TNT1A0"; //usually just their spawn sprite
+  PandMonster.MenuSpecies "None"; //90% of the time will be inherited
+  PandMonster.MenuTitle "null";
+  PandMonster.MenuScale 0.0;
+  PandMonster.MenuTextScale 1.0;
+  PandMonster.SpawnSound "null";
+  PandMonster.SpawnSoundWait 200; //how long to wait before playing another spawn sound after this one
+  Tag "Default Monster Name";
+  }
+
+  string menupic;
+  property MenuPic: menupic;
+  string menuspec;
+  property MenuSpecies: menuspec;
+  string menutitle;
+  property MenuTitle: menutitle;
+  float menuscale;
+  property MenuScale: menuscale;
+  double menutextscale;
+  property MenuTextScale: menutextscale;
+
+  int mon_aug_str;
+  int mon_aug_prs;
+  int mon_aug_hst;
+  int mon_aug_bls;
+  int mon_aug_flm;
+  int mon_aug_sup;
+  int mon_augcount;
+  
+  actor abyss_shieldfx; //ONLY for Abyssal enemies, can't be included in mixin
+
+  string xtradrops;
+  property ExtraDrops: xtradrops; //mainly for Anarchy and monster only compatibility
+  string anarchicdrops;
+  property AnarchicDrops: anarchicdrops; //specifically for bosses that turn Anarchic (has anarchic variable)
+
+  class<Actor> spawner;
+  property RandomSpawner: spawner;
+
+  private int pandflags;
+  flagdef DropSidegrade: pandflags, 0;
+  flagdef DistortionImmune: pandflags, 1;
+  flagdef NoConvAugment: pandflags, 2;
+  flagdef NoAugments: pandflags, 3;
+  flagdef MenuExempt: pandflags, 4;
+  flagdef DoomBoss: pandflags, 5; //for cyber/mastermind spawns
+  flagdef Cybernetic: pandflags, 6;
+  flagdef CanFly: pandflags, 7;
+
+  sound spawnsound;
+  property SpawnSound: spawnsound;
+  int spawnsoundwait;
+  property SpawnSoundWait: spawnsoundwait;
+
+  string spec2;
+  property Species2: spec2;
+
+  string tagcol;
+  property TagColor: tagcol;
+
+  int anarchiclvl;
+  property AnarchicLevel: anarchiclvl;
+
+  private int bossflags;
+  flagdef PandBoss: bossflags, 0;
+  flagdef Strong: bossflags, 1;
+  flagdef LowTierBoss: bossflags, 2;
+  flagdef MidTierBoss: bossflags, 3;
+  flagdef HighTierBoss: bossflags, 4;
+  flagdef SuperTierBoss: bossflags, 5;
+  flagdef AnarchicBoss: bossflags, 6;
+  flagdef AbyssalBoss: bossflags, 7;
+
+  int attackloop;
+  int reload;
+  bool seeklock;
+
+  bool anarchic;
+
+  int altdeath;
+
+  void A_ChangePainChance(int pchance)
+	{
+	painchance = pchance;
+	}
+	
+  int GetGameLevel()
+    {
+	let g = PandGlobalVariables.Get();
+	if(!pan_progressivespawn)
+		return 10000;
+	return g.GameLevel;
+	}
+
+  void A_PandGib()
+	{
+	if(bISMONSTER) A_SpawnItemEx("GibGenerator",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY);
+	}
+
+  void A_PandGibSubtract()
+	{
+	if(bISMONSTER) A_SpawnItemEx("SubtractGibGenerator",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY);
+	}
+
+  void A_PandSmallGib()
+	{
+	if(bISMONSTER) A_SpawnItemEx("SmallGibGenerator",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY);
+	}
+
+  void A_PandBossGib()
+	{
+	if(bISMONSTER) A_SpawnItemEx("BossGibGenerator",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY);
+	}
+
+  void A_PandGibExplosion()
+	{
+	if(bISMONSTER) A_SpawnItemEx("GibExplosion",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY);
+	}
+
+  void A_PandGibGlowing()
+	{
+	if(bISMONSTER) A_SpawnItemEx("GibGeneratorGlowing",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY|SXF_SETTARGET);
+	}
+
+  void A_PandSmallGibGlowing()
+	{
+	if(bISMONSTER) A_SpawnItemEx("SmallGibGeneratorGlowing",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY|SXF_SETTARGET);
+	}
+
+  void A_PandGibExplosionGlowing()
+	{
+	if(bISMONSTER) A_SpawnItemEx("GibExplosionGlowing",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY|SXF_SETTARGET);
+	}
+
+  bool IsSuperior()
+	{
+	let uhhhh = "LDLegendaryMonsterTransformed";
+	let g = PandGlobalVariables.Get();
+	if((CountInv(uhhhh) || mon_aug_sup) && g.Insurrection)
+		return true;
+	return false;
+	}
+
+  void A_Dash(double speed, double angle)
+	{
+	Thrust(speed,angle);
+	}
+
+  void A_SkullAttack2(double skullspeed = 30)
+	{
+	if(target == null) return;
+	if(skullspeed <= 0) skullspeed = 1;
+
+	A_FaceTarget();
+	VelFromAngle(skullspeed);
+	Vel.Z = (target.pos.Z + target.Height/2 - pos.Z) / DistanceBySpeed(target, skullspeed);
+	}
+
+  void Pand_SetMusic(string musname = "PMUS_001", bool force = false)
+	{
+	if(pan_bossmusic == false || (anarchiclvl != 3 && (level.Info.MapName == "PANFINAL" || level.Info.MapName == "PANHUB"))) return;
+	let hnd = Pand_TestHandler(EventHandler.Find("Pand_TestHandler"));
+	if(force && hnd.muslist.Size())
+		{
+		hnd.muslist.Insert(0,musname);
+		S_ChangeMusic(musname);
+		}
+	else
+		hnd.muslist.Push(musname);
+	}
+	
+  void A_RevertMusic(string musname = "PMUS_001")
+	{
+	let hnd = Pand_TestHandler(EventHandler.Find("Pand_TestHandler"));
+	let num = hnd.muslist.Find(musname);
+	if(num != hnd.muslist.Size() && hnd.muslist.Size())
+		{
+		hnd.muslist.Delete(num);
+		hnd.muslist.ShrinkToFit();
+		if(hnd.muslist.Size() && hnd.muslist[0] != musname)
+			S_ChangeMusic(hnd.muslist[0]);
+		}
+	}
+
+  void A_BeginFloat()
+	{
+	A_NoGravity(); //these are only here to prevent certain Boom/ZDoom map things from breaking with flying enemies, Sunlust map07 for example
+	bFLOAT = true;
+	bFLOORCLIP = false;
+	bNOFRICTION = true;
+	}
+
+  static const name MonsterAugment[] =
+	{
+	"Strength",
+	"Precision",
+	"Haste",
+	"Superior"
+	};
+
+  static const name MonsterAugment2[] =
+	{
+	"Strength",
+	"Precision",
+	"Haste"
+	};
+
+  void GiveMonsterAugments()
+	{
+	if(mon_augcount || bNOAUGMENTS) return;
+	let randomaugments = random(1,4);
+	if(GetGameLevel() > (30 * pan_progressionslider))
+		randomaugments += 3;
+	if(GetGameLevel() > (60 * pan_progressionslider))
+		randomaugments += 3;
+	while(randomaugments > 0)
+		{
+		let dingy = MonsterAugment[random(0,MonsterAugment.Size()-1)];
+		if(dingy == "Superior" && mon_augcount == 5)
+			{
+			mon_aug_sup++;
+			randomaugments = 0;
+			break;
+			}
+		else
+			dingy = MonsterAugment2[random(0,MonsterAugment2.Size()-1)];
+		switch(dingy)
+			{
+			case 'Strength' 	: mon_aug_str++; mon_augcount++; break;
+			case 'Precision' 	: mon_aug_prs++; mon_augcount++; break;
+			case 'Haste' 		: mon_aug_hst++; mon_augcount++; break;
+			}
+		randomaugments--;
+		}
+	DoAugmentStuff();
+	}
+
+  void DoAugmentStuff()
+	{
+	if(!pan_augmentedenemies) return;
+	if((mon_aug_sup || mon_augcount > 7) && Health < 300)
+		Health = 300;
+	else if((mon_aug_sup || mon_augcount > 7) && Health < 800)
+		Health = 800;
+	let helth = mon_augcount*(Health/10);
+	Health += helth;
+	if(mon_aug_sup)
+		{
+		Health += helth;
+		SetTag(""..GetTag().." \c-(\c[j8]Superior\c-)");
+		}
+	else
+		SetTag(""..GetTag().." \c-(\cfEnhanced\c-)");
+	SpawnAllAugmentNumbers();
+	let ledropper = Spawn("AugmentedMonsterDropper",pos);
+	ledropper.tracer = self;
+	}
+
+  actor SpawnAugmentNumber(double angle = 0, name trans = "ass", bool trail = false)
+	{
+	actor sussyaugment;
+	if(trail)
+		sussyaugment = Spawn("MonsterAugmentNumber2",pos);
+	else
+		sussyaugment = Spawn("MonsterAugmentNumber",pos);
+	sussyaugment.master = self;
+	sussyaugment.angle = angle;
+	if(trans != "ass")
+		sussyaugment.A_SetTranslation(trans);
+	return sussyaugment;
+	}
+
+  void SpawnAllAugmentNumbers()
+	{
+	if(mon_aug_str)
+		{
+		GiveInventory("MonsterAugmentStrength",mon_aug_str);
+		let augnum = SpawnAugmentNumber(0);
+		augnum.frame = mon_aug_str-1;
+		}
+	if(mon_aug_prs)
+		{
+		let augnum = SpawnAugmentNumber(60,"AugmentPrecision");
+		augnum.frame = mon_aug_prs-1;
+		}
+	if(mon_aug_hst)
+		{
+		GiveInventory("MonsterAugmentHaste",mon_aug_hst);
+		let augnum = SpawnAugmentNumber(120,"AugmentHaste");
+		augnum.frame = mon_aug_hst-1;
+		}
+	if(mon_aug_bls)
+		{
+		let augnum = SpawnAugmentNumber(240,"AugmentBlast",true);
+		augnum.frame = mon_aug_bls-1;
+		}
+	if(mon_aug_flm)
+		{
+		let augnum = SpawnAugmentNumber(240,"AugmentFlame",true);
+		augnum.frame = mon_aug_flm-1;
+		}
+	if(mon_aug_sup)
+		{
+		MinMissileChance = MinMissileChance/4;
+		if(PainChance > 40)
+			PainChance = 40;
+		bMISSILEMORE = true;
+		bSTAYONLIFT = true;
+		bAVOIDHAZARDS = true;
+		let augnum = SpawnAugmentNumber(300,"AugmentSuperior",true);
+		augnum.frame = 9;
+		}
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	if(pan_coloredtags)
+		PandMonsterTag(GetTag());
+	let g = PandGlobalVariables.Get();
+	if(pan_monsup_debug && g && g.Insurrection && pan_augmentedenemies)
+		{
+		mon_aug_sup++;
+		mon_augcount = 5;
+		}
+	if(pan_monhst_debug && g && g.Insurrection && pan_augmentedenemies)
+		{
+		mon_aug_hst = pan_monhst_debug;
+		mon_augcount += pan_monhst_debug;
+		}
+	if(pan_monprs_debug && g && g.Insurrection && pan_augmentedenemies)
+		{
+		mon_aug_prs = pan_monprs_debug;
+		mon_augcount += pan_monprs_debug;
+		}
+	if((pan_monhst_debug || pan_monprs_debug || pan_monsup_debug) && g && g.Insurrection && pan_augmentedenemies)
+		DoAugmentStuff();
+	else if(g && g.Insurrection && mon_augcount == 0 && random(1,75) == 1 && pan_augmentedenemies && bNOAUGMENTS == false)
+		{
+		GiveMonsterAugments();
+		}
+	if(level.Time < 350 && SpawnSound != "null")
+		{
+		let ass = Spawn("Pand_BossSpawnSound");
+		ass.Health = spawnsoundwait;
+		ass.SeeSound = SpawnSound;
+		ass.tracer = self;
+		}
+	}
+
+  virtual void PandMonsterTag(name montag)
+	{
+  	let coloredtag = "\c"..tagcol..montag.."\c-";
+	SetTag(coloredtag);
+	}
+
+  action actor A_LobProjectile(class<Actor> MissileType, double SpawnHeight = 32, double SpawnOfs_XY = 0, double Angle = 0, int Flags = 0, double Pitch = 0, int Ptr = AAPTR_TARGET)  //DO NOT USE FASTPROJECTILES WITH THIS
+	{
+	actor proj = A_SpawnProjectile(MissileType,SpawnHeight,SpawnOfs_XY,Angle,Flags,Pitch,Ptr);
+	actor other = GetPointer(Ptr);
+	if(proj)
+		{
+		if(other)
+			{
+			double zproj = 1.0;
+			if(PandProjectile(proj)) PandProjectile(proj).lobbed = true;
+			if(invoker.mon_aug_prs)
+				{
+				//proj.Gravity
+				zproj = 1.0 + invoker.mon_aug_prs*0.2;
+				proj.vel.x = proj.vel.x*zproj;
+				proj.vel.y = proj.vel.y*zproj;
+				}
+			int ZDiff = int(other.Pos.Z + other.Height / 2 - Pos.Z - SpawnHeight);
+			proj.Vel.Z += (ZDiff + Distance2D(other)) / TICRATE * proj.GetGravity() / (2*zproj);
+			}
+		return proj;
+		}
+	return null;
+	}
+
+  action actor A_InterceptProjectile(class<Actor> MissileType, double SpawnHeight = 32, double SpawnOfs_XY = 0, double Angle = 0, int Flags = 0, double Pitch = 0, int Ptr = AAPTR_TARGET)
+	{
+	actor proj = A_SpawnProjectile(MissileType,SpawnHeight,SpawnOfs_XY,Angle,Flags,Pitch,Ptr);
+	actor other = GetPointer(Ptr);
+	if(proj)
+		{
+		if(other)
+			{
+			proj.VelIntercept(other);
+			}
+		return proj;
+		}
+	return null;
+	}
+
+  action actor A_SpawnProjectileSpeed(class<Actor> MissileType, double SpawnHeight = 32, double SpawnOfs_XY = 0, double Angle = 0, int Flags = 0, double Pitch = 0, int Ptr = AAPTR_TARGET, double projspeed = 1)
+	{
+	actor proj = A_SpawnProjectile(MissileType,SpawnHeight,SpawnOfs_XY,Angle,Flags,Pitch,Ptr);
+	if(proj)
+		{
+		proj.A_ScaleVelocity(projspeed);
+		return proj;
+		}
+	return null;
+	}
+
+  void A_BetterRailgun(int damage, int spawnofs_xy = 0, color color1 = 0, color color2 = 0, int flags = 0, int aim = 0, double maxdiff = 0, class<Actor> pufftype = "BulletPuff", double spread_xy = 0, double spread_z = 0, double range = 0, int duration = 0, double sparsity = 1.0, double driftspeed = 1.0, class<Actor> spawnclass = null, double spawnofs_z = 0, int spiraloffset = 270, int limit = 0, double veleffect = 3) //I HATE RAILGUNS I HATE RAILGUNS
+	{
+	vector3 oldpos = pos;
+	SetXYZ(Vec3Angle(spawnofs_xy,angle-90));
+	SetZ(pos.z+spawnofs_z);
+	A_CustomRailgun(damage,0,color1,color2,flags,aim,maxdiff,pufftype,spread_xy,spread_z,range,duration,sparsity,driftspeed,spawnclass,0,spiraloffset,limit,veleffect);
+	SetXYZ(oldpos);
+	}
+
+  override int DamageMobj(Actor inflictor, Actor source, int damage, Name mod, int flags, double angle)
+	{
+	if(source && source.bISMONSTER == true && source is "PandMonster")
+		{
+		let source2 = PandMonster(source);
+		if(source.bDONTHARMSPECIES == true && spec2 != "None" && (spec2 == source2.spec2 || spec2 == source.species))
+			return 0;
+		}
+	if(source && source is "PlayerPawn" && pan_markers)
+		{
+		let newdmg = ApplyDamageFactor(mod,damage);
+		if(newdmg < damage && newdmg >= 1)
+			{
+			PandHUDMessageHandler.PlainMsg(source.PlayerNumber(),"PHITBAD",
+				"a",(960,540),(1920,1080),0,time:(0.0,0.1,0.5),id:789);
+			source.A_StartSound("Hitmark/Bad",789,1.0,100);
+			source.A_StartSound("Hitmark/Bad",788,CHANF_OVERLAP,0.2,100);
+			}
+		else if(newdmg > damage)
+			{
+			PandHUDMessageHandler.PlainMsg(source.PlayerNumber(),"PHITGOOD",
+				"a",(960,540),(1920,1080),0,time:(0.0,0.1,0.5),id:789);
+			source.A_StartSound("Hitmark/Good",789,0,1.0,100);
+			source.A_StartSound("Hitmark/Good",788,CHANF_OVERLAP,0.2,100);
+			}
+		}
+	return Super.DamageMobj(inflictor,source,damage,mod,flags,angle);
+	}
+
+  override void Die(Actor source, Actor inflictor, int dmgflags, name MeansOfDeath)
+	{
+	if(bNOFRICTION) bNOFRICTION = false;
+	let g = PandGlobalVariables.Get();
+	if(bLOWTIERBOSS)
+		g.KilledLowTier++;
+	if(bMIDTIERBOSS)
+		g.KilledMidTier++;
+	if(bHIGHTIERBOSS)
+		g.KilledHighTier++;
+	if(bSUPERTIERBOSS)
+		g.KilledSuperTier++;
+	if(xtradrops != "null" && g.MonstersOnly == false)
+		A_SpawnItemEx(xtradrops,flags:SXF_SETTRACER|SXF_NOCHECKPOSITION);
+	if(anarchicdrops != "null" && g.MonstersOnly == false && anarchic == true)
+		A_SpawnItemEx(anarchicdrops,flags:SXF_SETTRACER|SXF_NOCHECKPOSITION);
+
+	if(bANARCHICBOSS)
+		{
+		string newclassname = GetClassName();
+		newclassname.Substitute("_Anarchic","");
+		if(source is "PlayerPawn" && meansofdeath != "Massacre" && CVar.GetCvar("pan_disableentrylocks").GetInt() == 0 && !bMENUEXEMPT)
+			{
+			Array<String> unlockedmons;
+			let monlist = CVar.GetCvar("pan_menu_monsterlist");
+			monlist.GetString().Split(unlockedmons,"|");
+			if(!(unlockedmons.Find(newclassname) != unlockedmons.Size()))
+				{
+				monlist.SetString(monlist.GetString().."|"..newclassname);
+				PandHUDMessageHandler.PlainMsg(consoleplayer,"SMALLFONT",
+					"New \c[i7]Beastiary\c- entry unlocked:\n\c".."\c-\n\n"..Default.menuspec.." class",(240,70),(480,360),0,time:(0.2,6,0.5),id:420);
+				PandHUDMessageHandler.PlainMsg(consoleplayer,"SMALLFONT",
+					tagcol..Default.GetTag(),(240,70),(360,320),0,time:(0.2,6,0.5),id:421);
+				}
+			}
+		}
+
+
+	if(source is "PlayerPawn" && meansofdeath != "Massacre" && CVar.GetCvar("pan_disableentrylocks").GetInt() == 0 && (!bMENUEXEMPT || bMENUEXEMPT && GetReplacee(GetClass()).GetClassName() != GetClassName()) && level.Info.MapName != "PANDTEST")
+		{
+		Array<String> unlockedmons;
+		let monlist = CVar.GetCvar("pan_menu_monsterlist");
+		monlist.GetString().Split(unlockedmons,"|");
+		if(!(unlockedmons.Find(GetReplacee(GetClass()).GetClassName()) != unlockedmons.Size()))
+			{
+			let leclassname = GetReplacee(GetClass()).GetClassName();
+			monlist.SetString(monlist.GetString().."|"..leclassname);
+			PandHUDMessageHandler.PlainMsg(consoleplayer,"SMALLFONT",
+				"New \c[i7]Beastiary\c- entry unlocked:",(240,70),(480,360),0,time:(0.2,6,0.5),id:420);
+			PandHUDMessageHandler.PlainMsg(consoleplayer,"SMALLFONT",
+				"\c"..tagcol..Default.GetTag(),(180,61),(360,270),0,time:(0.2,6,0.5),id:421);
+			PandHUDMessageHandler.PlainMsg(consoleplayer,"SMALLFONT",
+				Default.menuspec.." class",(240,90),(480,360),0,time:(0.2,6,0.5),id:422);
+			}
+		}
+
+	Super.Die(source,inflictor,dmgflags,meansofdeath);
+	}
+
+  override bool CanResurrect(Actor other,bool passive)
+	{
+	if(passive && self.Species == "Player")
+		return false;
+	return Super.CanResurrect(other,passive);
+	}
+
+  void Pand_TurnFriendly(string xtrabuff = "None", double setspeed = 1.0)
+	{
+	bFRIENDLY = true;
+	Species = "Player";
+	spec2 = "Player";
+	A_SetSpeed(Default.speed);
+	A_SetSpeed(speed*setspeed);
+	let heart = Spawn("Pand_FriendlyMonsterEffect",pos);
+	heart.master = self;
+	if(xtrabuff != "None") GiveInventory(xtrabuff,1);
+	}
+
+  void A_BetterRefire(int chance, statelabel label)
+	{
+	if(random(1,256) < chance)
+		return;
+	if(!target || !CheckSight(target) || target.Health <= 0)
+		SetStateLabel(label);
+	}
+
+virtual clearscope string Pand_MonsterInfo()
+{
+let minfo =
+" ";
+return minfo;
+}
+
+  void A_MonsterLightning(int damage, double horOfs = 0, double spawnheight = 0, double range = 512, int duration = 1, int delay = 0, int maxsplits = 1, int maxlinks = 5, string tospawn = "RailgunFX", string sparktospawn = "RailPuff")
+	{
+	// beamstart is where the lightning appears from:
+	Vector3 beamstart = ArcSplitController.GetBeamAttachPos(self, horOfs, spawnheight);
+	Vector3 beamEnd;
+	
+
+	// hit victim:
+	FLineTraceData tr;
+	LineTrace(angle, range, pitch, TRF_THRUSPECIES, offsetz: height/2, data: tr);
+	if (tr.HitType == TRACE_HitActor && tr.hitActor && ArcSplitController.IsValidVictim(tr.hitActor, self))
+		{
+		beamEnd = ArcSplitController.GetBeamAttachPos(tr.HitActor);
+		ArcSplitController.StartChain(self, tr.HitActor, damage, range, duration, delay, maxsplits, maxlinks,null,tospawn,sparktospawn);
+		}
+	// hit nothing:
+	else
+		{
+		beamEnd = tr.HitLocation;
+		}
+	ArcSplitController.DrawLightning(beamstart, beamend, spawnSpark: (tr.HitType != TRACE_HitNone), tospawn: tospawn, sparktospawn: sparktospawn);
+	}
+
+  void Pand_VisualRailFX(actor o,bool pierce,string tex,color c,bool roffs,int style = STYLE_NONE,int flags = 0,vector3 soffs = (0,0,0),int gap = 1,vector3 vel = (0,0,0),vector3 accel = (0,0,0),int lifetime = 35,double size = 1,double sizestep = 0,double startalpha = 1.0,double fadestep = -1,double roll = 0,double rvel = 0,double racc = 0)
+	{
+	if(!o.target) return;
+	FLineTraceData t;
+	double vz = (height*0.5-floorclip)-8;
+	let diff = Vec3To(o.target);
+	let aimAngle = atan2(diff.y,diff.x);
+	FTranslatedLineTarget lineTarget;
+	let aimPitch = o.AimLineAttack(aimAngle,8000,lineTarget,60,0,o.target);
+	if(!lineTarget.linetarget)
+		{
+		let zdiff = (o.target.pos.z+o.target.height/2)-(o.pos.z+o.height/2)-floorclip;
+		aimPitch = -atan2(zdiff,diff.xy.Length());
+		}
+	int trf = pierce?TRF_THRUACTORS:0;
+	bool hit = o.LineTrace(aimAngle,8000,aimPitch,TRF_NOSKY|trf,vz,data:t);
+	vector3 spos = (soffs.x,soffs.y,soffs.z+vz);
+	vector3 fpos = t.HitLocation;
+	fpos -= t.hitdir;
+	vector3 dif = levellocals.Vec3diff(spos,fpos);
+	vector3 dr = dif.unit();
+	double dis = dif.length();
+	int q = int(dis/gap)+1;
+
+	FSpawnParticleParams rb;
+	rb.texture = TexMan.CheckForTexture(tex);
+	rb.color1 = c;
+	rb.style = style;
+	rb.flags = flags;
+	rb.vel = vel;
+	rb.accel = accel;
+	rb.startalpha = startalpha;
+	rb.fadestep = fadestep;
+	rb.size = size;
+	rb.sizestep = sizestep;
+	rb.lifetime = lifetime;
+		for(int i=0;i<q;i++)
+		{
+		rb.startroll = roll;
+		rb.rollvel = rvel;
+		rb.rollacc = racc;
+		spos += (dr*gap);
+		if(roffs) spos += (frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		rb.pos = spos;
+		if(i>0) Level.SpawnParticle(rb);
+		}
+	}
+
+void Pand_VisualRailFX2(bool pierce,string tex,color c,float roffs,int style = STYLE_NONE,int flags = 0,vector3 soffs = (0,0,0),int gap = 1,vector3 vel = (0,0,0),vector3 accel = (0,0,0),int lifetime = 35,double size = 1,double sizestep = 0,double startalpha = 1.0,double fadestep = -1,double roll = 0,double rvel = 0,double racc = 0, float hitoffs = 0, class<Actor> puff = "",bool thruspec = false,double angleofs = 0.0,double pitchofs = 0.0)
+	{
+	FLineTraceData t;
+	double vz = (height*0.5-floorclip);
+	/*vector3 idif = LevelLocals.Vec3diff((self.pos.x,self.pos.y,self.pos.z + self.height*0.5),(target.pos.x,target.pos.y,target.pos.z + target.height*0.5));
+	double pdes = atan2(-idif.z,idif.xy.length());
+	int trf = pierce?TRF_THRUACTORS:0;
+	bool hit = LineTrace(angle,8000,pdes,TRF_NOSKY|trf,vz-8+hitoffs,data:t);*/
+	int trf = pierce?TRF_THRUACTORS:0;
+	int trs = thruspec?TRF_THRUSPECIES:0;
+	bool hit = LineTrace(angle+angleofs,8000,pitch+pitchofs,TRF_NOSKY|trs|trf,vz-8+hitoffs,data:t);
+	double ang = angle+angleofs-90;
+	Vector2 ofs = AngleToVector(ang,soffs.y);
+	vector3 spos = Vec3Offset(ofs.x,ofs.y,soffs.z+vz);
+	vector3 fpos = t.HitLocation;
+	fpos -= t.hitdir;
+	vector3 dif = levellocals.Vec3diff(spos,fpos);
+	vector3 dr = dif.unit();
+	double dis = dif.length();
+	int q = int(dis/gap)+1;
+
+	if(puff != "")
+		{
+		let npuff = Spawn(puff,fpos);
+		if(npuff)
+			{
+			npuff.angle = angle+angleofs;
+			npuff.target = self;
+			}
+		}
+
+	FSpawnParticleParams rb;
+	rb.texture = TexMan.CheckForTexture(tex);
+	rb.color1 = c;
+	rb.style = style;
+	rb.flags = flags;
+	rb.vel = vel;
+	rb.accel = accel;
+	rb.startalpha = startalpha;
+	rb.fadestep = fadestep;
+	rb.size = size;
+	rb.sizestep = sizestep;
+	rb.lifetime = lifetime;
+	for(int i=0;i<q;i++)
+		{
+		rb.startroll = roll;
+		rb.rollvel = rvel;
+		rb.rollacc = racc;
+		spos += (dr*gap);
+		if(roffs) spos += (frandom(-1*roffs,roffs),frandom(-1*roffs,roffs),frandom(-1*roffs,roffs));
+		rb.pos = spos;
+		if(i>0) Level.SpawnParticle(rb);
+		}
+	}
+
+  void Pand_Replace(class<actor> replclass = null, bool force = false, bool giveaugments = false, bool noaugments = false)
+	{
+	if(health < 0 || (force == false && target) || (force == false && !spawner))
+		return;
+	actor newmobj;
+	if(replclass)
+		newmobj = Spawn(replclass,pos,ALLOW_REPLACE);
+	else
+		newmobj = Spawn(spawner,pos,ALLOW_REPLACE);
+	bool boss = false;
+	let sigilitem = "AnarchicSigilPower";
+	if(newmobj != null)
+		{
+			// copy everything relevant
+			newmobj.SpawnAngle = SpawnAngle;
+			newmobj.Angle		= Angle;
+			newmobj.Pitch		= Pitch;
+			newmobj.Roll		= Roll;
+			newmobj.SpawnPoint = SpawnPoint;
+			newmobj.special    = special;
+			newmobj.args[0]    = args[0];
+			newmobj.args[1]    = args[1];
+			newmobj.args[2]    = args[2];
+			newmobj.args[3]    = args[3];
+			newmobj.args[4]    = args[4];
+			newmobj.special1   = special1;
+			newmobj.special2   = special2;
+			newmobj.SpawnFlags = SpawnFlags & ~MTF_SECRET;	// MTF_SECRET needs special treatment to avoid incrementing the secret counter twice. It had already been processed for the spawner itself.
+			newmobj.HandleSpawnFlags();
+			newmobj.SpawnFlags = SpawnFlags;
+			newmobj.bCountSecret = SpawnFlags & MTF_SECRET;	// "Transfer" count secret flag to spawned actor
+			newmobj.ChangeTid(tid);
+			newmobj.Vel	= Vel;
+			newmobj.master = master;	// For things such as DamageMaster/DamageChildren, transfer mastery.
+			newmobj.target = target;
+			newmobj.tracer = tracer;
+			newmobj.CopyFriendliness(self, false);
+			if(CountInv(sigilitem)) newmobj.species = species;
+			if (!bDropped) newmobj.bDropped = false;
+			// Handle special altitude flags
+			if (newmobj.bSpawnCeiling)
+			{
+				newmobj.SetZ(newmobj.ceilingz - newmobj.Height - SpawnPoint.Z);
+			}
+			else if (newmobj.bSpawnFloat) 
+			{
+				double space = newmobj.ceilingz - newmobj.Height - newmobj.floorz;
+				if (space > 48)
+				{
+					space -= 40;
+					newmobj.SetZ((space * random[randomspawn]()) / 256. + newmobj.floorz + 40);
+				}
+				newmobj.AddZ(SpawnPoint.Z);
+			}
+			if (newmobj.bMissile && !(newmobj is 'RandomSpawner'))
+				newmobj.CheckMissileSpawn(0);
+			// Bouncecount is used to count how many recursions we're in.
+			if (newmobj is 'RandomSpawner')
+				newmobj.bouncecount = ++bouncecount;
+			// If the spawned actor has either of those flags, it's a boss.
+			if (newmobj.bBossDeath || newmobj.bBoss)
+				boss = true;
+			// If a replaced actor has either of those same flags, it's also a boss.
+			readonly<Actor> rep = GetDefaultByType(GetReplacee(GetClass()));
+			if (rep && (rep.bBossDeath || rep.bBoss))
+				boss = true;
+		}
+	if(newmobj is "PandMonster")
+		{
+		let g = PandGlobalVariables.Get();
+		let pmons = PandMonster(newmobj);
+		if(pmons.bAnarchicBoss)
+			pmons.anarchic = true;
+		if(noaugments)
+			{
+			pmons.bNOAUGMENTS = true;
+			}
+		if(giveaugments && mon_augcount && g && g.Insurrection && !PandMonster(newmobj).bNOAUGMENTS && pan_augmentedenemies)
+			{
+			pmons.mon_aug_str = mon_aug_str;
+			pmons.mon_aug_prs = mon_aug_prs;
+			pmons.mon_aug_hst = mon_aug_hst;
+			pmons.mon_aug_bls = mon_aug_bls;
+			pmons.mon_aug_flm = mon_aug_flm;
+			pmons.mon_aug_sup = mon_aug_sup;
+			pmons.mon_augcount = mon_augcount;
+			pmons.DoAugmentStuff();
+			}
+		}
+	ClearCounters();
+	if(boss)
+		{
+		tracer = newmobj;
+		ThinkerIterator swaptargets = ThinkerIterator.Create("Actor");
+		Actor mo;
+		while(mo = Actor(swaptargets.Next()))
+			{
+			if(mo.target && mo.target == self)
+				mo.target = newmobj;
+			}
+		Pand_OnReplace();
+		SetStateLabel("Oopsie");
+		A_ChangeLinkFLags(1);
+		bNOINTERACTION = true;
+		bISMONSTER = false;
+		for(int a = 0;a<10;a++)
+			A_StopSound(a);
+		}
+	else
+		{
+		A_RemoveChildren(RMVF_EVERYTHING);
+		Destroy();
+		}
+	}
+
+  virtual void Pand_OnReplace()
+	{
+
+	}
+
+  virtual void Pand_OnAnarchic()
+	{
+
+	}
+
+  States
+  {
+  Crush:
+  GenericCrush:
+	TNT1 A 0
+		{
+		let g = VerySatisfyingSquish(Spawn("VerySatisfyingSquish",pos));
+		if(g)
+			{
+			g.master = self;
+			g.translation = bloodtranslation;
+			}
+		}
+	TNT1 A -1;
+	Stop;
+  Oopsie:
+	TNT1 A 1;
+	TNT1 A 10
+		{
+		if(!tracer || (tracer.health <= 0 && (tracer.CurState.Tics == -1 || !tracer.CurState.NextState)))
+			{
+			A_BossDeath();
+			Destroy();
+			}
+		}
+	Wait;
+  	}
+}
+
+Mixin Class ChaosEnemy
+{
+  Default
+  {
+  PandMonster.Species2 "Chaos";
+  PandMonster.TagColor "[j5]";
+  }
+
+  override bool CanCollideWith(Actor other, bool passive)
+	{
+	let g = PandGlobalVariables.Get();
+	string otherspec = "None";
+	if(other is "PandMonster")
+		otherspec = PandMonster(other).spec2;
+	if(g && g.SpawnEventActive == 6 && otherspec == "Chaos") return false;
+	if(other.master && other.master is "ChaosMonolith") return false;
+	if(other.target && other.target.master && other.bNOBLOCKMAP == true && other.target.master is "ChaosMonolith" && other.target.Species == "Chaos") return false;
+	else return Super.CanCollideWith(other,passive);
+	}
+
+  void ChaosDie()
+	{
+	if(master && master is "ChaosMonolith")
+		master.TakeInventory("MonolithSpawnCount",1);
+	}
+
+  void DropChaoticEssence(int chance = 256, int amount = 1)
+	{
+	let g = PandGlobalVariables.Get();
+	if(g && g.GotChaosWeapon > 0)
+		{
+		for(int a = 0;a < amount;a++)
+		if(amount <= 3)
+			A_DropItem("ChaoticEssenceAmmoPickup",10,chance);
+		else
+			A_SpawnItemEx("ChaoticEssenceAmmoPickup",frandom(0,6),0,frandom(2,4),frandom(0,8),0,frandom(0,4),random(0,360),failchance:256-chance);
+		}
+	}
+}
+
+Mixin Class AbyssalEnemy
+{
+  Default
+  {
+  PandMonster.Species2 "Abyssal";
+  PandMonster.TagColor "[v4]";
+  StencilColor "DarkBlue";
+  +PANDMONSTER.ABYSSALBOSS;
+  }
+
+  int dmgtaken;
+  int dmgwait;
+  int rush;
+  int dmgthresh;
+
+  override int DamageMobj(Actor inflictor, Actor source, int damage, Name mod, int flags, double angle)
+	{
+	if(PandMonster(self))
+		{
+		let pmon = PandMonster(self);
+		if(pmon.bLOWTIERBOSS) dmgthresh = 250;
+		if(pmon.bMIDTIERBOSS) dmgthresh = 350;
+		if(pmon.bHIGHTIERBOSS) dmgthresh = 450;
+		if(pmon.bSUPERTIERBOSS) dmgthresh = 600;
+		}
+	if(source && source.bISMONSTER == true && source is "PandMonster")
+		{
+		let source2 = PandMonster(source);
+		if(source.bDONTHARMSPECIES == true && spec2 != "None" && spec2 == source2.spec2)
+			return 0;
+		}
+	dmgtaken += damage;
+	if(!bNOPAIN && dmgtaken >= dmgthresh && health > 0)
+		{
+		bNOPAIN = true;
+		GiveInventory("AbyssalResistance",1);
+		if(CountInv("AbyssalDashCooldown"))
+			{
+			A_StartSound("Abyssal/Resistance",11);
+			bNOPAIN = false;
+			}
+		else
+			{
+			rush += 20;
+			dmgtaken = 50;
+			GiveInventory("AbyssalDashCooldown",1);
+			GiveInventory("AbyssalAttackCooldown",1);
+			SetStateLabel("PainTeleport");
+			}
+		}
+	return PandMonster.DamageMobj(inflictor,source,damage,mod,flags,angle);
+	}
+
+  static const name AbyssShield[] =
+	{
+	"AbyssalShield_Plasma",
+	"AbyssalShield_Bullet",
+	"AbyssalShield_Explosive"
+	};
+
+  bool CheckAbyssalShield()
+	{
+	if(CountInv("AbyssalShield_Plasma") || CountInv("AbyssalShield_Bullet") || CountInv("AbyssalShield_Explosive"))
+		return true;
+	else
+		return false;
+	}
+
+  void StartAbyssShield(double fx_scalex = 1.0, double fx_scaley = -1)
+	{
+	let whichshield = random(0,2);
+	GiveInventory(AbyssShield[whichshield],1);
+	abyss_shieldfx = Spawn("AbyssalShieldEffect",pos);
+	abyss_shieldfx.master = self;
+	if(fx_scaley == -1) fx_scaley = fx_scalex;
+	abyss_shieldfx.A_SetScale(fx_scalex,fx_scaley);
+	if(whichshield == 1) abyss_shieldfx.A_SetTranslation("AbyssShieldBullet");
+	if(whichshield == 2) abyss_shieldfx.A_SetTranslation("AbyssShieldExplosive");
+	}
+
+  void AbyssTick()
+	{
+	if(health > 0 && !IsFrozen())
+		{
+		A_SpawnItemEx("AbyssalGhost",-1,0,0,-0.5,frandom(-0.5,0.5),0.5,0,SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
+		A_SpawnParticle("0000FF",SPF_RELATIVE,random(10,14),frandom(4,8),random(0,360),random(0,radius),0,random(4,height),frandom(0,5),0,frandom(1,3),0,0,2,1,-1,-1);
+		A_SpawnItemEx("AbyssalSmoke",frandom(0,radius-10),0,frandom(5,height),frandom(-0.5,0.5),0,frandom(-1,1),random(0,360));
+		A_SpawnItemEx("AbyssalSmoke",frandom(0,radius-10),0,frandom(0,5),frandom(0,1.5),0,0,random(0,360));
+		}
+	if(dmgtaken > 0 && dmgwait >= 35)
+		{
+		dmgtaken -= 25;
+		if(dmgtaken < 0)
+			dmgtaken = 0;
+		dmgwait = 0;
+		}
+	else
+		dmgwait++;
+	}
+
+  void AbyssalChase(int chasetic, float yeet = -1.0, int rushchance = 70)
+	{
+	if(random(1,rushchance) == 1 && !rush)
+		rush = 100;
+	if(rush)
+		{
+		A_Recoil(yeet);
+		A_SpawnItemEx("AbyssalDashGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+		A_SetTics(chasetic);
+		rush--;
+		}
+	if(CountInv("AbyssalAttackCooldown"))
+		A_Chase(null,null);
+	else
+		A_Chase();
+	}
+
+  void AbyssalDash(int chance, int type = 1)
+	{
+	A_Stop();
+	if(random(1,100) <= chance && health > 0)
+		{
+		let oldspeed = speed;
+		A_SetSpeed(oldspeed*2);
+		A_SpawnItemEx("AbyssalDashEffect",flags:SXF_SETMASTER);
+		if(type < 3)
+			{
+			for(int a = 0;a<=30;a++)
+				{
+				if(type == 1)
+					A_Chase(null,null);
+				else if(type == 2)
+					A_Wander();
+				A_SpawnItemEx("AbyssalDashGhost",flags:SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSCALE);
+				for(int a = 0;a<2;a++)
+					A_SpawnParticle("000FA6",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),random(0,360),frandom(0,20),0,frandom(10,100),frandom(0,2),0,frandom(-2,2),0,0,0,1,-1,-1);
+				}
+			}
+		A_SetSpeed(oldspeed);
+		A_SpawnItemEx("AbyssalDashEffect",flags:SXF_SETMASTER);
+		}
+	}
+}
+
+Class AbyssalDashEffect : EcclesiarchDashEffect
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Abyssal/Teleport",1);
+	TNT1 A 1
+		{
+		if(fxloop == 4)
+			SetStateLabel("Null");
+		//A_Warp(AAPTR_MASTER,0,0,32);
+		fxloop++;
+		A_SpawnItemEx("BlueBFGLightningTrail",0,0,random(10,90));
+		for(int a = 0;a<=5;a++)
+			A_SpawnParticle("000FA6",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(20,30),random(0,360),frandom(0,20),0,frandom(10,100),frandom(0,4),0,frandom(-3,5),0,0,0,1,-1,-1);
+		A_SpawnItemEx("AbyssalEffectSmoke",random(0,radius-10),0,random(10,height),frandom(0,1),0,frandom(-0.5,0.5),random(0,360));
+		}
+	Goto Spawn+1;
+	}
+}
+
+Class AbyssalResistance : PowerProtection
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Powerup.Duration 8;
+  DamageFactor "Normal", 0.25;
+  }
+}
+
+Class AbyssalDashCooldown : Cooldown { Default { Powerup.Duration -3; } }
+Class AbyssalAttackCooldown : Cooldown { Default { Powerup.Duration -1; } }
+
+Class EnemyCyberneticArmorShield : Actor
+{
+  Default
+  {
+  Radius 30;
+  Height 60;
+  Health 500;
+  Scale 2.0;
+  Renderstyle "Add";
+  DamageFactor "Explosive", 0.5;
+  DamageFactor "Plasma", 1.2;
+  RadiusDamageFactor 0.5;
+  +NORADIUSDMG;
+  +SHOOTABLE;
+  +NOBLOOD;
+  +THRUSPECIES;
+  +FLATSPRITE;
+  +SOLID;
+  +NOGRAVITY;
+  +DONTSPLASH;
+  +BRIGHT;
+  +DONTTHRUST;
+  Tag "Cybernetic Shield";
+  }
+  
+  int ShieldTimer;
+  bool noraddmg;
+  
+  States
+  {
+  Spawn:
+	TNT1 A 1;
+	CAF1 ABCDEFFGGHHIIJJ 1
+		{
+		A_SpawnParticle("Red",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom(-45,45),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,40,0,0,0,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+  Spawn2:
+	CAFX B 1 
+		{
+		A_SpawnParticle("Red",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom(-45,45),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,40,0,0,0,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		if(master)
+			{
+			if(noraddmg == false)
+				master.bNORADIUSDMG = false;
+			master.TakeInventory("EnemyCyberneticArmorShieldActive",1);
+			}
+		bFLATSPRITE = false;
+		A_StartSound("weapons/bfgx",1);
+		}
+	CAF3 AABBCCDDEFGHIJKL 1
+		{
+		A_SpawnParticle("Red",SPF_FULLBRIGHT|SPF_RELATIVE,10,10,0,frandom(-5,5),frandom(-45,45),frandom(4,56),frandom(-6,6),frandom(-6,6),frandom(-6,6));
+		A_SetScale(Scale.X+0.02);
+		A_FadeOut(0.03);
+		}
+	Wait;
+	}
+	
+  override void Tick()
+	{
+	if(!bNOPAIN)
+		ShieldTimer--;
+	if(master && master.Health <= 0 || ShieldTimer == 0)
+		SetStateLabel("Death");
+	else if(!master)
+		SetStateLabel("Death");
+	Super.Tick();
+	}
+	
+  override void PostBeginPlay()
+	{
+	if(master)
+		{
+		species = master.GetSpecies();
+		master.GiveInventory("EnemyCyberneticArmorShieldActive",1);
+		master.A_StartSound("CyberArmor/ShieldStart",7);
+		if(master.bNORADIUSDMG)
+			noraddmg = true;
+		else
+			master.bNORADIUSDMG = true;
+		}
+	A_StartSound("CyberArmor/ShieldLoop",1,CHANF_LOOP);
+	Super.PostBeginPlay();
+	ShieldTimer = 400;
+	pitch = 270;
+	}
+	
+  override bool CanCollideWith(Actor other, bool passive)
+	{
+	if(!other) return false;
+	if(!master) return false;
+	if(!other.target) return false;
+	if(other.bNOBLOCKMAP == true && other.target.GetSpecies() == master.GetSpecies()) return false;
+	if(other == master) return false;
+    return true;
+	}
+}
+
+Class EnemyCyberneticArmorShieldActive : Inventory { Default { Inventory.MaxAmount 1; } }
+
+Class EnemyCyberneticArmorShieldNoTimer : Actor
+{
+  Default
+  {
+  Radius 30;
+  Height 60;
+  Health 1500;
+  Scale 2.0;
+  Renderstyle "Add";
+  DamageFactor "Explosive", 0.5;
+  DamageFactor "Plasma", 1.2;
+  RadiusDamageFactor 0.5;
+  +NORADIUSDMG;
+  +SHOOTABLE;
+  +NOBLOOD;
+  +THRUSPECIES;
+  +FLATSPRITE;
+  +SOLID;
+  +NOGRAVITY;
+  +DONTSPLASH;
+  +BRIGHT;
+  +DONTTHRUST;
+  Tag "Cybernetic Shield";
+  }
+  
+  bool noraddmg;
+  
+  States
+  {
+  Spawn:
+	TNT1 A 1;
+	CAF1 ABCDEFFGGHHIIJJ 1
+		{
+		A_SpawnParticle("Red",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom(-45,45),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,40,0,0,0,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+  Spawn2:
+	CAFX B 1 
+		{
+		A_SpawnParticle("Red",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom(-45,45),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,40,0,0,0,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		if(master)
+			{
+			if(noraddmg == false)
+				master.bNORADIUSDMG = false;
+			master.TakeInventory("EnemyCyberneticArmorShieldActive",1);
+			}
+		bFLATSPRITE = false;
+		A_StartSound("weapons/bfgx",1);
+		}
+	CAF3 AABBCCDDEFGHIJKL 1
+		{
+		A_SpawnParticle("Red",SPF_FULLBRIGHT|SPF_RELATIVE,10,10,0,frandom(-5,5),frandom(-45,45),frandom(4,56),frandom(-6,6),frandom(-6,6),frandom(-6,6));
+		A_SetScale(Scale.X+0.02);
+		A_FadeOut(0.03);
+		}
+	Wait;
+	}
+	
+  override void Tick()
+	{
+	if(master && master.Health <= 0 && bFLATSPRITE)
+		SetStateLabel("Death");
+	else if(!master)
+		SetStateLabel("Death");
+	Super.Tick();
+	}
+	
+  override void PostBeginPlay()
+	{
+	if(master)
+		{
+		species = master.GetSpecies();
+		master.GiveInventory("EnemyCyberneticArmorShieldActive",1);
+		master.A_StartSound("CyberArmor/ShieldStart",7);
+		if(master.bNORADIUSDMG)
+			noraddmg = true;
+		else
+			master.bNORADIUSDMG = true;
+		}
+	A_StartSound("CyberArmor/ShieldLoop",1,CHANF_LOOP);
+	Super.PostBeginPlay();
+	pitch = 270;
+	}
+	
+  override bool CanCollideWith(Actor other, bool passive)
+	{
+	if(!other) return false;
+	if(!master) return false;
+	if(!other.target) return false;
+	if(other.bNOBLOCKMAP == true && other.target.GetSpecies() == master.GetSpecies()) return false;
+	if(other == master) return false;
+    return true;
+	}
+}
+
+Class GreenEnemyCyberneticArmorShieldNoTimer : EnemyCyberneticArmorShieldNoTimer
+{
+  States
+  {
+  Spawn:
+	TNT1 A 1;
+	CAF0 ABCDEFFGGHHIIJJ 1
+		{
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom(-45,45),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,40,0,0,0,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+  Spawn2:
+	CAFX A 1 
+		{
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom(-45,45),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,40,0,0,0,WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		if(master)
+			{
+			if(noraddmg == false)
+				master.bNORADIUSDMG = false;
+			master.TakeInventory("EnemyCyberneticArmorShieldActive",1);
+			}
+		bFLATSPRITE = false;
+		A_StartSound("weapons/bfgx",1);
+		}
+	CAF2 AABBCCDDEFGHIJKL 1
+		{
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,10,10,0,frandom(-5,5),frandom(-45,45),frandom(4,56),frandom(-6,6),frandom(-6,6),frandom(-6,6));
+		A_SetScale(Scale.X+0.02);
+		A_FadeOut(0.03);
+		}
+	Wait;
+	}
+}
+
+Class MonsterAugmentNumber : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  Renderstyle "Add";
+  Scale 1.2;
+  }
+
+  int aug_str; //Strength
+  int aug_prs; //Precision
+  int aug_hst; //Haste
+  int aug_bls; //Blast
+  int aug_chs; //Chaos
+  int aug_sup; //Superior
+
+  States
+  {
+  Spawn:
+	AUGN "#" 1;
+	Wait;
+  	}
+
+  override void Tick()
+	{
+	if(master && master.health > 0 && master.bISMONSTER)
+		A_Warp(AAPTR_MASTER,master.radius,0,master.height+10,3,WARPF_USECALLERANGLE|WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+	else
+		Destroy();
+	Super.Tick();
+	}
+}
+
+Class MonsterAugmentNumber2 : MonsterAugmentNumber
+{
+  override void Tick()
+	{
+	Super.Tick();
+	A_SpawnItemEx("BrightSphereEffect2",flags:SXF_TRANSFERSCALE|SXF_TRANSFERTRANSLATION|SXF_TRANSFERSPRITEFRAME);
+	}
+}
+
+Class MonsterAugmentStrength : Inventory
+{
+  Default
+  {
+  Inventory.MaxAmount 10;
+  }
+
+  override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
+	{
+	if(!passive && damage > 0)
+		{
+		newdamage = damage+(damage/6)*Amount;
+		}
+	}
+}
+
+Class MonsterAugmentHaste : Inventory
+{
+  Default
+  {
+  Inventory.MaxAmount 10;
+  }
+
+  private AnimSpeedScaler scaler;
+
+  override void AttachToOwner(actor other)
+	{
+	scaler.target = other;
+	Super.AttachToOwner(other);
+	}
+
+  override void Tick()
+  	{
+	Super.Tick();
+	scaler.Scale = Amount*-0.13;
+	if(!IsFrozen()) scaler.Tick();
+	}
+
+  override void OwnerDied()
+  	{
+	Destroy();
+  	}
+}
+
+Class AugmentedMonsterDropper : Actor
+{
+  static const name AugmentDrop[] =
+	{
+	"StrengthAugment",
+	"PrecisionAugment",
+	"HasteAugment",
+	"SuperiorAugment",
+	"BlastAugment",
+	"FlameAugment",
+	"ChaosAugment",
+	"AugmentFormatter"
+	};
+
+  int augcount;
+  array<string> augdroplist;
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(tracer && tracer.bSOLID == false && tracer is "PandMonster")
+		{
+		let pmons = PandMonster(tracer);
+		augcount = pmons.mon_augcount;
+		for(int a = 0;a<pmons.mon_aug_str;a++) augdroplist.Push(AugmentDrop[0]);
+		for(int a = 0;a<pmons.mon_aug_prs;a++) augdroplist.Push(AugmentDrop[1]);
+		for(int a = 0;a<pmons.mon_aug_hst;a++) augdroplist.Push(AugmentDrop[2]);
+		for(int a = 0;a<pmons.mon_aug_bls;a++) augdroplist.Push(AugmentDrop[4]);
+		for(int a = 0;a<pmons.mon_aug_flm;a++) augdroplist.Push(AugmentDrop[5]);
+		if(tracer.bBOSS)
+			{
+			if(pmons.mon_aug_sup) tracer.A_DropItem(AugmentDrop[3]);
+			if(augcount > 5) tracer.A_DropItem(AugmentDrop[7],1,32);
+			if(augcount > 7) tracer.A_DropItem(AugmentDrop[7],1,32);
+			if(augcount > 9) tracer.A_DropItem(AugmentDrop[7]);
+			for(int a = 0;a<3;a++)
+				{
+				if(augdroplist.Size() == 0) break;
+				let dingy = random(0,augdroplist.Size()-1);
+				tracer.A_DropItem(augdroplist[dingy]);
+				augdroplist.Delete(dingy);
+				augdroplist.ShrinkToFit();
+				}
+			while(augdroplist.Size() > 0)
+				{
+				tracer.A_DropItem(augdroplist[0],1,32);
+				augdroplist.Delete(0);
+				augdroplist.ShrinkToFit();
+				}
+			}
+		else if(tracer.SpawnHealth() < 800)
+			{
+			if(pmons.mon_aug_sup) tracer.A_DropItem(AugmentDrop[3],1,64);
+			if(augcount > 5) tracer.A_DropItem(AugmentDrop[7],1,20);
+			if(augcount > 7) tracer.A_DropItem(AugmentDrop[7],1,20);
+			if(augcount > 9) tracer.A_DropItem(AugmentDrop[7],1,64);
+			while(augdroplist.Size() > 0)
+				{
+				tracer.A_DropItem(augdroplist[0],1,32);
+				augdroplist.Delete(0);
+				augdroplist.ShrinkToFit();
+				}
+			}
+		else
+			{
+			if(pmons.mon_aug_sup) tracer.A_DropItem(AugmentDrop[3],1,100);
+			if(augcount > 5) tracer.A_DropItem(AugmentDrop[7],1,25);
+			if(augcount > 7) tracer.A_DropItem(AugmentDrop[7],1,25);
+			if(augcount > 9) tracer.A_DropItem(AugmentDrop[7],1,200);
+			for(int a = 0;a<3;a++)
+				{
+				if(augdroplist.Size() == 0) break;
+				let dingy = random(0,augdroplist.Size()-1);
+				tracer.A_DropItem(augdroplist[dingy],1,128);
+				augdroplist.Delete(dingy);
+				augdroplist.ShrinkToFit();
+				}
+			while(augdroplist.Size() > 0)
+				{
+				tracer.A_DropItem(augdroplist[0],1,32);
+				augdroplist.Delete(0);
+				augdroplist.ShrinkToFit();
+				}
+			}
+		Destroy();
+		}
+	}
+}
+
+Class DropsAbyssalWeak : RandomSpawner
+{
+  Default
+  {
+  DropItem "Soulsphere", 256, 1;
+  }
+}
+
+Class DropsAbyssalMid : RandomSpawner
+{
+  Default
+  {
+  DropItem "BlueArmor", 256, 1;
+  }
+}
+
+Class DropsAbyssalStrong : RandomSpawner
+{
+  Default
+  {
+  DropItem "InvulnerabilitySphere", 256, 1;
+  }
+}
+
+Class AbyssalShield_Base : PowerProtection
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  +INVENTORY.ALWAYSPICKUP;
+  Powerup.Duration 0x7FFFFFFD;
+  }
+
+  int abysshealth;
+  name shieldclass;
+  property Shield: shieldclass;
+
+  override void InitEffect()
+	{
+	Super.InitEffect();
+	if(Owner)
+		abysshealth = Owner.Health/2;
+	}
+
+  override void DoEffect()
+	{
+	Super.DoEffect();
+	if(Owner && (Owner.Health <= abysshealth || Owner.Health <= 0))
+		{
+		let pmon = PandMonster(Owner);
+		if(pmon && pmon.abyss_shieldfx)
+			{
+			if(pmon.health > 0)
+				pmon.SetStateLabel("LongPain");
+			Spawn(shieldclass,(pmon.pos.x,pmon.pos.y,pmon.pos.z+(pmon.Height/2)));
+			pmon.abyss_shieldfx.Destroy();
+			}
+		Destroy();
+		}
+	}
+
+  override void EndEffect()
+	{
+	Super.EndEffect();
+	if(Owner)
+		{
+		let pmon = PandMonster(Owner);
+		if(pmon && pmon.abyss_shieldfx)
+			{
+			Spawn(shieldclass,(pmon.pos.x,pmon.pos.y,pmon.pos.z+(pmon.Height/2)));
+			pmon.abyss_shieldfx.Destroy();
+			}
+		//Destroy();
+		}
+	}
+}
+
+Class AbyssalShield_Plasma : AbyssalShield_Base
+{
+  Default
+  {
+  DamageFactor "Plasma", 0.2;
+  AbyssalShield_Base.Shield "AbyssShieldExplosion_Plasma";
+  }
+}
+
+Class AbyssalShield_Bullet : AbyssalShield_Base
+{
+  Default
+  {
+  DamageFactor "Bullet", 0.2;
+  AbyssalShield_Base.Shield "AbyssShieldExplosion_Bullet";
+  }
+}
+
+Class AbyssalShield_Explosive : AbyssalShield_Base
+{
+  Default
+  {
+  DamageFactor "Explosive", 0.2;
+  AbyssalShield_Base.Shield "AbyssShieldExplosion_Explosive";
+  }
+}
+
+Class AbyssalShieldEffect : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +MASTERNOSEE;
+  +BRIGHT;
+  Renderstyle "Add";
+  Alpha 0.15;
+  }
+
+  States
+  {
+  Spawn:
+	ASHI AABBCCDDEEFFGGHH 1
+		{
+		A_Warp(AAPTR_MASTER,flags:WARPF_INTERPOLATE);
+		if(!master || !master.bISMONSTER)
+			Destroy();
+		}
+	Loop;
+  	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(visdir > 0)
+		{
+		Alpha += 1/64.;
+		if(Alpha >= 0.3)
+			{
+			Alpha = 0.3;
+			visdir = -1;
+			}
+		}
+		else
+		{
+		Alpha -= 1/64.;
+		if(Alpha <= 0.0)
+			{
+			Alpha = 0.0;
+			visdir = 1;
+			}
+		}
+	}
+}
+
+Class AbyssShieldExplosion_Plasma : BlueBossDeathExplode
+{
+  Default
+  {
+  Scale 1.5;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_StartSound("Boss/Explosion",1,CHANF_OVERLAP);
+		A_StartSound("AbyssExplosion",1,CHANF_OVERLAP);
+		for(user_fx = 0;user_fx<=50;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(5,12),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,8),0,frandom(-8,8),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	TNT1 A 0 A_QuakeEx(5,5,5,12,0,500,0,QF_SCALEDOWN,0,0,0,200);
+	BBXP AAAAABBBBBCCCCCDDDDDEEEEEFFFFF 1 Bright A_SetScale(Scale.X+0.03);
+	Stop;
+	}
+}
+
+Class AbyssShieldExplosion_Bullet : NormalBossDeathExplode
+{
+  Default
+  {
+  Scale 1.5;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_StartSound("Boss/Explosion",1,CHANF_OVERLAP);
+		A_StartSound("AbyssExplosion",1,CHANF_OVERLAP);
+		for(user_fx = 0;user_fx<=50;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(5,12),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,8),0,frandom(-8,8),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	TNT1 A 0 A_QuakeEx(5,5,5,12,0,500,0,QF_SCALEDOWN,0,0,0,200);
+	BAXP AAAAABBBBBCCCCCDDDDDEEEEEFFFFF 1 Bright A_SetScale(Scale.X+0.03);
+	Stop;
+	}
+}
+
+Class AbyssShieldExplosion_Explosive : RedBossDeathExplode
+{
+  Default
+  {
+  Scale 1.5;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_StartSound("Boss/Explosion",1,CHANF_OVERLAP);
+		A_StartSound("AbyssExplosion",1,CHANF_OVERLAP);
+		for(user_fx = 0;user_fx<=50;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(5,12),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,8),0,frandom(-8,8),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	TNT1 A 0 A_QuakeEx(5,5,5,12,0,500,0,QF_SCALEDOWN,0,0,0,200);
+	BRXP AAAAABBBBBCCCCCDDDDDEEEEEFFFFF 1 Bright A_SetScale(Scale.X+0.03);
+	Stop;
+	}
+}
+
+Class Pand_FriendlyMonsterEffect : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "Add";
+  }
+
+  States
+  {
+  Spawn:
+	TNT1 A 1
+		{
+		if(master && PandMonster(master) && master.Health <= 0)
+			{
+			let pmon = PandMonster(master);
+			pmon.bFRIENDLY = false;
+			pmon.Species = pmon.Default.Species;
+			pmon.spec2 = pmon.Default.spec2;
+			pmon.A_SetSpeed(pmon.Default.speed);
+			Destroy();
+			}
+		if(master)
+			{
+			SetOrigin(master.pos,true);
+			angle = master.angle;
+			A_SpawnParticleEx("FF7AE2",picnum,STYLE_Add,SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(5,8),random(0,360),frandom(0,master.Radius),0,frandom(0,master.Height),frandom(-1,1),0,frandom(0,3),0,0,0,1,-1,-1);
+			}
+		}
+	Loop;
+  	}
+}
+
+Class Pand_BossSpawnSound : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  SeeSound "Apollyon/Sight"; //default sound
+  }
+  States
+  	{
+  Spawn:
+	TNT1 A 10;
+	TNT1 A 0
+		{
+		if(Level.MapName == "montest") { Destroy(); return; }
+		let hnd = Pand_TestHandler(EventHandler.Find("Pand_TestHandler"));
+		if(hnd.bossticsound > 3000)
+			Destroy();
+		if(hnd.bossticsound > 0)
+			A_SetTics(hnd.bossticsound);
+		hnd.bossticsound += Health;
+		}
+	TNT1 A 10
+		{
+		if(tracer) tracer.A_StartSound(SeeSound,2,attenuation:0);
+		else A_StartSound(SeeSound,1,attenuation:0);
+		}
+	Stop;
+	}
+}

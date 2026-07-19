@@ -1,0 +1,230 @@
+//===========================================================================
+// BVCH God Complex - CVAR-gated spawn picker actors (used by RandomSpawner DropItem)
+//===========================================================================
+
+class BVCH_GC_Picker : Actor
+{
+	Default
+	{
+		+NOINTERACTION
+		+NOBLOCKMAP
+	}
+}
+
+class BVCH_GC_Pick_Exos : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_Exos", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_NaziDeathKnight : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_NaziDeathKnight", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_Heresiarch : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_Heresiarch", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_AbyssalSatyr : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_AbyssalSatyr", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_SpiderOverlord : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_SpiderOverlord", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_PhaseWarlord : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_PhaseWarlord", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_LordAsmodeus : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_LordAsmodeus", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_Terminator : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_Terminator", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_Widowmaker : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_Widowmaker", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_Arcradimus : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_Arcradimus", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_PhaseOverlord : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_PhaseOverlord", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_AncientAvenger : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_AncientAvenger", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_AnomalySoldier : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.Enabled())
+				A_SpawnItemEx("BVCH_GC_AnomalySoldier", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+class BVCH_GC_Pick_Toohoo : BVCH_GC_Picker
+{
+	States
+	{
+	Spawn:
+		TNT1 A 0 NoDelay
+		{
+			if (BVCH_GCOptions.ToohooEnabled())
+			{
+				Name choices[10] = {
+					'BVCH_GC_Lamia', 'BVCH_GC_MagaReimu', 'BVCH_GC_Mainyu', 'BVCH_GC_ONIMIKOZERO',
+					'BVCH_GC_Plamexis', 'BVCH_GC_SinGenjitsu', 'BVCH_GC_Tatsuya', 'BVCH_GC_MoonbitchSpawn',
+					'BVCH_GC_Uroboros', 'BVCH_GC_Yorihime'
+				};
+				int idx = random(0, 9);
+				A_SpawnItemEx(choices[idx], 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			}
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}

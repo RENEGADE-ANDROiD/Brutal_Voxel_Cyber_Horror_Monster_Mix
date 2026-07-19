@@ -1,0 +1,1083 @@
+Class ChaosEcclesiarch : NewCyberdemon
+{
+  Default
+  {
+  Health 6000;
+  Scale 1.1;
+  Speed 20;
+  PainChance 20;
+  +MISSILEEVENMORE;
+  +DONTTHRUST;
+  +DONTGIB;
+  -PANDMONSTER.CYBERNETIC;
+  StencilColor "DarkGreen";
+  DamageFactor "Chaos", 0.2;
+  DamageFactor "Explosive", 0.8;
+  DamageFactor "Plasma", 1.1;
+  BloodColor "DarkGreen";
+  SeeSound "Ecclesiarch/Sight";
+  ActiveSound "Ecclesiarch/Active";
+  PainSound "Ecclesiarch/Pain";
+  DeathSound "Ecclesiarch/Death";
+  DropItem "DemonicEssence", 256, 80;
+  DropItem "PandArmorReconstructionKit", 128;
+  DropItem "PandNewCell", 256, 20;
+  DropItem "PandNewCell", 256, 20;
+  DropItem "PandNewCell", 256, 20;
+  DropItem "PandNewCell", 128, 20;
+  DropItem "PandNewCell", 128, 20;
+  DropItem "RandomSidegrade", 256;
+  DropItem "Soulsphere", 256;
+  //DropItem "ChaosChestplate", 256;
+  PandMonster.TagColor "[j5]";
+  PandMonster.Species2 "Chaos";
+  Tag "Chaos Ecclesiarch";
+  Obituary "%o was indoctrinated by the Chaos Ecclesiarch.";
+  PandMonster.MenuPic "CHRCA1C1";
+  PandMonster.MenuTitle "\c[j5]Great Indoctrinator";
+  }
+  int awakened;
+  actor orb1;
+  actor orb2;
+  actor superball;
+  actor cast;
+  actor aura;
+  int paintime;
+  int oldhealth;
+  actor dthxpl;
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"The highest ranking caster of the \c[j5]Chaos\c- cult. Leads and grants power to all of the various casters of the \c[j5]Chaos\c- beastiary. A true master of every path of casting and is able to use almost all abilities of every \c[j5]Cryptek\c- variant combined. Do not underestimate it.
+
+It holds a slight bit of \c[j5]Sacrosanct\c- vitality, summoning and dropping the \c[q6]Aeonstave\c- upon defeat. Perhaps something can awaken the deep \c[j5]Sacrosanct\c- vitality within?";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+	CHRC A 10 A_LookEx(LOF_FULLVOLSEESOUND,0,0,0,180,"See2");
+	Loop;
+  Idle:
+	CHRC A 10 A_Look;
+	Loop;
+  See2:
+	CHRC I 20 { bNOPAIN = true; }
+	CHRC I 10 A_StartSound("Ecclesiarch/Awaken",12,0,1.0,0);
+	CHRC IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII 2 Bright
+		{
+		A_SpawnItemEx("BFGLightningTrail",0,0,random(10,90));
+		A_SpawnItemEx("BFGLightningTrail",0,0,random(10,90));
+		for(int a = 0;a<=3;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),random(0,360),frandom(0,30),0,frandom(10,100),frandom(0,0.3),0,frandom(2,3),0,0,0,1,-1,-1);
+		}
+	CHRC I 45 Bright
+		{
+		awakened = 1;
+		EcclesiarchOrbSpawn();
+		A_SpawnItemEx("MonolithLightning",0,0,120);
+		A_SpawnItemEx("MonolithLightningEffectSpawner",0,0,120);
+		A_QuakeEx(7,7,7,40,0,4000,"",0,0,0,0,2000);
+		A_StartSound("Ecclesiarch/Idle2",11,CHANF_LOOP);
+		bNOPAIN = false;
+		}
+	CHRC I 10;
+	Goto See;
+  RemoveOrb1:
+	CHRC J 30
+		{
+		bNOPAIN = true;
+		A_StartSound("Ecclesiarch/Absorb",12,0,1.0,0);
+		A_Face(orb1);
+		A_SetSpeed(speed+(default.speed*0.4));
+		orb1.SetStateLabel("Death");
+		orb1.A_FaceMaster();
+		for(int a = 0;a<360;a += 90)
+			A_SpawnItemEx("EcclesiarchOrbitingShield",0,0,0,0,0,0,a,SXF_SETMASTER|SXF_NOCHECKPOSITION);
+		}
+	CHRC JJJJJJJJJJJJJJJJJJJJ 2 Bright
+		{
+		A_SpawnItemEx("BFGLightningTrail",0,0,random(10,90));
+		A_SpawnItemEx("BFGLightningTrail",0,0,random(10,90));
+		for(int a = 0;a<=3;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),random(0,360),frandom(0,30),0,frandom(10,100),frandom(0,0.3),0,frandom(2,3),0,0,0,1,-1,-1);
+		}
+	CHRC I 50 Bright
+		{
+		A_SpawnItemEx("MonolithLightningEffectSpawner",0,0,120);
+		A_QuakeEx(7,7,7,40,0,4000,"",0,0,0,0,2000);
+		A_StartSound("Ecclesiarch/Idle1",11,CHANF_LOOP);
+		orb1.SetStateLabel("Death2");
+		for(int a = 0;a<360;a+=36)
+			A_SpawnProjectile("MonolithHomingBFG",55,0,a);
+		for(int a = 0;a<=30;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(20,30),random(0,360),frandom(0,20),0,frandom(10,100),frandom(0,4),0,frandom(-3,5),0,0,0,1,-1,-1);
+		for(int a = 0;a<=30;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(25,35),random(0,360),frandom(0,20),0,frandom(10,100),frandom(0,4),0,frandom(-3,5),0,0,2,1,-1,-1);
+		}
+	TNT1 A 0 
+		{
+		bNOPAIN = false;
+		A_KillChildren("None",KILS_KILLMISSILES);
+		}
+	Goto See;
+  RemoveOrb2:
+	CHRC J 30
+		{
+		bNOPAIN = true;
+		A_StartSound("Ecclesiarch/Absorb",12,0,1.0,0);
+		A_Face(orb2);
+		A_SetSpeed(speed+(default.speed*0.4));
+		orb2.SetStateLabel("Death");
+		orb2.A_FaceMaster();
+		for(int a = 0;a<360;a += 90)
+			A_SpawnItemEx("EcclesiarchOrbitingShield",0,0,0,0,0,0,a,SXF_SETMASTER|SXF_NOCHECKPOSITION);
+		}
+	CHRC JJJJJJJJJJJJJJJJJJJJ 2 Bright
+		{
+		A_SpawnItemEx("BFGLightningTrail",0,0,random(10,90));
+		A_SpawnItemEx("BFGLightningTrail",0,0,random(10,90));
+		for(int a = 0;a<=3;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),random(0,360),frandom(0,30),0,frandom(10,100),frandom(0,0.3),0,frandom(2,3),0,0,0,1,-1,-1);
+		}
+	CHRC I 50 Bright
+		{
+		A_SpawnItemEx("MonolithLightningEffectSpawner",0,0,120);
+		A_QuakeEx(7,7,7,40,0,4000,"",0,0,0,0,2000);
+		A_StopSound(11);
+		orb2.SetStateLabel("Death2");
+		for(int a = 0;a<360;a+=36)
+			A_SpawnProjectile("MonolithHomingBFG",55,0,a);
+		aura = Spawn("EcclesiarchAuraEffect",pos);
+		aura.master = self;
+		for(int a = 0;a<=50;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(20,30),random(0,360),frandom(0,20),0,frandom(10,100),frandom(0,4),0,frandom(-3,5),0,0,0,1,-1,-1);
+		}
+	TNT1 A 0 
+		{
+		bNOPAIN = false;
+		A_KillChildren("None",KILS_KILLMISSILES);
+		}
+	Goto See;
+  See:
+	TNT1 A 0
+		{
+		if(awakened == 0) SetStateLabel("See2");
+		if(Health <= 4000 && orb1) SetStateLabel("RemoveOrb1");
+		if(Health <= 2000 && orb2) SetStateLabel("RemoveOrb2");
+		}
+	CHRC AABB 3 A_EcclesiarchChase;
+	TNT1 A 0 A_StartSound("Ecclesiarch/Walk");
+	CHRC CCDD 3 A_EcclesiarchChase;
+	TNT1 A 0 A_StartSound("Ecclesiarch/Walk");
+	Loop;
+  Missile:
+	TNT1 A 0 
+		{
+		if(random(1,3) == 1)
+			A_StartSound("Ecclesiarch/Attack",2,CHANF_OVERLAP);
+		}
+	TNT1 A 0 A_Jump(128,"StrongEtherStorm","Barrage","BigBall");
+  Normal:
+	CHRC I 0 
+		{
+		EcclesiarchDash(40,2);
+		A_StartSound("Ecclesiarch/Ball",1);
+		EcclesiarchCast("EcclesiarchCastEffect");
+		}
+	CHRC IIII 7 Bright A_FaceTarget;
+	CHRC J 15 Bright 
+		{
+		EcclesiarchCastDestroy();
+		A_SpawnProjectile("EcclesiarchBall",55);
+		A_SpawnProjectile("CryptekEnergyBall",55,0,-15);
+		A_SpawnProjectile("CryptekEnergyBall",55,0,15);
+		if(!orb2)
+			{
+			A_SpawnProjectile("CryptekEnergyBall",55,0,-30);
+			A_SpawnProjectile("CryptekEnergyBall",55,0,30);
+			}
+		}
+	Goto See;
+  StrongEtherStorm:
+	CHRC I 0 
+		{
+		EcclesiarchDash(40,2);
+		A_StartSound("Hollow/Charge",1);
+		EcclesiarchCast("EcclesiarchCastEffectStorm");
+		}
+	CHRC IIII 10 Bright 
+		{
+		A_FaceTarget();
+		if(!orb1)
+			A_SpawnProjectile("EcclesiarchLightningBeacon");
+		}
+	TNT1 A 0
+		{
+		EcclesiarchCastDestroy();
+		A_SpawnProjectile("EcclesiarchEtherstorm",55);
+		A_SpawnProjectile("CryptekEtherstorm",55,0,-50);
+		A_SpawnProjectile("CryptekEtherstorm",55,0,50);
+		A_SpawnItemEx("CryptekEtherStormCast",0,0,55,10);
+		A_SpawnItemEx("CryptekEtherStormCast",0,0,55,10,angle:-50);
+		A_SpawnItemEx("CryptekEtherStormCast",0,0,55,10,angle:50);
+		}
+	CHRC JJJJ 5 Bright
+		{
+		if(!orb2)
+			A_SpawnProjectile("EcclesiarchLightningBeacon");
+		}
+	TNT1 A 0
+		{
+		if(target && CheckSight(target) && random(1,3) == 1)
+			SetStateLabel("Barrage");
+		}
+	Goto See;
+  Barrage:
+	CHRC I 0 
+		{
+		EcclesiarchDash(40,2);
+		EcclesiarchCast("EcclesiarchCastEffectBarrage");
+		if(!orb2)
+			attackloop = -15;
+		else if(!orb1)
+			attackloop = -8;
+		else
+			attackloop = 0;
+		}
+	CHRC IIII 7 Bright A_FaceTarget;
+	TNT1 A 0 EcclesiarchCastDestroy();
+  BarrageLoop:
+	CHRC J 6 Bright
+		{
+		if(attackloop >= 30)
+			SetStateLabel("See");
+		if(!orb2)
+			A_SetTics(4);
+		else if(!orb1)
+			A_SetTics(5);
+		A_FaceTarget();
+		A_SpawnProjectile("EcclesiarchBarrageProj",55,0,frandom(-3,3),CMF_OFFSETPITCH,frandom(-2,2));
+		A_SpawnProjectile("EcclesiarchBarrageProj",55,0,frandom(-3,3),CMF_OFFSETPITCH,frandom(-2,2));
+		A_SpawnProjectile("EcclesiarchBarrageProj2",55,0,frandom(-3,3),CMF_OFFSETPITCH,frandom(-2,2));
+		attackloop++;
+		}
+	TNT1 A 0
+		{
+		if(attackloop > 10 && random(1,8) == 1)
+			SetStateLabel("Normal");
+		else if(target && CheckSight(target))
+			SetStateLabel("BarrageLoop");
+		}
+	Goto See;
+  BigBall:
+	TNT1 A 0
+		{
+		if(CountInv("EcclesiarchBigBallCooldown"))
+			SetStateLabel("StrongEtherStorm");
+		}
+	CHRC I 0 
+		{
+		EcclesiarchDash(40,2);
+		bNOPAIN = true;
+		A_StartSound("Aeonstave/Fire2",1);
+		EcclesiarchCast("EcclesiarchCastEffectBigBall");
+		}
+	CHRC IIIIII 10 Bright A_FaceTarget;
+	CHRC J 30 Bright 
+		{
+		if(cast)
+			cast.SetStateLabel("Death");
+		superball = A_SpawnProjectile("AeonstaveSuperBall",55);
+		attackloop = 0;
+		}
+	CHRC J 1
+		{
+		if(attackloop >= 300 || !superball)
+			{
+			superball = null;
+			bNOPAIN = false;
+			GiveInventory("EcclesiarchBigBallCooldown",1);
+			SetStateLabel("See");
+			}
+		A_Face(superball);
+		if(Health <= 4000 && orb1) SetStateLabel("RemoveOrb1");
+		if(Health <= 2000 && orb2) SetStateLabel("RemoveOrb2");
+		attackloop++;
+		}
+	Wait;
+  Pain:
+	CHRC M 10 
+		{
+		EcclesiarchCastDestroy();
+		if(!orb2)
+			EcclesiarchDash(80,2);
+		else if(!orb1)
+			EcclesiarchDash(60,2);
+		else
+			EcclesiarchDash(40,2);
+		A_Pain();
+		}
+	Goto See;
+  Death:
+	CHRC M 8
+		{
+		EcclesiarchCastDestroy();
+		A_StopSound(10);
+		A_StopSound(11);
+		A_RemoveChildren(1,RMVF_EVERYTHING);
+		dthxpl = Spawn("EcclesiarchDeathExplosion",pos);
+		dthxpl.master = self;
+		}
+	CHRC M 65
+		{
+		A_StartSound("Cryptek/Resurrect",10,CHANF_OVERLAP,1.0,0,0.9);
+		A_StartSound("Cryptek/Resurrect",10,CHANF_OVERLAP,1.0,0,0.9);
+		A_StartSound("Cryptek/Sight",10,CHANF_OVERLAP,1.0,0,0.7);
+		}
+	CHRC M 30 A_Scream;
+	CHRC N 8;
+	CHRC O 8 
+		{
+		A_NoBlocking();
+		if(dthxpl)
+			dthxpl.SetStateLabel("Spawn2");
+		if(aura)
+			aura.SetStateLabel("Death");
+		}
+	CHRC PQRSTU 8
+		{
+		A_SpawnItemEx("EcclesiarchLightningStrikeDeath",frandom(0,200),angle:random(0,360));
+		}
+	TNT1 A 0
+		{
+		A_SpawnItemEx("EcclesiarchLightningStrikeDeath");
+		if(dthxpl)
+			dthxpl.Destroy();
+		DropAeonstave();
+		let g = PandGlobalVariables.Get();
+		g.KilledEcclesiarch = true;
+		}
+	CHRC V -1;
+	Stop;
+	}
+
+  override void Pand_OnReplace()
+	{
+	EcclesiarchCastDestroy();
+	A_StopSound(10);
+	A_StopSound(11);
+	A_RemoveChildren(1,RMVF_EVERYTHING);
+	if(orb1) orb1.Destroy();
+	if(orb2) orb2.Destroy();
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(paintime >= 10)
+		{
+		paintime = 0;
+		if((oldhealth - Health) >= 200 && bNOPAIN == false && Health > 1 && random(1,3) == 1)
+			SetStateLabel("Pain");
+		oldhealth = Health;
+		}
+	else
+		paintime++;
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	paintime = 10;
+	let oldhealth = Health;
+	A_SpawnItemEx("EcclesiarchSmokeSpawner",flags:SXF_SETMASTER);
+	A_StartSound("Ecclesiarch/Idle",10,CHANF_LOOP);
+	}
+
+  void A_EcclesiarchChase()
+	{
+	if(random(1,50) == 1)
+		{
+		let ch = random(0,1);
+		A_SpawnItemEx("EcclesiarchDashEffect");
+		for(int a = 0;a<=20;a++)
+			{
+			if(ch)
+				A_Chase(null,null);
+			else
+				A_Wander();
+			A_SpawnItemEx("EcclesiarchDashGhost",flags:SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSTENCILCOL);
+			for(int a = 0;a<2;a++)
+				A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),random(0,360),frandom(0,20),0,frandom(10,100),frandom(0,2),0,frandom(-2,2),0,0,0,1,-1,-1);
+			}
+		A_SpawnItemEx("EcclesiarchDashEffect",flags:SXF_SETMASTER);
+		}
+	A_Chase();
+	}
+
+  void EcclesiarchDash(int chance, int type = 1)
+	{
+	if(random(1,100) <= chance)
+		{
+		A_SpawnItemEx("EcclesiarchDashEffect",flags:SXF_SETMASTER);
+		if(type < 3)
+			{
+			for(int a = 0;a<=30;a++)
+				{
+				if(type == 1)
+					A_Chase(null,null);
+				else if(type == 2)
+					A_Wander();
+				A_SpawnItemEx("EcclesiarchDashGhost",flags:SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSTENCILCOL);
+				for(int a = 0;a<2;a++)
+					A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),random(0,360),frandom(0,20),0,frandom(10,100),frandom(0,2),0,frandom(-2,2),0,0,0,1,-1,-1);
+				}
+			}
+		A_SpawnItemEx("EcclesiarchDashEffect",flags:SXF_SETMASTER);
+		}
+	}
+
+  void EcclesiarchOrbSpawn()
+	{
+	orb1 = Spawn("EcclesiarchOrb",Pos,NO_REPLACE);
+	if(orb1)
+		{
+		orb1.master = self;
+		orb1.args[0] = 0;
+		orb1.specialf1 = Angle;
+		}
+	orb2 = Spawn("EcclesiarchOrb",Pos,NO_REPLACE);
+	if(orb2)
+		{
+		orb2.master = self;
+		orb2.args[0] = 1;
+		orb2.specialf1 = Angle;
+		}
+	}
+
+  void EcclesiarchCast(class<Actor> effect)
+	{
+	cast = Spawn(effect,pos);
+	cast.master = self;
+	}
+
+  void EcclesiarchCastDestroy()
+	{
+	if(cast)
+		cast.Destroy();
+	}
+	
+  void DropAeonstave()
+	{
+	let g = PandGlobalVariables.Get();
+	if(g && g.GotAeonstave)
+		{
+		if(multiplayer) A_DropItem("DustSacrosanctAeonstave");
+		A_DropItem("ChaoticChestplate");
+		DropChaoticEssence(256,20);
+		}
+	else
+		A_DropItem("DustSacrosanctAeonstave");
+	}
+
+  void DropChaoticEssence(int chance = 256, int amount = 1)
+	{
+	let g = PandGlobalVariables.Get();
+	if(g && g.GotAeonstave)
+		{
+		for(int a = 0;a < amount;a++)
+		if(amount <= 3)
+			A_DropItem("ChaoticEssenceAmmoPickup",20,chance);
+		else
+			A_SpawnItemEx("ChaoticEssenceAmmoPickup",frandom(0,6),0,frandom(2,4),frandom(0,8),0,frandom(0,4),random(0,360),failchance:256-chance);
+		}
+	}
+}
+
+Class EcclesiarchBigBallCooldown : Cooldown { Default { Powerup.Duration -50; } }
+
+Class EcclesiarchBall : MonolithHomingBFG
+{
+  States
+  {
+  Spawn:
+	BFGB AAAAAAAAAAAAAAAAAAAAAAAAA 1 Bright Light("BFG10k")
+		{
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(10,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-1);
+		if(tracer && Distance3D(tracer) > 180) A_SeekerMissile(10,5,SMF_PRECISE);
+		A_SpawnItemEx("BFGBallTrail",-8,frandom(-2,2),frandom(-2,2));
+		}
+	BFGB A 1 Bright Light("BFG10k")
+		{
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(10,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-1);
+		A_ScaleVelocity(1.1);
+		A_SeekerMissile(2,2,SMF_CURSPEED|SMF_PRECISE);
+		A_SpawnItemEx("BFGBallTrail",-8,frandom(-2,2),frandom(-2,2));
+		}
+	Wait;
+	}
+}
+
+Class EcclesiarchEtherstorm : CryptekEtherstorm
+{
+  Default
+  {
+  Speed 20;
+  }
+  States
+  {
+  Spawn:
+	CBF0 AABBCCDD 1
+		{
+		if(tracer && Distance2D(tracer) < 300 && !lockedon)
+			lockedon = true;
+		if(deathtimer >= 100)
+			SetStateLabel("Death");
+		deathtimer++;
+		A_Weave(3,0,3.0,0.0);
+		A_SeekerMissile(2,4);
+		A_SpawnItemEx("MonolithSmokeSmall",frandom(0,8),0,frandom(-4,4),frandom(0,0.2),0,frandom(-0.2,0.2),random(0,360));
+		A_SpawnItemEx("BeholderStormBolt",frandom(0,80),0,frandom(-8,-4),frandom(0,1),0,frandom(-40,-35),random(0,360),SXF_ORIGINATOR|SXF_TRANSFERPOINTERS);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_Stop();
+		A_SpawnProjectile("EcclesiarchLightningStrikeAlt",0,0,0,CMF_AIMDIRECTION|CMF_TRACKOWNER);
+		}
+	CBF0 EFGHI 4;
+	Stop;
+	}
+}
+
+Class EcclesiarchLightningBeacon : Actor
+{
+  Default
+  {
+  Radius 10;
+  Height 5;
+  Projectile;
+  +THRUACTORS;
+  +FLATSPRITE;
+  +ROLLSPRITE;
+  +BRIGHT;
+  +SEEKERMISSILE;
+  Renderstyle "Add";
+  Alpha 0.0;
+  Scale 0.5;
+  //Speed 5;
+  }
+  int loop;
+  actor target2;
+  States
+  {
+  Spawn:
+	TNT1 A 10;
+  Spawn2:
+	CCLG "#" 1
+		{
+		if(loop >= 40)
+			SetStateLabel("Death");
+		A_FadeIn(0.2,FTF_CLAMP);
+		A_SetRoll(random(0,360));
+		frame = random(0,2);
+		loop++;
+		}
+	Wait;
+  Death:
+	TNT1 A 0 A_SpawnItemEx("EcclesiarchLightningStrikeAlt",flags:SXF_TRANSFERPOINTERS|SXF_NOCHECKPOSITION);//A_SpawnProjectile("EcclesiarchLightningStrikeAlt",0,0,0,CMF_AIMDIRECTION|CMF_TRACKOWNER);
+	CCLG "#" 1
+		{
+		A_SetRoll(random(0,360));
+		frame = random(0,2);
+		A_SetScale(Scale.X+0.07);
+		A_FadeOut(0.05);
+		}
+	Wait;
+  	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_Warp(AAPTR_TRACER,random(0,150),0,0,random(0,360),WARPF_NOCHECKPOSITION);
+	}
+}
+
+Class EcclesiarchLightningBeacon2 : EcclesiarchLightningBeacon
+{
+  override void PostBeginPlay()
+	{
+	Actor.PostBeginPlay();
+	SetOrigin((pos.xy,floorz),false);
+	}
+}
+
+Class EcclesiarchLightningStrike : CryptekLightningStrike
+{
+  Default
+  {
+  +FLOORHUGGER;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		if((ceilingz - pos.z) < 500)
+			secheight = ceilingz - pos.z;
+		else
+			secheight = 500;
+		A_Explode(100,120,0,0,30);
+		A_StartSound("Cryptek/Lightning",1);
+		A_SpawnItemEx("CryptekLightningEffect");
+		A_QuakeEx(7,7,7,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		A_SpawnItemEx("BFGLightningExplode");
+		for(user_fx = 0;user_fx<=70;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),random(0,360),frandom(0,30),0,frandom(0,30),frandom(4,18),0,frandom(0,18),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 AAAAAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-20,20),random(-20,20),random(0,20),frandom(-13,13),frandom(-13,13),frandom(0,13));
+	CLT0 ABCDEFGHI 2 Light("BFGBALL");
+	TNT1 A 16;
+	TNT1 A 1
+		{
+		if(raintimer >= 80)
+			Destroy();
+		raintimer++;
+		A_SpawnItemEx("BeholderStormBolt",frandom(0,80),0,frandom(-8,-6)+secheight,frandom(0,1),0,frandom(-40,-35),random(0,360),SXF_ORIGINATOR|SXF_TRANSFERPOINTERS);
+		}
+	Wait;
+  	}
+}
+
+Class EcclesiarchLightningStrikeAlt : EcclesiarchLightningStrike
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		if((ceilingz - pos.z) < 500)
+			secheight = ceilingz - pos.z;
+		else
+			secheight = 500;
+		A_Explode(100,120,0,0,30);
+		A_StartSound("Cryptek/Lightning",1);
+		A_SpawnItemEx("CryptekLightningEffect");
+		A_QuakeEx(7,7,7,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		A_SpawnItemEx("BFGLightningExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),random(0,360),frandom(0,30),0,frandom(0,30),frandom(4,18),0,frandom(0,18),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 AA 0 A_SpawnItemEx("BFGExplosionParticle",random(-20,20),random(-20,20),random(0,20),frandom(-13,13),frandom(-13,13),frandom(0,13));
+	CLT0 ABCDEFGHI 2 Light("BFGBALL");
+	Stop;
+  	}
+}
+
+Class EcclesiarchBarrageProj : AeonstaveProj
+{
+  Default
+  {
+  DamageFunction 20;
+  }
+  States
+  {
+	Death:
+	TNT1 A 0 
+		{
+        A_Explode(20,60,0,0,40);
+		A_SpawnItemEx("GreenLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	CHIB DEFGH 4 Bright Light("BARONBALL_X1");
+	Stop;
+	}
+}
+
+Class EcclesiarchBarrageProj2 : AeonstaveProj2
+{
+  Default
+  {
+  DamageFunction 20;
+  PandProjectile.FireSound "Aeonstave/Fire1";
+  }
+}
+
+Class EcclesiarchOrbitingShield : EnemyCyberneticArmorShieldNoTimer
+{
+  Default
+  {
+  Radius 50;
+  Height 110;
+  Health 1000;
+  //ScaleX 1.7;
+  //ScaleY 2.2;
+  XScale 2.2;
+  YScale 2.5;
+  }
+  
+  States
+  {
+  Spawn:
+	TNT1 A 1;
+	CAF0 ABCDEFFGGHHIIJJ 1
+		{
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom((radius+5)*-1,radius+5),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,60,0,0,10,WARPF_USECALLERANGLE|WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+  Spawn2:
+	CAFX A 1 
+		{
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,20,8,0,frandom(-5,5),frandom((radius+5)*-1,radius+5),frandom(4,50),frandom(-1,1),frandom(-1,1),frandom(0,2));
+		A_Warp(AAPTR_MASTER,60,0,0,10,WARPF_USECALLERANGLE|WARPF_INTERPOLATE|WARPF_NOCHECKPOSITION);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		if(master)
+			master.TakeInventory("EnemyCyberneticArmorShieldActive",1);
+		bFLATSPRITE = false;
+		A_StartSound("weapons/bfgx",1);
+		}
+	CAF2 AABBCCDDEFGHIJKL 1
+		{
+		A_SpawnParticle("Green",SPF_FULLBRIGHT|SPF_RELATIVE,10,10,0,frandom(-5,5),frandom((radius+5)*-1,radius+5),frandom(4,56),frandom(-6,6),frandom(-6,6),frandom(-6,6));
+		A_SetScale(Scale.X+0.02);
+		A_FadeOut(0.03);
+		}
+	Wait;
+	}
+}
+
+Class EcclesiarchCastEffect : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  }
+  
+  States
+  {
+  Spawn:
+	TNT1 A 1 
+		{
+		for(int a = 0;a<2;a++)
+			{
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),0,frandom(-2,2),frandom(-2,2)+33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3),0,0,0,1,-1,-1);
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),0,frandom(-2,2),frandom(-2,2)-33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3),0,0,0,1,-1,-1);
+			}
+		}
+    Wait;
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+	}
+}
+
+Class EcclesiarchCastEffectStorm : EcclesiarchCastEffect
+{
+  States
+  {
+  Spawn:
+	TNT1 A 1 
+		{
+		A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),0,frandom(-2,2),frandom(-2,2)+33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3),0,0,0,1,-1,-1);
+		A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),0,frandom(-2,2),frandom(-2,2)-33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3),0,0,0,1,-1,-1);
+		A_SpawnItemEx("GreenLightningProjectileTrail",frandom(-2,2),frandom(-2,2)+33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3));
+		A_SpawnItemEx("GreenLightningProjectileTrail",frandom(-2,2),frandom(-2,2)-33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3));
+		}
+    Wait;
+	}
+}
+
+Class EcclesiarchCastEffectBarrage : EcclesiarchCastEffect
+{
+  States
+  {
+  Spawn:
+	TNT1 A 1 
+		{
+		A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),0,frandom(-2,2),frandom(-2,2)+33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3),0,0,0,1,-1,-1);
+		A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),0,frandom(-2,2),frandom(-2,2)-33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3),0,0,0,1,-1,-1);
+		A_SpawnItemEx("GreenLightningProjectileExplodeJunk2",frandom(-2,2),frandom(-2,2)+33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3));
+		A_SpawnItemEx("GreenLightningProjectileExplodeJunk2",frandom(-2,2),frandom(-2,2)-33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3));
+		}
+    Wait;
+	}
+}
+
+Class EcclesiarchCastEffectBigBall : EcclesiarchCastEffect
+{
+  Default
+  {
+  +FLATSPRITE;
+  +ROLLSPRITE;
+  Renderstyle "Add";
+  Scale 0.8;
+  }
+
+  States
+  {
+  Spawn:
+	CCLG "#" 1
+		{
+		A_SetRoll(random(0,360));
+		frame = random(0,2);
+		A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),0,frandom(-2,2),frandom(-2,2)+33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3),0,0,0,1,-1,-1);
+		A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(15,25),0,frandom(-2,2),frandom(-2,2)-33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3),0,0,0,1,-1,-1);
+		A_SpawnItemEx("GreenLightningProjectileExplodeJunk2Large",frandom(-2,2),frandom(-2,2)+33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3));
+		A_SpawnItemEx("GreenLightningProjectileExplodeJunk2Large",frandom(-2,2),frandom(-2,2)-33,frandom(94,98),frandom(-1,1),frandom(-1,1),frandom(2,3));
+		}
+    Wait;
+  Death:
+	CCLG "#" 1
+		{
+		A_SetRoll(random(0,360));
+		frame = random(0,2);
+		A_SetScale(Scale.X+0.1);
+		A_FadeOut(0.04);
+		}
+	Wait;
+	}
+}
+
+Class EcclesiarchAuraEffect : EcclesiarchCastEffect
+{
+  Default
+  {
+  +FLATSPRITE;
+  +ROLLSPRITE;
+  +BRIGHT;
+  Renderstyle "Add";
+  Scale 0.7;
+  }
+  
+  States
+  {
+  Spawn:
+	CCLG "#" 1
+		{
+		A_SetRoll(random(0,360));
+		frame = random(0,2);
+		}
+	Wait;
+  Death:
+	CCLG "#" 1
+		{
+		A_SetRoll(random(0,360));
+		frame = random(0,2);
+		A_SetScale(Scale.X+0.1);
+		A_FadeOut(0.04);
+		}
+	Wait;
+  	}
+}
+
+Class EcclesiarchDashEffect : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  }
+  int fxloop;
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_StartSound("Ecclesiarch/Dash",1);
+	TNT1 A 1
+		{
+		if(fxloop == 4)
+			SetStateLabel("Null");
+		A_Warp(AAPTR_MASTER,0,0,32);
+		fxloop++;
+		A_SpawnItemEx("BFGLightningTrail",0,0,random(10,90));
+		for(int a = 0;a<=5;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(25,30),frandom(20,30),random(0,360),frandom(0,20),0,frandom(10,100),frandom(0,4),0,frandom(-3,5),0,0,0,1,-1,-1);
+		//A_SpawnItemEx("MonolithSmoke",random(-40,40),random(-40,40),random(10,110),frandom(-1,1),frandom(-1,1),frandom(-0.5,0.5));
+		}
+	Goto Spawn+1;
+	}
+}
+
+Class EcclesiarchDashGhost : PowerupPhaseGhost
+{
+  Default
+  {
+  Alpha 0.5;
+  }
+}
+
+Class EcclesiarchOrb : Actor //based off of Hexen Heresiarch's shield orbs
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  Renderstyle "Add";
+  Scale 1.5;
+  }
+  States
+  {
+  Spawn:
+	CHRB AAABBBCCC 1
+		{
+		EcclesiarchOrbit();
+		A_SpawnItemEx("SphereEffect",0,0,0,0,0,0,0,SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSCALE);
+		for(int a = 0;a<=2;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(10,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	CHRB AAABBBCCC 1
+		{
+		A_Warp(AAPTR_DEFAULT,-2,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+		A_SetScale(Scale.X+0.075);
+		for(int a = 0;a<=3;a++)
+			A_SpawnParticle("00FF00",SPF_FULLBRIGHT|SPF_RELATIVE,random(20,25),frandom(10,18),0,frandom(-10,10),frandom(-10,10),frandom(-10,10),frandom(-3,3),frandom(-3,3),frandom(-3,3),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death2:
+	TNT1 A 10 
+		{
+		A_SpawnItemEx("ChaosUmbraDeathEffect");
+		A_StartSound("Ecclesiarch/OrbDeath",1);
+		}
+	Stop;
+  	}
+
+  void EcclesiarchOrbit()
+	{
+	if(master == null)
+		{
+		Destroy();
+		return;
+		}
+
+	//double dist = master.radius;
+
+	if(master.health <= 0)
+		{
+		Destroy();
+		}
+
+	Vector3 posi;
+
+	if(args[0])
+		{
+		specialf1 += 8;
+		angle = specialf1;
+		posi = master.Vec3Angle(65, angle, master.Floorclip + 45);
+		posi.Z += 20 * cos(angle);
+		}
+	else
+		{
+		specialf1 -= 10;
+		angle = specialf1;
+		posi = master.Vec3Angle(65, angle, master.Floorclip + 45);
+		posi.Z += 25 * sin(angle);
+		}
+	SetOrigin (posi, true);
+	floorz = master.floorz;
+	ceilingz = master.ceilingz;
+	}
+}
+
+Class EcclesiarchSmokeSpawner : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  }
+  
+  States
+  {
+  Spawn:
+    TNT1 A 1 A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+	TNT1 A 0 
+		{
+		if(!master || master.bISMONSTER == false)
+			Destroy();
+		A_SpawnItemEx("EcclesiarchSmoke",frandom(0,18),0,frandom(10,100),frandom(-0.5,0.5),0,frandom(-3,-2),random(0,360));
+		for(int a = 0;a<=2;a++)
+			A_SpawnItemEx("EcclesiarchSmoke",frandom(0,10),0,frandom(0,5),frandom(0,1.5),0,0,random(0,360));
+		}
+    Loop;
+	}
+}
+
+Class EcclesiarchSmoke : ShotSmokeTrail
+{
+  Default
+  {
+  RenderStyle "Subtract";
+  Alpha 0.4;
+  Scale 1.5;
+  }
+}
+
+Class EcclesiarchLightningStrikeDeath : EcclesiarchLightningStrike
+{
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay
+		{
+		A_StartSound("Cryptek/Lightning",1);
+		A_SpawnItemEx("CryptekLightningEffect");
+		A_QuakeEx(7,7,7,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		A_SpawnItemEx("BFGLightningExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),random(0,360),frandom(0,30),0,frandom(0,30),frandom(4,18),0,frandom(0,18),-0.1,0,-0.08,1,-1,-0.4);
+		}
+	TNT1 AA 0 A_SpawnItemEx("BFGExplosionParticle",random(-20,20),random(-20,20),random(0,20),frandom(-13,13),frandom(-13,13),frandom(0,13));
+	CLT0 ABCDEFGHI 2 Light("BFGBALL");
+	Stop;
+  	}
+}
+
+Class EcclesiarchDeathExplosion : EcclesiarchCastEffect
+{
+  States
+  {
+  Spawn:
+	TNT1 A 1
+		{
+		A_SpawnItemEx("BFGLightningTrail",0,0,random(10,90),failchance:220);
+		A_SpawnItemEx("GreenBossDeathExplode",random(0,60),0,random(20,92),0,0,0,random(0,360));
+		A_SpawnItemEx("GreenLightningProjectileExplodeLarge",random(0,60),0,random(20,92),0,0,0,random(0,360));
+		A_SpawnItemEx("BFGExplosionParticle",random(0,60),0,random(20,92),0,0,0,random(0,360),failchance:200);
+		A_SetTics(random(2,8));
+		}
+	Loop;
+  Spawn2:
+	TNT1 A 1
+		{
+		A_SpawnItemEx("BFGLightningTrail",0,0,random(10,90),failchance:128);
+		A_SpawnItemEx("GreenBossDeathExplode",random(0,30),0,random(10,50),frandom(4,8),0,frandom(5,10),random(0,360));
+		A_SpawnItemEx("GreenLightningProjectileExplodeLarge",random(0,30),0,random(10,50),frandom(4,8),0,frandom(5,10),random(0,360));
+		A_SpawnItemEx("BFGExplosionParticle",random(0,30),0,random(10,50),frandom(4,8),0,frandom(5,10),random(0,360),failchance:200);
+		A_SetTics(random(1,2));
+		}
+	Loop;
+  	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(!master)
+		Destroy();
+	A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+	}
+}

@@ -1,0 +1,643 @@
+Class PossessedGibs: Actor
+{
+	int rolldir;
+	int startcorpses;
+	int possradius;
+	int maxcorpses;
+	array<string> corpselist;
+	array<actor> corpses;
+	array<int> spriteroll;
+	array<int> lastframe;
+	array<int> nextframe;
+	array<int> animrange;
+	array<int> warpdist;
+	array<int> warpspeed;
+	array<int> warpang;
+	array<double> warpz;
+	array<double> wvamp;
+	array<double> wvspeed;
+	array<double> wvmod;
+	bool stealthy;
+	bool alerted;
+//=================================== Config ===================================
+	override void PostBeginPlay()
+	{
+		stealthy = true;		// If true, the Possessed Gibs initially won't hover or emit a light, perfect for ambushes
+		possradius = 128;		// Radius for various functions such as detection range, warp distance, dynamic light size
+		maxcorpses = 20;		// Maximum amount of gibbed corpses that can hover around the Possessed Gibs
+		startcorpses = 10;		// Amount of additional gibbed corpses spawned around the spawn position
+		corpselist.pushV("GibbedMarine",		// Classnames for the additional gibbed corpses
+						"GibbedMarineExtra",	// These can also be placed on the map as "reinforcements"
+						"GibbedZombieMan",
+						"GibbedShotgunGuy",
+						"GibbedDoomImp",
+						"GibbedChaingunGuy");
+//==============================================================================
+		rolldir = randompick(-10,-8,-6,-4,4,6,8,10);
+		corpses.reserve(maxcorpses);	
+		spriteroll.reserve(maxcorpses);
+		lastframe.reserve(maxcorpses);
+		nextframe.reserve(maxcorpses);
+		animrange.reserve(maxcorpses);
+		warpdist.reserve(maxcorpses);
+		warpspeed.reserve(maxcorpses);
+		warpang.reserve(maxcorpses);
+		warpz.reserve(maxcorpses);
+		wvmod.reserve(maxcorpses);
+		wvamp.reserve(maxcorpses);
+		wvspeed.reserve(maxcorpses);
+		for (int i = 0; i < maxcorpses; i++)
+		{
+			spriteroll[i] = randompick(-10,-8,-6,-4,4,6,8,10);
+			warpspeed[i] = randompick(-5,-4,-3,-2,2,3,4,5);
+			wvamp[i] = frandom(3.0,4.0);
+			wvspeed[i] = frandom(0.2,0.3);
+			warpz[i] = 0;
+			wvmod[i] = 0;
+		}
+		for (int i = 0; i < startcorpses; i++)
+		{
+			let obj = corpselist[random(0,corpselist.size()-1)];
+			Vector3 spawnpos = Vec3Offset (frandom(possradius/2,-possradius/2),frandom(possradius/2,-possradius/2),0);
+			if (Level.IsPointInLevel(spawnpos))
+			{
+				actor gp = spawn(obj,spawnpos);
+				if (gp) gp.bSPRITEFLIP = bool(random(0,1));
+			}
+			else i--;
+		}
+		for (int b = 0; b < 4; b++) A_SpawnItemEx("BVCH_RedGroundStain", random(-6,6), random(-6,6), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+		if (!stealthy) A_AttachLight("PGL", DynamicLight.PulseLight, "400000", possradius*0.5, possradius*0.7, 0, (0,0,0), 1);
+		Super.PostBeginPlay();
+	}
+	
+	Default
+	{
+		//$Category Monsters
+		//$Color red
+		//$Title "Possessed Gibs"
+		//$Sprite "VPSGF0"
+		Health 150;
+		Radius 20;
+		Height 40;
+		Mass 1000;
+		Speed 2;
+		FastSpeed 3;
+		PainChance 100;
+		Monster;
+		DamageFactor 1.0;
+		RadiusDamageFactor 0.25;
+		+DONTMORPH;
+		+NOGRAVITY;
+		+FLOAT;
+		+FLOORCLIP;
+		+DONTFALL;
+		+THRUSPECIES;
+		+MOVEWITHSECTOR;
+		+ROLLSPRITE;
+		+ROLLCENTER;
+		SeeSound "misc/gibbed";
+		DeathSound "PossessedGibs/death";
+		Obituary "%o was killed by Possessed Gibs.";
+	}
+	States
+	{
+	Spawn:
+		VPSG A 1 
+		{
+			if (alerted) SetStateLabel("Look");
+			A_Look();
+			if (!stealthy) A_Weave(0,1,0.0,0.5);
+		}
+		Loop;
+	Look:
+		VPSG BBBBCCCCDDDDEEEEFFFFGGGGFFFFEEEEDDDDCCCC 1
+		{
+			roll += rolldir;
+			A_Weave(1,1,1.0,1.0);
+			A_Look();
+			Possession();
+		}
+	See:
+		TNT1 A 0
+		{
+			A_Startsound("PossessedGibs/active",22500,CHANF_LOOPING);
+			if (stealthy) A_AttachLight("PGL", DynamicLight.PulseLight, "400000", possradius*0.5, possradius*0.7, 0, (0,0,0), 1);
+			alerted = true;
+			stealthy = false;
+			for (int b = 0; b < 6; b++) A_SpawnItemEx("BVCH_RedGroundOoze", random(-8,8), random(-8,8), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			for (int b = 0; b < 3; b++) A_SpawnItemEx("BVCH_RedGroundStain", random(-8,8), random(-8,8), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			if (pos.z <= floorz+16) vel.z = 0.1;
+			if (pos.z >= floorz+48 || pos.z >= ceilingz-height-48) vel.z = -0.2;
+			Scan();
+		}
+		VPSG BBBBCCCCDDDDEEEEFFFFGGGGFFFFEEEEDDDDCCCC 1
+		{
+			roll += rolldir;
+			A_Weave(1,1,1.0,1.0);
+			A_Chase(null,null);
+			Possession();
+		}
+		TNT1 A 0
+		{
+			if (target && Checksight(target) && !random(0,2)) A_Spawnprojectile("PGProjectile");		
+		}
+		Loop;
+	Death:
+		TNT1 A 0
+		{
+			A_Stopsound(22500);
+			A_Scream();
+			A_NoBlocking();
+			for (int b = 0; b < 8; b++) A_SpawnItemEx("BVCH_RedGroundOoze", random(-10,10), random(-10,10), 0, random(-4,4), random(-4,4), 0, 0, SXF_NOCHECKPOSITION);
+			for (int b = 0; b < 4; b++) A_SpawnItemEx("BVCH_RedGroundStain", random(-10,10), random(-10,10), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+			for (int i = 0; i < maxcorpses; i++)
+			{
+				if (corpses[i])
+				{
+					let obj = corpses[i];
+					obj.A_Die();
+				}
+			}
+		}
+		VPSG EEEDDD 1
+		{
+			roll += rolldir*3;
+		}
+		TNT1 A 0
+		{
+			bNOGRAVITY = false;
+		}
+		VPSG CCCDDD 1
+		{
+			roll += rolldir*3;
+		}
+		Goto Death+1;
+	Crash:
+		#### # 0
+		{
+			A_RemoveLight("PGL");
+			A_SpawnDebris("PGbloodDebrisXL");
+			A_SpawnDebris("PGGibChunk");
+			A_SpawnDebris("PGGibBone");
+			A_SpawnDebris("PGGibArm");
+			A_SpawnDebris("PGGibEye");
+		}
+		Stop;
+	}
+	
+	bool CheckObj(actor obj, int index)
+	{
+		if (obj.bISMONSTER
+		&& obj.InStateSequence(obj.CurState, obj.ResolveState("XDeath")) 
+		&& !obj.InStateSequence(obj.CurState, obj.ResolveState("Death"))
+		&& obj.CurState.tics < 0)
+		{
+			state xstate = obj.FindState("XDeath");
+			animrange[index] = obj.frame - xstate.frame - 1;
+			return true;
+		}
+		for (int i = 0; i < corpselist.size(); i++)
+		{
+			if (obj is corpselist[i])
+			{
+				animrange[index] = 5;
+				return true;
+			}
+		}
+		return false;
+	}
+	bool CheckCorpse()
+	{
+		for (int i = 0; i < maxcorpses; i++)
+		{
+			if (corpses[i])
+			{
+				let obj = corpses[i];
+				if (obj.health > 0) return true;
+			}
+		}
+		return false;
+	}
+
+	void Scan()
+	{
+		for (int i = 0; i < maxcorpses; i++)
+		{
+			if (!corpses[i])
+			{
+				BlockThingsIterator it = BlockThingsIterator.Create(self, possradius);
+				while (it.Next())
+				{
+					let obj = it.thing;
+					if (Distance3D(obj) <= possradius && corpses.Find(obj) == corpses.Size() && CheckObj(obj,i))
+					{
+						actor gp = spawn("PossessedGibsExtra",obj.pos);
+						if (gp)
+						{
+							DamageFactor = 0.25;
+							corpses[i] = gp;
+							warpdist[i] = Distance2D(gp);
+							warpang[i] = AngleTo(gp);
+							double aimangle = gp.AngleTo(self);
+							double gspeed = Distance2D(gp)*0.1;
+							double zdiff = pos.z - gp.pos.z;
+							gp.vel = (gspeed*cos(aimangle),gspeed*sin(aimangle),zdiff*0.25);
+							gp.master = self;
+							gp.sprite = obj.sprite;
+							gp.bSPRITEFLIP = obj.bSPRITEFLIP;
+							lastframe[i] = obj.frame;
+							if (obj.frame >= 4)
+							{
+								gp.frame = obj.frame - random(2,3);
+								nextframe[i] = 1;
+							}
+							gp.A_Startsound("misc/gibbed");
+							obj.destroy();
+							break;
+						}
+					}	
+				}
+			}
+		}
+	}
+	
+	void Possession()
+	{
+		for (int i = 0; i < maxcorpses; i++)
+		{
+			if (corpses[i])
+			{
+				let obj = corpses[i];
+				obj.roll += spriteroll[i];
+				int dist = Distance2D(obj);
+				if (!obj.bNOGRAVITY && dist < possradius*0.667 && obj.health > 0)
+				{
+					obj.vel = (0,0,0);
+					obj.bNOGRAVITY = true;
+					warpdist[i] = dist + random(-32,0);
+				}
+				if (obj.bNOGRAVITY)
+				{
+					if (Getage() % 4 == 0)
+					{
+						if (obj.frame >= lastframe[i]-1 || obj.frame <= lastframe[i]-animrange[i]) nextframe[i] = -nextframe[i];
+						obj.frame += nextframe[i];
+						if (target && Checksight(target) && !random(0,69))
+						{
+							obj.target = target;
+							obj.A_Facetarget();
+							let gp = obj.A_Spawnprojectile("PGProjectile");
+							if (gp) gp.target = self;
+						}
+					}
+					if (wvmod[i] > wvamp[i])
+					{
+						wvspeed[i] = -wvspeed[i];
+						wvmod[i] = wvamp[i];
+					}
+					if (wvmod[i] < -wvamp[i])
+					{
+						wvspeed[i] = -wvspeed[i];
+						wvmod[i] = -wvamp[i];
+					}
+					wvmod[i] += wvspeed[i];
+					warpz[i] += wvmod[i];
+					warpang[i] += warpspeed[i];
+					if (warpz[i] > possradius || dist > possradius)
+					{
+						obj.warp(self, 0, 0, 0, 0, WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
+					}
+					if (obj.warp(self, warpdist[i], 0, warpz[i], warpang[i], WARPF_ABSOLUTEANGLE|WARPF_INTERPOLATE) == false)
+					{
+						obj.warp(self, radius, 0, warpz[i], warpang[i], WARPF_NOCHECKPOSITION|WARPF_ABSOLUTEANGLE|WARPF_INTERPOLATE);
+					}
+				}
+			}
+		}
+		if (!CheckCorpse()) 
+		{
+			DamageFactor = 1.0;
+			RadiusDamageFactor = 0.25;
+		}
+	}
+}
+
+//--------------------------------- gibs dummy ---------------------------------
+Class PossessedGibsExtra: Actor 
+{
+	Default
+	{
+		Health 75;
+		Radius 20;
+		Height 40;
+		+DONTMORPH;
+		+SHOOTABLE;
+		+THRUSPECIES;
+		+ROLLSPRITE;
+		+ROLLCENTER;
+		RadiusDamageFactor 0.25;
+		Species "PossessedGibs";
+		DeathSound "PossessedGibs/death";
+		Obituary "%o was killed by Possessed Gibs.";
+		}
+	States
+	{
+	Spawn:
+		#### # 1;
+		Loop;
+	Death:
+		#### # 1
+		{
+			A_Scream();
+			A_SpawnDebris("PGbloodDebrisXL");
+			A_SpawnDebris("PGGibChunk");
+			A_SpawnDebris("PGGibBone");
+			A_SpawnDebris("PGGibArm");
+			A_SpawnDebris("PGGibEye");
+		}
+		Stop;
+	}
+}
+
+class GibbedZombieMan : GibbedMarine
+{
+ 	States
+	{
+	Spawn:
+		POSS U -1;
+		Stop;
+	}
+}
+class GibbedShotgunGuy : GibbedMarine
+{
+ 	States
+	{
+	Spawn:
+		SPOS U -1;
+		Stop;
+	}
+}
+class GibbedDoomImp : GibbedMarine
+{
+ 	States
+	{
+	Spawn:
+		TROO U -1;
+		Stop;
+	}
+}
+class GibbedChaingunGuy : GibbedMarine
+{
+ 	States
+	{
+	Spawn:
+		CPOS T -1;
+		Stop;
+	}
+}
+			
+//================================== Giblets ==================================
+class PGGiblet : Actor
+{
+	int rolldir;
+	override void PostBeginPlay()
+	{
+		rolldir = randompick(-20,-15,15,20);
+		frame = random(0,7);
+		Super.PostBeginPlay();
+	}
+	Default
+	{
+		+NOTONAUTOMAP
+		+RANDOMIZE;
+		+ROLLSPRITE;
+		+ROLLCENTER;
+		DeathSound "PossessedGibs/splat";
+	}
+	States
+	{
+	FadeGib:
+		#### # 1
+		{
+			A_FadeOut(0.1);
+		}
+		Loop;
+	}
+
+	void rollgibs()
+	{
+		roll += rolldir;
+		if (pos.z == floorz)
+		{
+			A_SpawnDebris("PGbloodDebris");
+			destroy();
+		}
+	}
+}
+
+class PGGibArm : PGGiblet
+{
+	Default
+	{
+		Health 2;
+	}
+	States
+	{
+	Spawn:
+		VGAR # 1 rollgibs();
+		Loop;
+	}
+}
+
+class PGGibHead : PGGiblet
+{
+	Default
+	{
+		Health 1;
+		scale 0.7;
+	}
+	States
+	{
+	Spawn:
+		VGHE # 1 rollgibs();
+		Loop;
+	}
+}
+
+class PGGibTorso : PGGiblet
+{
+	Default
+	{
+		Health 1;
+	}
+	States
+	{
+	Spawn:
+		VGTO # 1 rollgibs();
+		Loop;
+	}
+}
+
+class PGGibBone : PGGiblet
+{
+	Default
+	{
+		Health 2;
+	}
+	States
+	{
+	Spawn:
+		VGBO # 1 rollgibs();
+		Loop;
+	}
+}
+
+class PGGibEye : PGGiblet
+{
+	Default
+	{
+		Health 2;
+		scale 0.5;
+	}
+	States
+	{
+	Spawn:
+		VGEY # 1 rollgibs();
+		Loop;
+	}
+}
+
+class PGGibChunk : PGGiblet
+{
+	Default
+	{
+		Health 2;
+		+RANDOMIZE;
+	}
+	States
+	{
+	Spawn:
+		VGCH AABBCCDD 1 rollgibs();
+		Loop;
+	}
+
+}
+
+//=================================== Blood ===================================
+class PGblood : Actor
+{
+	Default
+	{
+		+NOTONAUTOMAP
+		+NOBLOCKMAP;
+		+NOTELEPORT;
+		+RANDOMIZE;
+		-ALLOWPARTICLES;
+		scale 0.667;
+		DeathSound "PossessedGibs/splat";
+	}
+	States
+	{
+	Spawn:
+		VBLO ABCD 2 A_JumpIf(pos.z <= floorz, "Death");
+		Loop;
+	Death:
+		VBLS A 0 
+		{
+			for (int i = 0; i < 360; i += 30)
+			{
+				if (GetZAt(24, 0, i) != floorz)	destroy();
+			}
+			vel = (0,0,0);
+			bNOINTERACTION = true;
+			bFLATSPRITE = true;
+			frame = random(0,6);
+			scale = (1.4,1.4);
+		}
+		#### # 0 A_Jump(256,"FadeS","FadeS","FadeS","FadeS","FadeM","FadeM","FadeM","FadeL");
+	FadeS:
+		#### # 5
+		{
+			A_FadeOut(0.01);
+		}
+		Loop;
+	FadeM:
+		#### # 10
+		{
+			A_FadeOut(0.01);
+		}
+		Loop;
+	FadeL:
+		#### # 15
+		{
+			A_FadeOut(0.01);
+		}
+		Loop;
+	}
+}
+
+class PGbloodDebris : PGblood
+{
+	Default
+	{
+		Health 3;
+	}
+}
+
+class PGbloodDebrisXL : PGblood
+{
+	Default
+	{
+		Health 9;
+	}
+}
+
+//============================== Gibs Projectile ==============================
+class PGProjectile : Actor
+{
+	static const name gibsprites[] = {"VGTO","VGBO","VGAR","VGHE"};
+	int rolldir;
+	override void PostBeginPlay() 
+    {
+		super.PostBeginPlay();
+		rolldir = randompick(-25,-15,15,25);
+		sprite = GetSpriteIndex(gibsprites[random(0, gibsprites.Size()-1)]);
+		frame = random(0,7);
+    }
+	
+	Default
+	{
+		Radius 6;
+		Height 8;
+		Speed 20;
+		FastSpeed 30;
+		Damage 3;
+		Projectile;
+		Species "PossessedGibs";
+		+THRUSPECIES;
+		+ROLLSPRITE;
+		+ROLLCENTER;
+		SeeSound "PossessedGibs/shot";
+		DeathSound "PossessedGibs/gibs";
+		Decal "pgBloodSplat";
+	}
+	States
+	{
+	Spawn:
+		#### # 0 Nodelay A_Jump(128,"Chunk");
+	Gibs:
+		#### # 1
+		{
+			roll += rolldir;
+		}
+		Loop;
+	Chunk:
+		VBSH AB 4;
+		Loop;
+	Death:
+		VBSH C 4 A_SpawnDebris("PGbloodDebris");
+		VBSH D 4;
+		Stop;
+	}
+}

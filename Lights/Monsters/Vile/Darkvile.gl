@@ -1,0 +1,102 @@
+FlickerLight Darkvileatk1
+{
+Color 0.2 1.0 0.2
+Size 48
+SecondarySize 56
+Chance 0.3
+Offset 0 80 0
+}
+
+FlickerLight Darkvileatk2
+{
+Color 0.2 1.0 0.2
+Size 58
+SecondarySize 64
+Chance 0.3
+Offset 0 80 0
+}
+
+FlickerLight Darkvileatk3
+{
+Color 0.2 1.0 0.2
+Size 66
+SecondarySize 72
+Chance 0.3
+Offset 0 64 0
+}
+
+FlickerLight Darkvileatk4
+{
+Color 0.2 1.0 0.2
+Size 76
+SecondarySize 82
+Chance 0.3
+Offset 0 48 0
+}
+
+FlickerLight Darkvileatk5
+{
+Color 0.2 1.0 0.2
+Size 84
+SecondarySize 90
+Chance 0.3
+Offset 0 40 0
+}
+
+FlickerLight Darkvileatk6
+{
+Color 0.1 0.8 0.1
+Size 78
+SecondarySize 86
+Chance 0.3
+Offset 0 40 0
+}
+
+FlickerLight Darkvileatk7
+{
+Color 0.1 0.7 0.1
+Size 66
+SecondarySize 74
+Chance 0.3
+Offset 0 40 0
+}
+
+PulseLight Darkres
+{
+Color 0.1 0.9 0.1
+Size 65
+SecondarySize 80
+Interval 0.5
+Offset 0 36 0
+}
+
+Object Darkvile
+{
+Frame DVILH { Light Darkvileatk1 }
+Frame DVILI { Light Darkvileatk2 }
+Frame DVILJ { Light Darkvileatk3 }
+Frame DVILK { Light Darkvileatk4 }
+Frame DVILL { Light Darkvileatk4 }
+Frame DVILM { Light Darkvileatk4 }
+Frame DVILN { Light Darkvileatk5 }
+Frame DVILO { Light Darkvileatk6 }
+Frame DVILP { Light Darkvileatk7 }
+
+Frame DVI2A { Light Darkres }
+Frame DVI2B { Light Darkres }
+Frame DVI2C { Light Darkres }
+}
+
+FlickerLight Darkfire
+{
+Color 0.2 1.0 0.2
+Size 60
+SecondarySize 70
+Chance 0.3
+Offset 0 32 0
+}
+
+Object DarkvileFire
+{
+Frame GVFR { Light Darkfire }
+}

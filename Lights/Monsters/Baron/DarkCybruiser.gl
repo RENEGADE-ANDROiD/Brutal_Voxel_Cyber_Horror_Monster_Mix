@@ -1,0 +1,405 @@
+PointLight DCybruiserDeath1
+{
+Color 0.0 1.0 0.0
+Size 45
+Offset 0 24 0
+}
+
+PointLight DCybruiserDeath2
+{
+Color 0.0 1.0 0.0
+Size 65
+Offset 0 24 0
+}
+
+PointLight DCybruiserDeath3
+{
+Color 0.0 0.9 0.0
+Size 60
+Offset 0 24 0
+}
+
+PointLight DCybruiserDeath4
+{
+Color 0.0 0.7 0.0
+Size 55
+Offset 0 24 0
+}
+
+PointLight DCybruiserDeath5
+{
+Color 0.0 0.5 0.0
+Size 50
+Offset 0 24 0
+}
+
+PointLight DCybruiserDeath6
+{
+Color 0.0 0.3 0.0
+Size 45
+Offset 0 24 0
+}
+
+PointLight DCybruiserDeath7
+{
+Color 0.0 0.1 0.0
+Size 40
+Offset 0 24 0
+}
+
+PointLight DCybruiserDeath8
+{
+Color 0.0 0.1 0.0
+Size 35
+Offset 0 24 0
+}
+
+Object DarkCybruiser
+{
+Frame DBRSK { Light DCybruiserDeath1 }
+Frame DBRSL { Light DCybruiserDeath2 }
+Frame DBRSM { Light DCybruiserDeath3 }
+Frame DBRSN { Light DCybruiserDeath4 }
+Frame DBRSO { Light DCybruiserDeath5 }
+Frame DBRSP { Light DCybruiserDeath6 }
+Frame DBRSQ { Light DCybruiserDeath7 }
+Frame DBRSR { Light DCybruiserDeath8 }
+}
+
+//Brightmaps
+
+BrightMap Sprite DBRSA1
+{
+Map Brightmaps/Cybruiser/BMBRUSA1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSA2
+{
+Map Brightmaps/Cybruiser/BMBRUSA2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSA7
+{
+Map Brightmaps/Cybruiser/BMBRUSA7
+DisableFullBright
+}
+
+BrightMap Sprite DBRSA8
+{
+Map Brightmaps/Cybruiser/BMBRUSA8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSB1
+{
+Map Brightmaps/Cybruiser/BMBRUSB1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSB2
+{
+Map Brightmaps/Cybruiser/BMBRUSB2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSB7
+{
+Map Brightmaps/Cybruiser/BMBRUSB7
+DisableFullBright
+}
+
+BrightMap Sprite DBRSB8
+{
+Map Brightmaps/Cybruiser/BMBRUSB8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSC1
+{
+Map Brightmaps/Cybruiser/BMBRUSc1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSC2
+{
+Map Brightmaps/Cybruiser/BMBRUSc2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSC3
+{
+Map Brightmaps/Cybruiser/BMBRUSc3
+DisableFullBright
+}
+
+BrightMap Sprite DBRSC7
+{
+Map Brightmaps/Cybruiser/BMBRUSc7
+DisableFullBright
+}
+
+BrightMap Sprite DBRSC8
+{
+Map Brightmaps/Cybruiser/BMBRUSc8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSD1
+{
+Map Brightmaps/Cybruiser/BMBRUSD1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSD2
+{
+Map Brightmaps/Cybruiser/BMBRUSD2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSD3
+{
+Map Brightmaps/Cybruiser/BMBRUSD3
+DisableFullBright
+}
+
+BrightMap Sprite DBRSD7
+{
+Map Brightmaps/Cybruiser/BMBRUSD7
+DisableFullBright
+}
+
+BrightMap Sprite DBRSD8
+{
+Map Brightmaps/Cybruiser/BMBRUSD8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSE1
+{
+Map Brightmaps/Cybruiser/BMBRUSE1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSE2
+{
+Map Brightmaps/Cybruiser/BMBRUSE2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSE3
+{
+Map Brightmaps/Cybruiser/BMBRUSE3
+DisableFullBright
+}
+
+BrightMap Sprite DBRSE7
+{
+Map Brightmaps/Cybruiser/BMBRUSE7
+DisableFullBright
+}
+
+BrightMap Sprite DBRSE8
+{
+Map Brightmaps/Cybruiser/BMBRUSE8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSF1
+{
+Map Brightmaps/Cybruiser/BMBRUSF1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSF2
+{
+Map Brightmaps/Cybruiser/BMBRUSF2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSF3
+{
+Map Brightmaps/Cybruiser/BMBRUSF3
+DisableFullBright
+}
+
+BrightMap Sprite DBRSF4
+{
+Map Brightmaps/Cybruiser/BMBRUSF4
+DisableFullBright
+}
+
+BrightMap Sprite DBRSF5
+{
+Map Brightmaps/Cybruiser/BMBRUSF5
+DisableFullBright
+}
+
+BrightMap Sprite DBRSF6
+{
+Map Brightmaps/Cybruiser/BMBRUSF6
+DisableFullBright
+}
+
+BrightMap Sprite DBRSF7
+{
+Map Brightmaps/Cybruiser/BMBRUSF7
+DisableFullBright
+}
+
+BrightMap Sprite DBRSF8
+{
+Map Brightmaps/Cybruiser/BMBRUSF8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSG1
+{
+Map Brightmaps/Cybruiser/BMBRUSG1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSG2
+{
+Map Brightmaps/Cybruiser/BMBRUSG2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSG3
+{
+Map Brightmaps/Cybruiser/BMBRUSG3
+DisableFullBright
+}
+
+BrightMap Sprite DBRSG8
+{
+Map Brightmaps/Cybruiser/BMBRUSG8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSH1
+{
+Map Brightmaps/Cybruiser/BMBRUSH1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSH2
+{
+Map Brightmaps/Cybruiser/BMBRUSH2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSH7
+{
+Map Brightmaps/Cybruiser/BMBRUSH7
+DisableFullBright
+}
+
+BrightMap Sprite DBRSH8
+{
+Map Brightmaps/Cybruiser/BMBRUSH8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSI1
+{
+Map Brightmaps/Cybruiser/BMBRUSI1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSI2
+{
+Map Brightmaps/Cybruiser/BMBRUSI2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSI7
+{
+Map Brightmaps/Cybruiser/BMBRUSI7
+DisableFullBright
+}
+
+BrightMap Sprite DBRSI8
+{
+Map Brightmaps/Cybruiser/BMBRUSI8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSJ1
+{
+Map Brightmaps/Cybruiser/BMBRUSJ1
+DisableFullBright
+}
+
+BrightMap Sprite DBRSJ2
+{
+Map Brightmaps/Cybruiser/BMBRUSJ2
+DisableFullBright
+}
+
+BrightMap Sprite DBRSJ3
+{
+Map Brightmaps/Cybruiser/BMBRUSJ3
+DisableFullBright
+}
+
+BrightMap Sprite DBRSJ7
+{
+Map Brightmaps/Cybruiser/BMBRUSJ7
+DisableFullBright
+}
+
+BrightMap Sprite DBRSJ8
+{
+Map Brightmaps/Cybruiser/BMBRUSJ8
+DisableFullBright
+}
+
+BrightMap Sprite DBRSK0
+{
+Map Brightmaps/Cybruiser/BMBRUSK0
+DisableFullBright
+}
+
+BrightMap Sprite DBRSL0
+{
+Map Brightmaps/Cybruiser/BMBRUSL0
+DisableFullBright
+}
+
+BrightMap Sprite DBRSM0
+{
+Map Brightmaps/Cybruiser/BMBRUSM0
+DisableFullBright
+}
+
+BrightMap Sprite DBRSN0
+{
+Map Brightmaps/Cybruiser/BMBRUSN0
+DisableFullBright
+}
+
+BrightMap Sprite DBRSO0
+{
+Map Brightmaps/Cybruiser/BMBRUSO0
+DisableFullBright
+}
+
+BrightMap Sprite DBRSP0
+{
+Map Brightmaps/Cybruiser/BMBRUSP0
+DisableFullBright
+}
+
+BrightMap Sprite DBRSQ0
+{
+Map Brightmaps/Cybruiser/BMBRUSQ0
+DisableFullBright
+}
+
+BrightMap Sprite DBRSR0
+{
+Map Brightmaps/Cybruiser/BMBRUSR0
+DisableFullBright
+}

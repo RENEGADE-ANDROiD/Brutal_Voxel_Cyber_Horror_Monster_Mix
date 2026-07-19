@@ -1,0 +1,632 @@
+Mixin Class PandIncreaseGameLevel
+{
+  action void A_IncreaseGameLevel(int level = 1)
+	{
+	let g = PandGlobalVariables.Get();
+	if(g)
+		g.GameLevel += level;
+	}
+	
+	action void A_IncreasePower(int level = 1)
+	{
+	let g = PandGlobalVariables.Get();
+	if(g)
+		g.Power += level;
+	}
+	
+	action void A_IncreaseShield(int level = 1)
+	{
+	let g = PandGlobalVariables.Get();
+	if(g)
+		g.Shield += level;
+	}
+	
+  /*action void A_IncreaseGameLevelMonstersOnly(int level = 1)
+	{
+	let g = PandGlobalVariables.Get();
+	if(g && g.MonstersOnly)
+		{
+		self.Destroy();
+		A_IncreaseGameLevel(level);
+		}
+	}*/
+}
+
+Mixin Class PandBetterPickupSound
+{
+  override void PlayPickupSound(actor toucher)
+	{
+	let handler = Pand_TestHandler(EventHandler.Find("Pand_TestHandler"));
+	if(handler)
+		{
+		if ( handler.lastpickuptic[toucher.PlayerNumber()] == gametic )
+		return;
+		handler.lastpickuptic[toucher.PlayerNumber()] = gametic;
+		}
+	double atten;
+	int flags = CHANF_OVERLAP|CHANF_MAYBE_LOCAL;
+	if ( bNoAttenPickupSound ) atten = ATTN_NONE;
+	else atten = ATTN_NORM;
+	if ( toucher && toucher.CheckLocalView() )
+	flags |= CHANF_NOPAUSE;
+	toucher.A_StartSound(PickupSound,CHAN_ITEM,flags,1.0,atten);
+	}
+}
+
+Mixin Class PandItemGlow
+{
+  override void Tick()
+	{
+	if(!IsFrozen() && (vel.x || vel.y || vel.z))
+		A_SpawnItemEx("PowerupPhaseGhost",flags:SXF_TRANSFERSPRITEFRAME|SXF_TRANSFERSTENCILCOL);
+	Super.Tick();
+	}
+}
+
+Mixin Class PandTextureID
+{
+  TextureID PTex(string name) //just a shortened function name
+	{
+	return TexMan.CheckForTexture(name);
+	}
+}
+
+Class PandFX : Actor
+{
+  private int pandfxflags;
+  flagdef DontChoke: pandfxflags, 0;
+  Default
+  {
+  +FORCEXYBILLBOARD;
+  +NOTELEPORT;
+  }
+}
+
+Class PandInventory : Inventory
+{
+  Mixin PandIncreaseGameLevel;
+  Mixin PandBetterPickupSound;
+  Mixin PandTextureID;
+
+  string coltag;
+  property ColorTag: coltag;
+
+  string desctag;
+  property Description: desctag;
+  string newtag;
+
+  array <color> ParticleColor;
+  
+  color pcolor1;
+  color pcolor2;
+  color pcolor3;
+  color pcolor4;
+  property ParticleColors: pcolor1, pcolor2, pcolor3, pcolor4;
+
+  Default
+  {
+  StencilColor "White";
+  PandInventory.ColorTag "ass";
+  PandInventory.Description "null";
+  PandInventory.ParticleColors "000000", "000000", "FFFFFF", "FFFFFF";
+  }
+  
+  virtual color GetParticleColor()
+	{
+	return ParticleColor[random(0,ParticleColor.Size()-1)];
+	}
+
+virtual clearscope string Pand_ItemInfo()
+{
+let minfo =
+" ";
+return minfo;
+}
+
+  override void BeginPlay()
+	{
+	Super.BeginPlay();
+	ParticleColor.Push(pcolor1);
+	ParticleColor.Push(pcolor2);
+	ParticleColor.Push(pcolor3);
+	ParticleColor.Push(pcolor4);
+	let g = PandGlobalVariables.Get();
+	if(g && g.MonstersOnly) return;
+	if(coltag != "ass")
+		SetTag("\c"..coltag..GetTag().."\c-");
+	newtag = GetTag();
+	SetTag(" ");
+	if(bINVBAR)
+		A_SpawnItemEx("Pand_LootBeamItem",flags:SXF_SETMASTER|SXF_TRANSFERSTENCILCOL);
+	}
+
+  override void OnDrop(actor dropper)
+	{
+	Super.OnDrop(dropper);
+	A_SpawnItemEx("Pand_LootBeamWeapon",flags:SXF_SETMASTER|SXF_TRANSFERSTENCILCOL);
+	}
+
+  bool CheckStatusEffects(actor buh)
+	{
+	for(inventory item=buh.inv;item!=null;item=item.inv)
+		{
+  		if(item.GetTag() == "StatusGiver" || item.GetTag() == "StatusEffect")
+			{
+			return true;
+			}
+		}
+	return false;
+	}
+
+  void RemoveStatusEffects()
+	{
+	if(CheckStatusEffects(Owner))
+		{
+		array<string> shit;
+		for(inventory item=Owner.inv;item!=null;item=item.inv)
+			{
+			if(item.GetTag() == "StatusGiver" || item.GetTag() == "StatusEffect")
+				{
+				shit.Push(item.GetClassName());
+				}
+			}
+		for(int a = 0;a<shit.Size();a++)
+			{
+			let item = Owner.FindInventory(shit[a]);
+			if(item.GetTag() == "StatusGiver" || item.GetTag() == "StatusEffect" && Powerup(item))
+				{
+				item.DepleteOrDestroy();
+				RemoveInventory(item);
+				}
+			}
+		}
+	}
+}
+
+Class PandStatusRemover : PandInventory
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  }
+	
+  override bool Use(bool pickup)
+	{
+	RemoveStatusEffects();
+	return true;
+	}
+}
+
+Class PandStateProvider : StateProvider
+{
+  Mixin PandIncreaseGameLevel;
+  Mixin PandBetterPickupSound;
+}
+
+Class PandCustomInventory : CustomInventory //temporary
+{
+  Mixin PandIncreaseGameLevel;
+  Mixin PandBetterPickupSound;
+
+  string coltag;
+  property ColorTag: coltag;
+
+  string desctag;
+  property Description: desctag;
+  string newtag;
+
+  Default
+  {
+  StencilColor "White";
+  PandCustomInventory.ColorTag "ass"; 
+  PandCustomInventory.Description "null";
+  }
+
+virtual clearscope string Pand_ItemInfo()
+{
+let minfo =
+" ";
+return minfo;
+}
+
+  override void BeginPlay()
+	{
+	Super.BeginPlay();
+	let g = PandGlobalVariables.Get();
+	if(g && g.MonstersOnly) return;
+	if(coltag != "ass")
+		SetTag("\c"..coltag..GetTag().."\c-");
+	newtag = GetTag();
+	SetTag(" ");
+	if(bINVBAR)
+		A_SpawnItemEx("Pand_LootBeamItem",flags:SXF_SETMASTER|SXF_TRANSFERSTENCILCOL);
+	}
+
+  override void OnDrop(actor dropper)
+	{
+	Super.OnDrop(dropper);
+	A_SpawnItemEx("Pand_LootBeamWeapon",flags:SXF_SETMASTER|SXF_TRANSFERSTENCILCOL);
+	}
+}
+
+Class PandAmmo : Ammo //temporary
+{
+  Mixin PandBetterPickupSound;
+}
+
+Class PandProjectile : Actor
+{
+  Default
+  {
+  Projectile;
+  PandProjectile.FireSound "";
+  PandProjectile.FireSoundPitch 1.0;
+  PandProjectile.ParticleColors "000000", "000000", "FFFFFF", "FFFFFF";
+  PandProjectile.StatusEffectAmount 1;
+  +FORCEXYBILLBOARD;
+  +CANBOUNCEWATER; //come on bruh
+  }
+
+  int mon_straug;
+  int mon_blsaug;
+  int mon_supaug;
+  int mon_flmaug;
+
+  Mixin PandTextureID;
+  
+  int user_fx;
+  int user_pcolor;
+  array <color> ParticleColor;
+  
+  color pcolor1;
+  color pcolor2;
+  color pcolor3;
+  color pcolor4;
+  property ParticleColors: pcolor1, pcolor2, pcolor3, pcolor4;
+  
+  sound projfiresound;
+  property FireSound: projfiresound;
+  float projfirepitch;
+  property FireSoundPitch: projfirepitch;
+  sound projfiresound2;
+  property FireSound2: projfiresound2;
+
+  name seffect;
+  property StatusEffect: seffect;
+  int seffectgive;
+  property StatusEffectAmount: seffectgive;
+
+  bool lobbed;
+  
+  virtual color GetParticleColor()
+	{
+	return ParticleColor[random(0,ParticleColor.Size()-1)];
+	}
+
+  override bool CanCollideWith(Actor other, bool passive)
+	{
+	if(other && target && other.Species == "Player" && target.Species == "Player") return false;
+	else return Super.CanCollideWith(other,passive);
+	}
+	
+  override void BeginPlay()
+	{
+	Super.BeginPlay();
+	ParticleColor.Push(pcolor1);
+	ParticleColor.Push(pcolor2);
+	ParticleColor.Push(pcolor3);
+	ParticleColor.Push(pcolor4);
+	}
+	
+  override void PostBeginPlay()
+	{
+	if(target)
+		{
+		let pmon = PandMonster(target);
+		if(pmon && pmon.mon_aug_prs)
+			{
+			double hmmmm = 1.0 + pmon.mon_aug_prs*0.2;
+			/*if(lobbed) { vel.x = vel.x*hmmmm; vel.y = vel.y*hmmmm; }
+			else A_ScaleVelocity(hmmmm);*/
+			if(!lobbed) A_ScaleVelocity(hmmmm);
+			}
+		target.A_StartSound(projfiresound2,10);
+		target.A_StartSound(projfiresound,1,CHANF_OVERLAP,pitch:projfirepitch);
+		}
+	else
+		{
+		A_StartSound(projfiresound2,10);
+		A_StartSound(projfiresound,1,CHANF_OVERLAP,pitch:projfirepitch);
+		}
+	Super.PostBeginPlay();
+	}
+	
+  override int DoSpecialDamage(actor target, int damage, name damagetype)
+	{
+	if(target && self.target && (target.bISMONSTER || target is "PlayerPawn") && seffect && target.Species != self.target.Species)
+		target.A_GiveInventory(seffect,seffectgive);
+	return Super.DoSpecialDamage(target,damage,damagetype);
+	}
+
+  void Pand_VisualRailFX(actor o,bool pierce,string tex,color c,bool roffs,int style = STYLE_NONE,int flags = 0,vector3 soffs = (0,0,0),int gap = 1,vector3 vel = (0,0,0),vector3 accel = (0,0,0),int lifetime = 35,double size = 1,double sizestep = 0,double startalpha = 1.0,double fadestep = -1,double roll = 0,double rvel = 0,double racc = 0)
+	{
+	if(!o.target) return;
+	FLineTraceData t;
+	double vz = (height*0.5-floorclip)-8;
+	let diff = Vec3To(o.target);
+	let aimAngle = atan2(diff.y,diff.x);
+	FTranslatedLineTarget lineTarget;
+	let aimPitch = o.AimLineAttack(aimAngle,8000,lineTarget,60,0,o.target);
+	if(!lineTarget.linetarget)
+		{
+		let zdiff = (o.target.pos.z+o.target.height/2)-(o.pos.z+o.height/2)-floorclip;
+		aimPitch = -atan2(zdiff,diff.xy.Length());
+		}
+	int trf = pierce?TRF_THRUACTORS:0;
+	bool hit = o.LineTrace(aimAngle,8000,aimPitch,TRF_NOSKY|trf,vz,data:t);
+	vector3 spos = (soffs.x,soffs.y,soffs.z+vz);
+	vector3 fpos = t.HitLocation;
+	fpos -= t.hitdir;
+	vector3 dif = levellocals.Vec3diff(spos,fpos);
+	vector3 dr = dif.unit();
+	double dis = dif.length();
+	int q = int(dis/gap)+1;
+
+	FSpawnParticleParams rb;
+	rb.texture = TexMan.CheckForTexture(tex);
+	rb.color1 = c;
+	rb.style = style;
+	rb.flags = flags;
+	rb.vel = vel;
+	rb.accel = accel;
+	rb.startalpha = startalpha;
+	rb.fadestep = fadestep;
+	rb.size = size;
+	rb.sizestep = sizestep;
+	rb.lifetime = lifetime;
+	for(int i=0;i<q;i++)
+		{
+		rb.startroll = roll;
+		rb.rollvel = rvel;
+		rb.rollacc = racc;
+		spos += (dr*gap);
+		if(roffs) spos += (frandom(-1*roffs,roffs),frandom(-1*roffs,roffs),frandom(-1*roffs,roffs));
+		rb.pos = spos;
+		if(i>0) Level.SpawnParticle(rb);
+		}
+	}
+}
+
+Class PandFastProjectile : FastProjectile
+{
+  Default
+  {
+  PandFastProjectile.FireSound "";
+  PandFastProjectile.FireSoundPitch 1.0;
+  PandFastProjectile.ParticleColors "000000", "000000", "FFFFFF", "FFFFFF";
+  }
+
+  Mixin PandTextureID;
+  
+  int user_fx;
+  int user_pcolor;
+  array <color> ParticleColor;
+  
+  color pcolor1;
+  color pcolor2;
+  color pcolor3;
+  color pcolor4;
+  property ParticleColors: pcolor1, pcolor2, pcolor3, pcolor4;
+  
+  sound projfiresound;
+  property FireSound: projfiresound;	//this one overlaps
+  float projfirepitch;
+  property FireSoundPitch: projfirepitch;
+  sound projfiresound2;
+  property FireSound2: projfiresound2;	//this one doesn't
+
+  name seffect;
+  property StatusEffect: seffect;
+  int seffectgive;
+  property StatusEffectAmount: seffectgive;
+  
+  virtual color GetParticleColor()
+	{
+	return ParticleColor[random(0,ParticleColor.Size()-1)];
+	}
+
+  override bool CanCollideWith(Actor other, bool passive)
+	{
+	if(other && target && other.Species == "Player" && target.Species == "Player") return false;
+	else return Super.CanCollideWith(other,passive);
+	}
+	
+  override void BeginPlay()
+	{
+	Super.BeginPlay();
+	ParticleColor.Push(pcolor1);
+	ParticleColor.Push(pcolor2);
+	ParticleColor.Push(pcolor3);
+	ParticleColor.Push(pcolor4);
+	}
+	
+  override void PostBeginPlay()
+	{
+	if(target)
+		{
+		target.A_StartSound(projfiresound2,10);
+		target.A_StartSound(projfiresound,1,CHANF_OVERLAP,pitch:projfirepitch);
+		}
+	else
+		{
+		A_StartSound(projfiresound2,10);
+		A_StartSound(projfiresound,1,CHANF_OVERLAP,pitch:projfirepitch);
+		}
+	Super.PostBeginPlay();
+	}
+	
+  override int DoSpecialDamage(actor target, int damage, name damagetype)
+	{
+	if(target && self.target && (target.bISMONSTER || target is "PlayerPawn") && seffect && target.Species != self.target.Species)
+		target.A_GiveInventory(seffect,seffectgive);
+	return Super.DoSpecialDamage(target,damage,damagetype);
+	}
+}
+
+Class PandParticle : PandFX
+{
+  Default
+  {
+  PandParticle.ParticleColors "000000", "000000", "FFFFFF", "FFFFFF";
+  Renderstyle "Add";
+  +PANDFX.DONTCHOKE;
+  +NOINTERACTION;
+  +BRIGHT;
+  +FORCEXYBILLBOARD;
+  +ROLLSPRITE;
+  }
+
+  Mixin PandTextureID;
+  
+  int user_fx;
+  int user_pcolor;
+  array <color> ParticleColor;
+  
+  color pcolor1;
+  color pcolor2;
+  color pcolor3;
+  color pcolor4;
+  property ParticleColors: pcolor1, pcolor2, pcolor3, pcolor4;
+  
+  virtual color GetParticleColor()
+	{
+	return ParticleColor[random(0,ParticleColor.Size()-1)];
+	}
+	
+  override void BeginPlay()
+	{
+	Super.BeginPlay();
+	ParticleColor.Push(pcolor1);
+	ParticleColor.Push(pcolor2);
+	ParticleColor.Push(pcolor3);
+	ParticleColor.Push(pcolor4);
+	}
+}
+
+Class Pand_LootBeamItem : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  +FORCEYBILLBOARD;
+  Renderstyle "AddStencil";
+  Alpha 0.0;
+  }
+  bool active;
+  States
+  {
+  Spawn:
+	P_LB A 1;
+	Wait;
+  Spawn2:
+	P_LB A 1
+		{
+		if(CheckRange(150))
+			A_FadeIn(0.1,FTF_CLAMP);
+		else
+			A_FadeOut(0.1,FTF_CLAMP);
+		}
+	Wait;
+  FadeIn:
+	P_LB AAAAAAAAAA 1 A_FadeIn(0.1);
+	Goto Spawn2;
+  	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(!master || (master && Inventory(master) && Inventory(master).Owner) || master.bNOBLOCKMAP)
+		Destroy();
+	A_Warp(AAPTR_MASTER,flags:WARPF_INTERPOLATE);
+	if(!pan_lootbeams)
+		{
+		alpha = 0;
+		return;
+		}
+	if(pan_altlootbeamfx)
+		{
+		A_SpawnParticleEx(fillcolor,TexMan.CheckForTexture("P_LBA0"),
+		STYLE_AddStencil,SPF_FULLBRIGHT|SPF_NOTIMEFREEZE|SPF_NO_XY_BILLBOARD|SPF_ROLL,
+		15,20,velz:4,startroll:180);
+		A_SetRenderStyle(alpha,STYLE_None);
+		}
+	else
+		A_SetRenderStyle(alpha,STYLE_AddStencil);
+	if(master && master.vel.x == 0 && master.vel.y == 0 && master.vel.z == 0 && pan_lootbeams && alpha == 0 && !active && CheckRange(150))
+		{
+		active = true;
+		SetStateLabel("FadeIn");
+		}
+	}
+}
+
+Class Pand_LootBeamWeapon : Pand_LootBeamItem
+{
+  override void Tick()
+	{
+	Actor.Tick();
+	if(!master || (master && Inventory(master) && Inventory(master).Owner) || master.bNOBLOCKMAP)
+		Destroy();
+	if(!pan_lootbeamweapons)
+		{
+		alpha = 0;
+		return;
+		}
+	if(pan_altlootbeamfx)
+		{
+		A_SpawnParticleEx(fillcolor,TexMan.CheckForTexture("P_LBA0"),
+		STYLE_AddStencil,SPF_FULLBRIGHT|SPF_NOTIMEFREEZE|SPF_NO_XY_BILLBOARD|SPF_ROLL,
+		15,20,velz:4,startroll:180);
+		A_SetRenderStyle(alpha,STYLE_None);
+		}
+	else
+		A_SetRenderStyle(alpha,STYLE_AddStencil);
+	A_Warp(AAPTR_MASTER,flags:WARPF_INTERPOLATE);
+	if(master && master.vel.x == 0 && master.vel.y == 0 && master.vel.z == 0 && pan_lootbeamweapons && alpha == 0 && !active && CheckRange(150))
+		{
+		active = true;
+		SetStateLabel("FadeIn");
+		}
+	}
+}
+
+Class Pand_LootBeamArmor : Pand_LootBeamItem
+{
+  override void Tick()
+	{
+	Actor.Tick();
+	if(!master || (master && Inventory(master) && Inventory(master).Owner) || master.bNOBLOCKMAP)
+		Destroy();
+	if(!pan_lootbeamarmor)
+		{
+		alpha = 0;
+		return;
+		}
+	if(pan_altlootbeamfx)
+		{
+		A_SpawnParticleEx(fillcolor,TexMan.CheckForTexture("P_LBA0"),
+		STYLE_AddStencil,SPF_FULLBRIGHT|SPF_NOTIMEFREEZE|SPF_NO_XY_BILLBOARD|SPF_ROLL,
+		15,20,velz:4,startroll:180);
+		A_SetRenderStyle(alpha,STYLE_None);
+		}
+	else
+		A_SetRenderStyle(alpha,STYLE_AddStencil);
+	A_Warp(AAPTR_MASTER,flags:WARPF_INTERPOLATE);
+	if(master && master.vel.x == 0 && master.vel.y == 0 && master.vel.z == 0 && pan_lootbeamarmor && alpha == 0 && !active && CheckRange(150))
+		{
+		active = true;
+		SetStateLabel("FadeIn");
+		}
+	}
+}

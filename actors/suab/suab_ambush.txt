@@ -1,0 +1,66 @@
+// Malice-inspired sleeping ambush fodder (wake -> spawn real enemy)
+
+ACTOR BVCH_SleepingFormer
+{
+	Health 5
+	Radius 15
+	Height 16
+	Mass 50
+	PainChance 256
+	Monster
+	+AMBUSH
+	-COUNTKILL
+	+FLOORCLIP
+	+MOVEWITHSECTOR
+	+SHOOTABLE
+	States
+	{
+	Spawn:
+		POSS T 25 A_LookEx(0, 0, 856, 0, 360)
+		Loop
+	See:
+		POSS T 10 A_FaceTarget
+		TNT1 A 0 A_Jump(128, "Wake")
+		Loop
+	Wake:
+		TNT1 A 0 A_PlaySound("misc/activate", CHAN_7)
+		TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundStain", random(-4, 4), random(-4, 4), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+		POSS LKJI 4
+		TNT1 A 0 A_SpawnItemEx("AutoZombieMan", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+		Stop
+	Pain:
+		POSS T 1
+		Goto See
+	Death:
+		TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-3, 3), random(-3, 3), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+		POSS U -1
+		Stop
+	}
+}
+
+ACTOR BVCH_SleepingShotgunner : BVCH_SleepingFormer
+{
+	States
+	{
+	Spawn:
+		SPOS T 25 A_LookEx(0, 0, 856, 0, 360)
+		Loop
+	See:
+		SPOS T 10 A_FaceTarget
+		TNT1 A 0 A_Jump(128, "Wake")
+		Loop
+	Wake:
+		TNT1 A 0 A_PlaySound("misc/activate", CHAN_7)
+		TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundStain", random(-4, 4), random(-4, 4), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+		SPOS LKJI 4
+		TNT1 A 0 A_SpawnItemEx("ShotgunGuy", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+		Stop
+	Pain:
+		SPOS T 1
+		Goto See
+	Death:
+		TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-3, 3), random(-3, 3), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+		SPOS U -1
+		Stop
+	}
+}

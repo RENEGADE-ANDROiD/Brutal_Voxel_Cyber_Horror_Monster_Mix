@@ -1,0 +1,136 @@
+// BVCH God Complex fold - compatibility stubs for stripped GC dependencies
+
+ACTOR BVCH_GC_NullFX : BVCH_NullFX {}
+
+// UZDoom already defines ArchvileFire; use prefixed alias for GC references
+ACTOR BVCH_GC_ArchVileFire : BVCH_GC_NullFX { +NOINTERACTION }
+
+// Widowmaker / Terminator tracers
+ACTOR BVCH_GC_MonsterTracer : DoomImpBall
+{
+  Speed 25
+  Damage (random(3,6))
+  SeeSound "weapons/minigun"
+  DeathSound "weapons/ric1"
+}
+
+ACTOR BVCH_GC_MonsterTracer2 : BVCH_GC_MonsterTracer { Damage (random(4,8)) }
+
+ACTOR BVCH_GC_HellFireRocket : Rocket
+{
+  Damage (random(20,40))
+  Speed 20
+  SeeSound "weapons/rocklf"
+  DeathSound "weapons/rockx"
+}
+
+ACTOR BVCH_GC_WMPuff : BulletPuff {}
+
+ACTOR BVCH_GC_WidowMiniRocket : Rocket
+{
+  Damage (random(8,16))
+  Speed 15
+  +RANDOMIZE
+}
+
+// Phase / baron projectiles
+ACTOR BVCH_GC_PhaseImpBall : BaronBall { Speed 18 Damage (random(8,16)) }
+ACTOR BVCH_GC_PhazoLaser : FastProjectile
+{
+  Radius 6
+  Height 6
+  Speed 90
+  Damage 6
+  RenderStyle Add
+  SeeSound "baron/attack"
+  DeathSound "baron/shotx"
+  States
+  {
+  Spawn:
+    PPB1 ABCB 1 Bright
+    Loop
+  Death:
+    PPB1 D 3 Bright
+    Stop
+  }
+}
+
+ACTOR BVCH_GC_PhazoFastShot : BaronBall
+{
+  Speed 24
+  Damage 10
+  RenderStyle Translucent
+  Alpha 0.85
+}
+
+ACTOR BVCH_GC_PArchonComet : BaronBall
+{
+  Speed 22
+  Damage (random(16,28))
+  +BRIGHT
+}
+
+ACTOR BVCH_GC_GuardianTracer : BaronBall { Speed 20 Damage 12 }
+
+// Generic GC FX -> null
+ACTOR BVCH_GC_SmokeFX2 : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_SmokeFX4 : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_GibbedGenerator : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_MutantGibbedGenerator : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_Kaboom8 : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_Kaboom17 : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_BonyStep : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_HoofStep : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_RifleCasing : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_PurpleWalkFire : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_PurpleParticleSpawner : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_PhaseBallTrail : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_OverlordGhostA : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_OverlordGhostB : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_OverlordGhostC : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_OverlordGhostD : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_NemesisHellionSmokeSpawner : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_EnragedHellionSmokeSpawner : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_RedParticleSpawner : BVCH_GC_NullFX {}
+
+// Touhou shared death FX
+ACTOR BVCH_GC_2huBossDeathFlame : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_2huBossDeathFlame2 : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_2huBossDeathFlame3 : BVCH_GC_NullFX {}
+ACTOR BVCH_GC_2huBossDeathFlame4 : BVCH_GC_NullFX {}
+
+// Shared GC projectile / FX parents (unprefixed names referenced by sanitized bosses)
+ACTOR RedParticleSpawner : BVCH_GC_NullFX {}
+ACTOR BlueSphereFlare : BVCH_GC_NullFX {}
+ACTOR BFG9500Trail : BVCH_GC_NullFX {}
+ACTOR BombPreparationFX : BVCH_GC_NullFX {}
+ACTOR DTBFGLightningRed : BVCH_GC_NullFX {}
+ACTOR Comet : BaronBall { Speed 22 Damage 24 +BRIGHT }
+ACTOR CometTail : BVCH_GC_NullFX {}
+ACTOR CometDeath : BVCH_GC_NullFX {}
+ACTOR CometDeathGlow : BVCH_GC_NullFX {}
+ACTOR HeterodoxBall : BaronBall { Speed 18 Damage 16 }
+ACTOR Guardian : Revenant {}
+ACTOR BaseLordAsmodeus : BaronOfHell {}
+ACTOR LegendaryZombie : ZombieMan {}
+ACTOR FastNemesisPlasmaSprayProjectileAttack : FastProjectile { Speed 35 Damage 8 }
+ACTOR NemesisPlasmaSpread : BaronBall {}
+ACTOR NemesisPlasmaSeek : BaronBall {}
+ACTOR NemesisPlasmaSpray : BaronBall {}
+ACTOR FastNemesisPlasmaSpray : BaronBall {}
+ACTOR Kaboom : BVCH_GC_NullFX {}
+ACTOR Kaboom3 : BVCH_GC_NullFX {}
+ACTOR Kaboom4 : BVCH_GC_NullFX {}
+ACTOR Kaboom7 : BVCH_GC_NullFX {}
+ACTOR Kaboom11 : BVCH_GC_NullFX {}
+ACTOR LRedFlameSpawner~ : BVCH_GC_NullFX {}
+ACTOR ImpureElemental : BVCH_VoxelCacodemon {}
+ACTOR ImpureSoul : LostSoul {}
+
+// Ogre grenade (referenced by BVCH monsters.txt)
+ACTOR Grenade2 : Rocket
+{
+  Speed 20
+  Damage 64
+  +ROCKETTRAIL
+}

@@ -1,0 +1,60 @@
+Class LaserRifleZombie : PistolZombie
+{
+  Default
+  {
+  Health 50;
+  Obituary "%o was sniped by a zombie with a laser rifle.";
+  DropItem "NewCell", 50, 20;
+  DropItem "DustLaserRifle", 50;
+  PandMonster.TagColor "[c4]";
+  Tag "Laser Rifle Zombie";
+  PandMonster.MenuPic "RPOSA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Due to the security posture of the UAC, it was difficult for the undead to get their hands on Plasma Rifles. Many would be found sporting focused Laser Rifles that could make use of the same widely available pool of ammunition. These weapons are capable of outputting lethal blasts, but their wielders are often inexperienced.";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+	RPOS A 10 A_Look;
+	Loop;
+  See:
+	RPOS AABBCCDD 3 A_Chase();
+	Loop;
+  Missile:
+	RPOS EE 10 A_FaceTarget();
+	RPOS F 5 Bright Light("LaserRifleZombieAttack") A_SpawnProjectile("LaserRifleProjectile");
+	RPOS E 7 A_FaceTarget();
+	RPOS F 5 Bright Light("LaserRifleZombieAttack") A_SpawnProjectile("LaserRifleProjectile");
+	RPOS E 7 A_FaceTarget();
+	RPOS F 5 Bright Light("LaserRifleZombieAttack") A_SpawnProjectile("LaserRifleProjectile");
+	RPOS E 10;
+	Goto See;
+  Pain:
+	RPOS G 3;
+	RPOS G 3 A_Pain;
+	Goto See;
+  Death:
+	RPOS H 5;
+	RPOS I 5 A_Scream;
+	RPOS J 5 A_Fall;
+	RPOS KLM 5;
+	RPOS N -1;
+	Stop;
+  XDeath:
+	RPOS O 5 A_PandGib;
+	RPOS P 5 A_XScream;
+	RPOS Q 5 A_NoBlocking;
+	RPOS RSTUV 5;
+	RPOS W -1;
+	Stop;
+  Raise:
+	RPOS KJIH 5;
+	Goto See;
+	}
+}

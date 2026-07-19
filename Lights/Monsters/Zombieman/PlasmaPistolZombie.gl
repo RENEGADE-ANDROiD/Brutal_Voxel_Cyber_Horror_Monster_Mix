@@ -1,0 +1,8 @@
+FlickerLight PlasmaZombieAttack
+{
+Color 0.0 0.0 1.0
+Size 50
+SecondarySize 60
+Chance 0.4
+Offset 0 40 0
+}

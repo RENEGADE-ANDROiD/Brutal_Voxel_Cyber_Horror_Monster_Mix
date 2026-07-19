@@ -1,0 +1,40 @@
+FlickerLight PPLASMABALL
+{
+Color 0.95 0.35 1.0
+Size 40
+SecondarySize 46
+Chance 0.5
+}
+
+PointLight PPLASMA_X1
+{
+Color 1.0 0.5 1.0
+Size 56
+}
+
+PointLight PPLASMA_X2
+{
+Color 0.7 0.4 0.8
+Size 64
+}
+
+PointLight PPLASMA_X3
+{
+Color 0.4 0.25 0.5
+Size 72
+}
+
+PointLight PPLASMA_X4
+{
+Color 0.18 0.1 0.2
+Size 60
+}
+
+Object ArachknightPlasmaBall
+{
+Frame PLPEA { Light PPLASMA_X1 }
+Frame PLPEB { Light PPLASMA_X1 }
+Frame PLPEC { Light PPLASMA_X2 }
+Frame PLPED { Light PPLASMA_X3 }
+Frame PLPEE { Light PPLASMA_X4 }
+}

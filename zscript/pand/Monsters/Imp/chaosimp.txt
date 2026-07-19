@@ -1,0 +1,250 @@
+Class ChaosImp : NewImp
+{
+  Default
+  {
+  Health 300;
+  Speed 9;
+  Scale 1.2;
+  PainChance 80;
+  DamageFactor "Chaos", 0.2;
+  DamageFactor "Explosive", 0.7;
+  DamageFactor "Plasma", 1.25;
+  +MISSILEMORE;
+  StencilColor "DarkGreen";
+  SeeSound "ChaosImp/Sight";
+  ActiveSound "ChaosImp/Active";
+  PainSound "Cryptek/Pain";
+  DeathSound "PhaseImp/Death";
+  Bloodcolor "DarkGreen";
+  DropItem "LesserDemonicEssence", 200, 20;
+  Obituary "%o was energized by a Chaos Imp.";
+  HitObituary "%o was ripped apart by a Chaos Imp.";
+  Tag "Chaos Imp";
+  PandMonster.MenuPic "CHIMA1C1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"\c[j5]Chaos\c- Imps are actually not Imps in species, but Chaos Casters that resemble the demons in form and behavior. They can either barrage their victims with Chaos energy, or split them with piercing shots. In areas of conflict, it's been recorded that Chaos Imps can even fell the weakest of Hell Nobles with their sheer aggression and power.
+
+If its body is destroyed, all of its \c[j5]Chaos\c- energy is violently expelled and it cannot be resurrected.";
+return minfo;
+}
+  
+  mixin ChaosEnemy;
+  States
+  {
+  Spawn:
+	CHIM A 10 A_Look;
+	Loop;
+  See:
+	TNT1 A 0 A_Jump(40,"Rush");
+	CHIM AABBCCDD 3 A_Chase();
+	Loop;
+  Rush:
+	CHIM AABBCCDD 1
+		{
+		A_SpawnItemEx("GenericPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+		A_Chase();
+		}
+	TNT1 A 0 A_Jump(26,"See");
+	Loop;
+  Melee:
+    CHIM EF 8 A_FaceTarget;
+    CHIM G 6 A_CustomMeleeAttack(35,"Plagueling/Melee");
+	Goto See;
+  Missile:
+	TNT1 A 0 A_CheckLOF("RipperBalls",CLOFF_SKIPTARGET|CLOFF_JUMPNONHOSTILE);
+	TNT1 A 0 A_Jump(100,"MissileCombo","RipperBalls");
+  Normal:
+	TNT1 A 0 A_Jump(128,2);
+	TNT1 A 0 ThrustThing(Angle*256/360+randompick(64,192),16,0,0);
+    CHIM EF 5 A_FaceTarget;
+	TNT1 A 0 A_Stop;
+    CHIM G 2 A_SpawnProjectile("FastChaosImpBall",32);
+    CHIM G 3 
+		{
+		A_SpawnProjectile("ChaosImpBall",32,0,-8);
+		A_SpawnProjectile("ChaosImpBall",32,0,8);
+		}
+	TNT1 A 0 A_Jump(192,"See");
+	TNT1 A 0 A_MonsterRefire(64,"See");
+	Loop;
+  MissileCombo:
+	CHIM EF 7 A_FaceTarget;
+    CHIM G 6 
+		{
+		A_SpawnProjectile("FastChaosImpBall",32,0,-8);
+		A_SpawnProjectile("FastChaosImpBall",32,0,8);
+		}
+	CHIM EF 5 A_FaceTarget;
+    CHIM G 6 A_SpawnProjectile("ChaosImpBall",32);
+	CHIM EF 5 A_FaceTarget;
+    CHIM G 6
+		{
+		A_SpawnProjectile("FastChaosImpBall",32,0,-8);
+		A_SpawnProjectile("FastChaosImpBall",32,0,8);
+		}
+	CHIM EF 5 A_FaceTarget;
+    CHIM G 2 A_SpawnProjectile("FastChaosImpBall",32);
+    CHIM G 4
+		{
+		A_SpawnProjectile("ChaosImpBall",32,0,-8);
+		A_SpawnProjectile("ChaosImpBall",32,0,8);
+		}
+	TNT1 A 0 A_Jump(120,"RipperBalls");
+	Goto See;
+  RipperBalls:
+	TNT1 A 0 A_StartSound("Hollow/Charge",1);
+	TNT1 A 0 { bNOPAIN = true; }
+	CHIM EEEEEEEEEEEEEEEEEEEE 1
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("BFGLightningTrail",0,0,32);
+		}
+	CHIM FF 5 A_FaceTarget;
+	CHIM G 12
+		{
+		A_StartSound("ChaosImp/ElectricFire",1);
+		for(attackloop = 0;attackloop < 4;attackloop++)
+			A_SpawnProjectile("ChaosImpRipperBall",32,0,random(-4,4),CMF_AIMOFFSET|CMF_OFFSETPITCH,frandom(-1,1));
+		}
+	TNT1 A 0 { bNOPAIN = false; }
+	Goto See;
+  Pain:
+  	CHIM H 3;
+  	CHIM H 3 A_Pain;
+  	Goto See;
+  Death:
+    CHIM I 8 ChaosDie();
+    CHIM J 8 A_Scream;
+    CHIM KL 6;
+    CHIM M 6
+		{
+		A_NoBlocking();
+		DropChaoticEssence(128);
+		}
+    CHIM N -1;
+	Stop;
+  XDeath:
+    CHIM O 5 
+		{
+		ChaosDie();
+		A_PandGib();
+		}
+    CHIM P 5 
+		{
+		A_XScream();
+		A_SpawnItemEx("ChaosDeathExplosionEffect",0,0,0,0,0,0,0,SXF_SETMASTER);
+		}
+    CHIM Q 5;
+    CHIM R 5 
+		{
+		A_NoBlocking();
+		DropChaoticEssence(128);
+		}
+    CHIM STU 5;
+  PermaDead:
+	CHIM V 63000;
+	Loop;
+  Raise:
+	CHIM MLKJI 6;
+	Goto See;
+  	}
+}
+
+Class ChaosImpBall : ImpFireball
+{
+  Default
+  {
+  Speed 25;
+  FastSpeed 40;
+  DamageFunction (22);
+  PandProjectile.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  Scale 1.1;
+  DamageType "Chaos";
+  SeeSound "Darkvile/LiteFire";
+  DeathSound "Darkvile/LiteExplode";
+  }
+  States
+  {
+  Spawn:
+	CHIB ABC 2 Bright Light("BARONBALL")
+		{
+		A_SpawnItemEx("ChaosImpBallTrail",random(-5,5),random(-5,5),random(-5,5),frandom(-2,2),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("GreenPlasmaLightningTrail",0,0,0,0,0,0,0,0,128);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("GreenLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	CHIB DEFGH 4 Bright Light("BARONBALL");
+	Stop;
+  	}
+}
+
+Class FastChaosImpBall : ChaosImpBall { Default { Speed 26; } }
+
+Class ChaosImpBallTrail : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "Add";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	CHIB IJK 4 Bright;
+	Stop;
+	}
+}
+
+Class ChaosImpRipperBall : RipperProjectile
+{
+  Default
+  {
+  Radius 8;
+  Height 16;
+  Speed 35;
+  FastSpeed 45;
+  DamageFunction 12;
+  +BRIGHT;
+  PandProjectile.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  RenderStyle "Add";
+  Scale 0.75;
+  DamageType "Chaos";
+  DeathSound "Cacodemon/BExplode";
+  Decal "DoomImpScorch";
+  }
+  States
+  {
+  Spawn:
+	SCBL ABCD 2
+		{
+		A_Weave(3,0,3.0,0.0);
+		A_SpawnItemEx("GreenLightningProjectileTrail",frandom(-3,3),frandom(-3,3),frandom(-3,3),frandom(-2,2),frandom(-1,1),frandom(-1,1));
+		A_SpawnItemEx("GreenPlasmaLightningTrail",0,0,0,0,0,0,0,0,128);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("GreenLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	SCBL EEEEFFFGGH 2;
+	Stop;
+	}
+}

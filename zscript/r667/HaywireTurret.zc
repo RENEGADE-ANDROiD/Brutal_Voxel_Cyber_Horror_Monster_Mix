@@ -1,0 +1,206 @@
+class HaywireTurret : Actor
+{
+	int dir;
+	Default
+	{
+		//$Category Monsters
+		//$Color 15
+		//$Title "Haywire Turret"
+		Health 500;
+		Radius 22;
+		Height 42;
+		Speed 0;
+		PainChance 10;
+		Species "haywireturretspecies";
+		Monster;
+		MinMissileChance 0;
+		-CANPASS;
+		+DONTTHRUST;
+		+LOOKALLAROUND;
+		+NOGRAVITY;
+		+AMBUSH;
+		+SPAWNCEILING;
+		+NOBLOOD;
+		+DONTFALL;
+		+NOINFIGHTSPECIES;
+		SeeSound "HaywireTurret/Alert";
+		PainSound "HaywireTurret/Pain";
+		DeathSound "HaywireTurret/Death";
+		ActiveSound "HaywireTurret/Alert";
+		Obituary "%o was mistaken for an enemy by a Haywire Turret.";
+	}
+	States
+	{
+	Spawn:
+		VHTD AAAAA 7 A_Look;
+		Loop;
+	See:
+		#### A 1
+		{
+			if (target && !Checksight(target)) 
+			{
+				if (!random(0,4)) SetStateLabel("Pain");
+				else SetStateLabel("TargetLost");
+			}
+			A_Chase();
+		}
+		Loop;
+	TargetLost:
+		VHTD A 7 
+		{
+			A_StartSound("HaywireTurret/Alert");
+			A_Chase();
+		}
+		VHTD AAAA 7 A_Chase;
+		Goto Pain;
+	Missile:
+		#### A 0
+		{
+			if (target)
+			{
+				if (PitchTo(target,targZOfs:height*0.5) > 45)
+				{	
+					FindTarget(3072); //find new target within radius
+					SetStateLabel("Pain");
+				}
+				else if (PitchTo(target,targZOfs:height*0.5) > 22.5) SetStateLabel("MissileWindup2");
+				else SetStateLabel("MissileWindup1");
+			}
+		}
+	MissileWindup1:
+		VHTU A 0 A_StartSound("HaywireTurret/Windup");
+		VHTU AAAAAAA 3 A_FaceTarget;
+		Goto MissileFire;
+	MissileWindup2:
+		VHTD A 0 A_StartSound("HaywireTurret/Windup");
+		VHTD AAAAAAA 3 A_FaceTarget;
+		Goto MissileFire;
+	MissileFire:
+		#### B 2 bright 
+		{
+			A_StartSound("HaywireTurret/Shot");
+			TurretAttack(10,10);
+			TurretAttack(-10,-10);
+		}
+		#### A 2 A_FaceTarget;
+		#### B 2 bright 
+		{
+			A_StartSound("HaywireTurret/Shot");
+			TurretAttack(10,10);
+			TurretAttack(-10,-10);
+		}
+		#### A 2 A_FaceTarget;
+		#### B 2 bright 
+		{
+			A_StartSound("HaywireTurret/Shot");
+			TurretAttack(10,10);
+			TurretAttack(-10,-10);
+		}
+		#### A 2 A_FaceTarget;
+		#### A 0 A_Jump(256,"Pain","MissileFire","MissileFire","MissileFire");
+		Goto See;
+	Pain:
+		#### A 0 
+		{
+			A_Pain();
+			FindTarget(3072); //find new target within radius
+			dir = randompick(-45,45);
+		}	
+		#### AAAAAAAA 3
+		{
+			A_AttachLightDef('TL3','TurretLight3');
+			A_Setangle(angle+dir);
+			A_SpawnParticle("yellow",SPF_FULLBRIGHT,lifetime:70,size:random(2,4),xoff:random(-4,4),yoff:random(-4,4),zoff:random(0,40),velx:random(-4,4),vely:random(-4,4),accelz:-0.5);
+		}
+		#### A 0 A_RemoveLight('TL3');
+		#### A 0 A_Jump (96, "Pain");
+		Goto See;
+	Death:
+		VHTU C 6 bright A_Scream;
+		VHTU D 6 bright A_RemoveLight('TL3');
+		VHTU E 6 bright A_NoBlocking;
+		VHTU F 8;
+		TNT1 A 0
+		{
+			A_SpawnItemEx("DeadHaywireTurret1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION);
+			A_Remove(AAPTR_DEFAULT);
+		}
+		Stop;
+	}
+}
+
+extend class HaywireTurret
+{
+	array<actor> vtargets;
+	void FindTarget(double rad)
+	{
+		actor obj;
+		vtargets.clear();
+		let it = BlockThingsIterator.Create(self, rad);
+		while (it.Next())
+		{
+			obj = it.thing;
+			if (obj.species != species && obj.health > 0 && Distance3D(obj) <= rad && Checksight(obj))
+			{
+				if (obj.player && !random(0,2)) //33% chance to target player
+				{
+					target = obj;
+					return;
+				}
+				if (obj.bISMONSTER) vtargets.push(obj);
+				continue;
+			}
+		}
+		if (vtargets.size() > 0)
+		{
+			actor selected = vtargets[random(1,vtargets.size())-1];
+			if (Checksight(selected,SF_SEEPASTSHOOTABLELINES|SF_SEEPASTBLOCKEVERYTHING)) target = selected;
+		}
+		else if (obj.player) target = obj;
+	}
+	
+	void TurretAttack(int xoff, int yoff)
+	{
+		if (target)
+		{
+			double aimpitch = -PitchTo(target,height*0.5,target.height*0.5);
+			double aimangle = AngleTo(target);
+			double dist = 64*cos(-aimpitch);
+			double zoff = aimpitch+11;
+			actor Balls = spawn("TurretPlasmaball",pos+(dist*cos(aimangle+xoff),dist*sin(aimangle+yoff),zoff));
+			if (Balls)
+			{
+				double Bspeed = Balls.speed;
+				Balls.pitch = aimpitch;
+				Balls.angle = aimangle;
+				Balls.vel =	(Bspeed*cos(aimangle),Bspeed*sin(aimangle),Bspeed*sin(aimpitch));
+			}
+		}
+	}
+}
+
+class TurretPlasmaball : Actor
+{
+	Default
+	{
+		Radius 6;
+		Height 8;
+		Speed 24;
+		FastSpeed 36;
+		Damage 2;
+		Projectile;
+		Deathsound "HaywireTurret/Hit";
+		Renderstyle "Translucent";
+		Alpha 1.0;
+		Decal "TurretPlasmaScorch";
+	}
+	States
+	{
+	Spawn:
+		VTPB AB 4 Bright;
+		Loop;
+	Death:
+		VTPB CCCDDDEEE 2 Bright A_FadeOut(0.2);
+		Stop;
+	}
+}

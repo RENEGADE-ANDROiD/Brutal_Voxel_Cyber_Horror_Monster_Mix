@@ -1,0 +1,74 @@
+Class Pand_RerollHandler : StaticEventHandler
+{
+  override void WorldLoaded(WorldEvent e)
+	{
+	let hnd = Pand_TestHandler(EventHandler.Find("Pand_TestHandler"));
+	if(hnd) hnd.SendNetworkEvent("SpawnEventTest");
+
+	bool playerpistolstarted;
+	if(multiplayer)
+		return;
+	for(int i = 0; i < MAXPLAYERS; i++)
+		{
+		if(playeringame[i])
+			{
+			PlayerPawn p = PlayerPawn(players[i].mo);
+			if(p && p.CountInv("UhOhABullshitHackyToken"))
+				{
+				playerpistolstarted = true;
+				}
+			}
+		}
+	if(level.time < 100 && e.IsSaveGame && ((pan_autosavereroll == 1 && playerpistolstarted) || pan_autosavereroll == 2))
+		{
+		playerpistolstarted = false;
+		players[0].mo.GiveInventory("PandSpawnReroller",1); //ok this is kinda weird
+		}
+	}
+
+  override void NetworkProcess(ConsoleEvent e)
+	{
+	if(e.name == "RerollSpawns")
+		{
+		int pleasehelp = e.args[0];
+		if(pan_debugmsg)
+			Console.Printf("Random Seed: \cd%d",pleasehelp);
+		SetRandomSeed[randomspawn](pleasehelp);
+		ThinkerIterator rerolliterator = ThinkerIterator.Create("PandMonster");
+		PandMonster reroll;
+		while(reroll = PandMonster(rerolliterator.Next()))
+			reroll.Pand_Replace();
+		}
+	}
+}
+
+Class PandSpawnReroller : PandInventory
+{
+  Default
+  {
+  +INVENTORY.AUTOACTIVATE;
+  }
+
+  override bool Use(bool pickup)
+	{
+	if(Owner.PlayerNumber() == consoleplayer)
+		{
+		Menu.SetMenu("Pand_TheHackiestShitKnownToMan"); //menu? but why a menu?
+		}
+	return true;
+  	}
+}
+
+Class Pand_TheHackiestShitKnownToMan : GenericMenu	//oh what's this
+{
+  override void Init(Menu parent)					//uh oh
+	{																//what in the goddamn
+	Super.Init(parent);												//HELP
+	EventHandler.SendNetworkEvent("RerollSpawns",SystemTime.Now());	//OH GOD HELP
+	}																//NOO DONT BANISH ME TO ZSCRIPT HELL
+
+  override void Ticker()
+	{
+	Close();
+	}
+}

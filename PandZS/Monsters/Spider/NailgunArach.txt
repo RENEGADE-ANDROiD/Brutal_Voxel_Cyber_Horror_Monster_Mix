@@ -1,0 +1,66 @@
+Class NailgunArachnotron : NewArachnotron
+{
+  Default
+  {
+  SeeSound "ChaingunArach/Sight";
+  ActiveSound "ChaingunArach/Active";
+  PainSound "ChaingunArach/Pain";
+  DeathSound "ChaingunArach/Death";
+  AttackSound "Chaingunner/Fire";
+  DropItem "NewClip", 256, 10;
+  DropItem "NewClip", 128, 10;
+  DropItem "DustNailgun", 40;
+  PandMonster.TagColor "[m8]";
+  Obituary "%o was riddled full of holes by a Nailgun Arachnotron.";
+  Tag "Nailgun Arachnotron";
+  PandMonster.MenuPic "CSPIA1D1";
+  }
+  States
+  {
+  Spawn:
+	CSPI A 10 A_Look;
+	Loop;
+  See:
+	CSPI A 20;
+	CSPI A 3 A_BabyMetal;
+	CSPI ABBCC 3 A_Chase();
+	CSPI D 3 A_BabyMetal;
+	CSPI DEEFF 3 A_Chase();
+	Goto See+1;
+  Missile:
+	CSPI A 20 Bright A_FaceTarget;
+	CSPI GHGH 5 Bright Light("ZOMBIEATK")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("EnemyNailProjectileSpecies",20,0,frandom(-2,2),CMF_OFFSETPITCH,frandom(-0.5,0.5));
+		}
+  MissileLoop:
+	CSPI GH 3 Bright Light("ZOMBIEATK")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("EnemyNailProjectileSpecies",20,0,frandom(-2,2),CMF_OFFSETPITCH,frandom(-0.5,0.5));
+		}
+	TNT1 A 0 A_SpidRefire;
+	Loop;
+  Pain:
+	CSPI I 3;
+	CSPI I 3 A_Pain;
+	Goto See+1;
+  Death:
+	CSPI J 20 A_Scream;
+	CSPI K 6
+		{
+		A_NoBlocking();
+		A_SpawnItemEx("NormalBossDeathExplode",0,0,32);
+		A_PandSmallGib();
+		}
+	CSPI LM 6;
+	TNT1 A 0 A_StartSound("MetalThud");
+	CSPI NO 6;
+	CSPI P -1 A_BossDeath;
+	Stop;
+  Raise:
+	CSPI PONMLKJ 5;
+	Goto See+1;
+	}
+}

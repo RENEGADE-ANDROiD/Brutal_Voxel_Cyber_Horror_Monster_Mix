@@ -1,0 +1,27 @@
+// Minimal Pandemonia fold: Lost Soul spawner pool (NewLostSoul, SoullessDrone, Netherling)
+class Nothing : Actor { States { Spawn: TNT1 A 1; Stop; } }
+class Cooldown : Powerup { }
+
+class LesserDemonicEssence : CustomInventory
+{
+	Default { Inventory.MaxAmount 0; +INVENTORY.UNDROPPABLE; }
+}
+
+#include "zscript/pand/SpeedScale.txt"
+#include "zscript/pand/pand_armor_mixin.txt"
+#include "zscript/pand/BaseActors.txt"
+#include "zscript/pand/MonsterBase.txt"
+
+#include "zscript/pand/RipperBase.txt"
+#include "zscript/pand/StatusEffects.txt"
+#include "zscript/pand/SFX/Particles.txt"
+#include "zscript/pand/SFX/Blood.txt"
+#include "zscript/pand/SFX/Gore.txt"
+#include "zscript/pand/SFX/ProjEffects.txt"
+#include "zscript/pand/SFX/SpriteInheritors.txt"
+#include "zscript/pand/SFX/Smoke.txt"
+
+#include "zscript/pand/monsters/monsteruniversal.txt"
+#include "zscript/pand/monsters/soul/lostsoul.txt"
+#include "zscript/pand/monsters/soul/netherling.txt"
+#include "zscript/pand/monsters/soul/soullessdrone.txt"

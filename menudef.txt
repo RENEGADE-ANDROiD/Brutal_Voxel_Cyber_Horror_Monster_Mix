@@ -1,0 +1,344 @@
+OptionValue "BVCHSpawnOnOff"
+{
+	0, "Don't Spawn"
+	1, "Spawn"
+}
+
+OptionMenu "BVCHMonsterOptions"
+{
+	Title "Monster Pack Options"
+	Submenu "Enemy Spawn Options", "BVCHSpawnOptions"
+	Submenu "God Complex Enemies", "BVCHGCOptions"
+}
+
+OptionMenu "BVCHSpawnOptions"
+{
+	Title "Enemy Spawn Options"
+	StaticText "Changes apply to newly spawned enemies."
+	StaticText " "
+	StaticText "---- Quick presets ----"
+	SafeCommand "Enable All Enemies", "event bvch_spawn_all_on"
+	SafeCommand "Disable All Variants (Baseline Only)", "event bvch_spawn_baseline"
+	SafeCommand "Horror Variants Off", "event bvch_spawn_horror_off"
+	SafeCommand "Reset to Full Mix (defaults)", "event bvch_spawn_full"
+	StaticText " "
+	StaticText "---- Pack masters (PB-style) ----"
+	Option "Allow DCY / Cyberaugmented", "bvch_pack_dcy", "BVCHSpawnOnOff"
+	Option "Allow Horror / Realm667 Variants", "bvch_pack_horror", "BVCHSpawnOnOff"
+	StaticText "(Fallbacks always spawn if a slot's pool is empty.)"
+	StaticText " "
+	StaticText "---- Per-family toggles ----"
+	Submenu "Formers", "BVCHSpawn_BVCH_MixFormerSpawner"
+	Submenu "Shotgunners", "BVCHSpawn_BVCH_MixZombieSpawner"
+	Submenu "Imps", "BVCHSpawn_BVCH_MixImpSpawner"
+	Submenu "Demons", "BVCHSpawn_BVCH_MixDemonSpawner"
+	Submenu "Spectres", "BVCHSpawn_BVCH_MixSpectreSpawner"
+	Submenu "Cacodemons", "BVCHSpawn_BVCH_MixCacoSpawner"
+	Submenu "Knights", "BVCHSpawn_BVCH_MixKnightSpawner"
+	Submenu "Revenants", "BVCHSpawn_BVCH_MixRevenantSpawner"
+	Submenu "Heavies", "BVCHSpawn_BVCH_MixHeavySpawner"
+	Submenu "Barons", "BVCHSpawn_BVCH_MixBaronSpawner"
+	Submenu "Spec Ops", "BVCHSpawn_BVCH_MixSpecOpsSpawner"
+	Submenu "Spec Ops Core", "BVCHSpawn_BVCH_MixSpecOpsCoreSpawner"
+	Submenu "Archviles", "BVCHSpawn_BVCH_MixBossSpawner"
+	Submenu "Pain Elementals", "BVCHSpawn_BVCH_MixPainElementalSpawner"
+	Submenu "Lost Souls", "BVCHSpawn_BVCH_MixLostSoulSpawner"
+	Submenu "Cyberdemons", "BVCHSpawn_BVCH_MixCyberSpawner"
+	Submenu "Spiderdemons", "BVCHSpawn_BVCH_MixSpiderSpawner"
+	Submenu "Wolfenstein", "BVCHSpawn_BVCH_MixWolfensteinSpawner"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixFormerSpawner"
+{
+	Title "Formers Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixFormerSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixFormerSpawner"
+	StaticText " "
+	Option "Former / Auto Zombie (fallback)", "bvch_spawn_AutoZombieMan", "BVCHSpawnOnOff"
+	Option "Zombie Marine", "bvch_spawn_zombiemarine", "BVCHSpawnOnOff"
+	Option "Chainsaw Zombie", "bvch_spawn_ChainsawZombie", "BVCHSpawnOnOff"
+	Option "Pyro Zombie", "bvch_spawn_PyroZombie", "BVCHSpawnOnOff"
+	Option "Mecha Zombie", "bvch_spawn_MechaZombie", "BVCHSpawnOnOff"
+	Option "Flame Zombie", "bvch_spawn_ZombieFlame", "BVCHSpawnOnOff"
+	Option "DCY Contaminated", "bvch_spawn_DCY_Contaminated", "BVCHSpawnOnOff"
+	Option "DCY Transmuter", "bvch_spawn_DCY_Transmuter", "BVCHSpawnOnOff"
+	Option "Carcass", "bvch_spawn_Carcass", "BVCHSpawnOnOff"
+	Option "Blot", "bvch_spawn_Blot", "BVCHSpawnOnOff"
+	Option "Blood Ghost", "bvch_spawn_BloodGhost", "BVCHSpawnOnOff"
+	Option "Fleshspawn", "bvch_spawn_Fleshspawn", "BVCHSpawnOnOff"
+	Option "Phantasm", "bvch_spawn_BVCH_Phantasm", "BVCHSpawnOnOff"
+	Option "Roach", "bvch_spawn_BVCH_Roach", "BVCHSpawnOnOff"
+	Option "Pitkis", "bvch_spawn_BVCH_Pitkis", "BVCHSpawnOnOff"
+	Option "Sleeping Former", "bvch_spawn_BVCH_SleepingFormer", "BVCHSpawnOnOff"
+	Option "Sleeping Shotgunner", "bvch_spawn_BVCH_SleepingShotgunner", "BVCHSpawnOnOff"
+	Option "Spectre", "bvch_spawn_Spectre", "BVCHSpawnOnOff"
+	Option "Possessed Gibs", "bvch_spawn_PossessedGibs", "BVCHSpawnOnOff"
+	Option "Bloodfiend Nest", "bvch_spawn_BVCH_BFSpawner", "BVCHSpawnOnOff"
+	Option "Burster", "bvch_spawn_BVCH_Burster", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixZombieSpawner"
+{
+	Title "Shotgunners Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixZombieSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixZombieSpawner"
+	StaticText " "
+	Option "Shotgunner (Fast) (fallback)", "bvch_spawn_fasterShotgunGuy", "BVCHSpawnOnOff"
+	Option "DCY Automaton Supervisor", "bvch_spawn_DCY_AutomatonSupervisor", "BVCHSpawnOnOff"
+	Option "DCY Transmuter", "bvch_spawn_DCY_Transmuter", "BVCHSpawnOnOff"
+	Option "Former / Auto Zombie", "bvch_spawn_AutoZombieMan", "BVCHSpawnOnOff"
+	Option "Zombie Marine", "bvch_spawn_zombiemarine", "BVCHSpawnOnOff"
+	Option "Chainsaw Zombie", "bvch_spawn_ChainsawZombie", "BVCHSpawnOnOff"
+	Option "Pyro Zombie", "bvch_spawn_PyroZombie", "BVCHSpawnOnOff"
+	Option "Mecha Zombie", "bvch_spawn_MechaZombie", "BVCHSpawnOnOff"
+	Option "Flame Zombie", "bvch_spawn_ZombieFlame", "BVCHSpawnOnOff"
+	Option "Blot", "bvch_spawn_Blot", "BVCHSpawnOnOff"
+	Option "Blood Ghost", "bvch_spawn_BloodGhost", "BVCHSpawnOnOff"
+	Option "Fleshspawn", "bvch_spawn_Fleshspawn", "BVCHSpawnOnOff"
+	Option "Phantasm", "bvch_spawn_BVCH_Phantasm", "BVCHSpawnOnOff"
+	Option "Roach", "bvch_spawn_BVCH_Roach", "BVCHSpawnOnOff"
+	Option "Pitkis", "bvch_spawn_BVCH_Pitkis", "BVCHSpawnOnOff"
+	Option "Sleeping Former", "bvch_spawn_BVCH_SleepingFormer", "BVCHSpawnOnOff"
+	Option "Sleeping Shotgunner", "bvch_spawn_BVCH_SleepingShotgunner", "BVCHSpawnOnOff"
+	Option "Spectre", "bvch_spawn_Spectre", "BVCHSpawnOnOff"
+	Option "Possessed Gibs", "bvch_spawn_PossessedGibs", "BVCHSpawnOnOff"
+	Option "Bloodfiend Nest", "bvch_spawn_BVCH_BFSpawner", "BVCHSpawnOnOff"
+	Option "Burster", "bvch_spawn_BVCH_Burster", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixImpSpawner"
+{
+	Title "Imps Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixImpSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixImpSpawner"
+	StaticText " "
+	Option "Imp (fallback)", "bvch_spawn_Imp", "BVCHSpawnOnOff"
+	Option "Argent Devil", "bvch_spawn_BVCH_ArgentDevil", "BVCHSpawnOnOff"
+	Option "Bloodfiend", "bvch_spawn_BVCH_Bloodfiend", "BVCHSpawnOnOff"
+	Option "Turmoil", "bvch_spawn_BVCH_Turmoil", "BVCHSpawnOnOff"
+	Option "DCY Manes", "bvch_spawn_DCY_Manes", "BVCHSpawnOnOff"
+	Option "Watcher", "bvch_spawn_Watcher", "BVCHSpawnOnOff"
+	Option "Harvester", "bvch_spawn_Harvester", "BVCHSpawnOnOff"
+	Option "Ghorul", "bvch_spawn_Ghorul", "BVCHSpawnOnOff"
+	Option "Scoundrel", "bvch_spawn_Scoundrel", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixDemonSpawner"
+{
+	Title "Demons Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixDemonSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixDemonSpawner"
+	StaticText " "
+	Option "Demon (fallback)", "bvch_spawn_Pinky", "BVCHSpawnOnOff"
+	Option "Pinky (DD)", "bvch_spawn_BVCH_DD_Pinky", "BVCHSpawnOnOff"
+	Option "Predator Spectre", "bvch_spawn_PredatorSpectre", "BVCHSpawnOnOff"
+	Option "Venor", "bvch_spawn_Venor", "BVCHSpawnOnOff"
+	Option "DCY Fusillade", "bvch_spawn_DCY_Fusillade", "BVCHSpawnOnOff"
+	Option "Chaos Flayer", "bvch_spawn_ChaosFlayer", "BVCHSpawnOnOff"
+	Option "Pand Mauler", "bvch_spawn_PandMauler", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixSpectreSpawner"
+{
+	Title "Spectres Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixSpectreSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixSpectreSpawner"
+	StaticText " "
+	Option "Spectre (fallback)", "bvch_spawn_Spectre", "BVCHSpawnOnOff"
+	Option "Predator Spectre", "bvch_spawn_PredatorSpectre", "BVCHSpawnOnOff"
+	Option "Blood Ghost", "bvch_spawn_BloodGhost", "BVCHSpawnOnOff"
+	Option "Phantasm", "bvch_spawn_BVCH_Phantasm", "BVCHSpawnOnOff"
+	Option "Faceless", "bvch_spawn_Faceless", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixCacoSpawner"
+{
+	Title "Cacodemons Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixCacoSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixCacoSpawner"
+	StaticText " "
+	Option "Cacodemon (Voxel) (fallback)", "bvch_spawn_BVCH_VoxelCacodemon", "BVCHSpawnOnOff"
+	Option "Cacodemon (New)", "bvch_spawn_newcaco", "BVCHSpawnOnOff"
+	Option "DCY Wretched", "bvch_spawn_DCY_Wretched", "BVCHSpawnOnOff"
+	Option "Glaucoma", "bvch_spawn_Glaucoma", "BVCHSpawnOnOff"
+	Option "Plasmatic Cacodemon", "bvch_spawn_PlasmaticCacodemon", "BVCHSpawnOnOff"
+	Option "Argent Watcher", "bvch_spawn_BVCH_ArgentWatcher", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixKnightSpawner"
+{
+	Title "Knights Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixKnightSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixKnightSpawner"
+	StaticText " "
+	Option "Hell Knight (fallback)", "bvch_spawn_HekNight", "BVCHSpawnOnOff"
+	Option "Revenant", "bvch_spawn_Reven", "BVCHSpawnOnOff"
+	Option "Marauder", "bvch_spawn_Marauder", "BVCHSpawnOnOff"
+	Option "Obsidian Ravager", "bvch_spawn_ObsidianRavager", "BVCHSpawnOnOff"
+	Option "Famine", "bvch_spawn_BVCH_Famine", "BVCHSpawnOnOff"
+	Option "Pestilence", "bvch_spawn_Pestilence", "BVCHSpawnOnOff"
+	Option "Pand Sentinel", "bvch_spawn_PandSentinel", "BVCHSpawnOnOff"
+	Option "Ancient Gladiator", "bvch_spawn_AncientGladiator", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixRevenantSpawner"
+{
+	Title "Revenants Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixRevenantSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixRevenantSpawner"
+	StaticText " "
+	Option "Revenant (fallback)", "bvch_spawn_Reven", "BVCHSpawnOnOff"
+	Option "Hell Razer", "bvch_spawn_HellRazer", "BVCHSpawnOnOff"
+	Option "Carrionnette", "bvch_spawn_Carrionnette", "BVCHSpawnOnOff"
+	Option "SpecOps Railgun", "bvch_spawn_ZSpecOpsRailgun", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixHeavySpawner"
+{
+	Title "Heavies Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixHeavySpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixHeavySpawner"
+	StaticText " "
+	Option "Mancubus (fallback)", "bvch_spawn_Mancubus", "BVCHSpawnOnOff"
+	Option "Cyber Mancubus", "bvch_spawn_CyberMancubus", "BVCHSpawnOnOff"
+	Option "Ogre", "bvch_spawn_Ogre", "BVCHSpawnOnOff"
+	Option "Pustule", "bvch_spawn_Pustule1", "BVCHSpawnOnOff"
+	Option "Pustule (Alt)", "bvch_spawn_Pustule2", "BVCHSpawnOnOff"
+	Option "Haywire Turret", "bvch_spawn_HaywireTurret", "BVCHSpawnOnOff"
+	Option "DCY Radiation Corpulence", "bvch_spawn_DCY_RadiationCorpulence", "BVCHSpawnOnOff"
+	Option "DCY Ion Arachnotron", "bvch_spawn_DCY_IonArachnotron", "BVCHSpawnOnOff"
+	Option "Burrower", "bvch_spawn_BVCH_Burrower", "BVCHSpawnOnOff"
+	Option "Golem", "bvch_spawn_BVCH_Golem", "BVCHSpawnOnOff"
+	Option "Hellsmith", "bvch_spawn_HFHellsmith", "BVCHSpawnOnOff"
+	Option "DCY Fusillade", "bvch_spawn_DCY_Fusillade", "BVCHSpawnOnOff"
+	Option "Chaos Observer", "bvch_spawn_ChaosObserver", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixBaronSpawner"
+{
+	Title "Barons Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixBaronSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixBaronSpawner"
+	StaticText " "
+	Option "Baron (New) (fallback)", "bvch_spawn_newbaron", "BVCHSpawnOnOff"
+	Option "Baron (Voxel)", "bvch_spawn_BVCH_CheelloBaronOfHell", "BVCHSpawnOnOff"
+	Option "Marauder", "bvch_spawn_Marauder", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixSpecOpsSpawner"
+{
+	Title "Spec Ops Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixSpecOpsSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixSpecOpsSpawner"
+	StaticText " "
+	Option "Terminator (DD) (fallback)", "bvch_spawn_BVCH_DD_Terminator", "BVCHSpawnOnOff"
+	Option "White Chaingunner", "bvch_spawn_WhiteCHaingunner", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixSpecOpsCoreSpawner"
+{
+	Title "Spec Ops Core Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixSpecOpsCoreSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixSpecOpsCoreSpawner"
+	StaticText " "
+	Option "SpecOps Machinegun (fallback)", "bvch_spawn_ZSpecOpsMachinegun", "BVCHSpawnOnOff"
+	Option "SpecOps Shotgun", "bvch_spawn_ZSpecOpsShotgun", "BVCHSpawnOnOff"
+	Option "DCY Nullifier", "bvch_spawn_DCY_Nullifier", "BVCHSpawnOnOff"
+	Option "White Chaingunner", "bvch_spawn_WhiteCHaingunner", "BVCHSpawnOnOff"
+	Option "Plasma Zombieman", "bvch_spawn_plasmazombieman", "BVCHSpawnOnOff"
+	Option "Seraph", "bvch_spawn_Seraph", "BVCHSpawnOnOff"
+	Option "Shotgunner (Fast)", "bvch_spawn_fasterShotgunGuy", "BVCHSpawnOnOff"
+	Option "Mecha Zombie", "bvch_spawn_MechaZombie", "BVCHSpawnOnOff"
+	Option "T-850", "bvch_spawn_BVCH_T850", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixBossSpawner"
+{
+	Title "Archviles Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixBossSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixBossSpawner"
+	StaticText " "
+	Option "Arch-vile (fallback)", "bvch_spawn_Vile", "BVCHSpawnOnOff"
+	Option "Pulsedemon", "bvch_spawn_Pulsedemon", "BVCHSpawnOnOff"
+	Option "Lividus", "bvch_spawn_BVCH_Lividus", "BVCHSpawnOnOff"
+	Option "Moloch", "bvch_spawn_Moloch", "BVCHSpawnOnOff"
+	Option "Mandingo", "bvch_spawn_BVCH_Mandingo", "BVCHSpawnOnOff"
+	Option "Overlord", "bvch_spawn_Overlord", "BVCHSpawnOnOff"
+	Option "Marauder", "bvch_spawn_Marauder", "BVCHSpawnOnOff"
+	Option "DCY Overdemoniac", "bvch_spawn_DCY_Overdemoniac", "BVCHSpawnOnOff"
+	Option "Machina", "bvch_spawn_Machina", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixPainElementalSpawner"
+{
+	Title "Pain Elementals Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixPainElementalSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixPainElementalSpawner"
+	StaticText " "
+	Option "Pain Elemental (fallback)", "bvch_spawn_NewPainElemental", "BVCHSpawnOnOff"
+	Option "Hades Elemental", "bvch_spawn_HadesElemental", "BVCHSpawnOnOff"
+	Option "Dark Elemental", "bvch_spawn_DarkElemental", "BVCHSpawnOnOff"
+	Option "Chaos Beholder", "bvch_spawn_ChaosBeholder", "BVCHSpawnOnOff"
+	Option "Automaton Elemental", "bvch_spawn_AutomatonElemental", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixLostSoulSpawner"
+{
+	Title "Lost Souls Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixLostSoulSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixLostSoulSpawner"
+	StaticText " "
+	Option "Lost Soul (fallback)", "bvch_spawn_NewLostSoul", "BVCHSpawnOnOff"
+	Option "Soulless Drone", "bvch_spawn_SoullessDrone", "BVCHSpawnOnOff"
+	Option "Netherling", "bvch_spawn_Netherling", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixCyberSpawner"
+{
+	Title "Cyberdemons Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixCyberSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixCyberSpawner"
+	StaticText " "
+	Option "Cyberdemon (Voxel) (fallback)", "bvch_spawn_BVCH_CheelloCyberdemon", "BVCHSpawnOnOff"
+	Option "Cyberdemon Boss", "bvch_spawn_BVCH_CyberDemonBoss", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixSpiderSpawner"
+{
+	Title "Spiderdemons Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixSpiderSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixSpiderSpawner"
+	StaticText " "
+	Option "Spider Mastermind (fallback)", "bvch_spawn_SpiderMastermind", "BVCHSpawnOnOff"
+	Option "Spider Mastermind (New)", "bvch_spawn_newSpiderMastermind", "BVCHSpawnOnOff"
+	Option "Spider Mastermind (Voxel)", "bvch_spawn_BVCH_CheelloSpiderMastermind", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHSpawn_BVCH_MixWolfensteinSpawner"
+{
+	Title "Wolfenstein Spawns"
+	SafeCommand "Enable All In Category", "event bvch_spawn_fam_on_BVCH_MixWolfensteinSpawner"
+	SafeCommand "Disable Variants (Keep Fallback)", "event bvch_spawn_fam_off_BVCH_MixWolfensteinSpawner"
+	StaticText " "
+	Option "Wolfenstein SS (fallback)", "bvch_spawn_WolfensteinSS", "BVCHSpawnOnOff"
+	Option "T-850", "bvch_spawn_BVCH_T850", "BVCHSpawnOnOff"
+}
+
+OptionMenu "BVCHGCOptions"
+{
+	Title "God Complex Enemies"
+	Option "Enable God Complex Enemies", "bvch_gc_enabled", "YesNo"
+	StaticText " "
+	Option "Enable Touhou Bosses", "bvch_gc_toohoo", "YesNo"
+	StaticText "(Requires God Complex Enemies enabled)"
+	StaticText " "
+	StaticText "Damage taken from these enemies (1.0 = full):"
+	Slider "God Complex Damage Scale", "bvch_gc_damage_scale", 0.25, 1.0, 0.05, 2
+	Slider "Touhou Boss Damage Scale", "bvch_gc_toohoo_damage_scale", 0.25, 1.0, 0.05, 2
+}
+
+AddOptionMenu "OptionsMenu"
+{
+	StaticText " "
+	Submenu "Monster Pack Options", "BVCHMonsterOptions"
+}

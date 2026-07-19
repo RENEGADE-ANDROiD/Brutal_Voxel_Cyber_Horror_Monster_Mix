@@ -1,0 +1,254 @@
+Class Abaddon : NewCacodemon
+{
+  Default
+  {
+  Health 700;
+  Speed 12;
+  BloodColor "Orange";
+  DamageFactor "Fire", 0.3;
+  DamageFactor "Plasma", 0.7;
+  Obituary "%o was roasted by an Abaddon.";
+  HitObituary "%o was deep fried inside of an Abaddon.";
+  SeeSound "Abaddon/Sight";
+  ActiveSound "Abaddon/Active";
+  PainSound "Abaddon/Pain";
+  DeathSound "Abaddon/Death";
+  DropItem "LesserDemonicEssence", 200, 20;
+  PandMonster.TagColor "[z4]";
+  Tag "Abaddon";
+  PandMonster.MenuPic "HED3A1";
+  }
+  States
+  {
+  Spawn:
+	HED3 A 10 A_Look;
+	Loop;
+  See:
+	HED3 A 3 A_Chase();
+	Loop;
+  Melee:
+	TNT1 A 0 A_Jump(128,"FireBreath");
+	HED3 C 4 A_FaceTarget;
+	HED3 DC 6 A_FaceTarget;
+	HED3 B 6 A_CustomMeleeAttack(45,"Cacodemon/Melee");
+	TNT1 A 0
+		{
+		if(target && Distance3D(target) < 250 && CheckSight(target))
+			SetStateLabel("FireBreath");
+		}
+	Goto See;
+  Missile:
+	TNT1 A 0 A_Jump(128,"FireBreath","CloseRange","BigBall");
+  Normal:
+	HED3 BC 8 Light("AfritBall1") A_FaceTarget;
+	HED3 D 2 Light("Comet1") A_SpawnProjectile("AbaddonBall",22);
+	HED3 D 6 Light("Comet1")
+		{
+		A_SpawnProjectile("AbaddonBall",22,0,6);
+		A_SpawnProjectile("AbaddonBall",22,0,-6);
+		}
+	Goto See;
+  CloseRange:
+	TNT1 A 0
+		{
+		if(target && Distance3D(target) > 800)
+			SetStateLabel("BigBall");
+		}
+	HED3 BC 8 Light("AfritBall1") A_FaceTarget;
+	HED3 DDDDDDDD 1 Light("Comet1") 
+		{
+		for(int a = 0;a<2;a++)
+			A_LobProjectile("AbaddonSmallBall",22,frandom(-5,5),frandom(-6,6),CMF_OFFSETPITCH,frandom(-2,2));
+		}
+	Goto See;
+  BigBall:
+	TNT1 A 0
+		{
+		if(target && Distance3D(target) > 1000)
+			SetStateLabel("Normal");
+		}
+	TNT1 A 0 A_StartSound("vile/start",1);
+	HED3 BBBBBBCCCCCCDDDD 2 Light("AfritBall1")
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("FireProjectileTrail2",frandom(12,18),frandom(-14,14),frandom(18,30),frandom(-1,1),frandom(-1,1),frandom(0,4));
+		}
+	HED3 D 15 Light("Comet1") A_LobProjectile("AbaddonBigBall",22);
+	Goto See;
+  FireBreath:
+	TNT1 A 0
+		{
+		if(target && Distance3D(target) > 300)
+			SetStateLabel("CloseRange");
+		}
+	TNT1 A 0 A_StartSound("vile/start",1);
+	HED3 BC 8 Light("AfritBall1") A_FaceTarget;
+	TNT1 A 0 
+		{
+		A_StartSound("Vile/Explode",7);
+		attackloop = 0;
+		}
+  FireBreathLoop:
+	HED3 D 2 Bright Light("Comet1")
+		{
+		if(attackloop >= 30)
+			SetStateLabel("See");
+		A_FaceTarget();
+		attackloop++;
+		A_SpawnProjectile("SentryFlame",22,0,frandom(-3,3),CMF_OFFSETPITCH,frandom(-1,1));
+		}
+	Wait;
+  Pain:
+	HED3 E 3;
+	HED3 E 3 A_Pain;
+	HED3 F 6;
+	Goto See;
+  Death:
+	HED3 G 6;
+	HED3 H 6 A_Scream;
+	HED3 IJ 6;
+	HED3 K 6 A_NoBlocking;
+	HED3 LMN 6;
+	HED3 O -1 A_SetFloorClip;
+	Stop;
+  XDeath:
+	HD3X A 4 A_PandGib();
+	HD3X B 4 A_XScream;
+	HD3X C 4;
+	HD3X D 4 A_NoBlocking;
+	HD3X EFGHI 4;
+	HD3X J -1;
+	Stop;
+  Raise:
+	HED3 N 8 A_UnSetFloorClip;
+	HED3 MLKJIHG 8;
+	Goto See;
+	}
+}
+
+Class AbaddonSmallBall : PandProjectile
+{
+  Default
+  {
+  Radius 4;
+  Height 6;
+  DamageFunction 8;
+  Speed 25;
+  FastSpeed 35;
+  +RANDOMIZE;
+  -NOGRAVITY;
+  +LOWGRAVITY;
+  RenderStyle "Add";
+  Damagetype "Fire";
+  PandProjectile.ParticleColors "FFFF8C", "FF5A10", "FFE74E", "FFAF31";
+  Decal "DoomImpScorch";
+  SeeSound "Diabolist/Flare";
+  DeathSound "Diabolist/FlareHit";
+  }
+  
+  States
+  {
+  Spawn:
+	ABBL ABC 2 Bright
+		{
+		A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(8,16),frandom(4,8),0,frandom(-4,0),frandom(-4,4),frandom(-4,4),frandom(-1,0),0,frandom(0,2),0,0,-0.03,1,-1,-0.6);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		bNOGRAVITY = true;
+		for(user_fx = 0;user_fx<=15;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-0.75);
+		}
+	ABBL DEFGH 2 Bright;
+	Stop;
+	}
+}
+
+Class AbaddonBall : CacodemonBall2
+{
+  Default
+  {
+  Speed 30;
+  FastSpeed 40;
+  DamageFunction 40;
+  Damagetype "Fire";
+  PandProjectile.ParticleColors "FFFF8C", "FF5A10", "FFE74E", "FFAF31";
+  SeeSound "AltBall/Fire";
+  DeathSound "AltBall/Explode";
+  Scale 1.15;
+  }
+  States
+  {
+  Spawn:
+	ABB2 ABC 2 Bright 
+		{
+		A_SpawnItemEx("FireProjectileTrail",frandom(-6,0),frandom(-6,6),frandom(-2,6),0,frandom(-2,2),frandom(0,3));
+		//A_SpawnItemEx("FireProjectileTrail2",frandom(-6,0),frandom(-6,6),frandom(-2,6),0,frandom(-1,1),frandom(0,5));
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+		Loop;
+	Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("DropFire",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_ORIGINATOR|SXF_TRANSFERPOINTERS,128);
+		A_SpawnItemEx("FireProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-0.75);
+		}
+	ABB2 DEFGHI 3 bright;
+	Stop;
+	}
+}
+
+Class AbaddonBigBall : CorpulentBall
+{
+  Default
+  {
+  Radius 8;
+  Height 12;
+  Speed 25;
+  DamageFunction (45);
+  Renderstyle "Normal";
+  Decal "BigScorch";
+  BounceType "Doom";
+  +USEBOUNCESTATE;
+  -NOGRAVITY;
+  BounceSound "Comet/Fire";
+  }
+  States
+  {
+  Spawn:
+	CORB ABCDEF 2 Bright
+		{
+		A_SpawnItemEx("AfritCometTrail",0,0,0,frandom(-0.5,0),frandom(-0.5,-0.5),frandom(0,0.5));
+		A_SpawnItemEx("RedFireProjectileTrail",frandom(-6,0),frandom(-6,6),frandom(-2,6),0,frandom(-2,2),frandom(0,3));
+		A_SpawnItemEx("RedFireProjectileTrail2",frandom(-6,0),frandom(-6,6),frandom(-2,6),0,frandom(-1,1),frandom(0,5));
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(14,22),frandom(10,14),0,frandom(-8,0),frandom(-8,8),frandom(-8,8),frandom(-4,0),frandom(-1,1),frandom(0,4),0,0,-0.03,1,-1,-0.8);
+		}
+	Loop;
+  Bounce:
+	TNT1 A 0 A_SpawnItemEx("DropFire",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_ORIGINATOR|SXF_TRANSFERPOINTERS,128);
+	Goto Spawn;
+  Death:
+	TNT1 A 0 
+		{
+		bNOGRAVITY = true;
+		A_SetRenderStyle(1.0,STYLE_ADD);
+		bEXTREMEDEATH = false;
+		A_Explode(60,90,0);
+		A_QuakeEx(4,4,4,12,0,900,0,QF_SCALEDOWN,0,0,0,300);
+		A_SpawnItemEx("FireProjectileExplodeLarge");
+		A_SpawnItemEx("BigDropFire",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_ORIGINATOR|SXF_TRANSFERPOINTERS,128);
+		for(user_fx = 0;user_fx<=35;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(14,20),frandom(16,20),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,8),0,frandom(-8,8),0,0,0,1,-1,-0.75);
+		}
+	BAXP AB 4 Bright;
+	TNT1 AA 0 A_SpawnItemEx("FireFlare",0,0,4,random(-6,6),random(-6,6),random(0,10),0,SXF_ORIGINATOR|SXF_TRANSFERPOINTERS,128);
+	BAXP CDEF 4 Bright;
+	Stop;
+	}
+}

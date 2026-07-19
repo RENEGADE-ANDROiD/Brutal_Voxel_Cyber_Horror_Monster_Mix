@@ -1,0 +1,148 @@
+Class NewRevenant : PandMonster
+{
+  Default
+  {
+  Health 300;
+  Radius 20;
+  Height 56;
+  Mass 500;
+  Speed 10;
+  PainChance 100;
+  MeleeThreshold 196;
+  Gibhealth 40;
+  +DONTHARMSPECIES;
+  +NOINFIGHTSPECIES;
+  Species "Skeleton";
+  DamageFactor "Skeleton", 0;
+  PainChance "Skeleton", 0;
+  SeeSound "skeleton/sight";
+  PainSound "skeleton/pain";
+  DeathSound "skeleton/death";
+  ActiveSound "skeleton/active";
+  MeleeSound "skeleton/melee";
+  Obituary "%o had trouble dodging a revenant's fireball.";
+  HitObituary "%o was punched by a revenant.";
+  Tag "Revenant";
+  PandMonster.MenuPic "SKELA1D1";
+  PandMonster.MenuSpecies "Revenant";
+  }
+  
+  int revcannon;
+  
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay { revcannon = random(0,1); }
+  Idle:
+	SKEL A 10 A_Look();
+	Loop;
+  See:
+	SKEL AABBCCDDEEFF 2 A_Chase();
+	Loop;
+  Melee:
+	SKEL G 0 A_FaceTarget();
+	SKEL G 6 A_SkelWhoosh;
+	SKEL H 6
+		{
+		A_FaceTarget();
+		A_Recoil(-15);
+		}
+	SKEL I 6 A_CustomMeleeAttack(30,"skeleton/melee");
+	Goto See;
+  Missile:
+	SKEL R 10 A_FaceTarget();
+	TNT1 A 0 A_JumpIf(revcannon == 1,"Missile2");
+	SKEL J 5 Bright 
+		{
+		A_SpawnProjectile("RevenantTracer2",56,-10);
+		revcannon = 1;
+		}
+	SKEL K 15;
+	Goto See;
+  Missile2:
+	SKEL S 5 Bright 
+		{
+		A_SpawnProjectile("RevenantTracer2",56,10);
+		revcannon = 0;
+		}
+	SKEL K 15;
+	Goto See;
+  Pain:
+	SKEL L 5;
+	SKEL L 5 A_Pain;
+	Goto See;
+  Death:
+	SKEL LM 7;
+	SKEL N 7 A_Scream;
+	SKEL O 7 A_NoBlocking();
+	SKEL P 7;
+	SKEL Q -1;
+	Stop;
+  XDeath:
+	REVX A 5 A_PandGib;
+	REVX B 5 A_XScream;
+	REVX C 5;
+	REVX D 5 A_NoBlocking();
+	REVX EFG 5;
+	REVX H -1;
+	Stop;
+  Raise:
+	SKEL QPONML 5;
+	Goto See;
+	}
+}
+
+Class RevenantTracer2 : PandProjectile
+{
+  Default
+  {
+  Projectile;
+  Radius 11;
+  Height 8;
+  Speed 10;
+  Damagetype "Explosive";
+  DamageFunction 30;
+  RenderStyle "Normal";
+  +SEEKERMISSILE;
+  +RANDOMIZE;
+  PandProjectile.ParticleColors "FFFF8C", "FF5A10", "FFE74E", "FFAF31";
+  Decal "RevenantScorch";
+  SeeSound "RevMissile/Fire";
+  DeathSound "RevMissile/Explode";
+  }
+  
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_Jump(128,"Homing");
+	FATB AB 2 Bright
+		{
+		A_SpawnItemEx("FireProjectileTrail",frandom(-6,0),frandom(-6,6),frandom(4,8),frandom(-2,0),0,frandom(0,1));
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(8,16),frandom(4,8),0,frandom(-6,0),frandom(-6,6),frandom(4,8),frandom(-2,0),0,frandom(0,3),0,0,-0.03,1,-1,-0.6);
+		}
+	Goto Spawn+1;
+  Homing:
+	TNT1 A 0 Bright A_SeekerMissile(5,10,SMF_PRECISE);
+	FATB AB 2 Bright
+		{
+		A_SpawnItemEx("RocketSmokeTrail2",-12,frandom(-2,2),frandom(-2,2),frandom(4,8));
+		A_SpawnItemEx("RedFireProjectileTrail",frandom(-6,0),frandom(-6,6),frandom(4,8),frandom(-2,0),frandom(-3,3),frandom(0,1));
+		for(user_fx = 0;user_fx<=2;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(8,10),0,frandom(-6,0),frandom(-6,6),frandom(4,8),frandom(-2,0),frandom(-3,3),frandom(0,3),0,0,-0.03,1,-1,-0.8);
+		}
+	Loop;
+  Death:
+	TNT1 A 0
+		{
+		A_SetRenderstyle(1.0,STYLE_ADD);
+		bFORCEXYBILLBOARD = true;
+		A_SpawnItemEx("FireProjectileExplode");
+		A_QuakeEx(1,1,1,12,0,400,0,QF_SCALEDOWN,0,0,0,150);
+		for(user_fx = 0;user_fx<=35;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(3,8),frandom(0,360),frandom(0,12),0,frandom(-12,12),frandom(0,5),0,frandom(-5,5),-0.1,0,-0.03,1,-1,-0.1);
+		}
+	FBXP ABC 5 Bright;
+	Stop;
+	}
+}

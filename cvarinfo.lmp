@@ -1,0 +1,11 @@
+user int cheello_spinningpickups = 1;
+user int cheello_voxelweaponsOn = 1;
+user int cheello_voxelweaponsSide = 0;
+user int cheello_voxelweaponsClose = 0;
+user int cheello_voxelweaponsPhase = 1;
+user int cheello_smoothdemons = 0;
+user int cheello_smoothdemonsbite = 1;
+user bool cheello_voxelIconOfSin = true;
+user bool cheello_voxelIconAlign = false;
+user int cheello_voxelIconOffset = 0;
+user int cheello_rotatingEvilEye = 1;

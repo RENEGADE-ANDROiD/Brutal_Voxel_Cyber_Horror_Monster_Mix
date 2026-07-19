@@ -1,0 +1,108 @@
+//===========================================================================
+// BVCH God Complex Enemies - options (CVARs defined in cvarinfo.txt)
+//===========================================================================
+
+class BVCH_GCOptions : StaticEventHandler
+{
+	static clearscope bool Enabled()
+	{
+		let cv = CVar.GetCVar("bvch_gc_enabled");
+		return cv ? cv.GetBool() : true;
+	}
+
+	static clearscope bool ToohooEnabled()
+	{
+		if (!Enabled()) return false;
+		let cv = CVar.GetCVar("bvch_gc_toohoo");
+		return cv ? cv.GetBool() : false;
+	}
+
+	static clearscope double DamageScale()
+	{
+		let cv = CVar.GetCVar("bvch_gc_damage_scale");
+		return cv ? max(0.1, min(1.0, cv.GetFloat())) : 0.60;
+	}
+
+	static clearscope double ToohooDamageScale()
+	{
+		let cv = CVar.GetCVar("bvch_gc_toohoo_damage_scale");
+		return cv ? max(0.1, min(1.0, cv.GetFloat())) : 0.40;
+	}
+
+	static clearscope bool IsToohooClassName(String cn)
+	{
+		if (cn.IndexOf("BVCH_GC_") != 0)
+			return false;
+
+		static const String prefixes[] =
+		{
+			"BVCH_GC_Lamia",
+			"BVCH_GC_MagaReimu",
+			"BVCH_GC_MReimu",
+			"BVCH_GC_Mainyu",
+			"BVCH_GC_ONIMIKO",
+			"BVCH_GC_Plamexis",
+			"BVCH_GC_SinGenjitsu",
+			"BVCH_GC_Tatsuya",
+			"BVCH_GC_Moonbitch",
+			"BVCH_GC_Toyohime",
+			"BVCH_GC_Uroboros",
+			"BVCH_GC_Yorihime"
+		};
+
+		for (int i = 0; i < prefixes.Size(); i++)
+		{
+			if (cn.Left(prefixes[i].Length()) == prefixes[i])
+				return true;
+		}
+		return false;
+	}
+
+	static clearscope Actor ResolveGCOrigin(Actor inflictor, Actor source)
+	{
+		Actor roots[2];
+		roots[0] = inflictor;
+		roots[1] = source;
+
+		for (int r = 0; r < 2; r++)
+		{
+			Actor a = roots[r];
+			for (int depth = 0; depth < 8 && a; depth++)
+			{
+				String cn = a.GetClassName();
+				if (cn.IndexOf("BVCH_GC_") == 0)
+					return a;
+
+				Actor next = a.target;
+				if (next && next != a)
+				{
+					a = next;
+					continue;
+				}
+
+				next = a.master;
+				if (next && next != a)
+				{
+					a = next;
+					continue;
+				}
+
+				break;
+			}
+		}
+
+		return null;
+	}
+
+	static clearscope double GetIncomingDamageScale(Actor inflictor, Actor source)
+	{
+		let origin = ResolveGCOrigin(inflictor, source);
+		if (!origin)
+			return 1.0;
+
+		if (IsToohooClassName(origin.GetClassName()))
+			return ToohooDamageScale();
+
+		return DamageScale();
+	}
+}

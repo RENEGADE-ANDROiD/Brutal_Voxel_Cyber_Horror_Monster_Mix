@@ -1,0 +1,409 @@
+Class ChaosBeholder : NewPainElemental
+{
+  Default
+  {
+  Health 1000;
+  PainChance 25;
+  Speed 16;
+  Scale 0.85;
+  +MISSILEMORE;
+  +MISSILEEVENMORE;
+  Obituary "%o was carbonized by a Chaos Beholder.";
+  HitObituary "%o became a feast for a Chaos Beholder and its Umbras."; //"%o's ass was ate by a Chaos Beholder.";
+  DropItem "LesserDemonicEssence", 200, 20;
+  DropItem "LesserDemonicEssence", 200, 20;
+  DamageFactor "Chaos", 0.2;
+  DamageFactor "Explosive", 0.7;
+  DamageFactor "Plasma", 1.25;
+  DamageType "Chaos";
+  Species "Chaos";
+  StencilColor "Green";
+  BloodColor "DarkGreen";
+  SeeSound "Beholder/Sight";
+  ActiveSound "Beholder/Active";
+  PainSound "Beholder/Pain";
+  DeathSound "Beholder/Death";
+  Tag "Chaos Beholder";
+  PandMonster.MenuPic "CBHLA1";
+  }
+  mixin ChaosEnemy;
+  States
+  {
+  Spawn:
+    CBHL A 10 A_Look;
+    Loop;
+  See:
+    CBHL A 3 
+		{
+		if(random(0,100) < 1) { return ResolveState("Dash"); }
+		A_Chase();
+		return ResolveState(null);
+		}
+    Wait;
+  Dash:
+	TNT1 A 0 
+		{
+		bNOPAIN = true;
+		A_Dash(24,angle+randompick(64,192));
+		}
+	CBHL AAAAAAAAAAAAAAA 1 A_SpawnItemEx("GenericPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+	TNT1 A 0
+		{
+		bNOPAIN = false;
+		A_Stop();
+		}
+	Goto See;
+  Melee:
+	CBHL E 4 A_FaceTarget;
+	CBHL FE 6 A_FaceTarget;
+	CBHL D 6 A_CustomMeleeAttack(50,"Cacodemon/Melee");
+	Goto See;
+  Missile:
+	TNT1 A 0 A_Jump(128,"SpawnUmbra","LightningHands","MegaBall");
+    CBHL DE 10 A_FaceTarget;
+	TNT1 A 0 A_StartSound("ChaosImp/ElectricFire",1);
+    CBHL FFF 2 Bright
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("HollowSuperBall",22,0,frandom(-12,12),CMF_OFFSETPITCH,frandom(-2,2));
+		}
+	CBHL F 10 Bright;
+	CBHL ED 10;
+    Goto See;
+  SpawnUmbra:
+	CBHL GH 10 A_FaceTarget;
+	CBHL F 15 Bright
+		{
+		A_FaceTarget();
+		A_PainAttack("ChaosUmbra");
+		}
+	CBHL ED 7;
+	Goto See;
+  LightningHands:
+	CBHL JJ 10 A_FaceTarget;
+	TNT1 A 0 A_StartSound("Hollow/Charge",1);
+	CBHL KKKKKKKKKKKKKKKKKKKKKKKKK 1 Bright Light("BFGZombieAttack1")
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("BFGLightningTrail",0,0,32);
+		}
+	TNT1 A 0 A_StartSound("Beholder/LightningFire",1);
+	CBHL KKKKKK 2 Bright Light("BFGZombieAttack2")
+		{
+		A_FaceTarget();
+		A_SpawnProjectile("BeholderHomingBall",34,49,frandom(-4,4),CMF_OFFSETPITCH,frandom(-4,4));
+		A_SpawnProjectile("BeholderHomingBall",34,-49,frandom(-4,4),CMF_OFFSETPITCH,frandom(-4,4));
+		}
+	CBHL J 20;
+	Goto See;
+  MegaBall:
+	CBHL G 15 
+		{
+		A_FaceTarget();
+		A_StartSound("Beholder/Sight",2,0,1,0.7);
+		}
+	CBHL G 10
+		{
+		A_FaceTarget();
+		A_StartSound("Beholder/BallCharge",1);
+		}
+	TNT1 A 0
+		{
+		bNOPAIN = true;
+		A_SpawnItemex("BeholderMegaBallCharging",0,0,0,0,0,0,0,SXF_SETMASTER);
+		}
+	CBHL GGGGGGHHHHHHIIIIII 2 Bright 
+		{
+		A_FaceTarget();
+		A_SpawnItemEx("BFGLightningTrail",0,0,32);
+		A_SpawnItemEx("BFGLightningTrail",0,0,32);
+		}
+	CBHL I 20 Bright 
+		{
+		A_StartSound("Beholder/BallFire",1);
+		A_RemoveChildren(1,RMVF_EVERYTHING);
+		bNOPAIN = false;
+		A_SpawnProjectile("BeholderMegaBall",22);
+		}
+	CBHL ED 15;
+	Goto See;
+  MovingStorm:
+	CBHL GH 8 Bright A_FaceTarget;
+	CBHL I 15 Bright
+		{
+		A_StartSound("ChaosImp/ElectricFire",1);
+		A_SpawnProjectile("BeholderMovingStorm",0,0,0,CMF_TRACKOWNER);
+		A_SpawnProjectile("BeholderMovingStorm",0,0,20,CMF_TRACKOWNER);
+		A_SpawnProjectile("BeholderMovingStorm",0,0,-20,CMF_TRACKOWNER);
+		}
+	CBHL ED 8;
+	Goto See;
+  Pain:
+    CBHL L 6;
+    CBHL L 6 A_Pain;
+	TNT1 A 0 A_Jump(128,"Dash");
+    Goto See;
+  Death:
+    CBHL M 10 Bright 
+		{
+		ChaosDie();
+		A_Scream();
+		A_RemoveChildren(1,RMVF_EVERYTHING);
+		}
+	TNT1 A 0 A_SpawnItemEx("ChaosUmbraDeathEffect",0,0,0,0,0,0,0,SXF_SETMASTER);
+    CBHL NO 8 Bright
+		{
+		A_SpawnItemEx("GreenBossDeathExplode",random(-14,14),random(-14,14),random(18,50));
+		A_SpawnItemEx("SmallGibGenerator",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY);
+		}
+    CBHL P 6 Bright 
+		{
+		A_SpawnItemEx("GreenBossDeathExplode",random(-14,14),random(-14,14),random(18,50));
+		A_SpawnItemEx("SmallGibGenerator",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY);
+		A_SetRenderstyle(alpha-0.1,STYLE_ADD);
+		A_NoBlocking();
+		DropChaoticEssence(256,3);
+		A_PainDie("ChaosUmbra");
+		}
+    CBHL QR 6 Bright
+		{
+		A_SpawnItemEx("GreenBossDeathExplode",random(-14,14),random(-14,14),random(18,50));
+		A_SpawnItemEx("SmallGibGenerator",0,0,0,vel.x,vel.y,vel.z,0,SXF_USEBLOODCOLOR|SXF_ABSOLUTEVELOCITY);
+		A_SetRenderstyle(alpha-0.1,STYLE_ADD);
+		}
+	CBHL STUV 6 Bright A_SetRenderstyle(alpha-0.1,STYLE_ADD);
+    Stop;
+	}
+}
+
+Class BeholderHomingBall : ChaosWarriorProjectile
+{
+  Default
+  {
+  Speed 40;
+  DamageFunction 15;
+  SeeSound "";
+  DeathSound "Darkvile/LiteExplode";
+  +SEEKERMISSILE;
+  }
+
+  int weave1;
+  int weave2;
+
+  States
+  {
+  Spawn:
+	CHIB AABBCC 1 Light("BARONBALL") 
+		{
+		A_Weave(3,2,weave1*frandom(0,4),weave2*frandom(0,4));
+		A_SeekerMissile(1,2,SMF_CURSPEED);
+		A_SpawnItemEx("ChaosWarriorProjectileTrail",0,0,0,frandom(-2,0),frandom(-2,2),frandom(-2,2));
+		A_SpawnItemEx("GreenPlasmaLightningTrail",0,0,0,0,0,0,0,0,128);
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(7,15),frandom(6,8),0,frandom(-6,0),frandom(-6,6),frandom(-6,6),frandom(-2,2),frandom(-1,1),frandom(-1,1),0,0,0,1,-1,-1);
+		}
+		Loop;
+	Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("GreenLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	CHIB DEFGH 4 Bright Light("BARONBALL_X1");
+	Stop;
+	}
+
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	weave1 = randompick(-1,1);
+	weave2 = randompick(-1,1);
+	}
+}
+
+Class BeholderMegaBallCharging : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  Renderstyle "Add";
+  Scale 0.4;
+  Alpha 0.5;
+  }
+  States
+  {
+  Spawn:
+	HLLL AABBCCDDEE 1
+		{
+		if(scale.x < 1.5) { A_SetScale(scale.x+0.03); }
+		A_FadeIn(0.05);
+		A_Warp(AAPTR_MASTER,16,0,26);
+		}
+	Loop;
+	}
+}
+
+Class BeholderMegaBall : PandFastProjectile
+{
+  Default
+  {
+  Radius 16;
+  Height 20;
+  Speed 40;
+  Renderstyle "Add";
+  DamageFunction (100);
+  Scale 1.5;
+  PandFastProjectile.ParticleColors "FFFFFF", "B2FFA5", "E1FF37", "86FB2E";
+  +FORCERADIUSDMG;
+  DamageType "Chaos";
+  MissileType "BeholderMegaBallTrailSpawner";
+  MissileHeight 8;
+  DeathSound "Beholder/BallExplode";
+  }
+  //int circle;
+  States
+  {
+  Spawn:
+	HLLL ABCDE 1 Bright Light("BigGreenComet1") 
+		{
+		A_ScaleVelocity(1.05);
+		A_SpawnItemEx("BeholderMegaBallTrail",frandom(-6,6),frandom(-6,6),frandom(-6,6));
+		for(user_fx = 0;user_fx<=3;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(24,30),frandom(15,25),0,frandom(-24,24),frandom(-24,24),frandom(-24,24),frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-1);
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_Explode(300,250,0);
+		A_SetScale(2.0);
+		A_QuakeEx(9,9,9,35,0,3000,0,QF_SCALEDOWN,0,0,0,1000);
+		A_SpawnItemEx("BFGExplosionFlare");
+		A_SpawnItemEx("BFGExplosionFlare");
+		A_SpawnItemEx("BFGLightningExplode");
+		A_SpawnItemEx("BFGLightningExplode");
+		for(user_fx = 0;user_fx<=80;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(28,40),frandom(15,20),frandom(0,360),frandom(0,30),0,frandom(-30,30),frandom(4,18),0,frandom(-18,18),-0.1,0,-0.08,1,-1,-0.4);
+		for(user_fx = 0;user_fx<=40;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(55,70),frandom(26,32),frandom(0,360),frandom(0,15),0,frandom(-15,15),frandom(0,10),0,frandom(-6,10),-0.1,0,-0.4,1,-1,-0.4);
+		}
+    BFE1 A 8 Bright Light("BFGBALL_X1");
+	TNT1 AAAAAAAAAA 0 A_SpawnItemEx("BFGExplosionParticle",random(-20,20),random(-20,20),random(-20,20),frandom(-13,13),frandom(-13,13),frandom(-13,13));
+	BFE1 B 8 Bright Light("BFGBALL_X2");
+    BFE1 C 8 Bright Light("BFGBALL_X3");
+    BFE1 D 8 Bright Light("BFGBALL_X1");
+	BFE1 E 8 Bright Light("BFGBALL_X4");
+	BFE1 F 8 Bright Light("BFGBALL_X5");
+    Stop;
+	}
+}
+
+Class BeholderMegaBallTrailSpawner : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 1 NoDelay A_SpawnItemEx("GreenLightningProjectileExplodeJunk2Large",frandom(-6,6),frandom(-6,6),frandom(-6,6),frandom(-3,3),frandom(-3,3),frandom(-3,3));
+	Stop;
+	}
+}
+
+Class BeholderMegaBallTrail : Actor
+{
+  Default
+  {
+  Renderstyle "Add";
+  +NOINTERACTION;
+  +ROLLSPRITE;
+  +BRIGHT;
+  Scale 0.7;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	TNT1 A 0 A_SetRoll(random(0,360));
+	SPKG A 1
+		{
+		A_SetScale(Scale.X-0.005);
+		A_FadeOut(0.05);
+		}
+	Goto Spawn+2;
+	}
+}
+
+
+
+
+
+//		old projectiles, beholder doesn't use these anymore, kept for inheritance
+
+
+Class BeholderMovingStorm : PandProjectile
+{
+  Default
+  {
+  Renderstyle "Add";
+  Scale -1.0;
+  Speed 20;
+  +BRIGHT;
+  +THRUACTORS;
+  +CEILINGHUGGER;
+  SeeSound "Darkvile/LiteFire";
+  DeathSound "Darkvile/LiteExplode";
+  }
+  States
+  {
+  Spawn:
+	CBF0 ABCD 2
+		{
+		A_Weave(3,0,3.0,0.0);
+		A_SpawnProjectile("BeholderStormBolt",-8,frandom(-8,8),0,CMF_AIMDIRECTION|CMF_TRACKOWNER,90);
+		}
+	Loop;
+  Death:
+	CBF0 EFGHI 4;
+	Stop;
+	}
+}
+
+Class BeholderStormBolt : PandProjectile
+{
+  Default
+  {
+  Radius 4;
+  Height 6;
+  DamageFunction (10);
+  FastSpeed 50;
+  Speed 35;
+  Renderstyle "Add";
+  +FORCERADIUSDMG;
+  +BRIGHT;
+  +FORCEYBILLBOARD;
+  +NODAMAGETHRUST;
+  DamageType "Chaos";
+  SeeSound "Darkvile/LiteFire";
+  DeathSound "Darkvile/LiteExplode";
+  }
+  States
+  {
+  Spawn:
+	CBF1 ABCDE 2;
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SpawnItemEx("GreenPlasmaExplosionFlare");
+		A_StartSound("Beholder/PuffExplode",1);
+		A_Explode(32,70,0);
+		}
+	CBF1 FGHIJKLM 2;
+	Stop;
+	}
+}

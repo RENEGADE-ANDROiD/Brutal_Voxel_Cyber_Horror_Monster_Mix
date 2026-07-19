@@ -1,0 +1,46 @@
+FlickerLight DRONESOUL
+{
+Color 1.0 0.1 0.1
+Size 32
+Secondarysize 40
+Chance 0.1
+}
+
+PointLight DRONESOUL_X1
+{
+Color 1.0 0.2 0.2
+Size 48
+}
+
+PointLight DRONESOUL_X2
+{
+Color 0.8 0.0 0.0
+Size 64
+}
+
+PointLight DRONESOUL_X3
+{
+Color 0.6 0.0 0.0
+Size 80
+}
+
+PointLight DRONESOUL_X4
+{
+Color 0.4 0.0 0.0
+Size 88
+}
+
+Object SoullessDrone
+{
+Frame DRONA { Light DRONESOUL }
+Frame DRONB { Light DRONESOUL }
+Frame DRONC { Light DRONESOUL }
+Frame DROND { Light DRONESOUL }
+Frame DRONE { Light DRONESOUL }
+Frame DRONF { Light DRONESOUL }
+
+Frame DRONG { Light DRONESOUL_X1 }
+Frame DRONH { Light DRONESOUL_X2 }
+Frame DRONI { Light DRONESOUL_X3 }
+Frame DRONJ { Light DRONESOUL_X4 }
+}

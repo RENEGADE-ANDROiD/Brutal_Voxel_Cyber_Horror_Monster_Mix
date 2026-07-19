@@ -1,0 +1,1203 @@
+// Auto-generated unprefixed aliases for God Complex boss references
+// Include after gc_stubs.txt
+
+ACTOR SentientMassResurrection : BVCH_GC_SentientMassResurrection
+{
+  +NOINTERACTION
+}
+
+ACTOR PaladinComet : BVCH_GC_PaladinComet
+{
+  +NOINTERACTION
+}
+
+ACTOR ShadowSmokeGenBlue : BVCH_GC_ShadowSmokeGenBlue
+{
+  +NOINTERACTION
+}
+
+ACTOR HemLineSpawner : BVCH_GC_HemLineSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR ResetMonsterReflectInvul : BVCH_GC_ResetMonsterReflectInvul
+{
+  +NOINTERACTION
+}
+
+ACTOR PyroFireSpawner : BVCH_GC_PyroFireSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom10 : BVCH_GC_Kaboom10
+{
+  +NOINTERACTION
+}
+
+ACTOR HadesElectroSmoke : BVCH_GC_HadesElectroSmoke
+{
+  +NOINTERACTION
+}
+
+ACTOR StoneBitsSpawner2 : BVCH_GC_StoneBitsSpawner2
+{
+  +NOINTERACTION
+}
+
+ACTOR AfritTracer : BVCH_GC_AfritTracer
+{
+  +NOINTERACTION
+}
+
+ACTOR RainComet : BVCH_GC_RainComet
+{
+  +NOINTERACTION
+}
+
+ACTOR MonsterAvoid : BVCH_GC_MonsterAvoid
+{
+  +NOINTERACTION
+}
+
+ACTOR HellionSmokeSpawner : BVCH_GC_HellionSmokeSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisLegZombieStrafing : BVCH_GC_NemesisLegZombieStrafing
+{
+  +NOINTERACTION
+}
+
+ACTOR SmokeFX : BVCH_GC_SmokeFX
+{
+  +NOINTERACTION
+}
+
+ACTOR ResetMonsterInvul : BVCH_GC_ResetMonsterInvul
+{
+  +NOINTERACTION
+}
+
+ACTOR BigRedBloodCloud : BVCH_GC_BigRedBloodCloud
+{
+  +NOINTERACTION
+}
+
+ACTOR BlueFlare2 : BVCH_GC_BlueFlare2
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisHellionSmokeSpawner : BVCH_GC_NemesisHellionSmokeSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisCyberNobleBall3 : BVCH_GC_NemesisCyberNobleBall3
+{
+  +NOINTERACTION
+}
+
+ACTOR BigPurpleBloodCloud : BVCH_GC_BigPurpleBloodCloud
+{
+  +NOINTERACTION
+}
+
+ACTOR EnragedHellionSmokeSpawner : BVCH_GC_EnragedHellionSmokeSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisGuruChunkMons : BVCH_GC_NemesisGuruChunkMons
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendaryNecroBolt2 : BVCH_GC_LegendaryNecroBolt2
+{
+  +NOINTERACTION
+}
+
+ACTOR DarkRedProjParticleSuperLarge2 : BVCH_GC_DarkRedProjParticleSuperLarge2
+{
+  +NOINTERACTION
+}
+
+ACTOR SSGShellCasing : BVCH_GC_SSGShellCasing
+{
+  +NOINTERACTION
+}
+
+ACTOR PaladinTrailTail : BVCH_GC_PaladinTrailTail
+{
+  +NOINTERACTION
+}
+
+ACTOR BlueFire3 : BVCH_GC_BlueFire3
+{
+  +NOINTERACTION
+}
+
+ACTOR M2HellStormBomb : BVCH_GC_M2HellStormBomb
+{
+  +NOINTERACTION
+}
+
+ACTOR BlueFlareGigantic : BVCH_GC_BlueFlareGigantic
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom23 : BVCH_GC_Kaboom23
+{
+  +NOINTERACTION
+}
+
+ACTOR DarkMatterBallMini : BVCH_GC_DarkMatterBallMini
+{
+  +NOINTERACTION
+}
+
+ACTOR OrangeShellCasing : BVCH_GC_OrangeShellCasing
+{
+  +NOINTERACTION
+}
+
+ACTOR HemDarkLineSpawner : BVCH_GC_HemDarkLineSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR Debris : BVCH_GC_Debris
+{
+  +NOINTERACTION
+}
+
+ACTOR DeathKnightStep : BVCH_GC_DeathKnightStep
+{
+  +NOINTERACTION
+}
+
+ACTOR BFGShockwave : BVCH_GC_BFGShockwave
+{
+  +NOINTERACTION
+}
+
+ACTOR CurseComet : BVCH_GC_CurseComet
+{
+  +NOINTERACTION
+}
+
+ACTOR BodyCrash : BVCH_GC_BodyCrash
+{
+  +NOINTERACTION
+}
+
+ACTOR DarkRedProjParticleSuperLarge : BVCH_GC_DarkRedProjParticleSuperLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR ExosStep : BVCH_GC_ExosStep
+{
+  +NOINTERACTION
+}
+
+ACTOR ProjMissCheck : BVCH_GC_ProjMissCheck
+{
+  +NOINTERACTION
+}
+
+ACTOR BlueFire : BVCH_GC_BlueFire
+{
+  +NOINTERACTION
+}
+
+ACTOR SMRETrail : BVCH_GC_SMRETrail
+{
+  +NOINTERACTION
+}
+
+ACTOR HumanishStep : BVCH_GC_HumanishStep
+{
+  +NOINTERACTION
+}
+
+ACTOR ASGZAmmo : BVCH_GC_ASGZAmmo
+{
+  +NOINTERACTION
+}
+
+ACTOR PinkProjParticleSuperLarge2 : BVCH_GC_PinkProjParticleSuperLarge2
+{
+  +NOINTERACTION
+}
+
+ACTOR ProjHitCheck : BVCH_GC_ProjHitCheck
+{
+  +NOINTERACTION
+}
+
+ACTOR RedFlareGigantic : BVCH_GC_RedFlareGigantic
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom25 : BVCH_GC_Kaboom25
+{
+  +NOINTERACTION
+}
+
+ACTOR DemonicChalice : BVCH_GC_DemonicChalice
+{
+  +NOINTERACTION
+}
+
+ACTOR SkullOfPower : BVCH_GC_SkullOfPower
+{
+  +NOINTERACTION
+}
+
+ACTOR BlueParticleSpawner : BVCH_GC_BlueParticleSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseBallTrail : BVCH_GC_PhaseBallTrail
+{
+  +NOINTERACTION
+}
+
+ACTOR VileHealEffect : BVCH_GC_VileHealEffect
+{
+  +NOINTERACTION
+}
+
+ACTOR LHellionSmokeSpawner : BVCH_GC_LHellionSmokeSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR NewFlyingBlood : BVCH_GC_NewFlyingBlood
+{
+  +NOINTERACTION
+}
+
+ACTOR WhiteLightningSpark : BVCH_GC_WhiteLightningSpark
+{
+  +NOINTERACTION
+}
+
+ACTOR DarkPurpleProjParticleSuperLarge2 : BVCH_GC_DarkPurpleProjParticleSuperLarge2
+{
+  +NOINTERACTION
+}
+
+ACTOR OrangeParticleSpawner : BVCH_GC_OrangeParticleSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR MarineKilled : BVCH_GC_MarineKilled
+{
+  +NOINTERACTION
+}
+
+ACTOR GreenParticleSpawner : BVCH_GC_GreenParticleSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR ShadowSmokeGen3 : BVCH_GC_ShadowSmokeGen3
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom24 : BVCH_GC_Kaboom24
+{
+  +NOINTERACTION
+}
+
+ACTOR PartialKakuhou : BVCH_GC_PartialKakuhou
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom27 : BVCH_GC_Kaboom27
+{
+  +NOINTERACTION
+}
+
+ACTOR ShadowSmokeGenBlue2 : BVCH_GC_ShadowSmokeGenBlue2
+{
+  +NOINTERACTION
+}
+
+ACTOR SmokeFX3 : BVCH_GC_SmokeFX3
+{
+  +NOINTERACTION
+}
+
+ACTOR BlueKaboom : BVCH_GC_BlueKaboom
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendaryRune : BVCH_GC_LegendaryRune
+{
+  +NOINTERACTION
+}
+
+ACTOR CardinalDTBFG10KBall : BVCH_GC_CardinalDTBFG10KBall
+{
+  +NOINTERACTION
+}
+
+ACTOR ArcradimusBallCharging5 : BVCH_GC_ArcradimusBallCharging5
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendarySmokeFX : BVCH_GC_LegendarySmokeFX
+{
+  +NOINTERACTION
+}
+
+ACTOR EnragedParticleSpawner : BVCH_GC_EnragedParticleSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisWhiteParticleSpawner : BVCH_GC_NemesisWhiteParticleSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR NemStormGlowXMons : BVCH_GC_NemStormGlowXMons
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseExileFlameSpawner : BVCH_GC_PhaseExileFlameSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseTechBTrail2 : BVCH_GC_PhaseTechBTrail2
+{
+  +NOINTERACTION
+}
+
+ACTOR GreenProjParticleSuperLarge2 : BVCH_GC_GreenProjParticleSuperLarge2
+{
+  +NOINTERACTION
+}
+
+ACTOR DarkPurpleProjParticleSuperLarge : BVCH_GC_DarkPurpleProjParticleSuperLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR Cacodemon~ : BVCH_GC_Cacodemon
+{
+  +NOINTERACTION
+}
+
+ACTOR MonsterExplosiveTracer2 : BVCH_GC_MonsterExplosiveTracer2
+{
+  +NOINTERACTION
+}
+
+ACTOR MissileTrail : BVCH_GC_MissileTrail
+{
+  +NOINTERACTION
+}
+
+ACTOR ProjectileTrailParticleOrange : BVCH_GC_ProjectileTrailParticleOrange
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom13 : BVCH_GC_Kaboom13
+{
+  +NOINTERACTION
+}
+
+ACTOR ShadowCastOrb : BVCH_GC_ShadowCastOrb
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisArmorSphere : BVCH_GC_NemesisArmorSphere
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom6 : BVCH_GC_Kaboom6
+{
+  +NOINTERACTION
+}
+
+ACTOR ShadeInvisible : BVCH_GC_ShadeInvisible
+{
+  +NOINTERACTION
+}
+
+ACTOR FearOrb : BVCH_GC_FearOrb
+{
+  +NOINTERACTION
+}
+
+ACTOR AbyssalCastOrb : BVCH_GC_AbyssalCastOrb
+{
+  +NOINTERACTION
+}
+
+ACTOR HeterodoxBallTrail : BVCH_GC_HeterodoxBallTrail
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendarySmokeFX4 : BVCH_GC_LegendarySmokeFX4
+{
+  +NOINTERACTION
+}
+
+ACTOR DTech10KShockwave2 : BVCH_GC_DTech10KShockwave2
+{
+  +NOINTERACTION
+}
+
+ACTOR RedDTBFGEx : BVCH_GC_RedDTBFGEx
+{
+  +NOINTERACTION
+}
+
+ACTOR NemStormGlowYMons : BVCH_GC_NemStormGlowYMons
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseTechProjectileMons : BVCH_GC_PhaseTechProjectileMons
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseTechEx : BVCH_GC_PhaseTechEx
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseArmorLightning : BVCH_GC_PhaseArmorLightning
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseElectricFX : BVCH_GC_PhaseElectricFX
+{
+  +NOINTERACTION
+}
+
+ACTOR Red2ProjParticleSuperLarge2 : BVCH_GC_Red2ProjParticleSuperLarge2
+{
+  +NOINTERACTION
+}
+
+ACTOR WhiteNemesisKaboomNoSound : BVCH_GC_WhiteNemesisKaboomNoSound
+{
+  +NOINTERACTION
+}
+
+ACTOR GreenProjParticleLarge : BVCH_GC_GreenProjParticleLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR HFCyberFlameSpawner : BVCH_GC_HFCyberFlameSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR RocketEx : BVCH_GC_RocketEx
+{
+  +NOINTERACTION
+}
+
+ACTOR HemMonstersAlerter : BVCH_GC_HemMonstersAlerter
+{
+  +NOINTERACTION
+}
+
+ACTOR BFGTrailParticleGreen : BVCH_GC_BFGTrailParticleGreen
+{
+  +NOINTERACTION
+}
+
+ACTOR RingOfRegenerationQuiet : BVCH_GC_RingOfRegenerationQuiet
+{
+  +NOINTERACTION
+}
+
+ACTOR SetMonsterReflectInvul : BVCH_GC_SetMonsterReflectInvul
+{
+  +NOINTERACTION
+}
+
+ACTOR MonsterInvulnerable : BVCH_GC_MonsterInvulnerable
+{
+  +NOINTERACTION
+}
+
+ACTOR InfightingCheck : BVCH_GC_InfightingCheck
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom26 : BVCH_GC_Kaboom26
+{
+  +NOINTERACTION
+}
+
+ACTOR HadesBallTrailSpawner : BVCH_GC_HadesBallTrailSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisSuperSphere : BVCH_GC_NemesisSuperSphere
+{
+  +NOINTERACTION
+}
+
+ACTOR SetMonsterInvul : BVCH_GC_SetMonsterInvul
+{
+  +NOINTERACTION
+}
+
+ACTOR DarkMatterExplosionSpawner : BVCH_GC_DarkMatterExplosionSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR PyroCannon : BVCH_GC_PyroCannon
+{
+  +NOINTERACTION
+}
+
+ACTOR ArcradimusBallCharging1 : BVCH_GC_ArcradimusBallCharging1
+{
+  +NOINTERACTION
+}
+
+ACTOR ArcradimusBallCharging2 : BVCH_GC_ArcradimusBallCharging2
+{
+  +NOINTERACTION
+}
+
+ACTOR ArcradimusBallCharging3 : BVCH_GC_ArcradimusBallCharging3
+{
+  +NOINTERACTION
+}
+
+ACTOR ArcradimusBallCharging4 : BVCH_GC_ArcradimusBallCharging4
+{
+  +NOINTERACTION
+}
+
+ACTOR ArcradimusBall : BVCH_GC_ArcradimusBall
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisShellCasing : BVCH_GC_NemesisShellCasing
+{
+  +NOINTERACTION
+}
+
+ACTOR EKaboomLN : BVCH_GC_EKaboomLN
+{
+  +NOINTERACTION
+}
+
+ACTOR HymnLegendarySpawner : BVCH_GC_HymnLegendarySpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR LegAmmoSphere : BVCH_GC_LegAmmoSphere
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisArmorBonusMax : BVCH_GC_NemesisArmorBonusMax
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisHealthBonusMax : BVCH_GC_NemesisHealthBonusMax
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisGuruChunkSpark4 : BVCH_GC_NemesisGuruChunkSpark4
+{
+  +NOINTERACTION
+}
+
+ACTOR WhiteNemesisKaboomUV : BVCH_GC_WhiteNemesisKaboomUV
+{
+  +NOINTERACTION
+}
+
+ACTOR ELegBFGSpark : BVCH_GC_ELegBFGSpark
+{
+  +NOINTERACTION
+}
+
+ACTOR PurpleBFGShockwave : BVCH_GC_PurpleBFGShockwave
+{
+  +NOINTERACTION
+}
+
+ACTOR PurpleKaboom13 : BVCH_GC_PurpleKaboom13
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseTechEx2 : BVCH_GC_PhaseTechEx2
+{
+  +NOINTERACTION
+}
+
+ACTOR DontTeleport : BVCH_GC_DontTeleport
+{
+  +NOINTERACTION
+}
+
+ACTOR BlackProjParticleSuperLarge : BVCH_GC_BlackProjParticleSuperLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisLNCometDeath : BVCH_GC_NemesisLNCometDeath
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisRocketEx : BVCH_GC_NemesisRocketEx
+{
+  +NOINTERACTION
+}
+
+ACTOR GuruChunkSpark : BVCH_GC_GuruChunkSpark
+{
+  +NOINTERACTION
+}
+
+ACTOR GreenProjParticleSuperLarge : BVCH_GC_GreenProjParticleSuperLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR PinkProjParticleLarge : BVCH_GC_PinkProjParticleLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR ELFiendFlameSpawner : BVCH_GC_ELFiendFlameSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom19 : BVCH_GC_Kaboom19
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisArmor : BVCH_GC_NemesisArmor
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom69 : BVCH_GC_Kaboom69
+{
+  +NOINTERACTION
+}
+
+ACTOR SmokeFX7 : BVCH_GC_SmokeFX7
+{
+  +NOINTERACTION
+}
+
+ACTOR AmmoSphere : BVCH_GC_AmmoSphere
+{
+  +NOINTERACTION
+}
+
+ACTOR Nemesis : BVCH_GC_Nemesis
+{
+  +NOINTERACTION
+}
+
+ACTOR BlueFire4 : BVCH_GC_BlueFire4
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom12 : BVCH_GC_Kaboom12
+{
+  +NOINTERACTION
+}
+
+ACTOR DShadowHadesExplode : BVCH_GC_DShadowHadesExplode
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom12Spawner : BVCH_GC_Kaboom12Spawner
+{
+  +NOINTERACTION
+}
+
+ACTOR HadesFireSpawner : BVCH_GC_HadesFireSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR SoulRazeSprite : BVCH_GC_SoulRazeSprite
+{
+  +NOINTERACTION
+}
+
+ACTOR BlueSpike : BVCH_GC_BlueSpike
+{
+  +NOINTERACTION
+}
+
+ACTOR BlueFire2 : BVCH_GC_BlueFire2
+{
+  +NOINTERACTION
+}
+
+ACTOR PaladinBTrail2 : BVCH_GC_PaladinBTrail2
+{
+  +NOINTERACTION
+}
+
+ACTOR RedLightningFX : BVCH_GC_RedLightningFX
+{
+  +NOINTERACTION
+}
+
+ACTOR UltraSphere : BVCH_GC_UltraSphere
+{
+  +NOINTERACTION
+}
+
+ACTOR RingOfRegeneration : BVCH_GC_RingOfRegeneration
+{
+  +NOINTERACTION
+}
+
+ACTOR HemPurpleParticleSpawner : BVCH_GC_HemPurpleParticleSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR HellionSmoke : BVCH_GC_HellionSmoke
+{
+  +NOINTERACTION
+}
+
+ACTOR HellionSmoke2 : BVCH_GC_HellionSmoke2
+{
+  +NOINTERACTION
+}
+
+ACTOR LNCometDeath : BVCH_GC_LNCometDeath
+{
+  +NOINTERACTION
+}
+
+ACTOR LegNobleBall3Small : BVCH_GC_LegNobleBall3Small
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendaryRedeemer : BVCH_GC_LegendaryRedeemer
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendaryTormentor : BVCH_GC_LegendaryTormentor
+{
+  +NOINTERACTION
+}
+
+ACTOR RMPurpleParticleSpawner : BVCH_GC_RMPurpleParticleSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseNightmare2 : BVCH_GC_PhaseNightmare2
+{
+  +NOINTERACTION
+}
+
+ACTOR CommanderDevUpgrade : BVCH_GC_CommanderDevUpgrade
+{
+  +NOINTERACTION
+}
+
+ACTOR BlackDeathSequence : BVCH_GC_BlackDeathSequence
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom9 : BVCH_GC_Kaboom9
+{
+  +NOINTERACTION
+}
+
+ACTOR AsmodeusHellFlame : BVCH_GC_AsmodeusHellFlame
+{
+  +NOINTERACTION
+}
+
+ACTOR TerminatorTier : BVCH_GC_TerminatorTier
+{
+  +NOINTERACTION
+}
+
+ACTOR CardinalRail : BVCH_GC_CardinalRail
+{
+  +NOINTERACTION
+}
+
+ACTOR Cardinal10K : BVCH_GC_Cardinal10K
+{
+  +NOINTERACTION
+}
+
+ACTOR DemonTechDevastator : BVCH_GC_DemonTechDevastator
+{
+  +NOINTERACTION
+}
+
+ACTOR BFG10K : BVCH_GC_BFG10K
+{
+  +NOINTERACTION
+}
+
+ACTOR HellfireUltrasphere : BVCH_GC_HellfireUltrasphere
+{
+  +NOINTERACTION
+}
+
+ACTOR UnbelieveabilitySphere : BVCH_GC_UnbelieveabilitySphere
+{
+  +NOINTERACTION
+}
+
+ACTOR ProjectileTrailParticleOrange2 : BVCH_GC_ProjectileTrailParticleOrange2
+{
+  +NOINTERACTION
+}
+
+ACTOR BFGShockwaveRed2 : BVCH_GC_BFGShockwaveRed2
+{
+  +NOINTERACTION
+}
+
+ACTOR Kaboom18 : BVCH_GC_Kaboom18
+{
+  +NOINTERACTION
+}
+
+ACTOR LCABaseScorch : BVCH_GC_LCABaseScorch
+{
+  +NOINTERACTION
+}
+
+ACTOR VengefulNemesisArmor : BVCH_GC_VengefulNemesisArmor
+{
+  +NOINTERACTION
+}
+
+ACTOR LiteBeaconSupplyPickup2 : BVCH_GC_LiteBeaconSupplyPickup2
+{
+  +NOINTERACTION
+}
+
+ACTOR ILDemonAmmoBox : BVCH_GC_ILDemonAmmoBox
+{
+  +NOINTERACTION
+}
+
+ACTOR ELegendaryBulletBox : BVCH_GC_ELegendaryBulletBox
+{
+  +NOINTERACTION
+}
+
+ACTOR NLDemonAmmoBox : BVCH_GC_NLDemonAmmoBox
+{
+  +NOINTERACTION
+}
+
+ACTOR VexedBait : BVCH_GC_VexedBait
+{
+  +NOINTERACTION
+}
+
+ACTOR NemRune : BVCH_GC_NemRune
+{
+  +NOINTERACTION
+}
+
+ACTOR AvengersBlade : BVCH_GC_AvengersBlade
+{
+  +NOINTERACTION
+}
+
+ACTOR AmmoPackUV : BVCH_GC_AmmoPackUV
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisGuruChunkSpark3 : BVCH_GC_NemesisGuruChunkSpark3
+{
+  +NOINTERACTION
+}
+
+ACTOR ELegBFGGlowX : BVCH_GC_ELegBFGGlowX
+{
+  +NOINTERACTION
+}
+
+ACTOR ELegBFGGlowY : BVCH_GC_ELegBFGGlowY
+{
+  +NOINTERACTION
+}
+
+ACTOR AnomalyArmor1000 : BVCH_GC_AnomalyArmor1000
+{
+  +NOINTERACTION
+}
+
+ACTOR GenericDeathLoot : BVCH_GC_GenericDeathLoot
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendaryLifeEssence : BVCH_GC_LegendaryLifeEssence
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendaryBossLifeEssence : BVCH_GC_LegendaryBossLifeEssence
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendaryArmorBonusMax : BVCH_GC_LegendaryArmorBonusMax
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendaryBossArmorBonusMax : BVCH_GC_LegendaryBossArmorBonusMax
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseTechStingerZS : BVCH_GC_PhaseTechStingerZS
+{
+  +NOINTERACTION
+}
+
+ACTOR AnomalyArmor : BVCH_GC_AnomalyArmor
+{
+  +NOINTERACTION
+}
+
+ACTOR AnomalySphere : BVCH_GC_AnomalySphere
+{
+  +NOINTERACTION
+}
+
+ACTOR PhaseProjParticles : BVCH_GC_PhaseProjParticles
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisLegNobleBall3Trail : BVCH_GC_NemesisLegNobleBall3Trail
+{
+  +NOINTERACTION
+}
+
+ACTOR HFCyberFlame : BVCH_GC_HFCyberFlame
+{
+  +NOINTERACTION
+}
+
+ACTOR Red2ProjParticleSuperLarge : BVCH_GC_Red2ProjParticleSuperLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR WhiteProjExplode : BVCH_GC_WhiteProjExplode
+{
+  +NOINTERACTION
+}
+
+ACTOR WhiteProjParticleLarge : BVCH_GC_WhiteProjParticleLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR PurpleKaboom4 : BVCH_GC_PurpleKaboom4
+{
+  +NOINTERACTION
+}
+
+ACTOR YellowProjExplodeLarge : BVCH_GC_YellowProjExplodeLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR YellowProjParticleSuperLarge : BVCH_GC_YellowProjParticleSuperLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR GreenProjParticle : BVCH_GC_GreenProjParticle
+{
+  +NOINTERACTION
+}
+
+ACTOR GreenProjExplodeLarge : BVCH_GC_GreenProjExplodeLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR LegAnniDTBFGEx : BVCH_GC_LegAnniDTBFGEx
+{
+  +NOINTERACTION
+}
+
+ACTOR GreenProjExplode : BVCH_GC_GreenProjExplode
+{
+  +NOINTERACTION
+}
+
+ACTOR DarkPurpleProjParticleLarge : BVCH_GC_DarkPurpleProjParticleLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR PinkProjExplodeLarge : BVCH_GC_PinkProjExplodeLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR PinkProjParticleSuperLarge : BVCH_GC_PinkProjParticleSuperLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR PinkProjParticle : BVCH_GC_PinkProjParticle
+{
+  +NOINTERACTION
+}
+
+ACTOR DistortionRune : BVCH_GC_DistortionRune
+{
+  +NOINTERACTION
+}
+
+ACTOR TrueNemesisHellionSmokeSpawner : BVCH_GC_TrueNemesisHellionSmokeSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR SubliminationSword : BVCH_GC_SubliminationSword
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisMegaSphere : BVCH_GC_NemesisMegaSphere
+{
+  +NOINTERACTION
+}
+
+ACTOR LegendaryInvulnerabilitySphere : BVCH_GC_LegendaryInvulnerabilitySphere
+{
+  +NOINTERACTION
+}
+
+ACTOR HFCyberPyroBoom2 : BVCH_GC_HFCyberPyroBoom2
+{
+  +NOINTERACTION
+}
+
+ACTOR PlayerDTBFGEx : BVCH_GC_PlayerDTBFGEx
+{
+  +NOINTERACTION
+}
+
+ACTOR PainLordDeathExplosionSpawner : BVCH_GC_PainLordDeathExplosionSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR ShadowVaporSpawnerDust : BVCH_GC_ShadowVaporSpawnerDust
+{
+  +NOINTERACTION
+}
+
+ACTOR CyberNemesisGuruSphereSmoke : BVCH_GC_CyberNemesisGuruSphereSmoke
+{
+  +NOINTERACTION
+}
+
+ACTOR WhiteProjExplodeLarge : BVCH_GC_WhiteProjExplodeLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR WhiteProjParticleSuperLarge : BVCH_GC_WhiteProjParticleSuperLarge
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisCyberBouncyBFG : BVCH_GC_NemesisCyberBouncyBFG
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisDeathBall : BVCH_GC_NemesisDeathBall
+{
+  +NOINTERACTION
+}
+
+ACTOR NemesisKaboom : BVCH_GC_NemesisKaboom
+{
+  +NOINTERACTION
+}
+
+ACTOR PBlackHoleChunkSpawner : BVCH_GC_PBlackHoleChunkSpawner
+{
+  +NOINTERACTION
+}
+
+ACTOR PBlackHoleExplode : BVCH_GC_PBlackHoleExplode
+{
+  +NOINTERACTION
+}
+
+ACTOR PBlackHoleShockwave : BVCH_GC_PBlackHoleShockwave
+{
+  +NOINTERACTION
+}
+

@@ -1,0 +1,121 @@
+Class BFGCommando : PandMonster //to fix the BFG not harming other zombies
+{
+  Default
+  {
+  Radius 20;
+  Height 56;
+  Mass 100;
+  Speed 6;
+  Health 400;
+  Gibhealth 20;
+  +DOHARMSPECIES;
+  +MISSILEMORE;
+  +PANDMONSTER.CYBERNETIC;
+  Scale 1.2;
+  Species "Zombie3";
+  DropItem "NewCell", 128, 20;
+  DropItem "NewCell", 128, 20;
+  DropItem "FieldKit", 52;
+  DropItem "ArmorBoost", 64;
+  Painchance 20;
+  DamageFactor "Plasma", 0.5;
+  DamageFactor "Bullet", 0.85;
+  SeeSound "CyberZombie/Sight";
+  ActiveSound "CyberZombie/Active";
+  PainSound "CyberZombie/Pain";
+  DeathSound "CyberZombie/Death";
+  Obituary "%o was vaporized by a BFG commando.";
+  PandMonster.TagColor "[c2]";
+  Tag "BFG Commando";
+  PandMonster.MenuPic "BFGZA1";
+  PandMonster.MenuSpecies "Chaingunner";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Plenty of higher ranking UAC soldiers took the easy way out by opting for cybernetic enhancements in order to easily carry around a BFG 9000. Extremely good infighting potential.";
+return minfo;
+}
+
+  States 
+  { 
+  Spawn: 
+	BFGZ A 10 A_Look;
+	Loop;
+  See: 
+	BFGZ AABBCCDD 5 A_Chase();
+	Loop;
+  Missile: 
+	TNT1 A 0 
+		{
+		A_StartSound("BFG9000/Charge",5);
+		bNOPAIN = true;
+		}
+	BFGZ EE 10 Light("BFGZombieAttack1") A_FaceTarget;
+	BFGZ F 10 Bright Light("BFGZombieAttack2") A_FaceTarget;
+	BFGZ F 10 Bright Light("BFGZombieAttack2") 
+		{
+		A_FaceTarget();
+		A_StartSound("BFG9000/Fire",5);
+		A_SpawnProjectile("NewBFGBall");
+		}
+	BFGZ E 20 { bNOPAIN = false; }
+	Goto See;
+  Pain: 
+	BFGZ G 3;
+	BFGZ G 3 A_Pain;
+	Goto See;
+  Death:
+    BFGZ H 5;
+    BFGZ I 5 A_Scream;
+    BFGZ J 5 
+		{
+		A_NoBlocking();
+		if(pan_strongzombiedrops) 
+			{ 
+			if(A_Jump(20,"null")) { A_DropItem("DustBFG9000"); }
+			else 
+				{
+				if(pan_alwaysdrop) { A_DropItem("DustAssaultRifle"); }
+				else { A_DropItem("NewCell",20); }
+				}
+			}
+		else 
+			{
+			if(pan_alwaysdrop) { A_DropItem("DustAssaultRifle"); }
+			else { A_DropItem("NewCell",20); }
+			}
+		}
+    BFGZ KLM 5;
+    BFGZ N -1;
+	Stop;
+  XDeath:
+    BFGZ O 5 A_PandGib;
+    BFGZ P 5 A_XScream;
+    BFGZ Q 5 
+		{
+		A_NoBlocking();
+		if(pan_strongzombiedrops) 
+			{ 
+			if(A_Jump(20,"null")) { A_DropItem("DustBFG9000"); }
+			else 
+				{
+				if(pan_alwaysdrop) { A_DropItem("DustAssaultRifle"); }
+				else { A_DropItem("NewCell",20); }
+				}
+			}
+		else 
+			{
+			if(pan_alwaysdrop) { A_DropItem("DustAssaultRifle"); }
+			else { A_DropItem("NewCell",20); }
+			}
+		}
+    BFGZ RS 5;
+    BFGZ T -1;
+    Stop;
+  Raise:
+    BFGZ MLKJIH 5;
+    Goto See;
+	} 
+}

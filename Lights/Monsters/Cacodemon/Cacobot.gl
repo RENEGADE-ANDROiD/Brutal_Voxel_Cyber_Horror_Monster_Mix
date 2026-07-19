@@ -1,0 +1,22 @@
+Object CacobotPlasma
+{
+Frame PLREA { Light RedPlasma_X1 }
+Frame PLREB { Light RedPlasma_X1 }
+Frame PLREC { Light RedPlasma_X2 }
+Frame PLRED { Light RedPlasma_X3 }
+Frame PLREE { Light RedPlasma_X4 }
+}
+
+FlickerLight RedPlasmaSmall
+{
+Color 1.0 0.3 0.3
+Size 15
+SecondarySize 20
+Chance 0.5
+}
+
+PointLight RedPlasmaSmall_X1
+{
+Color 1.0 0.5 0.5
+Size 26
+}

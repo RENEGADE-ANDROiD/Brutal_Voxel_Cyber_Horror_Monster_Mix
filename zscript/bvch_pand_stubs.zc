@@ -1,0 +1,161 @@
+// Extra Pandemonia stubs for BVCH mix (MonstersOnly, no player/HUD fold)
+class DustFist : Inventory
+{
+	Default { +INVENTORY.UNDROPPABLE; }
+}
+
+class DustPlayer : DoomPlayer
+{
+	States { Spawn: PLAY A -1; Stop; }
+}
+
+class PandWraith : Actor
+{
+	States { Spawn: TNT1 A -1; Stop; }
+}
+
+class MemePartyTime : Actor
+{
+	States { Spawn: TNT1 A -1; Stop; }
+}
+
+class MyrkuraSpawner : Actor
+{
+	States { Spawn: TNT1 A -1; Stop; }
+}
+
+class PandPowerAbyssalRegen : Inventory
+{
+	Default { +INVENTORY.UNDROPPABLE; }
+}
+
+class BulwarkRunePower : Inventory
+{
+	Default { +INVENTORY.UNDROPPABLE; }
+}
+
+class ArmorDropPickupCooldown : Inventory
+{
+	Default { +INVENTORY.UNDROPPABLE; }
+}
+
+class ArmorSalvagerToken : Inventory
+{
+	Default { +INVENTORY.UNDROPPABLE; }
+}
+
+class ArmorAbilityToken : Inventory
+{
+	Default { +INVENTORY.UNDROPPABLE; }
+}
+
+class NewClip : Clip { Default { } }
+class NewShell : Shell { Default { } }
+class NewRocketAmmo : RocketAmmo { Default { } }
+class NewCell : Cell { Default { } }
+
+class PandHellfireAmmo : Ammo
+{
+	Default { Inventory.MaxAmount 0; }
+}
+
+class PandDemonBloodAmmo : Ammo
+{
+	Default { Inventory.MaxAmount 0; }
+}
+
+class PandWeapon : Weapon
+{
+	bool dwep;
+	int durability;
+	int dmax;
+}
+
+class MonolithSpawnCount : Inventory
+{
+	Default { Inventory.MaxAmount 20; }
+}
+
+class PlaguelingSmokeSpawner : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class HarmfulToxinCloudProj : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class PurpleLightningProjectileExplode : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class DarkCardinalCometTrailSmall : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class FireProjectileTrailAlt : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class FireProjectileTrail2Alt : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class BigDropFire : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class NightmareDemonBall : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class NewGrenade : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class CyberHomingRocket : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class DarkMiniBlast : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class DirectHitRocket : Actor
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class PlasmaRifleOvercharge : Inventory
+{
+	Default { +INVENTORY.UNDROPPABLE; }
+}
+
+class DontGiveStatusPls : Inventory
+{
+	Default { Inventory.MaxAmount 99; }
+}
+
+class Pand_TestHandler : EventHandler
+{
+	transient int lastpickuptic[MAXPLAYERS];
+	int bossticsound;
+	array<string> muslist;
+}
+
+class PandHUDMessageHandler : StaticEventHandler
+{
+	static void PlainMsg(int targetplayer, Name fnt, string txt, Vector2 pos, Vector2 vsize = (0, 0), int talign = -1, Vector2 balign = (0, 0), int color = Font.CR_UNTRANSLATED, Vector3 time = (0, 0, 0), int wrap = 0, uint id = 0, int layer = BaseStatusBar.HUDMSGLayer_OverHUD)
+	{
+	}
+}

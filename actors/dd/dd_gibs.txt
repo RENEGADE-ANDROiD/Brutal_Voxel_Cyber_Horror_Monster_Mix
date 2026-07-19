@@ -1,0 +1,89 @@
+
+ACTOR BVCH_DD_TerminatorArm
+{
+  +DROPOFF +CORPSE +NOTELEPORT +MOVEWITHSECTOR
+  +CANNOTPUSH +NONSHOOTABLE +NOBLOCKMAP
+  Radius 8
+  Height 4
+  Mass 80
+  BounceType Hexen
+  BounceFactor 0.4
+  States
+  {
+  Spawn:
+    DDAR A 0
+    DDAR A 1
+    DDAR A -1
+    Stop
+  Death:
+    TNT1 A 0 A_PlaySound("misc/gibbed", CHAN_AUTO)
+    TNT1 A 1
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_TerminatorLeg : BVCH_DD_TerminatorArm
+{
+  States
+  {
+  Spawn:
+    DDLG A 0
+    DDLG A 1
+    DDLG A -1
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_TerminatorGeneric : BVCH_DD_TerminatorArm
+{
+  States
+  {
+  Spawn:
+    DDGN A 0
+    DDGN A 1
+    DDGN A -1
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_TerminatorBody : BVCH_DD_TerminatorArm
+{
+  States
+  {
+  Spawn:
+    DDBD A 0
+    DDBD A 1
+    DDBD A -1
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_TerminatorHead : BVCH_DD_TerminatorArm
+{
+  States
+  {
+  Spawn:
+    DDHD A 0
+    DDHD A 1
+    DDHD A -1
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_TerminatorCrawlBody : BVCH_DD_TerminatorArm
+{
+  States
+  {
+  Spawn:
+    DDBD B 0
+    DDBD B 1
+    DDBD B -1
+    Stop
+  }
+}
+
+ACTOR BVCH_DD_TerminatorBodyElectricity : BVCH_DD_TerminatorBody {}
+ACTOR BVCH_DD_TerminatorHeadElectricity : BVCH_DD_TerminatorHead {}
+ACTOR BVCH_DD_TerminatorHeadFloor : BVCH_DD_TerminatorHead {}
+ACTOR BVCH_DD_TerminatorHeadFloor2 : BVCH_DD_TerminatorHead {}
+ACTOR BVCH_DD_TerminatorHeadKicked : BVCH_DD_TerminatorHead {}

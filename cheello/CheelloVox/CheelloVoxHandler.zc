@@ -1,0 +1,82 @@
+//===========================================================================
+//
+// CHEELLO VOXEL DOOM
+//
+// ZScript code: Copyright (C) 2022 - 2023 Nash Muhandes
+//
+// License: MIT
+//
+//===========================================================================
+
+//===========================================================================
+//
+// CheelloVoxHandler
+// General helper functionality
+//
+//===========================================================================
+
+class CheelloVoxHandler : EventHandler
+{
+	override void WorldThingDied(WorldEvent e)
+	{
+		// make monsters face the player who killed them
+		if (e.Thing && e.Thing.bIsMonster && e.Thing.Target && e.Thing.Target is "PlayerPawn")
+			e.Thing.Angle = e.Thing.AngleTo(e.Thing.Target);
+	}
+
+	override void WorldThingSpawned(WorldEvent e)
+	{
+		if (!e.Thing)
+			return;
+
+		// install the rocket plugin
+		if (e.Thing.GetClassName() == "Rocket")
+			e.Thing.A_GiveInventory("CheelloRocketPlugin", 1);
+
+		// install the face-to-camera plugin for objects that need them
+		bool isSphere =
+		(
+			e.Thing.GetClassName() == "InvulnSphere" ||
+			e.Thing.GetClassName() == "Supercharge" ||
+			e.Thing.GetClassName() == "InvisSphere" ||
+			e.Thing.GetClassName() == "MegaSphere2" ||
+			e.Thing.GetClassName() == "DoomImpBall" ||
+			e.Thing.GetClassName() == "CacodemonBall" ||	
+			(e.Thing.GetClassName() == "EvilEye" && CVar.GetCVar("cheello_rotatingEvilEye", players[consoleplayer]).GetInt())
+		);
+
+		if (isSphere)
+			e.Thing.A_GiveInventory("CheelloRotateToCameraPlugin", 1);
+
+		// install spinning items plugin
+		bool isSpinning =
+		(
+			e.Thing.GetClassName() == "DoomWeapon" ||
+			e.Thing.GetClassName() == "Chainsaw" ||
+			e.Thing.GetClassName() == "RadSuit" ||
+			e.Thing.GetClassName() == "Allmap" ||
+			e.Thing.GetClassName() == "Infrared" ||
+			e.Thing.GetClassName() == "ArmorBonus" ||
+			e.Thing.GetClassName() == "GreenArmor" ||
+			e.Thing.GetClassName() == "BlueArmor" ||
+			e.Thing.GetClassName() == "HealthBonus" ||
+			e.Thing.GetClassName() == "DoomKey"
+		);
+
+		if (isSpinning)
+		{
+			e.Thing.A_GiveInventory("CheelloSpinPlugin", 1);
+
+			// randomize initial angle to reduce uniformity
+			if (CVar.GetCVar("cheello_spinningpickups", players[consoleplayer]).GetInt() > 0)
+				e.Thing.A_SetAngle(frandom[rnd_InitSpin](0, 360));
+		}
+
+		if (isSphere || isSpinning)
+			e.Thing.bInterpolateAngles = true;
+
+
+	} 
+}
+
+

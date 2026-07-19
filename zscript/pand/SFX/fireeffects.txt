@@ -1,0 +1,272 @@
+Class FireProjectileTrail : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  +BRIGHT;
+  Renderstyle "Add";
+  }
+  int user_tic;
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	TNT1 A 0 
+		{
+		if(random(0,1) == 1) { bSPRITEFLIP = true; }
+		user_tic = random(2,3);
+		return ResolveState("Spawn2");
+		}
+	Goto Spawn2;
+  Spawn2:
+	FIR0 ABCDEF 3 
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class FireProjectileTrail2 : FireProjectileTrail
+{
+  Default
+  {
+  +ROLLSPRITE;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	TNT1 A 0 
+		{
+		if(random(0,1) == 1) { bSPRITEFLIP = true; }
+		A_SetRoll(random(0,360));
+		user_tic = random(2,4);
+		return ResolveState("Spawn2");
+		}
+	Goto Spawn2;
+  Spawn2:
+	FIR0 GHIJK 4
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class FireProjectileTrail3 : FireProjectileTrail
+{
+  Default
+  {
+  +YFLIP;
+  }
+}
+
+Class GreenFireProjectileTrail : FireProjectileTrail
+{
+  States
+  {
+  Spawn2:
+	FIR1 ABCDEF 3
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class GreenFireProjectileTrail2 : FireProjectileTrail2
+{
+  States
+  {
+  Spawn2:
+	FIR1 GHIJK 4
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class GreenFireProjectileTrail3 : GreenFireProjectileTrail
+{
+  Default
+  {
+  +YFLIP;
+  }
+}
+
+Class RedFireProjectileTrail : FireProjectileTrail
+{
+  States
+  {
+  Spawn2:
+	FIR2 ABCDEF 3
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class RedFireProjectileTrail2 : FireProjectileTrail2
+{
+  States
+  {
+  Spawn2:
+	FIR2 GHIJK 4
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class BlueFireProjectileTrail : FireProjectileTrail
+{
+  States
+  {
+  Spawn2:
+	FIR3 ABCDEF 3
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class BlueFireProjectileTrail2 : FireProjectileTrail2
+{
+  States
+  {
+  Spawn2:
+	FIR3 GHIJK 4
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class YellowFireProjectileTrail : FireProjectileTrail
+{
+  States
+  {
+  Spawn2:
+	FIR4 ABCDEF 3
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class YellowFireProjectileTrail2 : FireProjectileTrail2
+{
+  States
+  {
+  Spawn2:
+	FIR4 GHIJK 4
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class WhiteFireProjectileTrail : FireProjectileTrail
+{
+  States
+  {
+  Spawn2:
+	FIR5 ABCDEF 3
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class WhiteFireProjectileTrail2 : FireProjectileTrail2
+{
+  States
+  {
+  Spawn2:
+	FIR5 GHIJK 4
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class PurpleFireProjectileTrail : FireProjectileTrail
+{
+  States
+  {
+  Spawn2:
+	FIR6 ABCDEF 3
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class PurpleFireProjectileTrail2 : FireProjectileTrail2
+{
+  States
+  {
+  Spawn2:
+	FIR6 GHIJK 4
+		{
+		A_FadeOut(0.1);
+		A_SetTics(user_tic);
+		}
+	Stop;
+	}
+}
+
+Class FireFlare : PandProjectile
+{
+  Default
+  {
+  Radius 3;
+  Height 6;
+  RenderStyle "Add";
+  DamageType "Fire";
+  PandProjectile.ParticleColors "FFFF8C", "FF5A10", "FFE74E", "FFAF31";
+  Scale 0.5;
+  Decal "DoomImpScorch";
+  -NOGRAVITY;
+  DeathSound "Fire/FlareExplode";
+  }
+  States
+  {
+  Spawn:
+    TNT1 A 1 
+		{
+		A_SpawnItemEx("FireProjectileTrail2",0,0,0,frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,128);
+		A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,20),frandom(15,18),0,0,0,0,frandom(-0.3,0.3),frandom(-0.3,0.3),frandom(-0.3,0.3),0,0,0,1,-1,-0.7);
+		}
+    Loop;
+  Death:
+    FTRA KL 3 Bright;
+    TNT1 A 0 A_SpawnItemEx("DropFire",0,0,0,0,0,0,0,SXF_ORIGINATOR|SXF_TRANSFERPOINTERS);
+    FTRA MNO 3 Bright;
+    Stop;
+	}
+}

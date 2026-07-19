@@ -1,0 +1,99 @@
+// BVCH / Diamond Dragon Terminator dynamic lights
+// Rebuilt for the fold (original gldefs/dd_terminator.txt was missing).
+// Purple laser / spark look matches BVCH_DD_TerminatorLaser + ElectricityPurple FX.
+
+flickerlight2 DD_TERM_ATK
+{
+	color 0.75 0.2 1.0
+	size 72
+	secondarySize 84
+	interval 1
+	offset 0 40 0
+	attenuate 1
+}
+
+pointlight DD_TERM_LASER
+{
+	color 0.8 0.25 1.0
+	size 28
+	attenuate 1
+}
+
+flickerlight DD_TERM_LASER_X
+{
+	color 0.9 0.35 1.0
+	size 36
+	secondarySize 22
+	chance 0.8
+	attenuate 1
+}
+
+flickerlight DD_TERM_FIRE
+{
+	color 1.0 0.45 0.1
+	size 24
+	secondarySize 16
+	chance 0.75
+	attenuate 1
+}
+
+flickerlight DD_TERM_SPARK
+{
+	color 0.65 0.35 1.0
+	size 16
+	secondarySize 10
+	chance 0.7
+	attenuate 1
+}
+
+object BVCH_DD_Terminator
+{
+	frame DDTRF { light DD_TERM_ATK }
+}
+
+object BVCH_DD_TerminatorCrawl
+{
+	frame DDRCF { light DD_TERM_ATK }
+}
+
+object BVCH_DD_TerminatorLaser
+{
+	frame DDLRA { light DD_TERM_LASER }
+	frame DDBTA { light DD_TERM_LASER_X }
+	frame DDBTB { light DD_TERM_LASER_X }
+	frame DDBTC { light DD_TERM_LASER_X }
+	frame DDBTD { light DD_TERM_LASER_X }
+	frame DDBTE { light DD_TERM_LASER_X }
+	frame DDBTF { light DD_TERM_LASER_X }
+	frame DDBTG { light DD_TERM_LASER_X }
+	frame DDBTH { light DD_TERM_LASER_X }
+	frame DDBTI { light DD_TERM_LASER_X }
+	frame DDBTJ { light DD_TERM_LASER_X }
+}
+
+object BVCH_DD_SmallFire
+{
+	frame FIR3A { light DD_TERM_FIRE }
+	frame FIR3B { light DD_TERM_FIRE }
+}
+
+object BVCH_DD_FireyExplosionAsh
+{
+	frame FIR3A { light DD_TERM_FIRE }
+	frame FIR3B { light DD_TERM_FIRE }
+}
+
+object BVCH_DD_Electricity
+{
+	frame SPRKA { light DD_TERM_SPARK }
+}
+
+object BVCH_DD_ElectricityPurple
+{
+	frame SPRKA { light DD_TERM_SPARK }
+}
+
+object BVCH_DD_ElectricityRed
+{
+	frame SPRKA { light DD_TERM_SPARK }
+}

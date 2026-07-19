@@ -1,0 +1,308 @@
+Class ChaosFlayer : NewDemon
+{
+  Default
+  {
+  Health 450;
+  Speed 16;
+  PainChance 50;
+  DamageFactor "Chaos", 0.2;
+  DamageFactor "Explosive", 0.7;
+  DamageFactor "Plasma", 1.25;
+  +MISSILEMORE;
+  +PANDMONSTER.CYBERNETIC;
+  MeleeRange 80;
+  SeeSound "ChaosFlayer/Sight";
+  AttackSound " ";
+  PainSound "Cryptek/Pain";
+  DeathSound "ChaosFlayer/Death";
+  ActiveSound "ChaosFlayer/Active";
+  Bloodcolor "DarkGreen";
+  StencilColor "DarkGreen";
+  DropItem "LesserDemonicEssence", 200, 20;
+  DropItem "LesserDemonicEssence", 200, 20;
+  Obituary "%o was rearranged inside-out by a Chaos Flayer.";
+  HitObituary "%o was sliced to pieces by a Chaos Flayer.";
+  Tag "Chaos Flayer";
+  PandMonster.MenuPic "CFLAA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Flayers are units of \c[j5]Chaos\c- warped to seek out flesh, ripping it off of their targets with their extended blade arms. Taking damage only exaggerates this programming, putting them into a frenzy that few can outlast.
+
+If its body is destroyed, all of its \c[j5]Chaos\c- energy is violently expelled and it cannot be resurrected.";
+return minfo;
+}
+
+  mixin ChaosEnemy;
+  bool dash;
+  bool rage;
+  States
+  {
+  Spawn:
+	CFLA A 10 A_Look();
+	Loop;
+  See:
+	TNT1 A 0 
+		{
+		bSPRITEFLIP = false;
+		dash = false;
+		}
+	CFLA AABB 2 Fast A_Chase();
+	TNT1 A 0 A_StartSound("ChaosFlayer/Walk",4,CHANF_OVERLAP);
+	CFLA CCDD 2 Fast A_Chase();
+	TNT1 A 0 A_StartSound("ChaosFlayer/Walk",4,CHANF_OVERLAP);
+	Loop;
+  Melee:
+	TNT1 A 0
+		{
+		if(dash)
+			A_StartSound("ChaosFlayer/Dash",10);
+		}
+	CFLA EEFF 3 Fast
+		{
+		A_FaceTarget();
+		if(dash)
+			A_Recoil(-17);
+		else
+			A_Recoil(-5);
+		}
+	CFLA G 6 Fast
+		{
+		if(rage)
+			A_CustomMeleeAttack(40,"ChaosFlayer/Attack2");
+		else
+			A_CustomMeleeAttack(30,"ChaosFlayer/Attack1");
+		}
+	TNT1 A 0
+		{
+		if(target && Distance3D(target) > 150)
+			{
+			dash = true;
+			A_StartSound("ChaosFlayer/Dash",10);
+			}
+		else
+			dash = false;
+		bSPRITEFLIP = true;
+		}
+	CFLA EEFF 3 Fast
+		{
+		A_FaceTarget();
+		if(dash)
+			A_Recoil(-17);
+		else
+			A_Recoil(-5);
+		}
+	CFLA G 6 Fast 
+		{
+		if(rage)
+			A_CustomMeleeAttack(40,"ChaosFlayer/Attack2");
+		else
+			A_CustomMeleeAttack(30,"ChaosFlayer/Attack1");
+		}
+	TNT1 A 0 { bSPRITEFLIP = false; }
+	Goto See;
+  Missile:
+	TNT1 A 0
+		{
+		if(target && Distance3D(target) < 400)
+			{
+			dash = true;
+			SetStateLabel("Melee");
+			}
+		}
+	CFLA EEEEEEE 1
+		{
+		A_SpawnItemEx("GreenLightningProjectileTrail",0,random(53,56),46,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_FaceTarget();
+		}
+	CFLA FFFFFFF 1
+		{
+		A_SpawnItemEx("GreenLightningProjectileTrail",0,20,36,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_FaceTarget();
+		}
+	CFLA G 10 
+		{
+		if(rage)
+			A_SpawnProjectile("ChaosFlayerProjectileRage",24,0,0,CMF_AIMOFFSET);
+		else
+			A_SpawnProjectile("ChaosFlayerProjectile",24,0,0,CMF_AIMOFFSET);
+		}
+	TNT1 A 0
+		{
+		if(target && Distance3D(target) < 400)
+			{
+			dash = true;
+			SetStateLabel("Melee");
+			}
+		}
+  MissileCont:
+	TNT1 A 0 { bSPRITEFLIP = true; }
+	CFLA EEEEEEE 1
+		{
+		A_SpawnItemEx("GreenLightningProjectileTrail",0,random(-56,-53),46,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_FaceTarget();
+		}
+	CFLA FFFFFFF 1
+		{
+		A_SpawnItemEx("GreenLightningProjectileTrail",0,-20,36,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+		A_FaceTarget();
+		}
+	CFLA G 10
+		{
+		if(rage)
+			A_SpawnProjectile("ChaosFlayerProjectileRage",24,0,0,CMF_AIMOFFSET);
+		else
+			A_SpawnProjectile("ChaosFlayerProjectile",24,0,0,CMF_AIMOFFSET);
+		}
+	TNT1 A 0 { bSPRITEFLIP = false; }
+	Goto See;
+  Pain:
+	TNT1 A 0 
+		{
+		bSPRITEFLIP = false;
+		dash = false;
+		}
+	CFLA H 2 Fast;
+	CFLA H 2 Fast A_Pain;
+	Goto See;
+  Rage:
+	TNT1 A 0 
+		{
+		bSPRITEFLIP = false;
+		bNOPAIN = true;
+		dash = false;
+		A_StartSound("Hollow/Charge",1);
+		A_SetSpeed(speed*1.5);
+		A_Pain();
+		}
+	CFLA HHHHHHHHHHHHHHHHHHHH 1 A_SpawnItemEx("BFGLightningTrail",0,0,32);
+	TNT1 A 0 { bNOPAIN = false; }
+	Goto See;
+  XDeath:
+  Death:
+	CFLA I 8  
+		{
+		bSPRITEFLIP = false;
+		dash = false;
+		ChaosDie();
+		}
+	CFLA J 8 A_Scream;
+	CFLA K 4 A_PandSmallGib();
+	CFLA L 4 
+		{
+		A_NoBlocking();
+		DropChaoticEssence(256);
+		}
+	CFLA M 4;
+	CFLA N -1;
+	Stop;
+  Raise:
+	Stop;
+	}
+
+  override void Tick()
+	{
+	Super.Tick();
+	if(!rage && health < 200 && health > 0)
+		{
+		rage = true;
+		SetStateLabel("Rage");
+		}
+	if(rage && health > 0 && !IsFrozen())
+		A_SpawnItemEx("GreenLightningProjectileExplodeJunk2",random(-30,30),random(-30,30),random(10,50),failchance:200);
+	if(dash && !IsFrozen())
+		A_SpawnItemEx("PowerupPhaseGhost",0,0,0,0,0,0,0,SXF_TRANSFERSCALE|SXF_TRANSFERSTENCILCOL|SXF_TRANSFERSPRITEFRAME);
+	}
+}
+
+Class ChaosFlayerProjectile : RipperProjectile
+{
+  Default
+  {
+  Radius 7;
+  Height 3;
+  Speed 35;
+  DamageFunction 35;
+  Damagetype "Chaos";
+  +FLATSPRITE;
+  +BRIGHT;
+  RenderStyle "Add";
+  Scale 1.4;
+  PandProjectile.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  SeeSound "Cacodemon/Ball";
+  DeathSound "Cacodemon/BExplode";
+  Decal "DoomImpScorch";
+  }
+  States
+  {
+  Spawn:
+	CFLP A 1 Light("BARONBALL")
+		{
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",0,0,0.5,0,0,0.5,flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",0,0,-0.5,0,0,-0.5,flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",0,0,1,0,0,1,flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",0,0,-1,0,0,-1,flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("GreenPlasmaLightningTrail",0,0,0,0,0,0,0,0,210);
+		A_SetScale(Scale.X+0.075);
+		A_SetSize(7*Scale.X);
+		//SetDamage(25+(Scale.X*3)); shit's broke
+		}
+	Loop;
+  Death:
+	TNT1 A 0 
+		{
+		A_SetScale(Scale.X/3);
+		bROLLSPRITE = false;
+		bFLATSPRITE = false;
+		A_SpawnItemEx("GreenLightningProjectileExplode");
+		for(user_fx = 0;user_fx<=30;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(12,14),random(0,360),frandom(0,6),0,frandom(-6,6),frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		}
+	CHIB DEFGH 3 Light("BARONBALL");
+	Stop;
+	}
+}
+
+Class ChaosFlayerProjectileRage : ChaosFlayerProjectile
+{
+  Default
+  {
+  Speed 50;
+  }
+  States
+  {
+  Spawn:
+	CFLP A 1 Light("BARONBALL")
+		{
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",0,0,0.5,0,0,0.5,flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",0,0,-0.5,0,0,-0.5,flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",0,0,1,0,0,1,flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("ChaosFlayerProjectileTrail",0,0,-1,0,0,-1,flags:SXF_TRANSFERSCALE);
+		A_SpawnItemEx("GreenPlasmaLightningTrail",0,0,0,0,0,0,0,0,210);
+		A_SetScale(Scale.X+0.1);
+		A_SetSize(10*Scale.X);
+		SetDamage(25+(Scale.X*4.2));
+		}
+	Loop;
+	}
+}
+
+Class ChaosFlayerProjectileTrail : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +FLATSPRITE;
+  RenderStyle "Add";
+  }
+  States
+  {
+  Spawn:
+	CFLP A 1 Bright A_FadeOut(0.2);
+	Wait;
+	}
+}

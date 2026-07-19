@@ -1,0 +1,164 @@
+Class ShotSmoke : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  +FORCEXYBILLBOARD;
+  +ROLLSPRITE;
+  VSpeed 1;
+  Renderstyle "Add";
+  Alpha 0.65;
+  //Scale 0.1;
+  Scale 0.8;
+  }
+  States
+  {
+  Spawn:
+    TNT1 A 2 NoDelay A_SetRoll(random(0,360));
+    SMK4 ABCDEFG 2;
+    Stop;
+    }
+}
+
+Class ShotSmokeTrail : ShotSmoke
+{
+  Default
+  {
+  VSpeed 0;
+  Alpha 0.15;
+  }
+}
+
+Class HotSmoke : ShotSmoke
+{
+  Default
+  {
+  Alpha 0.8;
+  VSpeed 1;
+  Scale 1.0;
+  }
+}
+
+Class HotSmokeTrail : ShotSmokeTrail
+{
+  Default
+  {
+  Scale 0.4;
+  }
+}
+
+Class RocketSmokeTrail2 : ShotSmokeTrail
+{
+  Default
+  {
+  Alpha 0.5;
+  //Scale 0.15;
+  Scale 0.75;
+  }
+}
+
+Class FireballSmokeTrail : ShotSmokeTrail
+{
+  Default
+  {
+  Alpha 0.2;
+  Scale 0.8;
+  }
+}
+
+Class CasingSmoke : ShotSmokeTrail
+{
+  Default
+  {
+  Alpha 0.2;
+  Scale 0.25;
+  }
+}
+
+Class FireSmoke : ShotSmoke
+{
+  Default
+  {
+  Renderstyle "Translucent";
+  Alpha 0.7;
+  Scale 0.8;
+  }
+}
+
+Class SmallFireSmoke : FireSmoke
+{
+  Default
+  {
+  Renderstyle "Translucent";
+  Alpha 0.5;
+  Scale 0.5;
+  }
+}
+
+Class PandBigSmoke : ShotSmokeTrail //OOOOOOOOOOOOOO
+{
+  Default
+  {
+  Alpha 0.65;
+  Scale 1.5;
+  }
+}
+
+Class AbyssalSmoke : ShotSmokeTrail
+{
+  Default
+  {
+  Renderstyle "AddShaded";
+  StencilColor "3B3F80";
+  Alpha 0.5;
+  Scale 1.5;
+  }
+}
+
+Class AbyssalEffectSmoke : ShotSmokeTrail
+{
+  Default
+  {
+  Renderstyle "AddShaded";
+  StencilColor "0000FF";
+  Alpha 0.5;
+  Scale 1.5;
+  +BRIGHT;
+  }
+}
+
+Class ToxicSmoke : PandFX
+{
+  Default
+  {
+  +ROLLSPRITE;
+  +NOINTERACTION;
+  Renderstyle "Translucent";
+  Alpha 0.0;
+  Scale 0.5;
+  }
+  States
+  {
+  Spawn:
+    TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+    TSMK AAAAAA 1 A_FadeIn(0.05);
+    TSMK A 1 A_FadeOut(0.008);
+    Wait;
+    }
+}
+
+Class ProjectileToxicSmoke : ToxicSmoke
+{
+  Default
+  {
+  Alpha 0.25;
+  Scale 0.25;
+  }
+  States
+  {
+  Spawn:
+    TNT1 A 0 NoDelay A_SetRoll(random(0,360));
+    TSMK A 1 A_FadeOut(0.02);
+    Wait;
+	  }
+}

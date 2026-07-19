@@ -1,0 +1,105 @@
+//Watcher
+Class Watcher : Actor
+{
+  Default
+  {
+    Health 100;
+    Radius 24;
+    Height 40;
+    Mass 150;
+    Speed 4;
+    PainChance 160;
+    MeleeRange 40;
+    DamageType "normal";
+    SeeSound "monster/watsit";
+    PainSound "monster/watpai";
+    DeathSound "monster/watdth";
+    ActiveSound "monster/watact";
+    MONSTER;
+    +NOGRAVITY
+    +FLOAT
+    +FLOATBOB
+    +SLIDESONWALLS
+    +FLOORCLIP
+    FloatBobStrength 0.4;
+  }
+
+  States
+  {
+  Spawn:
+    WATC A 10 A_Look();
+    Loop;
+  Look:
+    WATC AAA 2
+    {
+      A_Look();
+      A_Recoil(-0.2);
+    }
+    TNT1 A 0 A_SetSpeed(4);
+    WATC BBB 2 A_Look();
+    TNT1 A 0 A_JumpIfTargetInLOS("Alert", 512, JLOSF_DEADNOJUMP);
+    Loop;
+  Alert:
+    TNT1 A 0 A_SetSpeed(10);
+    Goto See;
+  See:
+    WATC A 3 A_Chase();
+    Loop;
+  Missile:
+    WATC EF 5 A_FaceTarget();
+    WATC G 5 BRIGHT A_SpawnProjectile("WatcherShot",12,0,0);
+    Goto See;
+  Melee:
+    WATC BCD 5 A_FaceTarget();
+    WATC A 5 A_CustomMeleeAttack(4*Random(1,8), "caco/melee");
+    Goto See;
+  Pain:
+    WATC H 3;
+    WATC H 3 A_Pain();
+    Goto See;
+  Death:
+    TNT1 A 0 A_SpawnItemEx("BVCH_ExtremeDeathCleaner", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION | SXF_SETMASTER);
+    WATC I 8 A_Scream();
+    TNT1 AAAAA 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-5, 5), random(-5, 5), 0, random(-3, 3), random(-3, 3), 0, 0, SXF_NOCHECKPOSITION);
+    TNT1 AAA 0 A_SpawnItemEx("BVCH_RedGroundStain", random(-5, 5), random(-5, 5), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+    WATC JKLM 6;
+    WATC N 8 A_NoBlocking();
+    WATC O 4 A_SetFloorClip();
+    WATC O -1;
+    Stop;
+  Raise:
+    WATC ONMLKJI 8;
+    Goto See;
+  }
+}
+
+Class WatcherShot : Actor
+{
+  Default
+  {
+    Radius 4;
+    Height 8;
+    Speed 20;
+    Damage 3;
+    RENDERSTYLE "ADD";
+    DamageType "lightning";
+    ALPHA 0.67;
+    SeeSound "monster/watatk";
+    DeathSound "monster/wathit";
+    PROJECTILE;
+    +THRUGHOST
+    +FORCEXYBILLBOARD
+  }
+
+  States
+  {
+  Spawn:
+    FWAT AB 4 Bright;
+    loop;
+  Death:
+    TNT1 A 0 A_SpawnItemEx("BVCH_RedGroundOoze", random(-2, 2), random(-2, 2), 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+    FWAT CDE 4 Bright;
+    stop;
+  }
+}
+//End of Watcher

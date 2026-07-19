@@ -1,0 +1,66 @@
+// Pand projectile / FX stubs (after NewRocket, GreenRailPuff, PandProjectile, RipperProjectile)
+
+class BaronBall2 : PandProjectile
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class NobleRocket : NewRocket
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class DeathmarkPuff : GreenRailPuff
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class ChaosImpBallTrail : PandFX
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class MonolithFluxBallTrail : PandFX
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class MonolithHomingFluxTrail : MonolithFluxBallTrail
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class MonolithSmoke : PandFX
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class MonolithSmokeLarge : MonolithSmoke
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class ChaosImpRipperBall : RipperProjectile
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class DarkCyberdemonFloorFire : PandProjectile
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class FloorfireToken : Inventory
+{
+	Default { Inventory.MaxAmount 1; }
+}
+
+class TerminatorTeleportBall : PandProjectile
+{
+	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class ChaosMonolith : Actor
+{
+	States { Spawn: TNT1 A -1; Stop; }
+}

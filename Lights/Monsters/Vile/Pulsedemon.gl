@@ -1,0 +1,51 @@
+FlickerLight DistBall
+{
+Color 0.95 0.9 1.0
+Size 40
+SecondarySize 46
+Chance 0.5
+}
+
+PointLight DistBall_X1
+{
+Color 0.65 0.6 0.7
+Size 50
+}
+
+PointLight DistBall_X2
+{
+Color 0.45 0.4 0.5
+Size 60
+}
+
+PointLight DistBall_X3
+{
+Color 0.25 0.2 0.3
+Size 70
+}
+
+Object PulsedemonBouncingProj
+{
+Frame PUB6A { Light DistBall }
+Frame PUB6B { Light DistBall }
+Frame PUB6C { Light DistBall }
+
+Frame PUB5A { Light DistBall }
+Frame PUB5B { Light DistBall_X1 }
+Frame PUB5C { Light DistBall_X2 }
+Frame PUB5D { Light DistBall_X2 }
+Frame PUB5E { Light DistBall_X3 }
+}
+
+Object PulsedemonDistortionProj
+{
+Frame TNT1 { Light DistBall }
+}
+
+FlickerLight DistBall2
+{
+Color 0.95 0.9 1.0
+Size 25
+SecondarySize 35
+Chance 0.5
+}

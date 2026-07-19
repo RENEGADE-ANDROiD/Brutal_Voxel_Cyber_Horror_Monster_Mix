@@ -1,0 +1,112 @@
+Class DistortionMark : PandCustomInventory
+{
+  Default
+  {
+  Inventory.PickupMessage "Distortion Mark (\c[u7]Weakening Debuff\c-)";
+  Inventory.PickupSound "Distortion/Loop";
+  Inventory.UseSound "Distortion/Start";
+  Inventory.Icon "DSRUB0";
+  Inventory.MaxAmount 3;
+  Inventory.InterHubAmount 3; //why do I have to define this for every item?
+  +INVENTORY.INVBAR;
+  +FLOATBOB;
+  PandCustomInventory.Description "Applies a 2x damage debuff to enemies\n\n";
+  PandCustomInventory.ColorTag "[u7]"; 
+  Tag "Distortion Mark";
+  Species "PInv_Other";
+  }
+
+override string Pand_ItemInfo()
+{
+let minfo =
+"A stable piece of \c[u7]Distortion\c- energy. Anything larger than this could potentially cause reality-altering side effects. When crushed, anything in front of it gains a \c[u7]Distortion\c- curse, heavily reducing resistance and defense.";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+	TNT1 A 1 A_SpawnItemEx("MiniDistortionEffect",0,0,32,frandom(-1,1),frandom(-1,1),frandom(-1,1));
+	Loop;
+  Use:
+	TNT1 A 1 A_FireProjectile("DistortionMarkProjectile",0,0);
+	Stop;
+	}
+}
+
+Class DistortionMarkProjectile : PandProjectile
+{
+  Default
+  {
+  Radius 4;
+  Height 8;
+  DamageFunction 40;
+  Speed 40;
+  Scale 0.45;
+  MaxTargetRange 64;
+  Renderstyle "Add";
+  Damagetype "Distortion";
+  +SEEKERMISSILE;
+  +FLATSPRITE;
+  DeathSound "Distortion/Start";
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_SetPitch(90);
+	TNT1 A 0 A_Warp(AAPTR_TRACER,0,0,32,0,WARPF_NOCHECKPOSITION);
+  SpawnLoop:
+	DIST H 1 A_SpawnItemEx("SmallDistortionEffect",-6,0,0,frandom(-4,0),frandom(-2,2),frandom(-2,2));
+	Loop;
+  Death:
+	TNT1 AAAAAAAAAAAAAAAAAA 0 A_SpawnItemEx("WhiteFireProjectileTrail2",random(-30,30),random(-30,30),random(0,10),random(-3,3),random(-3,3),random(12,16));
+	TNT1 A 1
+		{
+		A_Explode(50,200);
+		//A_RadiusGive("DistortionGiver",300,RGF_MONSTERS|RGF_EXFILTER,1,"Distortionist");
+		}
+	Stop;
+	}
+
+  override int DoSpecialDamage(actor target, int damage, name damagetype)
+	{
+	if(target)
+		target.GiveInventory("DistortionGiver",1);
+	return Super.DoSpecialDamage(target,damage,damagetype);
+	}
+}
+
+Class MiniDistortionEffect : DistortionEffect
+{
+  Default
+  {
+  Scale 0.1;
+  +ROLLSPRITE;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 0 NoDelay A_Jump(128,"YScale");
+  XScale:
+	DIST ABCDEFG 1 Bright 
+		{
+		A_SetScale(Scale.X+0.01,Scale.Y-0.005);
+		A_FadeOut(0.14);
+		}
+	Stop;
+  YScale:
+	DIST ABCDEFG 1 Bright 
+		{
+		A_SetScale(Scale.X-0.005,Scale.Y+0.01);
+		A_FadeOut(0.14);
+		}
+	Stop;
+	}
+  override void PostBeginPlay()
+	{
+	Super.PostBeginPlay();
+	A_SetRoll(random(0,360));
+	}
+}
+
+Class SmallDistortionEffect : MiniDistortionEffect { Default { Scale 0.3; } }

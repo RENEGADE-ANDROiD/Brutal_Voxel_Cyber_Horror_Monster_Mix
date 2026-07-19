@@ -1,0 +1,22 @@
+// Baalgar Demon shootable corpse (Realm667 CyberDemonBoss fold)
+
+ACTOR DeadCyberDemonBoss : BVCH_CorpseBase
+{
+	Scale 2.4
+	Health 500
+	Translation "0:2=%[0,0,0]:[0.3,0.3,0.3]", "9:37=%[0,0,0]:[0.3,0.3,0.3]", "48:79=%[0,0,0]:[0.3,0.3,0.3]", "112:175=%[0,0,0]:[0.3,0.3,0.3]", "192:255=%[0,0,0]:[0.3,0.3,0.3]"
+	States
+	{
+	Spawn:
+		HIBD V -1
+		Stop
+	Death:
+		TNT1 AA 0 A_SpawnItemEX("NashgoreGibs", 0, 0, 0, random(4, 12), 0, random(4, 12), random(0, 360))
+		TNT1 A 0 A_BVCH_CorpseGib
+		Stop
+	}
+}
+
+ACTOR BVCH_CyberDemonBoss : CyberDemonBoss 1036
+{
+}

@@ -1,0 +1,195 @@
+FlickerLight CardinalWalk
+{
+Color 0.2 1.0 0.2
+Size 90
+SecondarySize 100
+Chance 0.3
+Offset 0 40 0
+}
+
+FlickerLight CardinalAttack
+{
+Color 0.2 1.0 0.2
+Size 120
+SecondarySize 135
+Chance 0.3
+Offset 0 40 0
+}
+
+PointLight CardinalDeath1
+{
+Color 0.2 1.0 0.2
+Size 110
+Offset 0 40 0
+}
+
+PointLight CardinalDeath2
+{
+Color 0.2 1.0 0.2
+Size 120
+Offset 0 40 0
+}
+
+PointLight CardinalDeath3
+{
+Color 0.2 1.0 0.2
+Size 135
+Offset 0 40 0
+}
+
+PointLight CardinalDeath4
+{
+Color 0.2 1.0 0.2
+Size 115
+Offset 0 40 0
+}
+
+PointLight CardinalDeath5
+{
+Color 0.2 1.0 0.2
+Size 100
+Offset 0 40 0
+}
+
+PointLight CardinalDeath6
+{
+Color 0.2 1.0 0.2
+Size 80
+Offset 0 40 0
+}
+
+Object DarkCardinal
+{
+Frame CARDA { Light CardinalWalk }
+Frame CARDB { Light CardinalWalk }
+Frame CARDC { Light CardinalWalk }
+Frame CARDD { Light CardinalAttack }
+Frame CARDE { Light CardinalWalk }
+Frame CARDF { Light CardinalDeath1 }
+Frame CARDG { Light CardinalDeath2 }
+Frame CARDH { Light CardinalDeath3 }
+Frame CARDI { Light CardinalDeath4 }
+Frame CARDJ { Light CardinalDeath5 }
+Frame CARDK { Light CardinalDeath6 }
+Frame CARDM { Light CardinalAttack }
+Frame CARDN { Light CardinalAttack }
+Frame CARDO { Light CardinalAttack }
+Frame CARDP { Light CardinalWalk }
+}
+
+
+
+FlickerLight BigGreenComet1
+{
+Color 0.2 0.8 0.2
+Size 120
+SecondarySize 135
+Chance 0.5
+}
+
+Pointlight BigGreenComet2
+{
+Color 0.3 1.0 0.3
+Size 152
+}
+
+Pointlight BigGreenComet3
+{
+Color 0.4 1.0 0.4
+Size 164
+}
+
+Pointlight BigGreenComet4
+{
+Color 0.2 0.8 0.2
+Size 150
+}
+
+Pointlight BigGreenComet5
+{
+Color 0.1 0.6 0.1
+Size 138
+}
+
+Pointlight BigGreenComet6
+{
+Color 0.0 0.4 0.0
+Size 120
+}
+
+Pointlight BigGreenComet7
+{
+Color 0.0 0.4 0.0
+Size 108
+}
+
+Object DarkCardinalComet
+{
+Frame GCOMA { Light BigGreenComet1 }
+Frame GCOMB { Light BigGreenComet1 }
+Frame GCOMC { Light BigGreenComet1 }
+Frame GCOMD { Light BigGreenComet2 }
+Frame GCOME { Light BigGreenComet3 }
+Frame GCOMF { Light BigGreenComet4 }
+Frame GCOMG { Light BigGreenComet5 }
+Frame GCOMH { Light BigGreenComet6 }
+Frame GCOMI { Light BigGreenComet7 }
+}
+
+
+FlickerLight GreenComet1
+{
+Color 0.2 0.8 0.2
+Size 64
+SecondarySize 78
+Chance 0.5
+}
+
+Pointlight GreenComet2
+{
+Color 0.3 1.0 0.3
+Size 72
+}
+
+Pointlight GreenComet3
+{
+Color 0.4 1.0 0.4
+Size 80
+}
+
+Pointlight GreenComet4
+{
+Color 0.2 0.8 0.2
+Size 72
+}
+
+Pointlight GreenComet5
+{
+Color 0.1 0.6 0.1
+Size 64
+}
+
+Pointlight GreenComet6
+{
+Color 0.0 0.4 0.0
+Size 56
+}
+
+Pointlight GreenComet7
+{
+Color 0.0 0.4 0.0
+Size 40
+}
+
+Object DarkCardinalSmallComet
+{
+Frame GCOMA { Light GreenComet1 }
+Frame GCOMB { Light GreenComet1 }
+Frame GCOMC { Light GreenComet1 }
+Frame GCOMD { Light GreenComet2 }
+Frame GCOME { Light GreenComet3 }
+Frame GCOMF { Light GreenComet4 }
+Frame GCOMG { Light GreenComet5 }
+Frame GCOMH { Light GreenComet6 }
+Frame GCOMI { Light GreenComet7 }
+}

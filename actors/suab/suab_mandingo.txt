@@ -1,0 +1,80 @@
+ACTOR BVCH_Mandingo 1117
+{
+	Health 720
+	Radius 31
+	Height 56
+	Mass 800
+	Speed 8
+	PainChance 128
+	Monster
+	+FLOAT 
+	+NOGRAVITY 
+	+DONTHURTSPECIES
+	Scale 0.7
+	bloodcolor Orange
+    Obituary "%o's soul burned bright, thanks to a Mandingo!"
+    SeeSound "monster/falsit"
+    PainSound "monster/falpai"
+    DeathSound "monster/faldth"
+    ActiveSound "monster/falact"
+    States
+	{
+	Spawn:
+	  TNT1 A 0 A_Look
+	  FALN A 4 Bright A_Wander
+	  TNT1 A 0 A_Look
+	  FALN A 4 Bright A_Wander
+	  TNT1 A 0 A_Look
+	  FALN B 4 Bright A_Wander
+	  TNT1 A 0 A_Look
+	  FALN B 4 Bright A_Wander
+	  TNT1 A 0 A_Look
+	  FALN C 4 Bright A_Wander
+	  TNT1 A 0 A_Look
+	  FALN C 4 Bright A_Wander
+	  TNT1 A 0 A_Playsound("monster/falwng")
+	  TNT1 A 0 A_Look
+	  FALN D 4 Bright A_Wander
+	  TNT1 A 0 A_Look
+	  FALN D 4 Bright A_Wander
+	  TNT1 A 0 A_Look
+	  FALN B 4 Bright A_Wander
+	  TNT1 A 0 A_Look
+	  FALN B 4 Bright A_Wander
+	  Loop
+	See:
+	  TNT1 A 0 A_Playsound("monster/falwng")
+      FALN AABBCCDDBB 2 Bright A_Chase
+	  Loop
+	Missile:
+      FALN CE 2 Bright A_FaceTarget 
+      FALN F 3 Bright A_CustomMissile("BVCH_FallenShot",30,0,4)
+	  TNT1 A 0 A_CustomMissile("BVCH_FallenShot",30,0,0)
+      FALN E 2 Bright A_FaceTarget 
+      FALN F 3 Bright A_CustomMissile("BVCH_FallenShot",30,0,-4)
+	  TNT1 A 0 A_CustomMissile("BVCH_FallenShot",30,0,0)
+      FALN E 2 Bright A_FaceTarget 
+      FALN F 3 Bright A_CustomMissile("BVCH_FallenShot",30,0,4)
+	  TNT1 A 0 A_CustomMissile("BVCH_FallenShot",30,0,0)
+      FALN E 2 Bright A_FaceTarget 
+      FALN F 3 Bright A_CustomMissile("BVCH_FallenShot",30,0,-4)
+	  TNT1 A 0 A_CustomMissile("BVCH_FallenShot",30,0,0)
+      FALN E 2 Bright A_FaceTarget 
+      FALN F 3 Bright A_CustomMissile("BVCH_FallenShot",30,0,4)
+	  TNT1 A 0 A_CustomMissile("BVCH_FallenShot",30,0,0)
+      FALN E 5 Bright
+      Goto See
+    Pain: 
+      FALN E 3 Bright
+      FALN E 3 Bright A_Pain 
+      FALN E 3 Bright
+      Goto See 
+   Death: 
+		FALN G 5 Bright
+		FALN H 5 Bright A_Scream 
+		FALN IJK 5 Bright
+		FALN L 5 Bright A_NoBlocking
+		FALN M -1 A_SetFloorClip 
+		Stop 
+	}
+}

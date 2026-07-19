@@ -1,0 +1,69 @@
+//===========================================================================
+// BVCH God Complex — incoming damage scaling for GC / Touhou content
+//===========================================================================
+
+class BVCH_GCDamageMitigationPower : Powerup
+{
+	Default
+	{
+		+INVENTORY.PERSISTENTPOWER
+		Powerup.Duration -1;
+	}
+
+	override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
+	{
+		newdamage = damage;
+		if (!passive || damage <= 0)
+			return;
+
+		double scale = BVCH_GCOptions.GetIncomingDamageScale(inflictor, source);
+		if (scale >= 0.999)
+			return;
+
+		newdamage = max(1, int(damage * scale));
+	}
+}
+
+class BVCH_GCDamageMitigationGiver : CustomInventory
+{
+	Default
+	{
+		+INVENTORY.AUTOACTIVATE
+		+INVENTORY.ALWAYSPICKUP
+		+INVENTORY.UNDROPPABLE
+		Inventory.MaxAmount 1;
+	}
+
+	override void Activate(Actor user)
+	{
+		if (!user.FindInventory("BVCH_GCDamageMitigationPower"))
+			user.GiveInventory("BVCH_GCDamageMitigationPower", 1);
+	}
+}
+
+class BVCH_GC_DamageHandler : StaticEventHandler
+{
+	void GiveMitigation(Actor mo)
+	{
+		if (!mo)
+			return;
+		if (!mo.FindInventory("BVCH_GCDamageMitigationPower"))
+			mo.GiveInventory("BVCH_GCDamageMitigationGiver", 1);
+	}
+
+	override void PlayerSpawned(PlayerEvent e)
+	{
+		GiveMitigation(players[e.PlayerNumber].mo);
+	}
+
+	override void WorldLoaded(WorldEvent e)
+	{
+		for (int i = 0; i < MAXPLAYERS; i++)
+		{
+			if (!playeringame[i])
+				continue;
+			let p = players[i].mo;
+			GiveMitigation(p);
+		}
+	}
+}

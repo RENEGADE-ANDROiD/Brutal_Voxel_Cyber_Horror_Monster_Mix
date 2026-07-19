@@ -1,0 +1,167 @@
+Class GenericRushGhost : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "Translucent";
+  Alpha 0.9;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 3;
+	"----" A 1 A_FadeOut(0.2);
+	Wait;
+	}
+}
+
+Class GenericPhaseGhost : GenericRushGhost
+{
+  Default
+  {
+  Renderstyle "AddStencil";
+  Alpha 0.1;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 3;
+	"----" A 1 A_FadeOut(0.005);
+	Wait;
+	}
+}
+
+Class PowerupPhaseGhost : GenericPhaseGhost
+{
+  Default
+  {
+  Alpha 0.2;
+  }
+  States
+  {
+  Spawn:
+	"----" A 1 A_FadeOut(0.02);
+	Wait;
+	}
+}
+
+Class RagePhaseGhost : GenericPhaseGhost
+{
+  Default
+  {
+  Renderstyle "AddStencil";
+  Alpha 0.075;
+  +BRIGHT;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 2;
+	"----" A 1 
+		{
+	  	A_FadeOut(0.005);
+		A_SetScale(Scale.X+0.01);
+		}
+	Wait;
+	}
+}
+
+Class AbyssalGhost : GenericPhaseGhost
+{
+  Default
+  {
+  Renderstyle "Shaded";
+  StencilColor "3B3F80";
+  Alpha 1.0;
+  //+BRIGHT;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 3;
+	"----" A 1 
+	  	{
+	  	A_FadeOut(0.1);
+		A_SetScale(Scale.X+0.08);
+		}
+	Wait;
+	}
+}
+
+Class AbyssalGhostProj : AbyssalGhost
+{
+  Default
+  {
+  +FORCEXYBILLBOARD;
+  }
+}
+
+Class AbyssalDashGhost : PowerupPhaseGhost
+{
+  Default
+  {
+  StencilColor "DarkBlue";
+  Alpha 0.5;
+  }
+}
+
+Class SphereEffect : PandFX
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "Add";
+  Alpha 0.7;
+  }
+  States
+  {
+  Spawn:
+	"----" A 1 A_FadeOut(0.05);
+	Wait;
+	}
+}
+
+Class BrightSphereEffect : SphereEffect
+{
+  Default
+  {
+  Alpha 0.35;
+  }
+  States
+  {
+  Spawn:
+	"----" A 1 A_FadeOut(0.025);
+	Wait;
+	}
+}
+
+Class BrightSphereEffect2 : SphereEffect
+{
+  Default
+  {
+  Alpha 0.22;
+  }
+  States
+  {
+  Spawn:
+	"----" A 1 A_FadeOut(0.0157);
+	Wait;
+	}
+}
+
+Class ShadedRushGhost : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  Renderstyle "AddShaded";
+  Alpha 0.9;
+  }
+  States
+  {
+  Spawn:
+	TNT1 A 3;
+	"----" A 1 A_FadeOut(0.2);
+	Wait;
+	}
+}

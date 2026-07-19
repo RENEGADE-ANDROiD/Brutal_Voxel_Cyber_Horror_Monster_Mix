@@ -1,0 +1,50 @@
+Class PandEnemyBulletTracer : PandProjectile
+{
+  Default
+  {
+  Height 6;
+  Radius 3;
+  Speed 50;
+  Renderstyle "Add";
+  DamageFunction 9;
+  Decal "BulletChip";
+  Damagetype "Bullet";
+  +BLOODSPLATTER;
+  }
+  States
+  {
+  Spawn:
+    TRCR A 1 Bright;
+    Loop;
+  Death:
+    TNT1 A 1 A_SpawnItemEx("PandBulletPuff");
+    Stop;
+  XDeath:
+    TNT1 A 1;
+    Stop;
+    }
+}
+
+Class EnemySlugTracer : PandEnemyBulletTracer
+{
+  Default
+  {
+  DamageFunction 35;
+  Speed 70;
+  }
+}
+
+Class MastermindTracer : PandEnemyBulletTracer
+{
+  Default
+  {
+  Speed 60;
+  DamageFunction 15;
+  }
+  States
+  {
+  Death:
+    TNT1 A 1 A_SpawnItemEx("PandMastermindPuff");
+    Stop;
+    }
+}

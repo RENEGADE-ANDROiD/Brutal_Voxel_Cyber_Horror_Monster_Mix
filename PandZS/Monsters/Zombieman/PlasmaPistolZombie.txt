@@ -1,0 +1,55 @@
+Class PlasmaPistolZombie : PistolZombie
+{
+  Default
+  {
+  Obituary "%o was zapped by a zombie.";
+  DropItem "NewCell", 40, 20;
+  Tag "Plasma Pistol Zombie";
+  PandMonster.MenuPic "SCZPA1";
+  }
+  
+override string Pand_MonsterInfo()
+{
+let minfo =
+"Most R&D specialists were outfitted with a low yield Plasma Pistol for self defense against demon attacks. Results from this addition were great, until it was the wielders themselves that became the threat.";
+return minfo;
+}
+
+  States
+  {
+  Spawn:
+	SCZP A 10 A_Look;
+	Loop;
+  See:
+	SCZP AABBCCDD 4 A_Chase();
+	Loop;
+  Missile:
+	SCZP E 10 A_FaceTarget();
+	SCZP F 3 Bright Light("PlasmaZombieAttack") A_SpawnProjectile("WeakPlasmaBall",39);
+	SCZP E 10 A_MonsterRefire(128,"See");
+	TNT1 A 0 A_FaceTarget();
+	TNT1 A 0 A_Jump(100,"See");
+	Goto Missile+1;
+  Pain:
+	SCZP G 3;
+	SCZP G 3 A_Pain;
+	Goto See;
+  Death:
+	SCZP H 5;
+	SCZP I 5 A_Scream;
+	SCZP J 5 A_Fall;
+	SCZP KLM 5;
+	SCZP N -1;
+	Stop;
+  XDeath:
+	SCZP O 5 A_PandGib;
+	SCZP P 5 A_XScream;
+	SCZP Q 5 A_NoBlocking;
+	SCZP RSTUV 5;
+	SCZP W -1;
+	Stop;
+  Raise:
+	SCZP KJIH 5;
+	Goto See;
+	}
+}

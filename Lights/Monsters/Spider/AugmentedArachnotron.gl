@@ -1,0 +1,149 @@
+BrightMap Sprite BSP2A1D1
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2A2A8
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2A3A7
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2A4A6
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2A5D5
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2G1
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2G1"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2G2G8
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2G2"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2G3G7
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2G4G6
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2G5
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2H1
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2H1"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2H2H8
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2H2"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2H3H7
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2H3"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2H4H6
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2H4"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2H5
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2H5"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2Q1
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2Q1"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2Q2Q8
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2Q2"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2Q3Q7
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2Q4Q6
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2Q5
+{
+Map "Brightmaps/BMBLACK"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2R1
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2R1"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2R2R8
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2R2"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2R3R7
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2R3"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2R4R6
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2R4"
+DisableFullBright
+}
+
+BrightMap Sprite BSP2R5
+{
+Map "Brightmaps/AugmentedArachnotron/BMBSP2R5"
+DisableFullBright
+}

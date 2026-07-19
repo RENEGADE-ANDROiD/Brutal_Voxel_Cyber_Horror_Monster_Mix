@@ -1,0 +1,264 @@
+Class RailgunFX : Actor
+{
+  Default
+  {
+  +NOINTERACTION;
+  +FORCEXYBILLBOARD;
+  +BRIGHT;
+  Scale 1.2;
+  Renderstyle "Add";
+  }
+  States
+  {
+  Spawn:
+	RAFX AAAABBBBCCCCDDDDDDEEEEEEE 1 
+		{
+		if(random(1,12) == 1)
+			A_SpawnParticle("72DCF8",SPF_FULLBRIGHT|SPF_RELATIVE,random(6,10),frandom(5,10),random(0,360),0,0,0,frandom(0,3),0,frandom(-3,3),0,0,0,1,-1,-1.2);
+		A_FadeOut(0.03);
+		A_SetScale(Scale.X-0.04);
+		}
+	Stop;
+	}
+}
+
+Class RailPuff : PandProjectile
+{
+  Default
+  {
+  //Radius 8;
+  //Height 8;
+  +ALLOWTHRUFLAGS;
+  +ALWAYSPUFF;
+  +PUFFONACTORS;
+  +NOINTERACTION;
+  +ROLLSPRITE;
+  +MTHRUSPECIES;
+  Damagetype "Plasma";
+  PandProjectile.ParticleColors "E8FAFE", "72DCF8", "32B3EE", "1746C1";
+  Renderstyle "Add";
+  Scale 2.0;
+  }
+  States
+  {
+  Spawn:
+  XDeath:
+    TNT1 A 0 NoDelay 
+      	{
+      	A_Warp(AAPTR_DEFAULT,16,0,0,0,WARPF_NOCHECKPOSITION);
+      	A_SpawnItemEx("RailgunImpactFlare");
+      	A_StartSound("Railgun/Impact",1);
+		for(user_fx = 0;user_fx<=45;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(16,20),random(0,360),frandom(0,9),0,frandom(-9,9),frandom(0,9),0,frandom(-9,9),0,0,0,1,-1,-1.2);
+      	}
+    RAFX FGHIJKLM 2 Light("PLASMABALL") A_SpawnItemEx("HotSmoke",frandom(-2,2),frandom(-2,2),frandom(-2,2),0,0,frandom(1,3));
+    Stop;
+    }
+}
+
+Class RailBeamFX : RailgunFX
+{
+  Default
+  {
+  Scale 0.5;
+  Alpha 0.4;
+  }
+  States
+  {
+  Spawn:
+	RABX ABCDEF 1
+		{
+		if(random(1,18) == 1)
+			A_SpawnParticle("72DCF8",SPF_FULLBRIGHT|SPF_RELATIVE,random(5,9),frandom(4,8),random(0,360),0,0,0,frandom(0,2),0,frandom(-2,2),0,0,0,1,-1,-0.8);
+		A_FadeOut(0.025);
+		}
+	Stop;
+  	}
+}
+
+Class RailBeamPuff : RailPuff
+{
+  Default
+  {
+  DamageType "Beam";
+  Scale 1.0;
+  }
+  States
+  {
+  Spawn:
+  XDeath:
+    TNT1 A 0 NoDelay 
+		{
+		A_SetRoll(random(0,360));
+		for(user_fx = 0;user_fx<=5;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(10,15),random(0,360),0,0,0,frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		A_SpawnItemEx("HotSmoke",frandom(-2,2),frandom(-2,2),frandom(-2,2),0,0,frandom(1,3));
+		}
+    RAFX AABBCCDDEE 1;
+    Stop;
+    }
+}
+
+Class RedRailgunFX : RailgunFX
+{
+  States
+  {
+  Spawn:
+	RAF9 AAAABBBBCCCCDDDDDDEEEEEEE 1 
+		{
+		if(random(1,12) == 1)
+			A_SpawnParticle("FF2424",SPF_FULLBRIGHT|SPF_RELATIVE,random(6,10),frandom(5,10),random(0,360),0,0,0,frandom(0,3),0,frandom(-3,3),0,0,0,1,-1,-1.2);
+		A_FadeOut(0.03);
+		A_SetScale(Scale.X-0.04);
+		}
+	Stop;
+	}
+}
+
+Class RedRailPuff : RailPuff
+{
+  Default
+  {
+  PandProjectile.ParticleColors "FF4949", "FF2424", "FF6D6D", "FF0000";
+  }
+  States
+  {
+  Spawn:
+  XDeath:
+    TNT1 A 0 NoDelay 
+      	{
+      	A_Warp(AAPTR_DEFAULT,16,0,0,0,WARPF_NOCHECKPOSITION);
+      	A_SpawnItemEx("RedRailgunImpactFlare");
+      	A_StartSound("Railgun/Impact",1);
+		for(user_fx = 0;user_fx<=45;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(16,20),random(0,360),frandom(0,9),0,frandom(-9,9),frandom(0,9),0,frandom(-9,9),0,0,0,1,-1,-1.2);
+      	}
+    RAF9 FGHIJKLM 2 A_SpawnItemEx("HotSmoke",frandom(-2,2),frandom(-2,2),frandom(-2,2),0,0,frandom(1,3));
+    Stop;
+    }
+}
+
+Class RedRailBeamFX : RailgunFX
+{
+  Default
+  {
+  Scale 0.5;
+  Alpha 0.4;
+  }
+  States
+  {
+  Spawn:
+	RAB9 ABCDEF 1
+		{
+		if(random(1,18) == 1)
+			A_SpawnParticle("FF2424",SPF_FULLBRIGHT|SPF_RELATIVE,random(5,9),frandom(4,8),random(0,360),0,0,0,frandom(0,2),0,frandom(-2,2),0,0,0,1,-1,-0.8);
+		A_FadeOut(0.025);
+		}
+	Stop;
+  	}
+}
+
+Class RedRailBeamPuff : RedRailPuff
+{
+  Default
+  {
+  DamageType "Beam";
+  Scale 1.0;
+  }
+  States
+  {
+  Spawn:
+  XDeath:
+    TNT1 A 0 NoDelay 
+		{
+		A_SetRoll(random(0,360));
+		for(user_fx = 0;user_fx<=5;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(10,15),random(0,360),0,0,0,frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		A_SpawnItemEx("HotSmoke",frandom(-2,2),frandom(-2,2),frandom(-2,2),0,0,frandom(1,3));
+		}
+    RAF9 AABBCCDDEE 1;
+    Stop;
+    }
+}
+
+Class GreenRailgunFX : RailgunFX
+{
+  States
+  {
+  Spawn:
+	RAF0 AAAABBBBCCCCDDDDDDEEEEEEE 1 
+		{
+		if(random(1,12) == 1)
+			A_SpawnParticle("80FF80",SPF_FULLBRIGHT|SPF_RELATIVE,random(6,10),frandom(5,10),random(0,360),0,0,0,frandom(0,3),0,frandom(-3,3),0,0,0,1,-1,-1.2);
+		A_FadeOut(0.03);
+		A_SetScale(Scale.X-0.04);
+		}
+	Stop;
+	}
+}
+
+Class GreenRailBeamFX : RailgunFX
+{
+  Default
+  {
+  Scale 0.5;
+  Alpha 0.4;
+  }
+  States
+  {
+  Spawn:
+	RAB8 ABCDEF 1
+		{
+		if(random(1,18) == 1)
+			A_SpawnParticle("C8FFC8",SPF_FULLBRIGHT|SPF_RELATIVE,random(5,9),frandom(4,8),random(0,360),0,0,0,frandom(0,2),0,frandom(-2,2),0,0,0,1,-1,-0.8);
+		A_FadeOut(0.025);
+		}
+	Stop;
+  	}
+}
+
+Class GreenRailPuff : RailPuff
+{
+  Default
+  {
+  PandProjectile.ParticleColors "C8FFC8", "80FF80", "33FF33", "00BC00";
+  }
+  States
+  {
+  Spawn:
+  XDeath:
+    TNT1 A 0 NoDelay 
+      	{
+      	A_Warp(AAPTR_DEFAULT,16,0,0,0,WARPF_NOCHECKPOSITION);
+      	A_SpawnItemEx("GreenRailgunImpactFlare");
+      	A_StartSound("Railgun/Impact",1);
+		for(user_fx = 0;user_fx<=45;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(16,20),random(0,360),frandom(0,9),0,frandom(-9,9),frandom(0,9),0,frandom(-9,9),0,0,0,1,-1,-1.2);
+      	}
+    RAF0 FGHIJKLM 2 A_SpawnItemEx("HotSmoke",frandom(-2,2),frandom(-2,2),frandom(-2,2),0,0,frandom(1,3));
+    Stop;
+    }
+}
+
+Class GreenRailBeamPuff : GreenRailPuff
+{
+  Default
+  {
+  DamageType "Beam";
+  Scale 1.0;
+  }
+  States
+  {
+  Spawn:
+  XDeath:
+    TNT1 A 0 NoDelay 
+		{
+		A_SetRoll(random(0,360));
+		for(user_fx = 0;user_fx<=5;user_fx++)
+			A_SpawnParticle(GetParticleColor(),SPF_FULLBRIGHT|SPF_RELATIVE,random(10,17),frandom(10,15),random(0,360),0,0,0,frandom(0,6),0,frandom(-6,6),0,0,0,1,-1,-1.2);
+		A_SpawnItemEx("HotSmoke",frandom(-2,2),frandom(-2,2),frandom(-2,2),0,0,frandom(1,3));
+		}
+    RAF0 AABBCCDDEE 1;
+    Stop;
+    }
+}

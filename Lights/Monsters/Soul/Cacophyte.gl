@@ -1,0 +1,39 @@
+FlickerLight YellowBallSmall
+{
+Color 1.0 0.9 0.1
+Size 20
+SecondarySize 26
+Chance 0.5
+}
+
+PointLight YellowBallSmall_X1
+{
+Color 0.9 0.8 0.6
+Size 30
+}
+
+PointLight YellowBallSmall_X2
+{
+Color 0.6 0.55 0.45
+Size 40
+}
+
+PointLight YellowBallSmall_X3
+{
+Color 0.3 0.25 0.2
+Size 50
+}
+
+Object CacophyteBall
+{
+Frame GDFBA { Light YellowBall }
+Frame GDFBB { Light YellowBall }
+Frame GDFBC { Light YellowBall }
+Frame GDFBD { Light YellowBall }
+
+Frame CMFBE { Light YellowBall_X1 }
+Frame CMFBF { Light YellowBall_X1 }
+Frame CMFBG { Light YellowBall_X2 }
+Frame CMFBH { Light YellowBall_X2 }
+Frame CMFBI { Light YellowBall_X3 }
+}

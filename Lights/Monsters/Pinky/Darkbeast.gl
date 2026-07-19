@@ -1,0 +1,7 @@
+Object DarkbeastProjectile
+{
+Frame CLKPA { Light DarkImpBall }
+Frame DKB1C { Light DarkImpBall2 }
+Frame DKB1D { Light DarkImpBall3 }
+Frame DKB1E { Light DarkImpBall4 }
+}

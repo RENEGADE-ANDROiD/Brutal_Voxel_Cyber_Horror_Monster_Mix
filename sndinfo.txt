@@ -1,0 +1,2636 @@
+//Player Sounds
+$random playerjump {jump01 jump02}
+jump01 pljmp01
+jump02 pljmp02
+
+$playeralias	player	male	*land		playerland
+$playeralias	player	male	*jump		playerjump
+
+$random player/armorhit { armhit1 armhit2 armhit3 armhit4 }
+armhit1 	armhit1
+armhit2 	armhit2
+armhit3 	armhit3
+armhit4 	armhit4
+
+$volume player/armorhit 0.35
+
+playerland 			dspland
+
+//Items
+laserBlast	LazrZom
+shieldBlast	ShldZom
+items/garmor 	getarm
+items/barmor 	getmarm
+items/helmet 	helmet
+
+items/hbonus 	hbonus
+items/mstim 	pmstim
+items/stim 		pstim
+items/health 	phealth
+
+$random items/clip { items/cli1 items/cli2 }
+items/cli1 		clip
+items/cli2		cli2
+
+items/clipb 	clipbox
+
+$volume items/clip 0.9
+
+$random items/shell { shell1 shel2 }
+shell1 			shell
+shel2			shel2
+
+items/sbox 		shelbox
+items/rocket 	rockget
+items/rocketb 	rockbox
+items/smcell 	plamoup
+items/cellb 	cellbox
+items/bpack 	packget
+
+powerups/soul 	getsoul
+powerups/mega 	getmega
+powerups/invis 	getvis
+powerups/invuln getinvl
+powerups/amap 	getmap
+powerups/lamp 	getlite
+powerups/suit 	getsuit
+powerups/berserk getbzrk
+
+keys/card 		getkey
+keys/skull 		getskl
+
+misc/crateopen 	crtopn
+
+//Firesticks!
+
+$random weapons/deselect { holstr1 holstr2 holstr3 }
+holstr1 holstr
+holstr2 holstr2
+holstr3 holstr3
+
+weapons/rlaunch/equp 	wequp
+weapons/sguns/equp		sgequp
+weapons/minig/upsnd		mgupsn
+weapons/plsweps/upsnd	plsusnd
+
+$random weapons/foley { foley1 foley2 foley3 foley4 foley5 }
+foley1 foley1
+foley2 foley2
+foley3 foley3
+foley4 foley4
+foley5 foley5
+
+$volume weapons/foley 0.45
+
+//Barrels
+
+$random barrel/explode { baexp01 baexp02 baexp03 }
+baexp01 ba_exp01
+baexp02 ba_exp02
+baexp03 ba_exp03
+
+$limit barrel/explode 2
+
+//Casings
+
+$random weapons/casing { DSCASIN1 DSCASIN2 DSCASIN3 }
+
+DSCASIN1	DSCASIN1
+DSCASIN2	DSCASIN2
+DSCASIN3	DSCASIN3
+
+$random weapons/shotgunshells { DSSHELL1 DSSHELL2 DSSHELL3 DSSHELL4 DSSHELL5 DSSHELL6 DSSHELL7 }
+
+DSSHELL1	DSSHELL1
+DSSHELL2	DSSHELL2
+DSSHELL3	DSSHELL3
+DSSHELL4	DSSHELL4
+DSSHELL5	DSSHELL5
+DSSHELL6	DSSHELL6
+DSSHELL7	DSSHELL7
+
+$random chaingun/casing { chgncas1 chgncas2 chgncas3 }
+CHGNCAS1 	DSRIFLC1
+CHGNCAS2 	DSRIFLC2
+CHGNCAS3 	DSRIFLC3
+
+$volume chaingun/casing 0.85
+
+$random weapons/smallclip { sc1 sc2 sc3 sc4 sc5 sc6 }
+sc1 dsbounc1
+sc2 dsbounc2
+sc3 dsbounc3
+sc4 dsbounc4
+sc5 dsbounc5
+sc6 dsbounc6
+
+$volume weapons/smallclip 0.75
+
+$random weapons/largeclip { lc1 lc2 lc3 lc4 lc5 lc6 }
+lc1 dsaounc1
+lc2 dsaounc2
+lc3 dsaounc3
+lc4 dsaounc4
+lc5 dsaounc5
+lc6 dsaounc6
+
+$random weapons/bfgclip { bfgclip1 bfgclip2 bfgclip3 }
+bfgclip1	bfgcli01
+bfgclip2	bfgcli02
+bfgclip3	bfgcli03
+
+$volume weapons/largeclip 0.65
+$volume weapons/bfgclip 0.7
+
+// Fist
+
+$random weapons/fist/punch { fist/punch1 fist/punch2 fist/punch3 }
+fist/punch1		fistpun1
+fist/punch2 	fistpun2
+fist/punch3 	fistpun3
+
+$random weapons/fist/swing { fist/swing1 fist/swing2 }
+fist/swing1 	fistsw1
+fist/swing2 	fistsw2
+
+$random weapons/fist/strp { fist/strswing1 fist/strswing2 fist/strswing3 }
+fist/strswing1 	fiststr1
+fist/strswing2 	fiststr2
+fist/strswing3 	fiststr3
+
+$random smash { smash1 smash2 smash3 }
+smash1			smash1
+smash2			smash2
+smash3			smash3
+
+bsrkswing bfistsw
+
+$random swing { swing1 swing2 swing3 swing4 swing5 swing6 }
+swing1 swing1
+swing2 swing2
+swing3 swing3
+swing4 swing4
+swing5 swing5
+swing6 swing6
+
+// Chainsaw
+
+chainsaw/equp 	csequp
+chainsaw/pkup 	csget
+weapons/chainsaw/zip 	cszip
+weapons/chainsaw/idle 	csidle
+weapons/chainsaw/lower 	cslow
+weapons/chainsaw/start 	cstrt
+weapons/chainsaw/stop 	cstop
+weapons/chainsaw/loop 	csloop
+weapons/chainsaw/off	csoff
+
+$volume weapons/chainsaw/idle 0.6
+$volume weapons/chainsaw/loop 0.6
+$volume weapons/chainsaw/stop 0.6
+$volume weapons/chainsaw/hitwall 0.6
+
+$random weapons/chainsaw/hitwall { SAWALL01	SAWALL02 SAWALL03 }
+SAWALL01	CSWAL1
+SAWALL02	CSWAL2
+SAWALL03	CSWAL3
+
+$volume saw/flesh 0.8
+
+$random saw/flesh { SAWHIT01 SAWHIT02 SAWHIT03 }
+SAWHIT01	CSHIT1
+SAWHIT02	CSHIT2
+SAWHIT03	CSHIT3
+
+// Pistol
+
+$random weapons/pistol/fire 	{ pfire01 pfire02 pfire03 }
+pfire01 	pfire01
+pfire02 	pfire02
+pfire03 	pfire03
+
+weapons/pistol/equip 	pequp
+weapons/pistol/holster 	phols
+weapons/pistol/slide 	pslid
+weapons/pistol/cout 	pcout
+weapons/pistol/cin 		pcin
+weapons/pistol/snap 	psnap
+weapons/pistol/dryf 	pdry
+
+$volume weapons/pistol/slide 0.8
+$volume weapons/pistol/cout 0.8
+$volume weapons/pistol/cin 0.8
+$volume weapons/pistol/snap 0.8
+$volume weapons/pistol/slide 0.85
+
+// Shotgun
+
+weapons/riotgun/select 	rselct
+weapons/riotgun/pump 	rcock
+weapons/riotgun/deselect 	rdeslct
+
+$volume weapons/riotgun/select 0.6
+$volume weapons/riotgun/pump 0.75
+
+$random weapons/riotgun/fire { rfire1 rfire2 rfire3 }
+rfire1 		rfire1
+rfire2 		rfire2
+rfire3 		rfire3
+
+$random weapons/riotgun/load { load1 load2 load3 }
+load1 		sgs1
+load2 		sgs2
+load3 		sgs3
+
+$volume weapons/riotgun/load 0.45
+
+$random weapons/riotgun/move { move1 move2 }
+move1 		riron1
+move2 		riron2
+
+// Double Shotgun
+
+weapons/dbsg/opn dbopn
+weapons/dbsg/load dblod
+weapons/dbsg/cls dbcls
+
+$volume weapons/dbsg/opn 0.6
+$volume weapons/dbsg/load 0.6
+$volume weapons/dbsg/cls 0.6
+
+$random weapons/dbsg/sfir { sfire1 sfire2 }
+sfire1 		single1
+sfire2 		single2
+
+$random weapons/kapow { dfire1 dfire2 }
+dfire1 		double1
+dfire2 		double2
+
+// Rifle
+
+weapons/rifle/equp 	requp
+weapons/rifle/dslct rdslct
+weapons/rifle/cout 	rcout
+weapons/rifle/cin 	rcin
+weapons/rifle/slap 	rslap
+weapons/rifle/pkup 	rpkup
+weapons/rifle/click rclck
+weapons/rifle/move 	rrdy
+weapons/rifle/foley rfley1
+
+$volume weapons/rifle/foley 0.8
+$volume weapons/rifle/equp 0.6
+$volume weapons/rifle/slap 0.7
+$volume weapons/rifle/cout 0.9
+$volume weapons/rifle/cin 0.9
+$volume weapons/rifle/click 0.9
+$volume weapons/rifle/equip 0.9
+
+$random weapons/rifle/fire { rifire1 rifire2 rifire3 }
+rifire1	rifire1
+rifire2 rifire2
+rifire3 rifire3
+
+// Minigun
+
+weapons/minig/equp 	mgequp
+weapons/minig/start mgstrt
+weapons/minig/spin 	mgspin
+weapons/minig/stop 	mgstop
+weapons/minig/fire 	mgfire
+weapons/minig/reload mgload
+weapons/minig/down 	mgdown
+weapons/minig/pkup 	mgpkup
+weapons/minig/empty mgempt
+weapons/minig/chain mgchain
+
+$volume weapons/minig/chain 0.6
+
+// Rocket Launcher
+
+$random weapons/launcher/hit { rexp01 rexp02 }
+rexp01 	rexp01
+rexp02 	rexp02
+
+$limit weapons/launcher/lit 0
+
+$random rocket/distexp { distexp1 distexp2 distexp3 distexp4 distexp5 }
+distexp1 distexp1
+distexp2 distexp2
+distexp3 distexp3
+distexp4 distexp4
+distexp5 distexp5
+
+$random weapons/grenade/hit { gexp01 gexp02 }
+gexp01 	gexp01
+gexp02 	gexp02
+
+$limit weapons/grenade/hit 0
+
+$random weapons/grenade/bounce { gbnce1 gbnce2 gbnce3 }
+gbnce1 	gbnce1
+gbnce2 	gbnce2
+gbnce3 	gbnce3
+
+weapons/rlaunch/raise 	rlselct
+weapons/rlaunch/dslct 	rldslct
+weapons/rocket/fire 	rlfire
+weapons/rocket/cycle 	rlcycl
+weapons/rocket/grencycle rlgcy
+weapons/rocket/out 		rlcout
+weapons/rocket/in 		rlcin
+weapons/rlaunch/pkup 	rlpkup
+weapons/grenade/fire 	gnfire
+
+// Plasma Rifle
+
+$random weapons/prifle/fire { plfire1 plfire2 plfire3 }
+plfire1 		plfire1
+plfire2 		plfire2
+plfire3 		plfire3
+
+weapons/prifle/altfire 	plaltf
+weapons/prifle/equp 	plequp
+weapons/prifle/beep 	plbeep
+weapons/prifle/cout 	plcout
+weapons/prifle/cin 		plcin
+weapons/prifle/pkup 	plpkup
+weapons/prifle/chrge  	plchrg
+weapons/plasma/dryf 	plasdry
+weapons/plasma/paway	plholstr
+
+$volume weapons/plasma/paway 0.8
+
+$random weapons/plasmad/explode { plexp1 plexp2 plexp3 }
+plexp1 		plexp1
+plexp2 		plexp2
+plexp3 		plexp3
+
+$limit weapons/plasmad/explode 0
+
+// BFG
+
+weapons/bfg/equp 	bfgup
+weapons/bfg/charge 	bfgchrg
+weapons/bfg/fire 	bfgfire
+weapons/bfg/open 	bfgopn
+weapons/bfg/clipout bfgcout
+weapons/bfg/close 	bfgcls
+weapons/bfg/prefir	bfgpfr
+weapons/bfg/pickup 	bfgpu
+weapons/bfg/ochrg 	bfgochg
+
+$volume weapons/bfg/prefir 0.85
+
+// Enemy sounds
+
+$random grunt/attack { gatk01 gatk02 gatk03 }
+gatk01 		rifire1
+gatk02 		rifire2
+gatk03 		rifire3
+
+$random shotguy/attack { ZSHOT1 ZSHOT2 ZSHOT3 }
+ZSHOT1	ZFIRE1
+ZSHOT2	ZFIRE1
+ZSHOT3	ZFIRE3
+
+chainguy/attack 	mgfire
+
+$random ZombieFodder/Sight { FODDERSEE1 FODDERSEE2 }
+FODDERSEE1	FODDSEE1
+FODDERSEE2	FODDSEE2
+
+$random ZombieFodder/Active { FODDERACT1 FODDERACT2 }
+FODDERACT1	FODDACT1
+FODDERACT2	FODDACT2
+
+ZombieFodder/Pain	FODDPAIN
+
+$random ZombieFodder/Death { FODDERDIE1 FODDERDIE2 }
+FODDERDIE1	FODDDIE1
+FODDERDIE2	FODDDIE2
+
+ZombieFodder/Melee DSCLAW
+ZombieFodder/Soul	FODDSOUL
+
+ZFlesh/Throw	FODDATK
+ZFlesh/Miss		FODDMISS
+ZFlesh/Hit		FODDHIT
+
+JetpackRevenant/Fly		JPZMFLY
+demon/attack DSSGTJMP
+baron/charge DSBRSJMP
+
+Grenade/Bounce Bounce
+Ogre/sight OGWAKE
+Ogre/pain OGPAIN1
+Ogre/death OGDTH
+$RANDOM Ogre/active { oga1 oga2 }
+oga1 OGIDLE
+oga2 OGIDLE2
+
+
+// NashGore SFX aliases
+nashgore/bloodsplash1 "sounds/blood splash 01.ogg"
+nashgore/bloodsplash2 "sounds/blood splash 02.ogg"
+nashgore/bloodsplash3 "sounds/blood splash 03.ogg"
+$random nashgore/bloodsplash
+{
+    nashgore/bloodsplash1
+    nashgore/bloodsplash2
+    nashgore/bloodsplash3
+}
+$limit nashgore/bloodsplash 2
+$volume nashgore/bloodsplash 0.3
+
+nashgore/blooddrop01 "sounds/blood drop 01.ogg"
+nashgore/blooddrop02 "sounds/blood drop 02.ogg"
+$random nashgore/blooddrop
+{
+    nashgore/blooddrop01
+    nashgore/blooddrop02
+}
+$volume nashgore/blooddrop 0.25
+$limit nashgore/blooddrop 2
+
+nashgore/gibsmall01 "sounds/gib small 01.ogg"
+nashgore/gibsmall02 "sounds/gib small 02.ogg"
+$random nashgore/gibsmall
+{
+    nashgore/gibsmall01
+    nashgore/gibsmall02
+}
+$volume nashgore/gibsmall 0.44
+
+nashgore/xdeath01 "sounds/xdeath 01.ogg"
+nashgore/xdeath02 "sounds/xdeath 02.ogg"
+nashgore/xdeath03 "sounds/xdeath 03.ogg"
+$random nashgore/xdeath
+{
+    nashgore/xdeath01
+    nashgore/xdeath02
+    nashgore/xdeath03
+}
+$limit nashgore/xdeath 3
+
+nashgore/gibbounce01 "sounds/gib bounce 01.ogg"
+nashgore/gibbounce02 "sounds/gib bounce 02.ogg"
+nashgore/gibbounce03 "sounds/gib bounce 03.ogg"
+$random nashgore/gibbounce
+{
+    nashgore/gibbounce01
+    nashgore/gibbounce02
+    nashgore/gibbounce03
+}
+$volume nashgore/gibbounce 0.225
+$limit nashgore/gibbounce 4
+
+nashgore/bodydrop "sounds/body drop 01.ogg"
+nashgore/bullethitflesh "sounds/bullet hit flesh.ogg"
+$volume nashgore/bullethitflesh 0.23
+
+$random Mimic/Active { mimicact1 mimicact2 mimicact3 }
+mimicact1 sounds/mimic/MimicActive1.ogg
+mimicact2 sounds/mimic/MimicActive2.ogg
+mimicact3 sounds/mimic/MimicActive3.ogg
+$random Mimic/Pop { mimicpop1 mimicpop2 mimicpop3 }
+mimicpop1 sounds/mimic/MimicPop1.ogg
+mimicpop2 sounds/mimic/MimicPop2.ogg
+mimicpop3 sounds/mimic/MimicPop3.ogg
+Mimic/Death sounds/mimic/MimicDeath.ogg
+
+// Baalgar Demon (Realm667 CyberDemonBoss)
+///////////////////////////////////Tyrant2016///////////////////////////////////
+
+$random PKKROK { PKKROK1 PKKROK2 PKKROK3 PKKROK4 }
+PKKROK1 sounds/cyberboss/PKKROK1
+PKKROK2 sounds/cyberboss/PKKROK2
+PKKROK3 sounds/cyberboss/PKKROK3
+PKKROK4 sounds/cyberboss/PKKROK4
+$rolloff PKKROK 300 1100
+
+$random TYRATK { TYRATK1 TYRATK2 TYRATK3 }
+TYRATK1 sounds/cyberboss/TYRATK1
+TYRATK2 sounds/cyberboss/TYRATK2
+TYRATK3 sounds/cyberboss/TYRATK3
+
+$random TYRACT { TYRACT1 TYRACT2 }
+TYRACT1 sounds/cyberboss/TYRACT1
+TYRACT2 sounds/cyberboss/TYRACT2
+
+$random TYRPAI { TYRPAI1 TYRPAI2 TYRPAI3 }
+TYRPAI1 sounds/cyberboss/TYRPAI1
+TYRPAI2 sounds/cyberboss/TYRPAI2
+TYRPAI3 sounds/cyberboss/TYRPAI3
+
+TYRFIR sounds/cyberboss/TYRFIR
+$rolloff TYRFIR 450 1500
+
+$random TYSMFI { TYSMFI1 TYSMFI2 TYSMFI3 }
+TYSMFI1 sounds/cyberboss/TYSMFI1
+TYSMFI2 sounds/cyberboss/TYSMFI2
+TYSMFI3 sounds/cyberboss/TYSMFI3
+
+TYRRFI sounds/cyberboss/TYRRFI
+TYRRFI2 sounds/cyberboss/TYRRFI2
+TYRRCH sounds/cyberboss/TYRRCH
+TYRRBE sounds/cyberboss/TYRRBE
+
+$rolloff TYRRFI 850 3500
+$rolloff TYRRFI2 850 3500
+$rolloff TYRRCH 500 3500
+$rolloff TYRRBE 650 3500
+
+$random DSPRI { DSPRI1 DSPRI2 DSPRI3 DSPRI4 }
+DSPRI1 sounds/cyberboss/DSPRI1
+DSPRI2 sounds/cyberboss/DSPRI2
+DSPRI3 sounds/cyberboss/DSPRI3
+DSPRI4 sounds/cyberboss/DSPRI4
+$volume DSPRI 0.7
+
+TYRDIE sounds/cyberboss/TYRDIE
+TYRSEE sounds/cyberboss/TYRSEE
+TYRDODGE sounds/cyberboss/TYRDODGE
+
+
+CyberDemonBoss/charge	cybchg
+CyberDemonBoss/melee		cybswg
+CyberDemonBoss/impact	cybimp
+
+$rolloff CyberDemonBoss/rocklx 600 3800
+$random CyberDemonBoss/rocklx { tyexp1 tyexp2 tyexp3 tyexp4 tyexp5 tyexp6 tyexp7 }
+tyexp1 sounds/cyberboss/TYLAGEX1
+tyexp2 sounds/cyberboss/TYLAGEX2
+tyexp3 sounds/cyberboss/TYLAGEX3
+tyexp4 sounds/cyberboss/TYLAGEX4
+tyexp5 sounds/cyberboss/TYLAGEX5
+tyexp6 sounds/cyberboss/TYLAGEX6
+tyexp7 sounds/cyberboss/TYLAGEX7.ogg
+DSDKDIE sounds/cyberboss/TYRDIE.ogg
+CLAP sounds/cyberboss/PKKROK1.wav
+$alias weapons/StachanovHit weapons/rockethit
+$alias Weapons/YamatoExp weapons/rockethit
+$alias Weapons/StachanovFly weapons/rockethit
+$alias weapons/devzap weapons/plasma
+$alias weapons/rocketloop weapons/rocket
+$alias FAREXPL weapons/rockethit
+$alias Explosion weapons/rockethit
+$alias Corpse/Fall misc/unclos
+// Realm667
+
+HellRazer/grunt		HLGRUNT
+HellRazer/pain		HLPAIN
+$RANDOM HellRazer/death { death1 death2 }
+death1				HLDTH1
+death2				HLDTH2
+$RANDOM CIMPSIT { CIMPSIT1 CIMPSIT2 }
+CIMPSIT1	CIMPSIT1
+CIMPSIT2	CIMPSIT2
+$RANDOM CIMPDTH { CIMPDTH1 CIMPDTH2 }
+CIMPDTH1	CIMPDTH1
+CIMPDTH2	CIMPDTH2
+CIMPPAIN	CIMPPAIN
+CIMPACT		CIMPACT
+
+Rocketimp/xdie RKIMPD
+Rocketimp/Explode RIEXPL
+Rocketimp/Fire RIFIRE
+Blot/Death		DSBLOTDI
+Blot/Attack		DSBLOTAT
+Lanky/See "Sounds/LankySight.ogg"
+Lanky/Jump "Sounds/LankyAngry.ogg"
+Lanky/Shot "Sounds/LankyProjectile.ogg"
+Lanky/Active "Sounds/LankyActive"
+Lanky/Pain "Sounds/LankyPain"
+$random marauder/speech { marauder/speech1 marauder/speech2 marauder/speech3 marauder/speech4 marauder/speech5 marauder/speech6 }
+marauder/speech1 				martnt1
+marauder/speech2 				martnt2
+marauder/speech3 				martnt3
+marauder/speech4 				martnt4
+marauder/speech5 				martnt5
+marauder/speech6				martnt6
+
+$random marauder/death { marauder/death1 marauder/death2 }
+marauder/death1				mardie1
+marauder/death2				mardie2
+
+$random marauder/pain { marauder/pain1 marauder/pain2 marauder/pain3 }
+marauder/pain1				marpain1
+marauder/pain2				marpain2
+marauder/pain3				marpain3
+
+marauder/charge				mareyes
+marauder/melee				marmelee
+axe/See						maraxfly
+axe/death					maraxhit
+
+marauderdog/death					dsfirxpl // spoilers: the dog dies
+moloch/grenade dsmolgrn
+moloch/grenexp dsgrexpl
+moloch/scorch dsswoosh
+moloch/scorchhit dsscrexp
+moloch/wraith dswrasee
+moloch/wraithdie dswradth
+moloch/emberexp dsembexp
+moloch/thunder dsmobolt
+moloch/thundercrash dsbolhit
+moloch/flash dsmolfls
+moloch/flashhit dsflshit
+moloch/death dsmoldth
+moloch/thud dsmothud
+moloch/step dsmstep1
+moloch/wraith dsmolwra
+moloch/wraithdie dswradie
+moloch/nail dsmonail
+moloch/nailhitbleed dsnaiimp
+moloch/wraithattack dswrtchg
+moloch/wraithmelle dswrtatt
+
+ricochet1 dsnailr1
+ricochet2 dsnailr2
+$RANDOM moloch/nailhit { ricochet1 ricochet2 }
+
+msight1 dsmolsi1
+msight2 dsmolsi2
+msight3 dsmolsi3
+$RANDOM moloch/sight { msight1 msight2 msight3 }
+
+mact1 dsmolac1
+mact2 dsmolac2
+mact3 dsmolac3
+mact4 dsmolac4
+$RANDOM moloch/active { mact1 mact2 mact3 mact4 }
+
+mpain1 dsmolpa1
+mpain2 dsmolpa2
+mpain3 dsmolpa3
+$RANDOM moloch/pain { mpain1 mpain2 mpain3 }
+
+mattack1 dsmolat1
+mattack2 dsmolat2
+mattack3 dsmolat3
+mattack4 dsmolat4
+$RANDOM moloch/attack { mattack1 mattack2 mattack3 mattack4 }
+
+weapons/devexp                dsdevexp
+weapons/devzap                dsdevzap
+monster/ovlsit                  dsovlsit
+monster/ovlact                  dsovlact
+monster/ovlpai                  dsovlpai
+monster/ovldth                  dsovldth
+monster/hadsit                dshadsit
+monster/haddth                dshaddth
+monster/hadexp                dshadexp
+monster/hadtel                dshadtel
+monster/hadwlk                dshadwlk
+monster/heltel                  dsheltel
+caco/melee                    dsdembit
+weapons/gntidl                dsgntidl
+weapons/chaofi                dschaofi
+weapons/shock                 dsshock
+$random HFhellsmith/sight       { HFhellsmith/see1 HFhellsmith/see2 } 
+$random HFhellsmith/active      { HFhellsmith/active1  HFhellsmith/active2 } 
+$random HFhellsmith/pain        { HFhellsmith/pain1 HFhellsmith/pain2 }
+$random HFhellsmith/laugh       { HFhellsmith/laugh1 HFhellsmith/laugh1 HFhellsmith/laugh3 } 
+HFhellsmith/see1                dssmisi1
+HFhellsmith/see2                dssmisi2
+HFhellsmith/active1             dssmiac1
+HFhellsmith/active2             dssmiac2
+HFhellsmith/pain1               dssmipa1
+HFhellsmith/pain2               dssmipa2
+HFhellsmith/laugh1              dssmila1
+HFhellsmith/laugh2              dssmila2
+HFhellsmith/laugh3              dssmila3
+HFhellsmith/death               dssmidth
+HFhellsmith/melee               dshamswg
+HFhellsmith/miss                dshamflr
+HFhellsmith/hit                 dshamhit
+HFhellsmith/charge              dsdash
+
+HFhellsmith/dshadexp				dshadexp
+HFhellsmith/hrlfir              dshrlfir
+HFhellsmith/hellfi		      dshellfi
+HFhellsmith/hellex		      dshellex
+HFhellsmith/macefi              dsmacefi
+HFhellsmith/maceex		      DSMACEEX
+HFhellsmith/firbfi              dsfirbfi
+HFhellsmith/onfire              dsonfire
+HFhellsmith/bigbrn              dsbigbrn
+HFhellsmith/nailhi              dsnailhi
+HFhellsmithspirit/sight		  dshspsit
+HFhellsmithspirit/active		  dshspact
+HFhellsmithspirit/pain		  dshsppai
+HFhellsmithspirit/dscurse2      dscurse2
+
+$random weapons/rico {weapons/rico1  weapons/rico2 weapons/rico3}
+weapons/rico1                 	dsrico1
+weapons/rico2                 	dsrico2
+weapons/rico3                 	dsrico3
+//VENOR
+venor/sight						VNRSIGHT
+venor/active					VNRACT
+venor/attack					VNRATK
+venor/chomp						VNRCHOMP
+venor/pain						VNRPAIN
+venor/death						VNRDEATH
+venor/bite						VNRBITE
+venor/choir						VNRCHOIR
+$attenuation	venor/choir		2.3
+$volume 		venor/choir		0.5
+venor/void						VNRVOID
+venor/splat						VNRSPLT
+$volume 		venor/splat		0.4
+$limit			venor/splat		2
+HaywireTurret/Alert VTUALERT
+HaywireTurret/Death VTUDEATH
+HaywireTurret/Pain VTUTURN
+HaywireTurret/Windup VTUWNDUP
+HaywireTurret/Hit VTUHIT
+$random HaywireTurret/Shot { trshot1 trshot1 trshot3 }
+trshot1 VTUSHOT1
+trshot2 VTUSHOT2
+trshot3 VTUSHOT3
+$limit HaywireTurret/Hit 0
+//$volume HaywireTurret/Pain 0.5
+$pitchset HaywireTurret/Hit 0.8 1.0
+
+$random	Obsidian/Alert { STALR1 STALR2 }
+$random	Obsidian/Attack { STATK1 STATK2 STATK2 }
+$random Obsidian/Death { STDIE1 STDIE2 }
+$random Obsidian/Idle { STIDL1 STIDL2 }
+$random Obsidian/Melee { STMEL1 STMEL2 }
+$random Obsidian/Pain { STPAI1 STPAI2 STPAI3 STPAI4 }
+$random Obsidian/Swipe { STSWI1 STSWI2 }
+$random Obsidian/Missile { STMIS1 STMIS2 STMIS3 STMIS4 }
+$random Obsidian/Impact { STBAL1 STBAL2 STBAL3 STBAL4 }
+$random Obsidian/TrapDeath { STRPD1 STRPD2 }
+$random Obsidian/TrapSpawn { STRPS1 STRPS2 }
+STALR1	VSTALRT1
+STALR2	VSTALRT2
+STATK1	VSTATCK1
+STATK2	VSTATCK2
+STATK3	VSTATCK3
+STDIE1	VSTDETH1
+STDIE2	VSTDETH2
+STIDL1	VSTIDLE1
+STIDL2	VSTIDLE2
+STMEL1	VSTMELE1
+STMEL2	VSTMELE2
+STPAI1	VSTPAIN1
+STPAI2	VSTPAIN2
+STPAI4	VSTPAIN3
+STPAI3	VSTPAIN4
+STSWI1	VSTSWIP1
+STSWI2	VSTSWIP2
+STMIS1	VSTMISS1
+STMIS2	VSTMISS2
+STMIS3	VSTMISS3
+STMIS4	VSTMISS4
+STBAL1	VSTBALL1
+STBAL2	VSTBALL2
+STBAL3	VSTBALL3
+STBAL4	VSTBALL4
+STRPD1	VSTRAPD1
+STRPD2	VSTRAPD2
+STRPS1	VSTRAPS1
+STRPS2	VSTRAPS2
+PossessedGibs/active VPGACT
+PossessedGibs/splat VPGSPLAT
+PossessedGibs/death VPGDEATH
+$random PossessedGibs/gibs { vpggib1 vpggib2 }
+vpggib1 VPGGIBS1
+vpggib2 VPGGIBS2
+$random PossessedGibs/shot { vpgshot1 vpgshot2 }
+vpgshot1 VPGSHOT1
+vpgshot2 VPGSHOT2
+
+$pitchset PossessedGibs/active 0.8 0.8
+$pitchset PossessedGibs/death 0.7 0.9
+$pitchset PossessedGibs/splat 1.0 1.2
+$pitchset vpggib1 0.9 1.1
+$pitchset vpggib2 0.9 1.1
+$pitchset vpgactive1 0.9 1.1
+$pitchset vpgactive2 0.9 1.1
+$pitchset vpgshot1 0.8 1.2
+$pitchset vpgshot2 0.8 1.2
+
+$volume PossessedGibs/shot 0.6
+$volume PossessedGibs/gibs 0.4
+
+$limit PossessedGibs/shot 0
+$limit PossessedGibs/splat 0
+$limit PossessedGibs/gibs 0
+$limit PossessedGibs/death 1
+WATTACK		WATTACK
+WDEATH		WDEATH
+WHIT		WHIT
+WIDLE1		WIDLE1
+WIDLE2		WIDLE2
+WPAIN		WPAIN
+WSIGHT		WSIGHT
+WHIT2		WHIT2
+
+$RANDOM WIDLE { WIDLE1 WIDLE2 }
+Blob/Explode	DSBLBEXP
+Blob/Sight	DSBLBSEE
+Blob/Active	DSBLBACT
+Blob/Pain	DSBLBPAN
+
+$limit Blob/Pain	0
+
+flesh/sight		flspnsit
+flesh/melee		flspnatk
+flesh/pain		flspnhit
+flesh/death		flspndth
+flesh/active		flspnact
+
+PyroCannon/Fire		PYRCFIRE
+PyroCannon/Hit		PYRCHIT
+PyroCannon/Explosion	PYRCEXPL
+PyroCannon/Flare	PYRCFLAR
+
+Flamethrower/Flame	FMTRFLAM
+
+$Limit PyroCannon/Explosion	0
+$Limit PyroCannon/Flare		0
+
+monster/watsit                  dswatsit
+monster/watact                  dswatact
+monster/watpai                  dswatpai
+monster/watdth                  dswatdth
+monster/watatk                  dswatatk
+monster/wathit                  dswathit
+caco/melee                      dsdembit
+$Random ZSpecOps/Sight	{ ZSPCSIG1 ZSPCSIG2 ZSPCSIG3 }
+ZSPCSIG1	ZSPCSIG1
+ZSPCSIG2	ZSPCSIG2
+ZSPCSIG3	ZSPCSIG3
+$Random ZSpecOps/MGun	{ ZSPCMGN1 ZSPCMGN2 ZSPCMGN3 }
+ZSPCMGN1	ZSPCMGN1
+ZSPCMGN2	ZSPCMGN2
+ZSPCMGN3	ZSPCMGN3
+$Random ZSpecOps/Pain	{ ZSPCPAI1 ZSPCPAI2 ZSPCPAI3 }
+ZSPCPAI1	ZSPCPAI1
+ZSPCPAI2	ZSPCPAI2
+ZSPCPAI3	ZSPCPAI3
+$Random ZSpecOps/Death	{ ZSPCDEA1 ZSPCDEA2 ZSPCDEA3 ZSPCDEA4 }
+ZSPCDEA1	ZSPCDEA1
+ZSPCDEA2	ZSPCDEA2
+ZSPCDEA3	ZSPCDEA3
+ZSPCDEA4	ZSPCDEA4
+
+$Limit ZSpecOps/MGun	0
+
+$Random ZSpecOps/Sight	{ ZSPCSIG1 ZSPCSIG2 ZSPCSIG3 }
+ZSPCSIG1	ZSPCSIG1
+ZSPCSIG2	ZSPCSIG2
+ZSPCSIG3	ZSPCSIG3
+$Random ZSpecOps/Pain	{ ZSPCPAI1 ZSPCPAI2 ZSPCPAI3 }
+ZSPCPAI1	ZSPCPAI1
+ZSPCPAI2	ZSPCPAI2
+ZSPCPAI3	ZSPCPAI3
+$Random ZSpecOps/Death	{ ZSPCDEA1 ZSPCDEA2 ZSPCDEA3 ZSPCDEA4 }
+ZSPCDEA1	ZSPCDEA1
+ZSPCDEA2	ZSPCDEA2
+ZSPCDEA3	ZSPCDEA3
+ZSPCDEA4	ZSPCDEA4
+
+
+$Random ZSpecOps/Sight	{ ZSPCSIG1 ZSPCSIG2 ZSPCSIG3 }
+ZSPCSIG1	ZSPCSIG1
+ZSPCSIG2	ZSPCSIG2
+ZSPCSIG3	ZSPCSIG3
+$Random ZSpecOps/MGun	{ ZSPCMGN1 ZSPCMGN2 ZSPCMGN3 }
+ZSPCMGN1	ZSPCMGN1
+ZSPCMGN2	ZSPCMGN2
+ZSPCMGN3	ZSPCMGN3
+$Random ZSpecOps/Pain	{ ZSPCPAI1 ZSPCPAI2 ZSPCPAI3 }
+ZSPCPAI1	ZSPCPAI1
+ZSPCPAI2	ZSPCPAI2
+ZSPCPAI3	ZSPCPAI3
+$Random ZSpecOps/Death	{ ZSPCDEA1 ZSPCDEA2 ZSPCDEA3 ZSPCDEA4 }
+ZSPCDEA1	ZSPCDEA1
+ZSPCDEA2	ZSPCDEA2
+ZSPCDEA3	ZSPCDEA3
+ZSPCDEA4	ZSPCDEA4
+
+$Limit ZSpecOps/MGun	0
+// SUAB fold (Burrower + Sin of the Flesh)
+SoFlesh/See = DSSOFSEE
+SoFlesh/Active = DSSOFACT
+SoFlesh/pain = DSSOFPAI
+SoFlesh/die = DSSOFDTH
+SoFlesh/push = DSSOFPSH
+SoFlesh/pull = DSSOFPUL
+SoFlesh/attack = DSSOFFIR
+SoFlesh/explode = DSSOFEXP
+SoFlesh/dash = DSSOFDSH
+SoFlesh/Lhit = DSSOFEXP
+$Random SoFlesh/swing { DSSOFSW1 DSSOFSW2 }
+Digger/see = BURRSEE
+Digger/bite = BURRBITE
+Digger/pain = BURRIDLE
+Digger/die = BURRDIE
+// SUAB fold (Spook + Bloodfiend + Wicked + Mandingo)
+monster/nmrsit DSNMRSIT
+monster/nmrpai DSNMRPAI
+monster/nmrdth DSNMRDTH
+monster/nmract DSNMRACT
+agaures/sight1 AGURSIT1
+agaures/sight2 AGURSIT2
+agaures/death1 AGURDTH1
+agaures/death2 AGURDTH2
+agaures/pain AGURPAIN
+agaures/active AGURACTV
+agaures/scratch AGURHITS
+agaures/swing AGURSWNG
+RSWMZombie/Sight BZRD_SI1
+RSWMZombie/Pain BZRD_HIT
+RSWMZombie/Death BZRD_DED
+RSWMZombie/ProjDeath BZRD_PRD
+DormRSWMZombie/Sight BZRD_SI2
+monster/falsit DSFALSIT
+monster/falpai DSFALPAI
+monster/faldth DSFALDTH
+monster/falact DSFALACT
+monster/falwng DSFALWNG
+monster/wiksit DSWIKSIT
+$random monster/wikact { monster/wikac1 monster/wikac2 }
+monster/wikac1 DSWIKAC1
+monster/wikac2 DSWIKAC2
+monster/wikatk DSWIKATK
+monster/wikpai DSWIKPAI
+monster/wikdth DSWIKDTH
+weapons/firmfi DSFIRMFI
+weapons/firex5 DSFIREX5
+monster/tenpn1 DSTENPN1
+monster/tenpn2 DSTENPN2
+// Forlorn Future Devil fold
+$random slash/attack { CDEVCLW1 CDEVCLW2 CDEVCLW3 }
+CDEVCLW1 CDEVCLW1
+CDEVCLW2 CDEVCLW2
+CDEVCLW3 CDEVCLW3
+$random devil/sight { CDEVSIT1 CDEVSIT2 CDEVSIT3 CDEVSIT4 }
+CDEVSIT1 CDEVSIT1
+CDEVSIT2 CDEVSIT2
+CDEVSIT3 CDEVSIT3
+CDEVSIT4 CDEVSIT4
+$random devil/active { CDEVACT1 CDEVACT2 CDEVACT3 }
+CDEVACT1 CDEVACT1
+CDEVACT2 CDEVACT2
+CDEVACT3 CDEVACT3
+$random devil/pain { CDEVPAI1 CDEVPAI2 CDEVPAI3 }
+CDEVPAI1 CDEVPAI1
+CDEVPAI2 CDEVPAI2
+CDEVPAI3 CDEVPAI3
+$random devil/death { CDEVDTH1 CDEVDTH2 CDEVDTH3 CDEVDTH4 }
+CDEVDTH1 CDEVDTH1
+CDEVDTH2 CDEVDTH2
+CDEVDTH3 CDEVDTH3
+CDEVDTH4 CDEVDTH4
+devil/attack DPLASMA
+devil/jump CDEVJUMP
+$random imp/step { IMPSTEP1 IMPSTEP2 IMPSTEP3 IMPSTEP4 }
+IMPSTEP1 IMPSTEP1
+IMPSTEP2 IMPSTEP2
+IMPSTEP3 IMPSTEP3
+IMPSTEP4 IMPSTEP4
+spider/step SPIDWALK
+death/fire enemy_death_fire
+death/dissolve enemy_death_dissolve
+ice/shatter ice_shatter
+$random projectile/plasma/impact { projectile/plasma/impact1 projectile/plasma/impact2 projectile/plasma/impact3 projectile/plasma/impact4 projectile/plasma/impact5 }
+projectile/plasma/impact1 FFPLIMP1
+projectile/plasma/impact2 FFPLIMP2
+projectile/plasma/impact3 FFPLIMP3
+projectile/plasma/impact4 FFPLIMP4
+projectile/plasma/impact5 FFPLIMP5
+// SUAB variety fold (Roach + Turmoil + Famine)
+Roach/see DSRCHS1 DSRCHS2 DSRCHS3
+Roach/pain DSRCHPN1 DSRCHPN2
+Roach/death DSRCHDTH
+Roach/active DSRCHA1 DSRCHA2
+Turmoil/see DSTURSIT
+Turmoil/pain DSTURPAI
+Turmoil/die DSTURDED
+Turmoil/active DSTURACT
+monster/incsit DSINCSIT
+monster/incact DSINCACT
+monster/incatk DSINCATK
+monster/incdth DSINCDTH
+monster/incexp DSINCEXP
+monster/inchit DSINCHIT
+Poeball/bounce DSINCHIT
+profane/poison DSTURPAI
+profane/poisondie DSTURDED
+Eye/explode DSINCEXP
+
+// Malice Tainted slide sounds (Bloodfiend pool crawl)
+$random BVCH_Bloodfiend/Slide { BVCH_BFSlide1 BVCH_BFSlide2 BVCH_BFSlide3 BVCH_BFSlide4 }
+BVCH_BFSlide1 "Sounds/Monsters/Bloodfiend/TaintedSlide1"
+BVCH_BFSlide2 "Sounds/Monsters/Bloodfiend/TaintedSlide2"
+BVCH_BFSlide3 "Sounds/Monsters/Bloodfiend/TaintedSlide3"
+BVCH_BFSlide4 "Sounds/Monsters/Bloodfiend/TaintedSlide4"
+$volume BVCH_Bloodfiend/Slide 0.55
+
+// Mimic reveal roar (reuses pop samples at higher volume)
+$random Mimic/Roar { mimicpop1 mimicpop2 mimicpop3 }
+$volume Mimic/Roar 1.0
+
+// Cyberaugumented fold sounds
+$random Explod { EXPLODE1 EXPLODE2 EXPLODE3 EXPLODE4 EXPLODE5 EXPLODE6 EXPLODE7 }
+FSentinel/Sight "Sounds/DCY Monsters/Fluorescent Sentinel/dcy_soul_sentinel_sight.ogg"
+$random Theristis/Active { Theristis/Idle1 Theristis/Idle2 Theristis/Idle3 Theristis/Idle4 Theristis/Idle5 }
+$random Juggernaut/Death { FATTIDT1 FATTIDT2 FATTIDT3 FATTIDT4 FATTIDT5 FATTIDT6 FATTIDT7 FATTIDT8 FATTIDT9 FATTIDT10 FATTIDT11 FATTIDT12 FATTIDT13 FATTIDT14 FATTIDT15 }
+PENTASUM "Sounds/DCY SFX/dcy_summoning_pentagram.ogg"
+$random ArachPlasma { EXOPLAS1 EXOPLAS2 EXOPLAS3 EXOPLAS4 }
+$alias dcyfatso/shotx dcyimp/shotx
+BLERGH "Sounds/DCY SFX/dcy_corrosive_vomit.ogg"
+$random Auteur/Idle { Auteur/Idle1 Auteur/Idle2 Auteur/Idle3 Auteur/Idle4 Auteur/Idle5 }
+Overdemoniac/Pain "Sounds/DCY Monsters/Overdemoniac/dcy_overdemoniac_pain.ogg"
+dcydrone/idle "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_drone_hum.ogg"
+$random Possessed5/Death { POS5DTH1 POS5DTH2 POS5DTH3 POS5DTH4 }
+$random Theristis/Pain { Theristis/Pain1 Theristis/Pain2 Theristis/Pain3 Theristis/Pain4 Theristis/Pain5 }
+ArgentBall "Sounds/Projectiles/dcy_argent_ball.ogg"
+$random dcyskeleton/attack { revm1 revm2 revm3 revm4 }
+AUTOLASR "Sounds/Projectiles/dcy_automaton_laser.ogg"
+$rolloff AUTOLASR 300 3500
+Supremacy/IdleNoise "Sounds/Inventory/dcy_supremacy_idle.ogg"
+THNDSHCK "Sounds/Projectiles/dcy_thundershock.ogg" //From Ancients Awakened
+Lightning/StrikeClose "Sounds/Projectiles/dcy_biglightning.ogg"
+$random misc/biggibbed { D4GORE1 D4GORE2 D4GORE3 D4GORE4 D4GORE5 D4GORE6 D4GORE7 }
+DCYCrusader/Active "Sounds/DCY Monsters/Crusader/dcy_crusader_idle.ogg"
+DCYLost/Active "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_idle.ogg"
+Rifle/LaserImpact "Sounds/Projectiles/dcy_laser_impact.wav"
+AOI/Explode "Sounds/Projectiles/dcy_lapis_torpedo_explode.ogg"
+$random SkullFireDCY { SFD1 SFD2 SFD3 SFD4 SFD5 SFD6 }
+ABDUCT "Sounds/Projectiles/dcy_voidcaster_push.ogg"
+$random Theristis/Sight { Theristis/Sight1 Theristis/Sight2 Theristis/Sight3 Theristis/Sight4 }
+Razortherion/Laugh "Sounds/DCY Monsters/Razortherion/dcy_razortherion_HAHAHAHAHAHA.wav"
+$random dcyshotguy/death { dcyshotguy/death1 dcyshotguy/death2 dcyshotguy/death3 }
+PUSTF "Sounds/Projectiles/dcy_voidcaster_explode.ogg"
+skull/death "Sounds/Replacements/DSLSOD.ogg"
+SPI2PAIN "Sounds/DCY Monsters/Ion/dcy_ionspider_pain.wav"
+$random LASRX { LASRX1 LASRX2 LASRX3 }
+$limit LASRX 0
+DarkConsul/Pain "Sounds/DCY Monsters/Consul/dcy_consul_pain.ogg"
+$random EternalPainElemental/Pain { PAE2PN1 PAE2PN2 }
+MBALEXP2 "Sounds/Projectiles/dcy_tagati_bigimpact.wav"
+ALASER "Sounds/Projectiles/dcy_overdemoniac_orb.ogg"
+$random ArgentImpact { ARI1 ARI2 ARI3 ARI4 ARI5 }
+$random Rifle/Laser { RIFLALT1 RIFLALT2 RIFLALT3 }
+SPI2ACT "Sounds/DCY Monsters/Ion/dcy_ionspider_idle.wav"
+$random ZombieEliteSoldier/Pain { ZENGPAI1 ZENGPAI2 }
+DCYCrusader/Bones "Sounds/DCY Monsters/Crusader/dcy_crusader_shield.ogg"
+dcydrone/painI "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_drone_pain.ogg"
+$random dune/bounce { db1 db2 db3 }
+DCYLost/Pain "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_pain.ogg"
+DCYCrusader/MissileImpact "Sounds/DCY Monsters/Crusader/dcy_crusader_sword_impact.ogg"
+tagati/death "Sounds/DCY Monsters/Tagati/dcy_tagati_death.ogg"
+$random Abater/Active { ULBRACT1 ULBRACT2 ULBRACT3 ULBRACT4 ULBRACT5 }
+$random dasher/melee { DSHRBIT1 DSHRBIT2 DSHRBIT3 DSHRBIT4 DSHRBIT5 }
+$random Manes/Chatter { Manes/Chatter1 Manes/Chatter1 Manes/Chatter2 Manes/Chatter3 }
+$random RPLSPIM { RPLSPIM1 RPLSPIM2 RPLSPIM3 RPLSPIM4 RPLSPIM5 }
+$random DarkConsul/Death {dkcd1 dkcd2 dkcd3 }
+$random Theristis/Suffering { Theristis/Suffering1 Theristis/Suffering2 }
+AcidBall/Shoot "Sounds/Projectiles/dcy_acidball.ogg"
+$random EternalPainElemental/Spit { PAE2SPI1 PAE2SPI2 PAE2SPI3 PAE2SPI4 PAE2SPI5 PAE2SPI6 PAE2SPI7 PAE2SPI8 }
+ROBOMISL "Sounds/Projectiles/dcy_superdarius2_missile.ogg"
+$rolloff ROBOMISL 300 2200
+$random DCYVersatility/idle { DCYVersatility/idle1 DCYVersatility/idle2 DCYVersatility/idle3 DCYVersatility/idle4 DCYVersatility/idle5 DCYVersatility/idle6 }
+DSUHH "Sounds/Projectiles/dcy_weapon_alert.ogg"
+DCYCrusader/Missile "Sounds/DCY Monsters/Crusader/dcy_crusader_sword.ogg"
+CARCATKX "Sounds/Projectiles/dcy_carcass_rings_impact.ogg"
+FSentinel/Death "Sounds/DCY Monsters/Fluorescent Sentinel/dcy_soul_sentinel_death.ogg"
+Auteur/Ball "Sounds/Projectiles/dcy_auteur_ball.ogg"
+$limit Auteur/Ball 0
+$alias DarkConsul/Active DarkConsul/Sight
+$random DCYBane/Pain { DCYBane/pain1 DCYBane/pain2 DCYBane/pain3 DCYBane/pain4 }
+$random DCYBane/Sight { DCYBane/Sight1 DCYBane/Sight2 DCYBane/Sight3 DCYBane/Sight4 }
+dcychainguy/pain "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_pain.ogg"
+Voidcaster/Sight "Sounds/DCY Monsters/Voidcaster/dcy_voidcaster_sight.ogg"
+$random DCYArachnophobia/pain { DCYArachnophobia/pain1 DCYArachnophobia/pain2 DCYArachnophobia/pain3 DCYArachnophobia/pain4 }
+Espouser/Active "Sounds/DCY Monsters/Espouser/dcy_espouser_idle.ogg"
+$random dastard/sight { dcy_dsit1 dcy_dsit2 dcy_dsit3 dcy_dsit4 dcy_dsit5 dcy_dsit6 dcy_dsit7 }
+UCLASERX "Sounds/Projectiles/dcy_ultracerest_laser_explode.ogg"
+DCYCrusader/BuffX "Sounds/DCY Monsters/Crusader/dcy_crusader_resistance_buff.ogg"
+CASTAB "Sounds/Projectiles/dcy_voidcaster_abduct.ogg"
+Espouser/Sight "Sounds/DCY Monsters/Espouser/dcy_espouser_sight.ogg"
+$random Abater/Attack { ULBRATK ULBRATK2 }
+$random DCYArachnophobia/death { DCYArachnophobia/death1 DCYArachnophobia/death2 DCYArachnophobia/death3 DCYArachnophobia/death4 }
+$random DCYRuffian/Sight { dcyruffian/sight1 dcyruffian/sight2 dcyruffian/sight3 }
+$random dcyspider/walk { mastwalk1 mastwalk2 mastwalk3 }
+MBALFIR2 "Sounds/Projectiles/dcy_tagati_bigball.wav"
+ZombieEliteSoldier/Death "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_death.ogg"
+dcychainguy/burn "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_burn.ogg"
+$random DCYVersatility/Sight { DCYVersatility/Sight1 DCYVersatility/Sight2 DCYVersatility/Sight3 DCYVersatility/Sight4 }
+skeleton/seeker "Sounds/Projectiles/dcy_revenant_rocket_loop.ogg"
+$limit skeleton/seeker 0
+$random Auteur/VileAtk { Auteur/VileAtk1 Auteur/VileAtk2 Auteur/VileAtk3 Auteur/VileAtk4 Auteur/VileAtk5 Auteur/VileAtk6 Auteur/VileAtk7 Auteur/VileAtk8 }
+LASER001 "Sounds/Projectiles/dcy_drone_laser.ogg"
+$random dcygrunt/sight { XSPOSIT1 XSPOSIT2 XSPOSIT3 }
+$random DCYBane/Bite { DCYBane/Grunt1 DCYBane/Grunt2 }
+Voidcaster/Active "Sounds/DCY Monsters/Voidcaster/dcy_voidcaster_idle.ogg"
+$random dasher/walk { dashw1 dashw2 dashw3 }
+$random dcyarachno/walk { babywalk1 babywalk2 babywalk3 }
+dcyimp/attack "Sounds/Projectiles/dcy_dastard_fire.ogg"
+$random Auteur/WaveAtk { Auteur/WaveAtk1 Auteur/WaveAtk2 Auteur/WaveAtk3 Auteur/WaveAtk4 Auteur/WaveAtk5 Auteur/WaveAtk6 Auteur/WaveAtk7 Auteur/WaveAtk8 }
+$random dcycaco/attack { cacof1 cacof2 }
+$random DCYContaminated/pain { DCYContaminated/pain1 DCYContaminated/pain2 DCYContaminated/pain3 }
+MBALEXPL "Sounds/Projectiles/dcy_tagati_impact.wav"
+$random Possessed5/Burn { POS5BUR1 POS5BUR2 }
+$random EternalPainElemental/Active { PAE2ACT1 PAE2ACT2 PAE2ACT3 PAE2ACT4 PAE2ACT5 PAE2ACT6 PAE2ACT7 PAE2ACT8 PAE2ACT9 }
+FASTLASR "Sounds/Projectiles/dcy_ion.ogg"
+$rolloff FASTLASR 300 3500
+DCYComet/Explode "Sounds/Projectiles/dcy_comet_impact.wav"
+$limit DCYComet/Explode 0
+DCYGrenadeTick "Sounds/Projectiles/dcy_grenade_tick.wav"
+$random DCYBullet/Hit { BULHIT1 BULHIT2 BULHIT3 BULHIT4 BULHIT5 }
+$random Fusillade/Death { Fusillade/Death1 Fusillade/Death2 }
+$alias tagati/idle tagati/sight
+Chrysalis/Laser "Sounds/Projectiles/dcy_chrysalis_laser.ogg"
+$random DCYRuffian/pain { dcyruffian/pain1 dcyruffian/pain2 dcyruffian/pain3 }
+$random Juggernaut/Active { FATTIAC1 FATTIAC2 FATTIAC3 FATTIAC4 FATTIAC5 FATTIAC6 }
+$random Fist/PunchEntity {PUNCH2 PUNCH2A PUNCH2B}
+$limit Fist/PunchEntity 0
+$random Earthpound { BRUSPND1 BRUSPND2 BRUSPND3 BRUSPND4 BRUSPND5 }
+Minigun/WindUp "Sounds/Weapons/Slot 4/Nightfall/dcy_nightfall_winding_up.ogg"
+$rolloff Minigun/WindUp 200 2300
+$random Chainsaw/Hit { CSAWHIT1 CSAWHIT2 CSAWHIT3 }
+Desperado/Pain "Sounds/DCY Monsters/Gehenna/dcy_gehenna_pain.ogg"
+$random Weapons/ZombieLaser { ZOMBLSR1 ZOMBLSR2 ZOMBLSR3 }
+ALASERX "Sounds/Projectiles/dcy_overdemoniac_orb_impact.ogg"
+EternalPainElemental/Laugh "Sounds/DCY Monsters/Befouler/dcy_befouler_laugh.ogg"
+$random DTHSOUL { DTHSOULS DTHSOUL2 DTHSOUL3 DTHSOUL4 }
+$random Gatecrasher/Pain { gcp1 gcp2 gcp3 gcp4 gcp5 gcp6 gcp7 gcp8 gcp9 gcp10 gcp11 gcp12 gcp13 gcp14 gcp15 gcp16 gcp17 gcp18 gcp19 gcp20 }
+$random Manes/Pain { Manes/Pain1 Manes/Pain2 }
+Rifle/LaserExplosive "Sounds/Weapons/Slot 4/Warbringer/Piercer/dcy_warbringer_piercer_explosive.ogg"
+BFGD1E "Sounds/Weapons/Slot 7/Amnesia Photon Blaster/dcy_bfg_ball_explode.ogg" 
+Intone/Explode "Sounds/DCY Monsters/Intone/dcy_intone_explode.ogg"
+$random Gatecrasher/Sight { gcs1 gcs2 gcs3 gcs4 gcs5 gcs6 }
+$random DCYLost/Death { DCYLost/Death1 DCYLost/Death2 DCYLost/Death3 DCYLost/Death4 DCYLost/Death5 }
+Consul/ChargedFire "Sounds/Projectiles/dcy_darkion_chargedfire.ogg"
+$random Desperado/Active { DESPACT1 DESPACT2 DESPACT3 DESPACT4 }
+DCYCrusader/Death "Sounds/DCY Monsters/Crusader/dcy_crusader_death.ogg"
+Voidcaster/Death "Sounds/DCY Monsters/Voidcaster/dcy_voidcaster_death.ogg"
+DemonicSword/Out "Sounds/DCY SFX/dcy_demonsword_out.ogg"
+$random PIS3FIR { PIS3FIRE PIS3FIR2 PIS3FIR3 PIS3FIR4 }
+Eradicator/Laser "Sounds/Weapons/Misc/dcy_eradicator_laser.ogg"
+$random Overdemoniac/Sight { OVDMSIT1 OVDMSIT2 OVDMSIT3 }
+$random Transmuter/pain { Transmuter/pain1 Transmuter/pain2 Transmuter/pain3 Transmuter/pain4 Transmuter/pain5 }
+Pryer/Pain "Sounds/DCY Monsters/Pryer/dcy_pryer_pain.wav"
+$random DCYBane/Idle { DCYBane/Idle1 DCYBane/Idle2 }
+dcydrone/see "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_drone_sight.ogg"
+dcygrunt/pain "Sounds/DCY Monsters/Hell Soldier/dcy_soldier_pain.ogg"
+$random Juggernaut/Attack { FATTIAT1 FATTIAT2 FATTIAT3 FATTIAT4 FATTIAT5 FATTIAT6 FATTIAT7 FATTIAT8 FATTIAT9 FATTAT10 }
+$random DCYBruiser/Pain { gbpain1 gbpain2 }
+$random Possessed5/Active { POS5ACT1 POS5ACT2 }
+RETFIRE "Sounds/Projectiles/dcy_sphericalbomb_fire.ogg"
+$random DCYLavaImpact { LAVAIMP1 LAVAIMP2 }
+$random DCYContaminated/idle { DCYContaminated/idle1 DCYContaminated/idle2 DCYContaminated/idle3 }
+$random LightningEttinActive { dcy_LEA1 dcy_LEA2 dcy_LEA3 }
+Peril/Pain "Sounds/DCY Monsters/Peril/dcy_peril_pain.ogg"
+Pistol/LaserChargedShot "Sounds/Projectiles/dcy_genesis_blast.ogg"
+Le/Laser "Sounds/Projectiles/dcy_lightlaser.wav"
+DCYCrusader/Sight "Sounds/DCY Monsters/Crusader/dcy_crusader_wolf_howl.ogg"
+$random dcyfatso/attack { fatm1 fatm2 fatm3 }
+MBALFIRE "Sounds/Projectiles/dcy_tagati_ball.wav"
+$random EternalPainElemental/Dodge { PAE2DOG1 PAE2DOG2 PAE2DOG3 PAE2DOG4 }
+Android/Laser "Sounds/Projectiles/dcy_superdarius2_laser.ogg"
+$rolloff Android/Laser 300 3000
+DCYExplodingBarrel "Sounds/Replacements/dcy_barrel_explode.ogg"
+$random Transmuter/Active { Transmuter/Idle1 Transmuter/Idle2 Transmuter/Idle3 Transmuter/Idle4 Transmuter/Idle5 Transmuter/Idle6 Transmuter/Idle7 }
+$random Rec { BULREC1 BULREC2 BULREC3 BULREC4 BULREC5 BULREC6 BULREC7 BULREC8 BULREC9 BULREC10 }
+$random LightningEttinPain { LEP1 LEP2 LEP3 LEP4 }
+$random DCYContaminated/Sight { DCYContaminated/Sight1 DCYContaminated/Sight2 DCYContaminated/Sight3 DCYContaminated/Sight4 }
+Wretched/DeathExplosion "Sounds/DCY Monsters/Wretched/dcy_wretched_explode.ogg"
+$random DCYRuffian/death { dcyruffian/death1 dcyruffian/death2 }
+DemonicSword/Slash "Sounds/DCY SFX/dcy_demonsword.ogg"
+Consul/Charge "Sounds/Projectiles/dcy_darkioncharge.ogg"
+$random tagati/sight { tagati/sight1 tagati/sight2 }
+Espouser/Pain "Sounds/DCY Monsters/Espouser/dcy_espouser_pain.ogg"
+DTHSOULP "Sounds/Projectiles/dcy_tortured_soul_impact.ogg"
+$alias dcycaco/shotx imp/shotx
+$random dcyvomitblood { dcyvomitblood1 dcyvomitblood2 dcyvomitblood3 }
+$random Abater/Death { ULBRDTH1 ULBRDTH2 ULBRDTH3 ULBRDTH4 ULBRDTH5 ULBRDTH6 }
+$alias Overdemoniac/Active Overdemoniac/Sight
+$random dcychainguy/sight { CGSIGHT CGSIGHT2 CGSIGHT3 CGSIGHT4 CGSIGHT5 }
+vile/flamewall "Sounds/Projectiles/dcy_flamewall.ogg"
+$alias dcybaron/shotx dcyimp/shotx
+$random DCYLost/Scream { DCYLost/Scream1 DCYLost/Scream2 DCYLost/Scream3 DCYLost/Scream4 DCYLost/Scream5 DCYLost/Scream6 }
+FIR3LOOP "Sounds/DCY SFX/dcy_fire_loop.ogg"
+$limit fir3loop 8
+FSentinel/Pain "Sounds/DCY Monsters/Fluorescent Sentinel/dcy_soul_sentinel_pain.ogg"
+LASRGREN "Sounds/Weapons/Slot 6/Dissipator/dcy_dissipator_wave_explode.ogg"
+Auteur/Death "Sounds/DCY Monsters/Auteur/dcy_auteur_death.ogg"
+Wretched/Death "Sounds/DCY Monsters/Wretched/dcy_wretched_death.ogg"
+FIR3LOOPBIG "Sounds/DCY SFX/dcy_fireloopb.ogg"
+$limit fir3loopbig 8
+Espouser/Melee "Sounds/DCY Monsters/Espouser/dcy_espouser_melee.ogg"
+KaiserDrone/Laser "Sounds/Projectiles/dcy_kaiser_drone_laser.ogg"
+$random Possessed5/Pain { POS5PAI1 POS5PAI2 POS5PAI3 POS5PAI4 POS5PAI5 POS5PAI6 }
+Pryer/Death "Sounds/DCY Monsters/Pryer/dcy_pryer_death.wav"
+dcy/blur "Sounds/DCY SFX/dcy_priest_blur.ogg"
+AM2DASH "Sounds/DCY SFX/dcy_enemy_rush.ogg"
+$random Desperado/Sight { DESPSIT1 DESPSIT2 }
+$random DCYMatriarch/Pain { DCYMatriarch/Pain1 DCYMatriarch/Pain2 DCYMatriarch/Pain3 DCYMatriarch/Pain4 DCYMatriarch/Pain5 }
+Android/Gib "Sounds/Gore/dcy_android_gib.wav"
+CARCATK "Sounds/Projectiles/dcy_carcass_rings.ogg"
+$rolloff CARCATK 300 3000
+$random dcyshotguy/sight { dcyshotguy/sight1 dcyshotguy/sight2 dcyshotguy/sight3 dcyshotguy/sight4 dcyshotguy/sight5 dcyshotguy/sight6 }
+FLAMTHRW "Sounds/Projectiles/dcy_darius_flamethrower.ogg"
+$random DCYMatriarch/Sight { DCYMatriarch/Sight1 DCYMatriarch/Sight2 DCYMatriarch/Sight3 }
+dcyshotguy/pain "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_pain.ogg"
+dastard/active "Sounds/DCY Monsters/Dastard/dcy_dastard_idle.ogg"
+$random DCYRuffian/idle { dcyruffian/idle1 dcyruffian/idle2 dcyruffian/idle3 }
+RocketLauncher/Kaboom "Sounds/Weapons/Slot 5/Legionnaire/dcy_legionnaire_rocket_fire.ogg"
+$random RPLSFIR { RPLSFIR1 RPLSFIR2 RPLSFIR3 RPLSFIR4 }
+PORTALO "Sounds/Projectiles/dcy_voidcaster_cast.ogg"
+DCYCrusader/Pain "Sounds/DCY Monsters/Crusader/dcy_crusader_pain.ogg"
+$random DCYVersatility/death { DCYVersatility/death1 DCYVersatility/death2 DCYVersatility/death3 DCYVersatility/death4 DCYVersatility/death5 DCYVersatility/death6 }
+$random dastard/death { dcy_ddth1 dcy_ddth2 dcy_ddth3 dcy_ddth4 dcy_ddth5 dcy_ddth6 dcy_ddth7 dcy_ddth8 }
+$random Juggernaut/Pain { FATTIPN1 FATTIPN2 FATTIPN3 FATTIPN4 FATTIPN5 }
+tagati/pain "Sounds/DCY Monsters/Tagati/dcy_tagati_pain.ogg"
+$random DCYShotgun/Fire { SHOTFIR1 SHOTFIR2 SHOTFIR3 SHOTFIR4 }
+dcydrone/fire "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_drone_laser.wav"
+$limit dcydrone/fire 0
+$random EternalPainElemental/WarCry { PAE2SCR1 PAE2SCR2 PAE2SCR3 PAE2SCR4 PAE2SCR5 PAE2SCR6 PAE2SCR7 }
+Guard2/Hide "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_deploy.ogg"
+Desperado/Death "Sounds/DCY Monsters/Gehenna/dcy_gehenna_death.ogg"
+MajorNzi/Teleport "Sounds/DCY SFX/dcy_shield_hurt.ogg"
+DCYMatriarch/Idle "Sounds/DCY Monsters/Matriarch/dcy_matriarch_idle.ogg"
+DarkConsul/Sight "Sounds/DCY Monsters/Consul/dcy_consul_chant.ogg"
+$random dastard/pain { dcy_dpain1 dcy_dpain2 dcy_dpain3 }
+$random Abater/Pain { ULBRPAI1 ULBRPAI2 ULBRPAI3 ULBRPAI4 ULBRPAI5 ULBRPAI6 ULBRPAI7 }
+EternalPainElemental/Death "Sounds/DCY Monsters/Befouler/dcy_befouler_death.ogg"
+$random Possessed5/Mad { POS5ATK1 POS5ATK2 POS5ATK3 POS5ATK4 }
+$random ArgentTeleport { ART1 ART2 ART3 ART4 } //how artistic
+$random Fusillade/Melee { Fusillade/Melee1 Fusillade/Melee2 }
+$random AcidBall/Death2 { AC1DIMP1 AC1DIMP2 }
+STARPRE "Sounds/Projectiles/dcy_voidcaster_voidcaster.ogg"
+$random DCYVersatility/pain { DCYVersatility/pain1 DCYVersatility/pain2 DCYVersatility/pain3 DCYVersatility/pain4 DCYVersatility/pain5 DCYVersatility/pain6 }
+dcychainguy/active "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_idle.ogg"
+Voidcaster/Teleport "Sounds/DCY Monsters/Voidcaster/dcy_voidcaster_teleport.ogg"
+FSentinel/Active "Sounds/DCY Monsters/Fluorescent Sentinel/dcy_soul_sentinel_idle.ogg"
+Painsend/Fireball "Sounds/Projectiles/dcy_psx_fire.ogg"
+Auteur/BallX "Sounds/Projectiles/dcy_auteur_ball_impact.ogg"
+$limit Auteur/BallX 0
+misc/kaboom "Sounds/DCY SFX/dcy_disintegrate.ogg"
+DCYCrusader/Buff "Sounds/DCY Monsters/Crusader/dcy_crusader_speed_buff.ogg"
+BLASER "Sounds/Projectiles/dcy_overdemoniac_ripper.ogg"
+LightningEttinSight "Sounds/DCY Monsters/Corpulence/dcy_corpulence_sight.ogg"
+$random EternalPainElemental/Exert { PAE2EX1 PAE2EX2 PAE2EX3 }
+Chrysalis/LaserXplode "Sounds/Projectiles/dcy_chrysalis_impact.ogg"
+$random Abater/Sight { ULBRSIT1 ULBRSIT2 ULBRSIT3 ULBRSIT4 ULBRSIT5 ULBRSIT6 }
+$random DCYContaminated/death { DCYContaminated/death1 DCYContaminated/death2 DCYContaminated/death3 }
+$random EternalPainElemental/Toss { PAE2TOS1 PAE2TOS2 PAE2TOS3 PAE2TOS4 }
+Wretched/Pain "Sounds/DCY Monsters/Wretched/dcy_wretched_pain.ogg"
+$random Possessed5/Sight { POS5SIT1 POS5SIT2 POS5SIT3 POS5SIT4 }
+SPI2SIT "Sounds/DCY Monsters/Ion/dcy_ionspider_sight.wav"
+$random Auteur/Sight { Auteur/Sight1 Auteur/Sight2 Auteur/Sight3 Auteur/Sight4 }
+$random BurstPistol/Fire { BPISFIR1 BPISFIR2 }
+$rolloff BurstPistol/Fire 300 3500
+Wretched/Active "Sounds/DCY Monsters/Wretched/dcy_wretched_idle.ogg"
+$random DCYBane/death { DCYBane/death1 DCYBane/death2 DCYBane/death3 }
+ZombieEliteSoldier/Sight "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_sight.ogg"
+$alias Archon/Explode BigExplod
+dcyshotguy/active "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_idle.ogg"
+GoreNest/Scream "Sounds/DCY SFX/dcy_gorenest_scream.ogg"
+DCYComet/Spawn "Sounds/Projectiles/dcy_comet.wav"
+ROBORAIL "Sounds/Projectiles/dcy_robotic_railgun.ogg"
+LightningEttinDeath "Sounds/DCY Monsters/Corpulence/dcy_corpulence_death.ogg"
+CYBRSMSH "Sounds/DCY SFX/dcy_impacted.ogg"
+$random Gatecrasher/Active { gci1 gci2 gci3 gci4 gci5 gci6 gci7 gci8 gci9 }
+$random Transmuter/death { Transmuter/death1 Transmuter/death2 }
+DCYTheristisLoop "Sounds/Projectiles/dcy_emptiness_soul.ogg"
+Voidcaster/Pain "Sounds/DCY Monsters/Voidcaster/dcy_voidcaster_pain.ogg"
+BLAST002 "Sounds/Projectiles/dcy_razortherion_beam_explode.ogg"
+$random dcychainguy/death { CGDTH1 CGDTH2 }
+$random EternalPainElemental/Sight { PAE2SIT1 PAE2SIT2 PAE2SIT3 PAE2SIT4 PAE2SIT5 PAE2SIT6 PAE2SIT7 PAE2SIT8 }
+Painsend/FireExplode "Sounds/Projectiles/dcy_psx_impact.wav"
+$random DCYArachnophobia/Idle { DCYArachnophobia/Idle1 DCYArachnophobia/Idle2 }
+$random Ballista/Explode { BALIEXP1 BALIEXP2 BALIEXP3 BALIEXP4 }
+dcydrone/die "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_drone_death.ogg"
+$random DCYBruiser/Sight { GMBSIG GMBSIG2 GMBSIG3 GMBSIG4 }
+$random DCYBruiser/Death { GMBDTH GMBDTH2 }
+$random PsiPistol/Laser { LAZEHR LAZEHR2 }
+$random Peril/death { Peril/death1 Peril/death2 }
+$random Peril/Sight { Peril/Sight1 Peril/Sight2 }
+$random DCYArachnophobia/Sight { DCYArachnophobia/Sight1 DCYArachnophobia/Sight2 DCYArachnophobia/Sight3 DCYArachnophobia/Sight4 DCYArachnophobia/Sight5 DCYArachnophobia/Sight6 DCYArachnophobia/Sight7 }
+$random Auteur/Pain { Auteur/Pain1 Auteur/Pain2 Auteur/Pain3 }
+RETEXPL0 "Sounds/Projectiles/dcy_sphericalbomb_detonate.ogg"
+PIS5FIRE "Sounds/Projectiles/dcy_combantant_fire.ogg"
+$rolloff PIS5FIRE 300 3500
+DSPLASM4 "Sounds/Weapons/Slot 4/Nightfall/dcy_nightfall_android_laser.ogg"
+$rolloff DSPLASM4 300 3500
+$limit DSPLASM4 0
+$random Juggernaut/Sight { FATTISI1 FATTISI2 FATTISI3 FATTISI4 FATTISI5 FATTISI6 FATTISI7 FATTISI8 FATTISI9 FATTISI10 FATTISI11 }
+$random Gatecrasher/Death { gcd1 gcd2 gcd3 gcd4 gcd5 gcd6 gcd7 gcd8 gcd9 gcd10 gcd11 gcd12 gcd13 gcd14 gcd15 gcd16 gcd17 gcd18 gcd19 gcd20 gcd21 gcd22 gcd23 gcd24 }
+Pryer/Sight "Sounds/DCY Monsters/Pryer/dcy_pryer_sight.wav"
+$alias dcybaron/attack dcyimp/attack
+$random dcygrunt/Death { XSPODTH1 XSPODTH2 XSPODTH3 }
+PUSLD "Sounds/Projectiles/dcy_voidcaster_death.ogg"
+DNRPGFIR "Sounds/Projectiles/dcy_gehenna_whiz.ogg"
+$rolloff DNRPGFIR 300 2200
+$random EternalPainElemental/NormalDeath { PAE2DTH1 PAE2DTH2 PAE2DTH3 PAE2SIT5 }
+Vandal/Laser "Sounds/Projectiles/dcy_vandal_laser.ogg"
+$limit Vandal/Laser 0
+$rolloff Vandal/Laser 300 3500
+Lightning/Strike "Sounds/Projectiles/dcy_biglightning_far.ogg"
+$random DCYRuffian/melee { dcyruffian/melee1 dcyruffian/melee2 dcyruffian/melee3 }
+Wretched/Sight "Sounds/DCY Monsters/Wretched/dcy_wretched_sight.ogg"
+$random DCYBruiser/Active { gbactive1 gbactive2 gbactive3 gbactive4 gbactive5 gbactive6 gbactive7 gbactive8 }
+Manes/Death "Sounds/DCY Monsters/Manes/dcy_manes_death.ogg"
+weapons/plasmaf2 "Sounds/Weapons/Slot 6/Dissipator/dcy_plasma_fire.ogg"
+$limit weapons/plasmaf2 0
+$random ZombieEliteSoldier/Active { ZENGACT1 ZENGACT2 ZENGACT3 ZENGACT4 ZENGACT5 ZENGACT6 }
+Espouser/Death "Sounds/DCY Monsters/Espouser/dcy_espouser_death.ogg"
+$random dcyshotguy/burn { dcyshotguy/burn1 dcyshotguy/burn2 dcyshotguy/burn3 }
+Peril/Active "Sounds/DCY Monsters/Peril/dcy_peril_idle.ogg"
+$random Fusillade/Roar { Fusillade/Roar1 Fusillade/Roar2 }
+TORPMISL "Sounds/Projectiles/dcy_acrobat_comet.wav"
+$random dcyimp/shotx { impx1 impx2 impx3 impx4 }
+$random Transmuter/Sight { Transmuter/Sight1 Transmuter/Sight2 Transmuter/Sight3 Transmuter/Sight4 }
+Overdemoniac/Death "Sounds/DCY Monsters/Overdemoniac/dcy_overdemoniac_death.ogg"
+TracerExplode "Sounds/Projectiles/dcy_explosive_tracer.wav"
+Razortherion/Death "Sounds/DCY Monsters/Razortherion/dcy_razortherion_faint.wav"
+B3LLFIRE "Sounds/Weapons/Misc/dcy_flyingorb_fire.ogg"
+dcygrunt/burn "Sounds/DCY Monsters/Hell Soldier/dcy_soldier_burn.ogg"
+DCYLASER "Sounds/Projectiles/dcy_generic_laser.ogg"
+Espouser/Missile "Sounds/DCY Monsters/Espouser/dcy_espouser_missile.ogg"
+$random DCYExplode2 { NAPEXPZ1 NAPEXPZ2 NAPEXPZ3 }
+LunarChiller/Pain "Sounds/DCY Monsters/Anesthesized/dcy_anesthesized_pain.wav"
+PAIN001 "Sounds/Projectiles/dcy_espouser_soul_moan.ogg"
+$random Theristis/Death { Theristis/Death1 Theristis/Death2 Theristis/Death3 Theristis/Death4 Theristis/Death5 Theristis/Death5 Theristis/Death5 Theristis/Death6 }
+BLASERX "Sounds/Projectiles/dcy_overdemoniac_ripper_impact.ogg"
+Deagle/Fire "Sounds/Weapons/Misc/dcy_deagle.ogg"
+$rolloff Deagle/Fire 300 3500
+DNROCKET "Sounds/Projectiles/dcy_cyberrocket.ogg"
+$random DCYMatriarch/Death { DCYMatriarch/Death1 DCYMatriarch/Death2 DCYMatriarch/Death3 DCYMatriarch/Death4 }
+EXPLODE1 "Sounds/DCY SFX/dcy_explosion1.ogg"
+EXPLODE2 "Sounds/DCY SFX/dcy_explosion2.ogg"
+EXPLODE3 "Sounds/DCY SFX/dcy_explosion3.ogg"
+EXPLODE4 "Sounds/DCY SFX/dcy_explosion4.ogg"
+EXPLODE5 "Sounds/DCY SFX/dcy_explosion5.ogg"
+EXPLODE6 "Sounds/DCY SFX/dcy_explosion6.ogg"
+EXPLODE7 "Sounds/DCY SFX/dcy_explosion7.ogg"
+Theristis/Idle1 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_chatter1.ogg"
+Theristis/Idle2 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_chatter5.ogg"
+Theristis/Idle3 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_chatter6.ogg"
+Theristis/Idle4 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_chatter8.ogg"
+Theristis/Idle5 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_chatter9.ogg"
+FATTIDT1 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death1.ogg"
+FATTIDT2 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death2.ogg"
+FATTIDT3 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death3.ogg"
+FATTIDT4 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death4.ogg"
+FATTIDT5 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death5.ogg"
+FATTIDT6 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death6.ogg"
+FATTIDT7 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death7.ogg"
+FATTIDT8 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death8.ogg"
+FATTIDT9 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death9.ogg"
+FATTIDT10 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death10.ogg"
+FATTIDT11 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death11.ogg"
+FATTIDT12 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death12.ogg"
+FATTIDT13 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death13.ogg"
+FATTIDT14 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death14.ogg"
+FATTIDT15 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_death15.ogg"
+EXOPLAS1 "Sounds/Projectiles/dcy_arachnotron_plasma1.ogg"
+EXOPLAS2 "Sounds/Projectiles/dcy_arachnotron_plasma2.ogg"
+EXOPLAS3 "Sounds/Projectiles/dcy_arachnotron_plasma3.ogg"
+EXOPLAS4 "Sounds/Projectiles/dcy_arachnotron_plasma4.ogg"
+Auteur/Idle1 "Sounds/DCY Monsters/Auteur/dcy_auteur_idle1.ogg"
+Auteur/Idle2 "Sounds/DCY Monsters/Auteur/dcy_auteur_idle2.ogg"
+Auteur/Idle3 "Sounds/DCY Monsters/Auteur/dcy_auteur_idle3.ogg"
+Auteur/Idle4 "Sounds/DCY Monsters/Auteur/dcy_auteur_idle4.ogg"
+Auteur/Idle5 "Sounds/DCY Monsters/Auteur/dcy_auteur_idle5.ogg"
+POS5DTH1 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_death1.ogg"
+POS5DTH2 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_death2.ogg"
+POS5DTH3 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_death3.ogg"
+POS5DTH4 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_death4.ogg"
+Theristis/Pain1 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_pain1.ogg"
+Theristis/Pain2 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_pain2.ogg"
+Theristis/Pain3 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_pain3.ogg"
+Theristis/Pain4 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_pain4.ogg"
+Theristis/Pain5 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_pain5.ogg"
+revm1 "Sounds/DCY SFX/dcy_rev_rocket1.ogg"
+revm2 "Sounds/DCY SFX/dcy_rev_rocket2.ogg"
+revm3 "Sounds/DCY SFX/dcy_rev_rocket3.ogg"
+revm4 "Sounds/DCY SFX/dcy_rev_rocket4.ogg"
+D4GORE1 "Sounds/Gore/dcy_d4_gore_1.ogg"
+D4GORE2 "Sounds/Gore/dcy_d4_gore_2.ogg"
+D4GORE3 "Sounds/Gore/dcy_d4_gore_3.ogg"
+D4GORE4 "Sounds/Gore/dcy_d4_gore_4.ogg"
+D4GORE5 "Sounds/Gore/dcy_d4_gore_5.ogg"
+D4GORE6 "Sounds/Gore/dcy_d4_gore_6.ogg"
+D4GORE7 "Sounds/Gore/dcy_d4_gore_7.ogg"
+SFD1 "Sounds/Projectiles/dcy_skull_fire1.ogg"
+SFD2 "Sounds/Projectiles/dcy_skull_fire2.ogg"
+SFD3 "Sounds/Projectiles/dcy_skull_fire3.ogg"
+SFD4 "Sounds/Projectiles/dcy_skull_fire4.ogg"
+SFD5 "Sounds/Projectiles/dcy_skull_fire5.ogg"
+SFD6 "Sounds/Projectiles/dcy_skull_fire6.ogg"
+Theristis/Sight1 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_sight1.ogg"
+Theristis/Sight2 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_sight3.ogg"
+Theristis/Sight3 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_sight4.ogg"
+Theristis/Sight4 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_sight5.ogg"
+dcyshotguy/death1 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_death1.ogg"
+dcyshotguy/death2 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_death2.ogg"
+dcyshotguy/death3 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_death3.ogg"
+LASRX1 "Sounds/Projectiles/dcy_zombie_laser_impact1.ogg"
+LASRX2 "Sounds/Projectiles/dcy_zombie_laser_impact2.ogg"
+LASRX3 "Sounds/Projectiles/dcy_zombie_laser_impact3.ogg"
+PAE2PN1 "Sounds/DCY Monsters/Befouler/dcy_befouler_pain1.ogg"
+PAE2PN2 "Sounds/DCY Monsters/Befouler/dcy_befouler_pain2.ogg"
+ARI1 "Sounds/Projectiles/dcy_argent_impact1.ogg"
+ARI2 "Sounds/Projectiles/dcy_argent_impact2.ogg"
+ARI3 "Sounds/Projectiles/dcy_argent_impact3.ogg"
+ARI4 "Sounds/Projectiles/dcy_argent_impact4.ogg"
+ARI5 "Sounds/Projectiles/dcy_argent_impact5.ogg"
+RIFLALT1 "Sounds/Weapons/Slot 4/Warbringer/Piercer/dcy_warbringer_piercer_fire1.ogg" 
+RIFLALT2 "Sounds/Weapons/Slot 4/Warbringer/Piercer/dcy_warbringer_piercer_fire2.ogg"  
+RIFLALT3 "Sounds/Weapons/Slot 4/Warbringer/Piercer/dcy_warbringer_piercer_fire3.ogg"  
+ZENGPAI1 "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_pain1.ogg"
+ZENGPAI2 "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_pain2.ogg"
+db1 "Sounds/Projectiles/dcy_grenade_bounce1.ogg"
+db2 "Sounds/Projectiles/dcy_grenade_bounce2.ogg"
+db3 "Sounds/Projectiles/dcy_grenade_bounce3.ogg"
+ULBRACT1 "Sounds/DCY Monsters/Abater/dcy_abater_idle1.ogg"
+ULBRACT2 "Sounds/DCY Monsters/Abater/dcy_abater_idle2.ogg"
+ULBRACT3 "Sounds/DCY Monsters/Abater/dcy_abater_idle3.ogg"
+ULBRACT4 "Sounds/DCY Monsters/Abater/dcy_abater_idle4.ogg"
+ULBRACT5 "Sounds/DCY Monsters/Abater/dcy_abater_idle5.ogg"
+DSHRBIT1 "Sounds/DCY Monsters/Dasher/dcy_dasher_nom1.ogg"
+DSHRBIT2 "Sounds/DCY Monsters/Dasher/dcy_dasher_nom2.ogg"
+DSHRBIT3 "Sounds/DCY Monsters/Dasher/dcy_dasher_nom3.ogg"
+DSHRBIT4 "Sounds/DCY Monsters/Dasher/dcy_dasher_nom4.ogg"
+DSHRBIT5 "Sounds/DCY Monsters/Dasher/dcy_dasher_nom5.ogg"
+Manes/Chatter1 "Sounds/DCY Monsters/Manes/dcy_manes_chatter.ogg"
+Manes/Chatter2 "Sounds/DCY Monsters/Manes/dcy_manes_chatter2.ogg"
+Manes/Chatter3 "Sounds/DCY Monsters/Manes/dcy_manes_chatter3.ogg"
+RPLSPIM1 "Sounds/Weapons/Slot 6/Dissipator/Bionic/dcy_bionic_impact1.ogg"
+RPLSPIM2 "Sounds/Weapons/Slot 6/Dissipator/Bionic/dcy_bionic_impact2.ogg"
+RPLSPIM3 "Sounds/Weapons/Slot 6/Dissipator/Bionic/dcy_bionic_impact3.ogg"
+RPLSPIM4 "Sounds/Weapons/Slot 6/Dissipator/Bionic/dcy_bionic_impact4.ogg"
+RPLSPIM5 "Sounds/Weapons/Slot 6/Dissipator/Bionic/dcy_bionic_impact5.ogg"
+dkcd1 "Sounds/DCY Monsters/Consul/dcy_consul_death1.ogg"
+dkcd2 "Sounds/DCY Monsters/Consul/dcy_consul_death2.ogg"
+dkcd3 "Sounds/DCY Monsters/Consul/dcy_consul_death3.ogg"
+Theristis/Suffering1 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_suffering.ogg"
+Theristis/Suffering2 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_suffering2.ogg"
+PAE2SPI1 "Sounds/DCY Monsters/Befouler/dcy_befouler_spit1.ogg"
+PAE2SPI2 "Sounds/DCY Monsters/Befouler/dcy_befouler_spit2.ogg"
+PAE2SPI3 "Sounds/DCY Monsters/Befouler/dcy_befouler_spit3.ogg"
+PAE2SPI4 "Sounds/DCY Monsters/Befouler/dcy_befouler_spit4.ogg"
+PAE2SPI5 "Sounds/DCY Monsters/Befouler/dcy_befouler_spit5.ogg"
+PAE2SPI6 "Sounds/DCY Monsters/Befouler/dcy_befouler_spit6.ogg"
+PAE2SPI7 "Sounds/DCY Monsters/Befouler/dcy_befouler_spit7.ogg"
+PAE2SPI8 "Sounds/DCY Monsters/Befouler/dcy_befouler_spit8.ogg"
+DCYVersatility/idle1 "Sounds/DCY Monsters/Versatility/dcy_versatility_idle1.ogg"
+DCYVersatility/idle2 "Sounds/DCY Monsters/Versatility/dcy_versatility_idle2.ogg"
+DCYVersatility/idle3 "Sounds/DCY Monsters/Versatility/dcy_versatility_idle3.ogg"
+DCYVersatility/idle4 "Sounds/DCY Monsters/Versatility/dcy_versatility_idle4.ogg"
+DCYVersatility/idle5 "Sounds/DCY Monsters/Versatility/dcy_versatility_idle5.ogg"
+DCYVersatility/idle6 "Sounds/DCY Monsters/Versatility/dcy_versatility_idle6.ogg"
+DCYBane/pain1 "Sounds/DCY Monsters/Bane/dcy_bane_pain1.ogg"
+DCYBane/pain2 "Sounds/DCY Monsters/Bane/dcy_bane_pain2.ogg"
+DCYBane/pain3 "Sounds/DCY Monsters/Bane/dcy_bane_pain3.ogg"
+DCYBane/pain4 "Sounds/DCY Monsters/Bane/dcy_bane_pain4.ogg"
+DCYBane/Sight1 "Sounds/DCY Monsters/Bane/dcy_bane_sight1.ogg"
+DCYBane/Sight2 "Sounds/DCY Monsters/Bane/dcy_bane_sight2.ogg"
+DCYBane/Sight3 "Sounds/DCY Monsters/Bane/dcy_bane_sight3.ogg"
+DCYBane/Sight4 "Sounds/DCY Monsters/Bane/dcy_bane_sight4.ogg"
+DCYArachnophobia/pain1 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_pain1.ogg"
+DCYArachnophobia/pain2 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_pain2.ogg"
+DCYArachnophobia/pain3 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_pain3.ogg"
+DCYArachnophobia/pain4 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_pain4.ogg"
+dcy_dsit1 "Sounds/DCY Monsters/Dastard/dcy_dastard_sight1.ogg"
+dcy_dsit2 "Sounds/DCY Monsters/Dastard/dcy_dastard_sight2.ogg"
+dcy_dsit3 "Sounds/DCY Monsters/Dastard/dcy_dastard_sight3.ogg"
+dcy_dsit4 "Sounds/DCY Monsters/Dastard/dcy_dastard_sight4.ogg"
+dcy_dsit5 "Sounds/DCY Monsters/Dastard/dcy_dastard_sight5.ogg"
+dcy_dsit6 "Sounds/DCY Monsters/Dastard/dcy_dastard_sight6.ogg"
+dcy_dsit7 "Sounds/DCY Monsters/Dastard/dcy_dastard_sight7.ogg"
+ULBRATK "Sounds/DCY Monsters/Abater/dcy_abater_spot1.ogg"
+ULBRATK2 "Sounds/DCY Monsters/Abater/dcy_abater_spot2.ogg"
+DCYArachnophobia/death1 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_death1.ogg"
+DCYArachnophobia/death2 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_death2.ogg"
+DCYArachnophobia/death3 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_death3.ogg"
+DCYArachnophobia/death4 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_death4.ogg"
+dcyruffian/sight1 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_sight1.ogg"
+dcyruffian/sight2 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_sight2.ogg"
+dcyruffian/sight3 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_sight3.ogg"
+mastwalk1 "Sounds/DCY SFX/dcy_mastermind_step1.ogg"
+mastwalk2 "Sounds/DCY SFX/dcy_mastermind_step2.ogg"
+mastwalk3 "Sounds/DCY SFX/dcy_mastermind_step3.ogg"
+DCYVersatility/Sight1 "Sounds/DCY Monsters/Versatility/dcy_versatility_sight1.ogg"
+DCYVersatility/Sight2 "Sounds/DCY Monsters/Versatility/dcy_versatility_sight2.ogg"
+DCYVersatility/Sight3 "Sounds/DCY Monsters/Versatility/dcy_versatility_sight3.ogg"
+DCYVersatility/Sight4 "Sounds/DCY Monsters/Versatility/dcy_versatility_sight4.ogg"
+Auteur/VileAtk1 "Sounds/DCY Monsters/Auteur/dcy_auteur_vile1.ogg"
+Auteur/VileAtk2 "Sounds/DCY Monsters/Auteur/dcy_auteur_vile2.ogg"
+Auteur/VileAtk3 "Sounds/DCY Monsters/Auteur/dcy_auteur_vile3.ogg"
+Auteur/VileAtk4 "Sounds/DCY Monsters/Auteur/dcy_auteur_vile4.ogg"
+Auteur/VileAtk5 "Sounds/DCY Monsters/Auteur/dcy_auteur_vile5.ogg"
+Auteur/VileAtk6 "Sounds/DCY Monsters/Auteur/dcy_auteur_vile6.ogg"
+Auteur/VileAtk7 "Sounds/DCY Monsters/Auteur/dcy_auteur_vile7.ogg"
+Auteur/VileAtk8 "Sounds/DCY Monsters/Auteur/dcy_auteur_vile8.ogg"
+XSPOSIT1 "Sounds/DCY Monsters/Hell Soldier/dcy_soldier_sight1.ogg"
+XSPOSIT2 "Sounds/DCY Monsters/Hell Soldier/dcy_soldier_sight2.ogg"
+XSPOSIT3 "Sounds/DCY Monsters/Hell Soldier/dcy_soldier_sight3.ogg"
+DCYBane/Grunt1 "Sounds/DCY Monsters/Bane/dcy_bane_grunt1.ogg"
+DCYBane/Grunt2 "Sounds/DCY Monsters/Bane/dcy_bane_grunt2.ogg"
+dashw1 "Sounds/DCY SFX/dcy_cyberpinky_step1.ogg"
+dashw2 "Sounds/DCY SFX/dcy_cyberpinky_step2.ogg"
+dashw3 "Sounds/DCY SFX/dcy_cyberpinky_step3.ogg"
+babywalk1 "Sounds/DCY SFX/dcy_aracno_walk1.ogg"
+babywalk2 "Sounds/DCY SFX/dcy_aracno_walk2.ogg"
+babywalk3 "Sounds/DCY SFX/dcy_aracno_walk3.ogg"
+Auteur/WaveAtk1 "Sounds/DCY Monsters/Auteur/dcy_auteur_wave1.ogg"
+Auteur/WaveAtk2 "Sounds/DCY Monsters/Auteur/dcy_auteur_wave2.ogg"
+Auteur/WaveAtk3 "Sounds/DCY Monsters/Auteur/dcy_auteur_wave3.ogg"
+Auteur/WaveAtk4 "Sounds/DCY Monsters/Auteur/dcy_auteur_wave4.ogg"
+Auteur/WaveAtk5 "Sounds/DCY Monsters/Auteur/dcy_auteur_wave5.ogg"
+Auteur/WaveAtk6 "Sounds/DCY Monsters/Auteur/dcy_auteur_wave6.ogg"
+Auteur/WaveAtk7 "Sounds/DCY Monsters/Auteur/dcy_auteur_wave7.ogg"
+Auteur/WaveAtk8 "Sounds/DCY Monsters/Auteur/dcy_auteur_wave8.ogg"
+cacof1 "Sounds/DCY SFX/dcy_cacofire1.ogg"
+cacof2 "Sounds/DCY SFX/dcy_cacofire2.ogg"
+DCYContaminated/pain1 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_pain1.ogg"
+DCYContaminated/pain2 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_pain2.ogg"
+DCYContaminated/pain3 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_pain3.ogg"
+POS5BUR1 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_burn1.ogg"
+POS5BUR2 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_burn2.ogg"
+PAE2ACT1 "Sounds/DCY Monsters/Befouler/dcy_befouler_idle1.ogg"
+PAE2ACT2 "Sounds/DCY Monsters/Befouler/dcy_befouler_idle2.ogg"
+PAE2ACT3 "Sounds/DCY Monsters/Befouler/dcy_befouler_idle3.ogg"
+PAE2ACT4 "Sounds/DCY Monsters/Befouler/dcy_befouler_idle4.ogg"
+PAE2ACT5 "Sounds/DCY Monsters/Befouler/dcy_befouler_idle5.ogg"
+PAE2ACT6 "Sounds/DCY Monsters/Befouler/dcy_befouler_idle6.ogg"
+PAE2ACT7 "Sounds/DCY Monsters/Befouler/dcy_befouler_idle7.ogg"
+PAE2ACT8 "Sounds/DCY Monsters/Befouler/dcy_befouler_idle8.ogg"
+PAE2ACT9 "Sounds/DCY Monsters/Befouler/dcy_befouler_idle9.ogg"
+BULHIT1 "Sounds/Projectiles/dcy_bullet_hit1.ogg"
+BULHIT2 "Sounds/Projectiles/dcy_bullet_hit2.ogg"
+BULHIT3 "Sounds/Projectiles/dcy_bullet_hit3.ogg"
+BULHIT4 "Sounds/Projectiles/dcy_bullet_hit4.ogg"
+BULHIT5 "Sounds/Projectiles/dcy_bullet_hit5.ogg"
+Fusillade/Death1 "Sounds/DCY Monsters/Fusillade/dcy_fusillade_death1.ogg"
+Fusillade/Death2 "Sounds/DCY Monsters/Fusillade/dcy_fusillade_death2.ogg"
+dcyruffian/pain1 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_pain1.ogg"
+dcyruffian/pain2 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_pain2.ogg"
+dcyruffian/pain3 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_pain3.ogg"
+FATTIAC1 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_idle1.ogg"
+FATTIAC2 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_idle2.ogg"
+FATTIAC3 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_idle3.ogg"
+FATTIAC4 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_idle4.ogg"
+FATTIAC5 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_idle5.ogg"
+FATTIAC6 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_idle6.ogg"
+PUNCH2 "Sounds/Weapons/Slot 1/Fists/dcy_fist_punch_enemy1.ogg"
+PUNCH2A "Sounds/Weapons/Slot 1/Fists/dcy_fist_punch_enemy2.ogg"
+PUNCH2B "Sounds/Weapons/Slot 1/Fists/dcy_fist_punch_enemy3.ogg"
+BRUSPND1 "Sounds/DCY SFX/dcy_generic_groundpound1.ogg"
+BRUSPND2 "Sounds/DCY SFX/dcy_generic_groundpound2.ogg"
+BRUSPND3 "Sounds/DCY SFX/dcy_generic_groundpound3.ogg"
+BRUSPND4 "Sounds/DCY SFX/dcy_generic_groundpound4.ogg"
+BRUSPND5 "Sounds/DCY SFX/dcy_generic_groundpound5.ogg"
+CSAWHIT1 "Sounds/Weapons/Slot 1/Power Saw/dcy_saw_metal_hit1.ogg"
+CSAWHIT2 "Sounds/Weapons/Slot 1/Power Saw/dcy_saw_metal_hit2.ogg"
+CSAWHIT3 "Sounds/Weapons/Slot 1/Power Saw/dcy_saw_metal_hit3.ogg"
+ZOMBLSR1 "Sounds/Projectiles/dcy_zombie_laser1.ogg"
+ZOMBLSR2 "Sounds/Projectiles/dcy_zombie_laser2.ogg"
+ZOMBLSR3 "Sounds/Projectiles/dcy_zombie_laser3.ogg"
+DTHSOULS "Sounds/Projectiles/dcy_tortured_souls1.ogg"
+DTHSOUL2 "Sounds/Projectiles/dcy_tortured_souls2.ogg"
+DTHSOUL3 "Sounds/Projectiles/dcy_tortured_souls3.ogg"
+DTHSOUL4 "Sounds/Projectiles/dcy_tortured_souls4.ogg"
+gcp1 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain1.ogg"
+gcp2 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain2.ogg"
+gcp3 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain3.ogg"
+gcp4 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain4.ogg"
+gcp5 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain5.ogg"
+gcp6 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain6.ogg"
+gcp7 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain7.ogg"
+gcp8 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain8.ogg"
+gcp9 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain9.ogg"
+gcp10 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain10.ogg"
+gcp11 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain11.ogg"
+gcp12 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain12.ogg"
+gcp13 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain13.ogg"
+gcp14 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain14.ogg"
+gcp15 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain15.ogg"
+gcp16 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain16.ogg"
+gcp17 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain17.ogg"
+gcp18 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain18.ogg"
+gcp19 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain19.ogg"
+gcp20 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_pain20.ogg"
+Manes/Pain1 "Sounds/DCY Monsters/Manes/dcy_manes_pain.ogg"
+Manes/Pain2 "Sounds/DCY Monsters/Manes/dcy_manes_pain2.ogg"
+gcs1 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_sight1.ogg"
+gcs2 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_sight2.ogg"
+gcs3 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_sight3.ogg"
+gcs4 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_sight4.ogg"
+gcs5 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_sight5.ogg"
+gcs6 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_sight6.ogg"
+DCYLost/Death1 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_death1.ogg"
+DCYLost/Death2 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_death2.ogg"
+DCYLost/Death3 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_death3.ogg"
+DCYLost/Death4 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_death4.ogg"
+DCYLost/Death5 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_death5.ogg"
+DESPACT1 "Sounds/DCY Monsters/Gehenna/dcy_gehenna_active1.ogg"
+DESPACT2 "Sounds/DCY Monsters/Gehenna/dcy_gehenna_active2.ogg"
+DESPACT3 "Sounds/DCY Monsters/Gehenna/dcy_gehenna_active3.ogg"
+DESPACT4 "Sounds/DCY Monsters/Gehenna/dcy_gehenna_active4.ogg"
+PIS3FIRE "Sounds/Projectiles/dcy_chaingun_fire1.ogg"
+PIS3FIR2 "Sounds/Projectiles/dcy_chaingun_fire2.ogg"
+$rolloff PIS3FIR2 300 3500
+PIS3FIR3 "Sounds/Projectiles/dcy_chaingun_fire3.ogg"
+$rolloff PIS3FIR3 300 3500
+PIS3FIR4 "Sounds/Projectiles/dcy_chaingun_fire4.ogg"
+$rolloff PIS3FIR4 300 3500
+OVDMSIT1 "Sounds/DCY Monsters/Overdemoniac/dcy_overdemoniac_sight1.ogg"
+OVDMSIT2 "Sounds/DCY Monsters/Overdemoniac/dcy_overdemoniac_sight2.ogg"
+OVDMSIT3 "Sounds/DCY Monsters/Overdemoniac/dcy_overdemoniac_sight3.ogg"
+Transmuter/pain1 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_pain1.ogg"
+Transmuter/pain2 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_pain2.ogg"
+Transmuter/pain3 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_pain3.ogg"
+Transmuter/pain4 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_pain4.ogg"
+Transmuter/pain5 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_pain5.ogg"
+DCYBane/Idle1 "Sounds/DCY Monsters/Bane/dcy_bane_idle1.ogg"
+DCYBane/Idle2 "Sounds/DCY Monsters/Bane/dcy_bane_idle2.ogg"
+FATTIAT1 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack1.ogg"
+FATTIAT2 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack2.ogg"
+FATTIAT3 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack3.ogg"
+FATTIAT4 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack4.ogg"
+FATTIAT5 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack5.ogg"
+FATTIAT6 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack6.ogg"
+FATTIAT7 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack7.ogg"
+FATTIAT8 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack8.ogg"
+FATTIAT9 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack9.ogg"
+FATTAT10 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_attack10.ogg"
+gbpain1 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_pain1.ogg"
+gbpain2 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_pain2.ogg"
+POS5ACT1 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_idle1.ogg"
+POS5ACT2 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_idle2.ogg"
+LAVAIMP1 "Sounds/Projectiles/dcy_lavaball_impact.ogg"
+LAVAIMP2 "Sounds/Projectiles/dcy_lavaball_impact2.ogg"
+DCYContaminated/idle1 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_idle1.ogg"
+DCYContaminated/idle2 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_idle2.ogg"
+DCYContaminated/idle3 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_idle3.ogg"
+dcy_LEA1 "Sounds/DCY Monsters/Corpulence/dcy_corpulence_idle1.ogg"
+dcy_LEA2 "Sounds/DCY Monsters/Corpulence/dcy_corpulence_idle2.ogg"
+dcy_LEA3 "Sounds/DCY Monsters/Corpulence/dcy_corpulence_idle3.ogg"
+fatm1 "Sounds/DCY SFX/dcy_fatso_fire1.ogg"
+fatm2 "Sounds/DCY SFX/dcy_fatso_fire2.ogg"
+fatm3 "Sounds/DCY SFX/dcy_fatso_fire3.ogg"
+PAE2DOG1 "Sounds/DCY Monsters/Befouler/dcy_befouler_dodge1.ogg"
+PAE2DOG2 "Sounds/DCY Monsters/Befouler/dcy_befouler_dodge2.ogg"
+PAE2DOG3 "Sounds/DCY Monsters/Befouler/dcy_befouler_dodge3.ogg"
+PAE2DOG4 "Sounds/DCY Monsters/Befouler/dcy_befouler_dodge4.ogg"
+Transmuter/idle1 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_idle1.ogg"
+Transmuter/idle2 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_idle2.ogg"
+Transmuter/idle3 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_idle3.ogg"
+Transmuter/idle4 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_idle4.ogg"
+Transmuter/idle5 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_idle5.ogg"
+Transmuter/idle6 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_idle6.ogg"
+Transmuter/idle7 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_idle7.ogg"
+BULREC1 "Sounds/Projectiles/dcy_bullet_whiz1.ogg"
+BULREC2 "Sounds/Projectiles/dcy_bullet_whiz2.ogg"
+BULREC3 "Sounds/Projectiles/dcy_bullet_whiz3.ogg"
+BULREC4 "Sounds/Projectiles/dcy_bullet_whiz4.ogg"
+BULREC5 "Sounds/Projectiles/dcy_bullet_whiz5.ogg"
+BULREC6 "Sounds/Projectiles/dcy_bullet_whiz6.ogg"
+BULREC7 "Sounds/Projectiles/dcy_bullet_whiz7.ogg"
+BULREC8 "Sounds/Projectiles/dcy_bullet_whiz8.ogg"
+BULREC9 "Sounds/Projectiles/dcy_bullet_whiz9.ogg"
+BULREC10 "Sounds/Projectiles/dcy_bullet_whiz10.ogg"
+DCYContaminated/Sight1 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_sight1.ogg"
+DCYContaminated/Sight2 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_sight2.ogg"
+DCYContaminated/Sight3 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_sight3.ogg"
+DCYContaminated/Sight4 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_sight4.ogg"
+dcyruffian/death1 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_death1.ogg"
+dcyruffian/death2 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_death2.ogg"
+tagati/sight1 "Sounds/DCY Monsters/Tagati/dcy_tagati_chant1.ogg"
+tagati/sight2 "Sounds/DCY Monsters/Tagati/dcy_tagati_chant2.ogg"
+dcyvomitblood1 "Sounds/DCY SFX/dcy_blood_vomit1.ogg"
+dcyvomitblood2 "Sounds/DCY SFX/dcy_blood_vomit2.ogg"
+dcyvomitblood3 "Sounds/DCY SFX/dcy_blood_vomit3.ogg"
+ULBRDTH1 "Sounds/DCY Monsters/Abater/dcy_abater_death1.ogg"
+ULBRDTH2 "Sounds/DCY Monsters/Abater/dcy_abater_death2.ogg"
+ULBRDTH3 "Sounds/DCY Monsters/Abater/dcy_abater_death3.ogg"
+ULBRDTH4 "Sounds/DCY Monsters/Abater/dcy_abater_death4.ogg"
+ULBRDTH5 "Sounds/DCY Monsters/Abater/dcy_abater_death5.ogg"
+ULBRDTH6 "Sounds/DCY Monsters/Abater/dcy_abater_death6.ogg"
+CGSIGHT "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_sight1.ogg"
+CGSIGHT2 "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_sight2.ogg"
+CGSIGHT3 "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_sight3.ogg"
+CGSIGHT4 "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_sight4.ogg"
+CGSIGHT5 "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_sight5.ogg"
+DCYLost/Scream1 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_scream1.ogg"
+DCYLost/Scream2 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_scream2.ogg"
+DCYLost/Scream3 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_scream3.ogg"
+DCYLost/Scream4 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_scream4.ogg"
+DCYLost/Scream5 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_scream5.ogg"
+DCYLost/Scream6 "Sounds/DCY Monsters/Tormented Psyche/dcy_lostsoul_scream6.ogg"
+POS5PAI1 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_pain1.ogg"
+POS5PAI2 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_pain2.ogg"
+POS5PAI3 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_pain3.ogg"
+POS5PAI4 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_pain4.ogg"
+POS5PAI5 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_pain5.ogg"
+POS5PAI6 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_pain6.ogg"
+DESPSIT1 "Sounds/DCY Monsters/Gehenna/dcy_gehenna_sight1.ogg"
+DESPSIT2 "Sounds/DCY Monsters/Gehenna/dcy_gehenna_sight2.ogg"
+DCYMatriarch/Pain1 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_pain1.ogg"
+DCYMatriarch/Pain2 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_pain2.ogg"
+DCYMatriarch/Pain3 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_pain3.ogg"
+DCYMatriarch/Pain4 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_pain4.ogg"
+DCYMatriarch/Pain5 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_pain5.ogg"
+dcyshotguy/sight1 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_sight1.ogg"
+dcyshotguy/sight2 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_sight2.ogg"
+dcyshotguy/sight3 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_sight3.ogg"
+dcyshotguy/sight4 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_sight4.ogg"
+dcyshotguy/sight5 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_sight5.ogg"
+dcyshotguy/sight6 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_sight6.ogg"
+DCYMatriarch/Sight1 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_sight1.ogg"
+DCYMatriarch/Sight2 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_sight2.ogg"
+DCYMatriarch/Sight3 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_sight3.ogg"
+dcyruffian/idle1 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_growl1.ogg"
+dcyruffian/idle2 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_growl2.ogg"
+dcyruffian/idle3 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_growl3.ogg"
+RPLSFIR1 "Sounds/Weapons/Slot 6/Dissipator/Bionic/dcy_bionic_fire1.ogg"
+RPLSFIR2 "Sounds/Weapons/Slot 6/Dissipator/Bionic/dcy_bionic_fire2.ogg"
+RPLSFIR3 "Sounds/Weapons/Slot 6/Dissipator/Bionic/dcy_bionic_fire3.ogg"
+RPLSFIR4 "Sounds/Weapons/Slot 6/Dissipator/Bionic/dcy_bionic_fire4.ogg"
+DCYVersatility/death1 "Sounds/DCY Monsters/Versatility/dcy_versatility_death1.ogg"
+DCYVersatility/death2 "Sounds/DCY Monsters/Versatility/dcy_versatility_death2.ogg"
+DCYVersatility/death3 "Sounds/DCY Monsters/Versatility/dcy_versatility_death3.ogg"
+DCYVersatility/death4 "Sounds/DCY Monsters/Versatility/dcy_versatility_death4.ogg"
+DCYVersatility/death5 "Sounds/DCY Monsters/Versatility/dcy_versatility_death5.ogg"
+DCYVersatility/death6 "Sounds/DCY Monsters/Versatility/dcy_versatility_death6.ogg"
+dcy_ddth1 "Sounds/DCY Monsters/Dastard/dcy_dastard_death1.ogg"
+dcy_ddth2 "Sounds/DCY Monsters/Dastard/dcy_dastard_death2.ogg"
+dcy_ddth3 "Sounds/DCY Monsters/Dastard/dcy_dastard_death3.ogg"
+dcy_ddth4 "Sounds/DCY Monsters/Dastard/dcy_dastard_death4.ogg"
+dcy_ddth5 "Sounds/DCY Monsters/Dastard/dcy_dastard_death5.ogg"
+dcy_ddth6 "Sounds/DCY Monsters/Dastard/dcy_dastard_death6.ogg"
+dcy_ddth7 "Sounds/DCY Monsters/Dastard/dcy_dastard_death7.ogg"
+dcy_ddth8 "Sounds/DCY Monsters/Dastard/dcy_dastard_death8.ogg"
+FATTIPN1 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_pain1.ogg"
+FATTIPN2 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_pain2.ogg"
+FATTIPN3 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_pain3.ogg"
+FATTIPN4 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_pain4.ogg"
+FATTIPN5 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_pain5.ogg"
+SHOTFIR1 "Sounds/Weapons/Slot 3/Combat SG/dcy_combatsg_shotgun1.ogg"
+SHOTFIR2 "Sounds/Weapons/Slot 3/Combat SG/dcy_combatsg_shotgun2.ogg"
+SHOTFIR3 "Sounds/Weapons/Slot 3/Combat SG/dcy_combatsg_shotgun3.ogg"
+SHOTFIR4 "Sounds/Weapons/Slot 3/Combat SG/dcy_combatsg_shotgun4.ogg"
+PAE2SCR1 "Sounds/DCY Monsters/Befouler/dcy_befouler_scream1.ogg"
+PAE2SCR2 "Sounds/DCY Monsters/Befouler/dcy_befouler_scream2.ogg"
+PAE2SCR3 "Sounds/DCY Monsters/Befouler/dcy_befouler_scream3.ogg"
+PAE2SCR4 "Sounds/DCY Monsters/Befouler/dcy_befouler_scream4.ogg"
+PAE2SCR5 "Sounds/DCY Monsters/Befouler/dcy_befouler_scream5.ogg"
+PAE2SCR6 "Sounds/DCY Monsters/Befouler/dcy_befouler_scream6.ogg"
+PAE2SCR7 "Sounds/DCY Monsters/Befouler/dcy_befouler_scream7.ogg"
+dcy_dpain1 "Sounds/DCY Monsters/Dastard/dcy_dastard_pain1.ogg"
+dcy_dpain2 "Sounds/DCY Monsters/Dastard/dcy_dastard_pain2.ogg"
+dcy_dpain3 "Sounds/DCY Monsters/Dastard/dcy_dastard_pain3.ogg"
+ULBRPAI1 "Sounds/DCY Monsters/Abater/dcy_abater_pain1.ogg"
+ULBRPAI2 "Sounds/DCY Monsters/Abater/dcy_abater_pain2.ogg"
+ULBRPAI3 "Sounds/DCY Monsters/Abater/dcy_abater_pain3.ogg"
+ULBRPAI4 "Sounds/DCY Monsters/Abater/dcy_abater_pain4.ogg"
+ULBRPAI5 "Sounds/DCY Monsters/Abater/dcy_abater_pain5.ogg"
+ULBRPAI6 "Sounds/DCY Monsters/Abater/dcy_abater_pain6.ogg"
+ULBRPAI7 "Sounds/DCY Monsters/Abater/dcy_abater_pain7.ogg"
+POS5ATK1 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_rage1.ogg"
+POS5ATK2 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_rage2.ogg"
+POS5ATK3 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_rage3.ogg"
+POS5ATK4 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_rage4.ogg"
+ART1 "Sounds/DCY SFX/dcy_argent_teleport1.ogg"
+ART2 "Sounds/DCY SFX/dcy_argent_teleport2.ogg"
+ART3 "Sounds/DCY SFX/dcy_argent_teleport3.ogg"
+ART4 "Sounds/DCY SFX/dcy_argent_teleport4.ogg"
+Fusillade/Melee1 "Sounds/DCY Monsters/Fusillade/dcy_fusillade_melee1.ogg"
+Fusillade/Melee2 "Sounds/DCY Monsters/Fusillade/dcy_fusillade_melee2.ogg"
+AC1DIMP1 "Sounds/Projectiles/dcy_acid_explode1.ogg"
+AC1DIMP2 "Sounds/Projectiles/dcy_acid_explode2.ogg"
+DCYVersatility/pain1 "Sounds/DCY Monsters/Versatility/dcy_versatility_pain1.ogg"
+DCYVersatility/pain2 "Sounds/DCY Monsters/Versatility/dcy_versatility_pain2.ogg"
+DCYVersatility/pain3 "Sounds/DCY Monsters/Versatility/dcy_versatility_pain3.ogg"
+DCYVersatility/pain4 "Sounds/DCY Monsters/Versatility/dcy_versatility_pain4.ogg"
+DCYVersatility/pain5 "Sounds/DCY Monsters/Versatility/dcy_versatility_pain5.ogg"
+PAE2EX1 "Sounds/DCY Monsters/Befouler/dcy_befouler_exertion1.ogg"
+PAE2EX2 "Sounds/DCY Monsters/Befouler/dcy_befouler_exertion2.ogg"
+PAE2EX3 "Sounds/DCY Monsters/Befouler/dcy_befouler_exertion3.ogg"
+ULBRSIT1 "Sounds/DCY Monsters/Abater/dcy_abater_sight1.ogg"
+ULBRSIT2 "Sounds/DCY Monsters/Abater/dcy_abater_sight2.ogg"
+ULBRSIT3 "Sounds/DCY Monsters/Abater/dcy_abater_sight3.ogg"
+ULBRSIT4 "Sounds/DCY Monsters/Abater/dcy_abater_sight4.ogg"
+ULBRSIT5 "Sounds/DCY Monsters/Abater/dcy_abater_sight5.ogg"
+ULBRSIT6 "Sounds/DCY Monsters/Abater/dcy_abater_sight6.ogg"
+DCYContaminated/death1 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_death.ogg"
+DCYContaminated/death2 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_death2.ogg"
+DCYContaminated/death3 "Sounds/DCY Monsters/Contaminated/dcy_contaminated_death3.ogg"
+PAE2TOS1 "Sounds/Projectiles/dcy_befouler_toss1.ogg"
+PAE2TOS2 "Sounds/Projectiles/dcy_befouler_toss2.ogg"
+PAE2TOS3 "Sounds/Projectiles/dcy_befouler_toss3.ogg"
+PAE2TOS4 "Sounds/Projectiles/dcy_befouler_toss4.ogg"
+POS5SIT1 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_sight1.ogg"
+POS5SIT2 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_sight2.ogg"
+POS5SIT3 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_sight3.ogg"
+POS5SIT4 "Sounds/DCY Monsters/Nullifier/dcy_nullifier_sight4.ogg"
+Auteur/Sight1 "Sounds/DCY Monsters/Auteur/dcy_auteur_sight1.ogg"
+Auteur/Sight2 "Sounds/DCY Monsters/Auteur/dcy_auteur_sight2.ogg"
+Auteur/Sight3 "Sounds/DCY Monsters/Auteur/dcy_auteur_sight3.ogg"
+Auteur/Sight4 "Sounds/DCY Monsters/Auteur/dcy_auteur_sight4.ogg"
+BPISFIR1 "Sounds/Weapons/Slot 2/Burst Pistol/dcy_burst_fire1.ogg"
+BPISFIR2 "Sounds/Weapons/Slot 2/Burst Pistol/dcy_burst_fire2.ogg"
+DCYBane/death1 "Sounds/DCY Monsters/Bane/dcy_bane_death1.ogg"
+DCYBane/death2 "Sounds/DCY Monsters/Bane/dcy_bane_death2.ogg"
+DCYBane/death3 "Sounds/DCY Monsters/Bane/dcy_bane_death3.ogg"
+$random BigExplod { BIGBOOM1 BIGBOOM2 BIGBOOM3 }
+gci1 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_idle1.ogg"
+gci2 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_idle2.ogg"
+gci3 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_idle3.ogg"
+gci4 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_idle4.ogg"
+gci5 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_idle5.ogg"
+gci6 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_idle6.ogg"
+gci7 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_idle7.ogg"
+gci8 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_idle8.ogg"
+gci9 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_idle9.ogg"
+Transmuter/death1 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_death1.ogg"
+Transmuter/death2 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_death2.ogg"
+CGDTH1 "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_death1.ogg"
+CGDTH2 "Sounds/DCY Monsters/Hell Commando/dcy_rifle_zombie_death2.ogg"
+PAE2SIT1 "Sounds/DCY Monsters/Befouler/dcy_befouler_sight1.ogg"
+PAE2SIT2 "Sounds/DCY Monsters/Befouler/dcy_befouler_sight2.ogg"
+PAE2SIT3 "Sounds/DCY Monsters/Befouler/dcy_befouler_sight3.ogg"
+PAE2SIT4 "Sounds/DCY Monsters/Befouler/dcy_befouler_sight4.ogg"
+PAE2SIT5 "Sounds/DCY Monsters/Befouler/dcy_befouler_sight5.ogg"
+PAE2SIT6 "Sounds/DCY Monsters/Befouler/dcy_befouler_sight6.ogg"
+PAE2SIT7 "Sounds/DCY Monsters/Befouler/dcy_befouler_sight7.ogg"
+PAE2SIT8 "Sounds/DCY Monsters/Befouler/dcy_befouler_sight8.ogg"
+DCYArachnophobia/Idle1 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_idle1.ogg"
+DCYArachnophobia/Idle2 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_idle2.ogg"
+BALIEXP1 "Sounds/Weapons/Slot 6/Meson Ballista/dcy_meson_explode1.ogg"
+BALIEXP2 "Sounds/Weapons/Slot 6/Meson Ballista/dcy_meson_explode2.ogg"
+BALIEXP3 "Sounds/Weapons/Slot 6/Meson Ballista/dcy_meson_explode3.ogg"
+BALIEXP4 "Sounds/Weapons/Slot 6/Meson Ballista/dcy_meson_explode4.ogg"
+GMBSIG "Sounds/DCY Monsters/Bruiser/dcy_bruiser_sight1.ogg"
+GMBSIG2 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_sight2.ogg"
+GMBSIG3 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_sight3.ogg"
+GMBSIG4 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_sight4.ogg"
+GMBDTH "Sounds/DCY Monsters/Bruiser/dcy_bruiser_death1.ogg"
+GMBDTH2 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_death2.ogg"
+LAZEHR "Sounds/Projectiles/dcy_fluorescent_orb1.ogg"
+LAZEHR2 "Sounds/Projectiles/dcy_fluorescent_orb2.ogg"
+Peril/death1 "Sounds/DCY Monsters/Peril/dcy_peril_death1.ogg"
+Peril/death2 "Sounds/DCY Monsters/Peril/dcy_peril_death2.ogg"
+Peril/Sight1 "Sounds/DCY Monsters/Peril/dcy_peril_sight1.ogg"
+Peril/Sight2 "Sounds/DCY Monsters/Peril/dcy_peril_sight2.ogg"
+DCYArachnophobia/Sight1 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_sight1.ogg"
+DCYArachnophobia/Sight2 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_sight2.ogg"
+DCYArachnophobia/Sight3 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_sight3.ogg"
+DCYArachnophobia/Sight4 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_sight4.ogg"
+DCYArachnophobia/Sight5 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_sight5.ogg"
+DCYArachnophobia/Sight6 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_sight6.ogg"
+DCYArachnophobia/Sight7 "Sounds/DCY Monsters/Arachnophobia/dcy_arachnophobia_sight7.ogg"
+Auteur/Pain1 "Sounds/DCY Monsters/Auteur/dcy_auteur_pain1.ogg"
+Auteur/Pain2 "Sounds/DCY Monsters/Auteur/dcy_auteur_pain2.ogg"
+Auteur/Pain3 "Sounds/DCY Monsters/Auteur/dcy_auteur_pain3.ogg"
+FATTISI1 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight1.ogg"
+FATTISI2 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight2.ogg"
+FATTISI3 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight3.ogg"
+FATTISI4 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight4.ogg"
+FATTISI5 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight5.ogg"
+FATTISI6 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight6.ogg"
+FATTISI7 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight7.ogg"
+FATTISI8 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight8.ogg"
+FATTISI9 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight9.ogg"
+FATTISI10 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight10.ogg"
+FATTISI11 "Sounds/DCY Monsters/Juggernaut/dcy_juggernaut_sight11.ogg"
+gcd1 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death1.ogg"
+gcd2 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death2.ogg"
+gcd3 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death3.ogg"
+gcd4 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death4.ogg"
+gcd5 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death5.ogg"
+gcd6 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death6.ogg"
+gcd7 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death7.ogg"
+gcd8 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death8.ogg"
+gcd9 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death9.ogg"
+gcd10 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death10.ogg"
+gcd11 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death11.ogg"
+gcd12 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death12.ogg"
+gcd13 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death13.ogg"
+gcd14 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death14.ogg"
+gcd15 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death15.ogg"
+gcd16 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death16.ogg"
+gcd17 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death17.ogg"
+gcd18 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death18.ogg"
+gcd19 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death19.ogg"
+gcd20 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death20.ogg"
+gcd21 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death21.ogg"
+gcd22 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death22.ogg"
+gcd23 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death23.ogg"
+gcd24 "Sounds/DCY Monsters/Gatecrasher/dcy_hk_death24.ogg"
+XSPODTH1 "Sounds/DCY Monsters/Hell Soldier/dcy_soldier_death1.ogg"
+XSPODTH2 "Sounds/DCY Monsters/Hell Soldier/dcy_soldier_death2.ogg"
+XSPODTH3 "Sounds/DCY Monsters/Hell Soldier/dcy_soldier_death3.ogg"
+PAE2DTH1 "Sounds/DCY Monsters/Befouler/dcy_befouler_death1.ogg"
+PAE2DTH2 "Sounds/DCY Monsters/Befouler/dcy_befouler_death2.ogg"
+PAE2DTH3 "Sounds/DCY Monsters/Befouler/dcy_befouler_death3.ogg"
+dcyruffian/melee1 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_melee1.ogg"
+dcyruffian/melee2 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_melee2.ogg"
+dcyruffian/melee3 "Sounds/DCY Monsters/Ruffian/dcy_ruffian_melee3.ogg"
+gbActive1 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_idle1.ogg"
+gbActive2 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_idle2.ogg"
+gbActive3 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_idle3.ogg"
+gbActive4 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_idle4.ogg"
+gbActive5 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_idle5.ogg"
+gbActive6 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_idle6.ogg"
+gbActive7 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_idle7.ogg"
+gbActive8 "Sounds/DCY Monsters/Bruiser/dcy_bruiser_idle8.ogg"
+ZENGACT1 "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_idle1.ogg"
+ZENGACT2 "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_idle2.ogg"
+ZENGACT3 "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_idle3.ogg"
+ZENGACT4 "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_idle4.ogg"
+ZENGACT5 "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_idle5.ogg"
+ZENGACT6 "Sounds/DCY Monsters/Automaton Supervisor/dcy_possessed_automaton_idle6.ogg"
+dcyshotguy/burn1 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_burn1.ogg"
+dcyshotguy/burn2 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_burn2.ogg"
+dcyshotguy/burn3 "Sounds/DCY Monsters/Hell Sergeant/dcy_sergeant_burn3.ogg"
+Fusillade/Roar1 "Sounds/DCY Monsters/Fusillade/dcy_fusillade_sight1.ogg"
+Fusillade/Roar2 "Sounds/DCY Monsters/Fusillade/dcy_fusillade_sight2.ogg"
+impx1 "Sounds/Projectiles/dcy_dastard_fire_impact1.ogg"
+impx2 "Sounds/Projectiles/dcy_dastard_fire_impact2.ogg"
+impx3 "Sounds/Projectiles/dcy_dastard_fire_impact3.ogg"
+impx4 "Sounds/Projectiles/dcy_dastard_fire_impact4.ogg"
+Transmuter/Sight1 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_sight1.ogg"
+Transmuter/Sight2 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_sight2.ogg"
+Transmuter/Sight3 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_sight3.ogg"
+Transmuter/Sight4 "Sounds/DCY Monsters/Transmuter/dcy_transmuter_sight4.ogg"
+NAPEXPZ1 "Sounds/Projectiles/dcy_napalm_explosion1.ogg"
+NAPEXPZ2 "Sounds/Projectiles/dcy_napalm_explosion2.ogg"
+NAPEXPZ3 "Sounds/Projectiles/dcy_napalm_explosion3.ogg"
+Theristis/Death1 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_death3.ogg"
+Theristis/Death2 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_death4.ogg"
+Theristis/Death3 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_death5.ogg"
+Theristis/Death4 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_death6.ogg"
+Theristis/Death5 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_death7.ogg"
+Theristis/Death6 "Sounds/DCY Monsters/Theristis Psichisl/dcy_theristis_death2.ogg"
+DCYMatriarch/Death1 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_death1.ogg"
+DCYMatriarch/Death2 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_death2.ogg"
+DCYMatriarch/Death3 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_death3.ogg"
+DCYMatriarch/Death4 "Sounds/DCY Monsters/Matriarch/dcy_matriarch_death4.ogg"
+BIGBOOM1 "Sounds/DCY SFX/dcy_large_explosion1.ogg"
+BIGBOOM2 "Sounds/DCY SFX/dcy_large_explosion2.ogg"
+BIGBOOM3 "Sounds/DCY SFX/dcy_large_explosion3.ogg"
+
+// Diamond Dragon Terminator fold sounds
+$random terminator/sight { terminator/sight1 terminator/sight2 terminator/sight3 }
+terminator/sight1 TERSITE1
+terminator/sight2 TERSITE2
+terminator/sight3 TERSITE3
+$volume terminator/sight 0.65
+$random terminator/death { terminator/death1 terminator/death2 terminator/death3 }
+terminator/death1 TERDETH1
+terminator/death2 TERDETH2
+terminator/death3 TERDETH3
+$volume terminator/death 0.6
+$random terminator/deathexplode { terminator/deathexplode1 terminator/deathexplode2 terminator/deathexplode3 }
+terminator/deathexplode1 TERDETH4
+terminator/deathexplode2 TERDETH5
+terminator/deathexplode3 TERDETH6
+$volume terminator/deathexplode 0.5
+$random terminator/deathhead { terminator/deathhead1 terminator/deathhead2 }
+terminator/deathhead1 TERDETH7
+terminator/deathhead2 TERDETH8
+$volume terminator/deathhead 0.7
+terminator/pain TERMPAIN
+$volume terminator/pain 0.7
+terminator/pain2 TERMPAI2
+$volume terminator/pain2 0.7
+terminator/active TERMACT
+$volume terminator/active 0.7
+$random metal/impact { metal/impact1 metal/impact2 metal/impact3 metal/impact4 metal/impact5 metal/impact6 }
+metal/impact1 METLIMP1
+metal/impact2 METLIMP2
+metal/impact3 METLIMP3
+metal/impact4 METLIMP4
+metal/impact5 METLIMP5
+metal/impact6 METLIMP6
+$volume metal/impact 0.45
+$random metal/fall { metal/fall1 metal/fall2 metal/fall3 }
+metal/fall1 METLFAL1
+metal/fall2 METLFAL2
+metal/fall3 METLFAL3
+$volume metal/fall 0.65
+metal/scrape METLCRAW
+$volume metal/scrape 0.75
+$random terminator/laser { terminator/laser1 terminator/laser2 terminator/laser3 }
+terminator/laser1 TLASER1
+terminator/laser2 TLASER2
+terminator/laser3 TLASER3
+$volume terminator/laser 0.55
+$random laser/wall {laser/wall1 laser/wall2}
+laser/wall1		LASHIT1
+laser/wall2		LASHIT2
+$volume laser/wall 0.65
+laser/firedistant LASDIST
+$volume laser/firedistant 0.15
+laser/loop LASLOOP
+$volume laser/loop 0.3
+laser/loop2 LASLOOP
+$volume laser/loop2 0.15
+imp/taze LASTAZE
+$volume imp/taze 0.8
+
+$random cyber/stepplayer {cyber/step1 cyber/step2 cyber/step3 cyber/step4}
+$random cyber/step {cyber/step1 cyber/step2 cyber/step3 cyber/step4}	//some enemies share these i think
+cyber/step1	 cstep1
+cyber/step2	 cstep2
+cyber/step3	 cstep3
+cyber/step4  cstep4
+$volume cyber/step 0.8
+$random robo/step {robo/step1 robo/step2 robo/step3 robo/step4}
+robo/step1	robstep1
+robo/step2	robstep2
+robo/step3	robstep3
+robo/step4  robstep4
+$volume robo/step 0.8
+
+// Diamond Dragon Pinky fold sounds
+$random body/impact {body/impact1 body/impact2 body/impact3 body/impact4 body/impact5 body/impact6}
+body/impact1	BODYS1
+body/impact2	BODYS2
+body/impact3	BODYS3
+body/impact4    BODYS4
+body/impact5    BODYS5
+body/impact6    BODYS6
+$volume body/impact 0.85
+$random pinky/sight { PINKSIT1 PINKSIT2 PINKSIT3 PINKSIT4 PINKSIT5 PINKSIT6 }
+$volume pinky/sight 0.7
+$random pinky/step		{ PINKSTE1 PINKSTE2 PINKSTE3 PINKSTE4 PINKSTE5 }
+$volume pinky/step 0.8
+
+move/cyberjump3 	JUMP5
+$volume move/cyberjump3 0.65
+$random move/cyberjump {move/cyberjump1 move/cyberjump2}
+move/cyberjump1		JUMP3
+move/cyberjump2		JUMP4
+$volume move/cyberjump 0.65
+$playeralias player male *jump move/cyberjump
+$playeralias player female *jump move/cyberjump
+$playeralias player other *jump move/cyberjump
+
+// Pand-Anarchy monsters
+//Harvester
+$random Harvester/Sight { HARVSIG1 HARVSIG2 }
+HARVSIG1 HARVSIG1
+HARVSIG2 HARVSIG2
+Harvester/Active		HARVACT
+$random Harvester/Death { HARVDTH1 HARVDTH2 }
+HARVDTH1 HARVDTH1
+HARVDTH2 HARVDTH2
+Harvester/Ball			HARVBALL
+Harvester/Soul			HARVSOUL
+
+//Ghorul
+$random Ghorul/Sight { NGSKSIT1 NGSKSIT2 NGSKSIT3 }
+NGSKSIT1 NGSKSIT1
+NGSKSIT2 NGSKSIT2
+NGSKSIT3 NGSKSIT3
+$random Ghorul/Active { NGSKACT1 NGSKACT2 NGSKACT3 }
+NGSKACT1 NGSKACT1
+NGSKACT2 NGSKACT2
+NGSKACT3 NGSKACT3
+$random Ghorul/Pain { NGSKPAI1 NGSKPAI2 }
+NGSKPAI1 NGSKPAI1
+NGSKPAI2 NGSKPAI2
+$random Ghorul/Death { NGSKDTH1 NGSKDTH2 }
+NGSKDTH1 NGSKDTH1
+NGSKDTH2 NGSKDTH2
+Ghorul/Thorn		GHRLTHRN
+$limit Ghorul/Thorn 20
+Ghorul/ThornHit		GHRLTHIT
+Ghorul/BigThorn		GHRLBTHN
+
+//Glaucoma
+$random Glaucoma/Sight { GLAUSIT1 GLAUSIT2 GLAUSIT3 }
+GLAUSIT1 GLAUSIT1
+GLAUSIT2 GLAUSIT2
+GLAUSIT3 GLAUSIT3
+$random Glaucoma/Active { GLAUACT1 GLAUACT2 }
+GLAUACT1 GLAUACT1
+GLAUACT2 GLAUACT2
+$random Glaucoma/Pain { GLAUPAI1 GLAUPAI2 }
+GLAUPAI1 GLAUPAI1
+GLAUPAI2 GLAUPAI2
+$random Glaucoma/Death { GLAUDTH1 GLAUDTH2 GLAUDTH3 }
+GLAUDTH1 GLAUDTH1
+GLAUDTH2 GLAUDTH2
+GLAUDTH3 GLAUDTH3
+Glaucoma/Barf			GLAUBARF
+Glaucoma/Fire			GLAUFIRE
+Glaucoma/Hit			GLAUHIT
+
+//Plagueling
+$random Plagueling/Sight { PLAGSIT1 PLAGSIT2 }
+PLAGSIT1 PLAGSIT1
+PLAGSIT2 PLAGSIT2
+$random Plagueling/Active { PLAGACT1 PLAGACT2 }
+PLAGACT1 PLAGACT1
+PLAGACT2 PLAGACT2
+$random Plagueling/Pain { PLAGPAI1 PLAGPAI2 }
+PLAGPAI1 PLAGPAI1
+PLAGPAI2 PLAGPAI2
+$random Plagueling/Death { PLAGDTH1 PLAGDTH2 }
+PLAGDTH1 PLAGDTH1
+PLAGDTH2 PLAGDTH2
+Plagueling/Attack		PLAGATK
+Plagueling/Swing		PLAGSWIN
+Plagueling/Melee		PLAGMLEE
+
+PoisonShot/Shot			POISSHOT
+PoisonShot/Hit			POISHIT
+BloodPuke/Fire			DSBLOODF
+BloodPuke/Explode		DSBLDPUK
+Cacodemon/Melee			CACOBITE
+$random VomitAttack { VOMIT1 VOMIT2 VOMIT3 }
+VOMIT1 VOMIT1
+VOMIT2 VOMIT2
+VOMIT3 VOMIT3
+
+//Abaddon
+Abaddon/Sight           ABADSIT
+Abaddon/Active          ABADACT
+Abaddon/Pain            ABADPAI
+Abaddon/Death           ABADDTH
+
+BFG9000/Pickup		BFG9PKUP
+BFG9000/Draw		BFG9DRAW
+BFG9000/Charge		BFG9CHRG
+BFG9000/Fire		BFG9FIRE
+BFG9000				BFG9
+BFG/Explode			BFGEXPL
+$rolloff BFG9000/Charge 600 2200
+$rolloff BFG9000/Fire 600 2200
+$rolloff BFG9000 600 2200
+$rolloff BFG/Explode 600 2200
+BFG10k/Pickup		BF10PKUP
+BFG10k/Draw			BF10DRAW
+BFG10k/Idle			BF10IDL
+BFG10k/Cooldown		BF10COOL
+BFG10k/Charge		BF10CHRG
+$rolloff BFG10k/Charge 600 1800
+BFG10k/Fire			BF10FIR
+$limit BFG10k/Fire 0
+$rolloff BFG10k/Fire 600 1800
+BFG10k/Explode		BF10XPL
+$limit BFG10k/Explode 0
+$rolloff BFG10k/Explode 600 2200
+$volume BFG10k/Explode 0.8
+
+// Pandemonia MonstersOnly
+//Seraph
+Seraph/Sight			SERASIT
+$random Seraph/Active { SERAACT1 SERAACT2 }
+SERAACT1 SERAACT1
+SERAACT2 SERAACT2
+$random Seraph/Pain { SERAPAI1 SERAPAI2 }
+SERAPAI1 SERAPAI1
+SERAPAI2 SERAPAI2
+$random Seraph/Death { SERADTH1 SERADTH2 }
+SERADTH1 SERADTH1
+SERADTH2 SERADTH2
+Seraph/Explode			SERAXPL
+
+$random Seraph/Fire { SERAFIR1 SERAFIR2 SERAFIR3 }
+SERAFIR1 SERAFIR1
+SERAFIR2 SERAFIR2
+SERAFIR3 SERAFIR3
+
+//Chaos Deathmark
+Deathmark/Sight			CMRKSIT
+Deathmark/Active		CMRKACT
+Deathmark/Attack		CMRKATK
+$rolloff Deathmark/Attack 600 1800
+$random Deathmark/Fire { CMRKFIR1 CMRKFIR2 }
+CMRKFIR1 CMRKFIR1
+CMRKFIR2 CMRKFIR2
+$rolloff Deathmark/Fire 600 2200
+$limit Deathmark/Fire 8
+
+//Scoundrel
+$random Scoundrel/Sight { SCOUSIG1 SCOUSIG2 }
+SCOUSIG1 SCOUSIG1
+SCOUSIG2 SCOUSIG2
+$random Scoundrel/Active { SCOUACT1 SCOUACT2 }
+SCOUACT1 SCOUACT1
+SCOUACT2 SCOUACT2
+$random Scoundrel/Pain { SCOUPAI1 SCOUPAI2 }
+SCOUPAI1 SCOUPAI1
+SCOUPAI2 SCOUPAI2
+$random Scoundrel/Death { SCOUDEA1 SCOUDEA2 }
+SCOUDEA1 SCOUDEA1
+SCOUDEA2 SCOUDEA2
+
+//Blood Fiend
+BloodFiend/Sight		DSSG2SIT
+BloodFiend/Attack		DSSG2ATK
+
+BloodPuke/Fire			DSBLOODF
+BloodPuke/Explode		DSBLDPUK
+
+//Mauler
+Mauler/Sight			MAULSIT
+Mauler/Active			MAULACT
+Mauler/Pain				MAULPAI
+Mauler/Death			MAULDTH
+Mauler/Attack			MAULATK
+
+//Chaos Flayer
+ChaosFlayer/Sight       CFLASIT
+ChaosFlayer/Active      CFLAACT
+ChaosFlayer/Death       CFLADTH
+$random ChaosFlayer/Attack1 { CFLAATK1 CFLAATK2 }
+CFLAATK1 CFLAATK1
+CFLAATK2 CFLAATK2
+$random ChaosFlayer/Attack2 { CFLAATK3 CFLAATK4 }
+CFLAATK3 CFLAATK3
+CFLAATK4 CFLAATK4
+ChaosFlayer/Walk        CFLAWLK
+$volume ChaosFlayer/Walk    0.6
+ChaosFlayer/Dash        CFLADASH
+
+//Faceless
+Faceless/Sight			FACESIT //I am not abandoning my SNDINFO naming scheme for this
+$random Faceless/Active { FACEACT1 FACEACT2 }
+FACEACT1 FACEACT1
+FACEACT2 FACEACT2
+Faceless/Pain			FACEPAI
+Faceless/Attack			FACEATK
+Faceless/Death			FACEDTH
+
+//Lost Soul
+skull/pain				DSSKLPN
+skull/death			    DSSKLDTH
+
+//Soulless Drone
+Drone/Sight             SLDRSIT
+Drone/Active            SLDRACT
+$random Drone/Pain { SLDRPAI1 SLDRPAI2 }
+SLDRPAI1 SLDRPAI1
+SLDRPAI2 SLDRPAI2
+Drone/Death             SLDRDTH
+
+//Pain Elemental
+pain/active				DSPEACT
+
+//Dark Elemental
+$random VomitAttack { VOMIT1 VOMIT2 VOMIT3 }
+VOMIT1 VOMIT1
+VOMIT2 VOMIT2
+VOMIT3 VOMIT3
+
+//Hades Elemental
+HadesElemental/Sight	HELESIT
+$random HadesElemental/Active { HELEACT1 HELEACT2 }
+HELEACT1 HELEACT1
+HELEACT2 HELEACT2
+HadesElemental/Pain		HELEPAI
+HadesElemental/Death	HELEDTH
+HadesElemental/Attack	HELEATK
+HadesElemental/BallHit	HELEATK2
+HadesSphere/Explode		HSPHATK
+HadesSphere/Loop		HSPHLOOP
+
+//Chaos Beholder
+Beholder/Sight			CBHLSIG
+Beholder/Active			CBHLACT
+Beholder/Pain			CBHLPAI
+Beholder/Death			CBHLDTH
+Beholder/BallCharge		CBHLBCHR
+$rolloff Beholder/BallCharge 1000 1800
+Beholder/BallFire		CBHLBFIR
+$rolloff Beholder/BallFire 1000 2200
+Beholder/BallExplode	CBHLBXPL
+$rolloff Beholder/BallExplode 1200 2500
+Beholder/LightningFire	CBHLLFIR
+$rolloff Beholder/LightningFire 600 2200
+Beholder/PuffExplode	MMISXPL
+$limit Beholder/PuffExplode 0
+$volume Beholder/PuffExplode 0.3
+
+//Automaton Elemental
+Automaton/Sight         ATELSIT
+Automaton/Active        ATELACT
+Automaton/Pain          ATELPAI
+Automaton/Death         ATELDTH
+
+//Genodemon
+Genodemon/Sight			GENOSIT
+Genodemon/Active		GENOACT
+Genodemon/Pain			GENOPAI
+Genodemon/Death			GENODTH
+$random YuckEgg/Spawn { GEGGSPW1 GEGGSPW2 }
+GEGGSPW1 GEGGSPW1
+GEGGSPW2 GEGGSPW2
+$random YuckEgg/Hit { GEGGHIT1 GEGGHIT2 GEGGHIT3 }
+GEGGHIT1 GEGGHIT1
+GEGGHIT2 GEGGHIT2
+GEGGHIT3 GEGGHIT3
+$random YuckEgg/Hatch { GEGGHTC1 GEGGHTC2 }
+GEGGHTC1 GEGGHTC1
+GEGGHTC2 GEGGHTC2
+
+//Revenant
+skeleton/pain		    DSSKEPAI
+RevMissile/Fire			REVBFIR
+$limit RevMissile/Fire 0
+RevMissile/Explode		REVBXPL
+$limit RevMissile/Explode 0
+
+//Sentry
+Sentry/Sight			SNTYSIT
+$random Sentry/Active { SNTYACT1 SNTYACT2 }
+SNTYACT1 SNTYACT1
+SNTYACT2 SNTYACT2
+Sentry/Pain				SNTYPAI
+Sentry/Death			SNTYDTH
+
+MiniMissile/Fire		MMISFIR
+$limit MiniMissile/Fire 0
+MiniMissile/Explode		MMISXPL
+$limit MiniMissile/Explode 8
+
+Flamethrower/Start		FLMTSTRT
+Flamethrower/Attack		FLMTATK
+
+//Sentinel
+$random Sentinel/Sight { SNTLSIT1 SNTLSIT2 }
+SNTLSIT1 SNTLSIT1
+SNTLSIT2 SNTLSIT2
+$random Sentinel/Active { SNTLACT1 SNTLACT2 }
+SNTLACT1 SNTLACT1
+SNTLACT2 SNTLACT2
+$random Sentinel/Attack { SNTLATK1 SNTLATK2 SNTLATK3 SNTLATK4 }
+SNTLATK1 SNTLATK1
+SNTLATK2 SNTLATK2
+SNTLATK3 SNTLATK3
+SNTLATK4 SNTLATK4
+Sentinel/Pain			SNTLPAI
+Sentinel/Death			SNTLDTH
+Sentinel/Charge			SNTLCHRG
+
+//Ancient Gladiator
+Gladiator/Sight         AGLDSIT
+$random Gladiator/Active { AGLDACT1 AGLDACT2 }
+$rolloff Gladiator/Active 800 2000
+AGLDACT1 AGLDACT1
+AGLDACT2 AGLDACT2
+$random Gladiator/Pain { AGLDPAI1 AGLDPAI2 }
+$rolloff Gladiator/Pain 800 2000
+AGLDPAI1 AGLDPAI1
+AGLDPAI2 AGLDPAI2
+$random Gladiator/Attack { AGLDATK1 AGLDATK2 AGLDATK3 }
+$rolloff Gladiator/Attack 800 2000
+AGLDATK1 AGLDATK1
+AGLDATK2 AGLDATK2
+AGLDATK3 AGLDATK3
+$random Gladiator/Melee { AGLDMEL1 AGLDMEL2 }
+$rolloff Gladiator/Melee 800 2000
+AGLDMEL1 AGLDMEL1
+AGLDMEL2 AGLDMEL2
+Gladiator/Death         AGLDDTH
+
+TractorBeam/Start       AGLDTRC1
+TractorBeam/Loop        AGLDTRC2
+TractorBeam/End         AGLDTRC3
+
+Gladiator/MiniMissileFire   AGLDMNMF
+$rolloff Gladiator/MiniMissileFire 600 2000
+$random Gladiator/MiniMissile { AGLDMIN1 AGLDMIN2 }
+AGLDMIN1 AGLDMIN1
+AGLDMIN2 AGLDMIN2
+$limit Gladiator/MiniMissile 60
+$volume Gladiator/MiniMissile 0.75
+$rolloff Gladiator/MiniMissile 600 1800
+
+$random Gladiator/Foley { AGLDFOL1 AGLDFOL2 AGLDFOL3 AGLDFOL4 }
+AGLDFOL1 AGLDFOL1
+AGLDFOL2 AGLDFOL2
+AGLDFOL3 AGLDFOL3
+AGLDFOL4 AGLDFOL4
+$random Gladiator/Step { AGLDSTP1 AGLDSTP2 AGLDSTP3 }
+AGLDSTP1 AGLDSTP1
+AGLDSTP2 AGLDSTP2
+AGLDSTP3 AGLDSTP3
+
+//Pestilence
+Pestilence/Sight		PESTSIT
+Pestilence/Active		PESTACT
+Pestilence/Pain			PESTPAI
+Pestilence/Death		PESTDTH
+
+//Arachnotron
+baby/pain				DSBSPPAI
+
+//Chaos Observer
+ChaosObserver/Sight		COBVSIT
+ChaosObserver/Active	COBVACT
+ChaosObserver/Pain		COBVPAI
+ChaosObserver/Death		COBVDTH
+
+//Archvile
+Vile/Explode			VILEXPL
+vile/raise			    DSVILRAI
+$limit Vile/Explode 10
+
+//Distortionist
+$random Distortionist/Sight { DISTSIG1 DISTSIG2 DISTSIG3 }
+DISTSIG1 DISTSIG1
+DISTSIG2 DISTSIG2
+DISTSIG3 DISTSIG3
+$random Distortionist/Active { DISTACT1 DISTACT2 DISTACT3 }
+DISTACT1 DISTACT1
+DISTACT2 DISTACT2
+DISTACT3 DISTACT3
+$random Distortionist/Attack { DISTATK1 DISTATK2 DISTATK3 }
+DISTATK1 DISTATK1
+DISTATK2 DISTATK2
+DISTATK3 DISTATK3
+$random Distortionist/Pain { DISTPAI1 DISTPAI2 }
+DISTPAI1 DISTPAI1
+DISTPAI2 DISTPAI2
+$random Distortionist/Death { DISTDTH1 DISTDTH2 }
+DISTDTH1 DISTDTH1
+DISTDTH2 DISTDTH2
+
+Distortion/Start		DISTSTRT
+$limit Distortion/Start 10
+Distortion/Loop			DISTLOOP
+Distortion/End			DISTXPL
+
+//Pulsedemon
+Pulsedemon/Sight		PULDSIT
+$rolloff Pulsedemon/Sight 800 2000
+Pulsedemon/Active		PULDACT
+$rolloff Pulsedemon/Active 800 2000
+Pulsedemon/Pain			PULDPAI
+$rolloff Pulsedemon/Pain 800 2000
+Pulsedemon/Death		PULDDTH
+
+Pulsedemon/Teleport		PULDTEL1
+$rolloff Pulsedemon/Teleport 800 2000
+Pulsedemon/Dash			PULDTEL2
+$rolloff Pulsedemon/Dash 800 2000
+Pulsedemon/Loop			PULDLOOP
+
+//Machina
+$random Machina/Sight { MACHSIT1 MACHSIT2 }
+MACHSIT1 MACHSIT1
+MACHSIT2 MACHSIT2
+$random Machina/Active { MACHACT1 MACHACT2 MACHACT3 MACHACT4 }
+MACHACT1 MACHACT1
+MACHACT2 MACHACT2
+MACHACT3 MACHACT3
+MACHACT4 MACHACT4
+$random Machina/Attack { MACHATK1 MACHATK2 MACHATK3 MACHATK4 }
+MACHATK1 MACHATK1
+MACHATK2 MACHATK2
+MACHATK3 MACHATK3
+MACHATK4 MACHATK4
+$random Machina/Buff { MACHBUF1 MACHBUF2 }
+MACHBUF1 MACHBUF1
+MACHBUF2 MACHBUF2
+Machina/Pain		MACHPAI
+$random Machina/Death { MACHDTH1 MACHDTH2 }
+MACHDTH1 MACHDTH1
+MACHDTH2 MACHDTH2
+
+Machina/VileAttack		MACHVILA
+
+// Forlorn Future T850 + Argent Watcher
+// Forlorn Future T850 + Argent Watcher
+$random T850/step { T850STP1 T850STP2 T850STP3 T850STP4 }
+T850STP1 sounds/monsters/t850/t850_step_01.ogg
+T850STP2 sounds/monsters/t850/t850_step_02.ogg
+T850STP3 sounds/monsters/t850/t850_step_03.ogg
+T850STP4 sounds/monsters/t850/t850_step_04.ogg
+
+$random T850/sight { T850SIT1 T850SIT2 T850SIT3 T850SIT4 }
+T850SIT1 sounds/monsters/t850/t850_sight_01.ogg
+T850SIT2 sounds/monsters/t850/t850_sight_02.ogg
+T850SIT3 sounds/monsters/t850/t850_sight_03.ogg
+T850SIT4 sounds/monsters/t850/t850_sight_04.ogg
+
+$random T850/active { T850ACT1 T850ACT2 T850ACT3 T850ACT4 }
+T850ACT1 sounds/monsters/t850/t850_active_01.ogg
+T850ACT2 sounds/monsters/t850/t850_active_02.ogg
+T850ACT3 sounds/monsters/t850/t850_active_03.ogg
+T850ACT4 sounds/monsters/t850/t850_active_04.ogg
+
+$random T850/pain { T850PAI1 T850PAI2 T850PAI3 T850PAI4 }
+T850PAI1 sounds/monsters/t850/t850_pain_01.ogg
+T850PAI2 sounds/monsters/t850/t850_pain_02.ogg
+T850PAI3 sounds/monsters/t850/t850_pain_03.ogg
+T850PAI4 sounds/monsters/t850/t850_pain_04.ogg
+
+$random T850/death { T850DTH1 T850DTH2 T850DTH3 T850DTH4 }
+T850DTH1 sounds/monsters/t850/t850_death_01.ogg
+T850DTH2 sounds/monsters/t850/t850_death_02.ogg
+T850DTH3 sounds/monsters/t850/t850_death_03.ogg
+T850DTH4 sounds/monsters/t850/t850_death_04.ogg
+
+$random T850/explode { T850EXP1 T850EXP2 T850EXP3 T850EXP4 }
+T850EXP1 sounds/monsters/t850/t850_gib_explode_01.ogg
+T850EXP2 sounds/monsters/t850/t850_gib_explode_02.ogg
+T850EXP3 sounds/monsters/t850/t850_gib_explode_03.ogg
+T850EXP4 sounds/monsters/t850/t850_gib_explode_04.ogg
+
+watcher/sight sounds/monsters/watcher/wtchsit1.ogg
+watcher/active sounds/monsters/watcher/wtchact1.ogg
+watcher/pain sounds/monsters/watcher/wtchpai1.ogg
+watcher/death sounds/monsters/watcher/wtchdth1.ogg
+watcher/attack sounds/projectiles/wplasma.ogg
+watcher/cloak sounds/monsters/watcher/wtchclok.ogg
+watcher/charge sounds/monsters/watcher/wtchchrg.ogg
+
+phased/pickup sounds/weapons/phased/phased_pr_pickup.ogg
+$random phased/fire { phased/fire1 phased/fire2 phased/fire3 }
+phased/fire1 sounds/weapons/phased/phased_pr_fire_01.ogg
+phased/fire2 sounds/weapons/phased/phased_pr_fire_02.ogg
+phased/fire3 sounds/weapons/phased/phased_pr_fire_03.ogg
+$limit phased/fire 0
+
+$random reaver/argent/fire { reaver/argent/fire1 reaver/argent/fire2 reaver/argent/fire3 }
+reaver/argent/fire1 sounds/weapons/reaver/ignis_pr_argent_fire_01.ogg
+reaver/argent/fire2 sounds/weapons/reaver/ignis_pr_argent_fire_02.ogg
+reaver/argent/fire3 sounds/weapons/reaver/ignis_pr_argent_fire_03.ogg
+$limit reaver/argent/fire 0
+
+$random impact/argent { impact/argent1 impact/argent2 impact/argent3 impact/argent4 impact/argent5 impact/argent6 impact/argent7 impact/argent8 }
+impact/argent1 sounds/weapons/impact/argent_bullet_impact_01.ogg
+impact/argent2 sounds/weapons/impact/argent_bullet_impact_02.ogg
+impact/argent3 sounds/weapons/impact/argent_bullet_impact_03.ogg
+impact/argent4 sounds/weapons/impact/argent_bullet_impact_04.ogg
+impact/argent5 sounds/weapons/impact/argent_bullet_impact_05.ogg
+impact/argent6 sounds/weapons/impact/argent_bullet_impact_06.ogg
+impact/argent7 sounds/weapons/impact/argent_bullet_impact_07.ogg
+impact/argent8 sounds/weapons/impact/argent_bullet_impact_08.ogg
+$limit impact/argent 0
+
+// ProSurv Burster
+// ProSurv Burster
+$random HSpawnBurster/Sight { HSBRSIT1 HSBRSIT2 HSBRSIT3 }
+HSBRSIT1 sounds/monsters/burster/hspawnburstersight1.ogg
+HSBRSIT2 sounds/monsters/burster/hspawnburstersight2.ogg
+HSBRSIT3 sounds/monsters/burster/hspawnburstersight3.ogg
+$volume HSpawnBurster/Sight 1.2
+
+HSpawnBurster/Loop sounds/monsters/burster/hspawnbursterloop.ogg
+$volume HSpawnBurster/Loop 1.2
+$rolloff HSpawnBurster/Loop 200 900
+
+HSpawnBurster/Explode sounds/monsters/burster/hspawnbursterexplode.ogg
+$volume HSpawnBurster/Explode 1.2
+$rolloff HSpawnBurster/Explode 1500 3000
+
+HSpawnBurster/Arm sounds/monsters/burster/hspawnbursterarm.ogg
+$volume HSpawnBurster/Arm 1.2
+
+$random EYEPULL { EYEPULL1 EYEPULL2 }
+EYEPULL1 sounds/gore/eyepull1
+EYEPULL2 sounds/gore/eyepull2
+
+Horrorspawn/Step imp/step
+
+// Clear Sky Carcass
+$random Carcass/See    { CARCSEE1 CARCSEE2 CARCSEE3 CARCSEE4 }
+CARCSEE1	"sounds/clearsky/CARCSEE1.ogg"
+CARCSEE2	"sounds/clearsky/CARCSEE2.ogg"
+CARCSEE3	"sounds/clearsky/CARCSEE3.ogg"
+CARCSEE4	"sounds/clearsky/CARCSEE4.ogg"
+
+$random Carcass/Pain   { CARCPAI1 CARCPAI2 }
+CARCPAI1	"sounds/clearsky/CARCPAI1.ogg"
+CARCPAI2	"sounds/clearsky/CARCPAI2.ogg"
+
+$random Carcass/Active { CARCACT1 CARCACT2 CARCACT3 CARCACT4 }
+CARCACT1	"sounds/clearsky/CARCACT1.ogg"
+CARCACT2	"sounds/clearsky/CARCACT2.ogg"
+CARCACT3	"sounds/clearsky/CARCACT3.ogg"
+CARCACT4	"sounds/clearsky/CARCACT4.ogg"
+
+$random Carcass/Death  { CARCDIE1 CARCDIE2 CARCDIE3 }
+CARCDIE1	"sounds/clearsky/CARCDIE1.ogg"
+CARCDIE2	"sounds/clearsky/CARCDIE2.ogg"
+CARCDIE3	"sounds/clearsky/CARCDIE3.ogg"
+
+Carcass/Attack	"sounds/clearsky/CARCATK.wav"
+Carcass/Vomit	"sounds/clearsky/CARCVOM.ogg"
+Carcass/Burrow	"sounds/clearsky/BURROW.ogg"
+
+$random Carcass/VomitHit { CSVOMIT1 CSVOMIT2 }
+CSVOMIT1	"sounds/clearsky/CSVOMIT1.ogg"
+CSVOMIT2	"sounds/clearsky/CSVOMIT2.ogg"
+$volume Carcass/VomitHit 0.8
