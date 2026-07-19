@@ -40,7 +40,7 @@ Replacement pools for all the usual Doom “families,” plus a pile of cyber an
 | Cyberdemons / Spiders | Voxel Cyberdemon, Cyberdemon Boss, new & voxel Spider Masterminds |
 | Wolfenstein SS | T-850 (among other Spec Ops guests) |
 
-Sources folded into the mix include Realm667-style enemies, SUAB horror, Forlorn Future (Argent Devil, T-850, Watcher), Prosurv Burster, Clear Sky Carcass, DoomDarkness Terminator/Pinky, Cyberaugmented (DCY) variants, Pandemonia monsters, and optional **God Complex** bosses (including Touhou bosses).
+Sources folded into the mix include Realm667-style enemies, SUAB horror, Forlorn Future (Argent Devil, T-850, Watcher), Project Survival Burster, Clear Sky Carcass, Diamond Dragon Terminator/Pinky, Cyberaugmented (DCY) variants, Pandemonia monsters, and optional **God Complex** bosses (including Touhou bosses).
 
 ### Extra systems
 - **Spawn system** that picks from pools per monster family (with safe fallbacks so empty pools don’t soft-break maps)
@@ -106,7 +106,7 @@ This pack is a mash-up. Credit goes to the original authors and contributors of 
 - **Cheello (Daniel Peterson)** — Doom voxel models and related Voxel Doom code
 - **Nash Muhandes** — NashGore NEXT, BTOrbitCam, and related voxel/gore support code
 - **Realm667** community authors — many of the folded custom monsters
-- **SUAB / Forlorn Future / Prosurv / Clear Sky / DoomDarkness / Cyberaugmented / Pandemonia / God Complex** — source packs folded into the mix
+- **SUAB / Forlorn Future / Project Survival / Clear Sky / Diamond Dragon / Cyberaugmented / Pandemonia / God Complex** — source packs folded into the mix
 - Resources and inspiration noted in `credits.txt`, including work connected to Brutal Doom, Beautiful Doom, Demon Eclipse, Weapons of Saturn, and others
 - **RENEGADE ANDROiD** — compatibility, integration, and gore expansion for this monster mix
 - Voxel contributors and testers called out in `credits.txt` and `readme.txt` (GAA1992, Voxelbro, Captain J, Faslrn, Lippeth, and others)
