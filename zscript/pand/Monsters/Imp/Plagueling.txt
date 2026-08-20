@@ -306,3 +306,5 @@ Class HarmfulToxinCloud : PandProjectile
 	Stop;
 	} 
 }
+
+Class HarmfulToxinCloudProj : HarmfulToxinCloud {}

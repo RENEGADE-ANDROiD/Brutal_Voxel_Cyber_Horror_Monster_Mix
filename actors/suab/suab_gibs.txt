@@ -22,7 +22,7 @@ ACTOR BVCH_SuabGibletA
 		GIBL A random(2, 4)
 		Wait
 	Death:
-		TNT1 A -1
+		TNT1 A 1
 		Stop
 	}
 }
@@ -224,7 +224,7 @@ ACTOR BVCH_RottGibPart
 		TNT1 A random(2, 5)
 		Wait
 	Death:
-		TNT1 A -1
+		TNT1 A 1
 		Stop
 	}
 }

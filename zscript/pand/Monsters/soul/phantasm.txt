@@ -58,8 +58,9 @@ Class Phantasm : NewLostSoul
 		A_SpawnItemEx("PhantasmExplosion",0,0,12);
 		A_QuakeEx(2,2,2,12,0,500,0,QF_SCALEDOWN,0,0,0,200);
 		}
-	PHNT IJK 6 A_SetRenderstyle(alpha-0.1,STYLE_ADD);
-	Stop;
+	PHNT IJ 6 Bright A_SetRenderstyle(alpha,STYLE_ADD);
+	PHNT K 1 Bright A_FadeOut(0.1, FTF_REMOVE);
+	Wait;
   XDeath:
 	TNT1 A 0 A_RemoveChildren(1,RMVF_EVERYTHING);
 	PHNT F 4;
@@ -73,8 +74,9 @@ Class Phantasm : NewLostSoul
 		A_SpawnItemEx("PhantasmExplosion",0,0,12);
 		A_QuakeEx(2,2,2,12,0,500,0,QF_SCALEDOWN,0,0,0,200);
 		}
-	PHNT IJK 4 A_SetRenderstyle(alpha-0.1,STYLE_ADD);
-	Stop;
+	PHNT IJ 4 Bright A_SetRenderstyle(alpha,STYLE_ADD);
+	PHNT K 1 Bright A_FadeOut(0.1, FTF_REMOVE);
+	Wait;
   	}
 }
 
@@ -89,7 +91,7 @@ Class PhantasmFireSpawner : LostSoulFireSpawner
   Spawn:
 	TNT1 A 1 
 		{
-		if(!master || master.bISMONSTER == false)
+		if(!master || master.health <= 0 || master.bISMONSTER == false)
 			Destroy();
 		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
 		if(random(1,4) == 1)

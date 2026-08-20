@@ -1007,7 +1007,7 @@ Class EcclesiarchSmokeSpawner : Actor
     TNT1 A 1 A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
 	TNT1 A 0 
 		{
-		if(!master || master.bISMONSTER == false)
+		if(!master || master.health <= 0 || master.bISMONSTER == false)
 			Destroy();
 		A_SpawnItemEx("EcclesiarchSmoke",frandom(0,18),0,frandom(10,100),frandom(-0.5,0.5),0,frandom(-3,-2),random(0,360));
 		for(int a = 0;a<=2;a++)

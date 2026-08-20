@@ -846,7 +846,7 @@ Class DCY_RipperLaserTrail : DCY_ProjectileBaseTrail
 	}
 	Goto Looping;
   Looping:
-	PLSS A 1 A_FadeOut(time);
+	PLSS A 1 A_FadeOut(time, FTF_REMOVE);
 	Wait;
   }
 }

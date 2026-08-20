@@ -86,7 +86,7 @@ Class Netherling : NewLostSoul
 	MSYS MMMMM 1 A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,random(0,360),SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
 	MSYS M 1
 		{
-		A_FadeOut(0.1);
+		A_FadeOut(0.1, FTF_REMOVE);
 		A_SpawnItemEx("NethersystGhostEffect",0,0,0,frandom(2,4),0,0,random(0,360),SXF_TRANSFERSCALE|SXF_TRANSFERSPRITEFRAME);
 		}
 	Wait;

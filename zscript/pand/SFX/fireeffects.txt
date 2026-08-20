@@ -270,3 +270,6 @@ Class FireFlare : PandProjectile
     Stop;
 	}
 }
+
+Class FireProjectileTrailAlt : FireProjectileTrail {}
+Class FireProjectileTrail2Alt : FireProjectileTrail2 {}

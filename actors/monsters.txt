@@ -1,49 +1,3 @@
-actor shopKeeper 444{
-	Health 999
-	Radius 20
-	Height 56
-	Mass 5000
-	Speed 0
-	+INTERPOLATEANGLES
-	+SOLID
-  +SHOOTABLE
-  +NOTDMATCH
-  +NOSPLASHALERT
-  +NODAMAGE
-	States{
-	Spawn:
-    npcc A 30 A_Look2
-	npcc c 2 
-    Loop
-    npcc A 30 A_ActiveSound
-	npcc c 2 
-    Loop
-    npcc A 30 
-	npcc c 2 
-    Loop
-    npcc A 30 A_ActiveSound
-	npcc c 2 
-    Loop
-  See:
-	npcc C 30 
-	npcc A 2 A_Chase
-	npcc A 30 
-	npcc c 2 
-    Goto See +1 
-	  Yes:
-		NPCC B 20
-		// Fall through
-	  Greetings:
-		NPCC BBBA 5
-		Goto Spawn
-	  No:
-		NPCC C 16
-		NPCC C 10
-		NPCC A 6
-		Goto Greetings
-	}
-}
-
 ACTOR AutoZombieMan : ZombieMan 1061
 {
 	PainChance "BoomHeadShot", 255
@@ -99,6 +53,7 @@ ACTOR AutoZombieMan : ZombieMan 1061
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadZombieMan_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	  Death:
@@ -114,14 +69,17 @@ ACTOR AutoZombieMan : ZombieMan 1061
 		TNT1 A 0 A_Jump(255, "BVCH_ZmCorpseVox", "BVCH_ZmCorpseVoxArm", "BVCH_ZmCorpseVoxHS", "BVCH_ZmCorpseVoxScorch")
 	BVCH_ZmCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadZombieman1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ZmCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadZombieMan_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ZmCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadZombieMan_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ZmCorpseVox:
@@ -150,10 +108,12 @@ ACTOR AutoZombieMan : ZombieMan 1061
 		TNT1 A 0 A_Jump(255, "BVCH_ZmArmCorpseVox")
 	BVCH_ZmArmCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadZombieMan_NoArm", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ZmArmCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadZombiemanLikeInActionMovie", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ZmArmCorpseVox:
@@ -167,10 +127,12 @@ ACTOR AutoZombieMan : ZombieMan 1061
 		TNT1 A 0 A_Jump(255, "BVCH_ZmHSCorpseVox")
 	BVCH_ZmHSCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadZombieMan_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ZmHSCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadZombieMan_NoHeadFront", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ZmHSCorpseVox:
@@ -245,6 +207,7 @@ Actor Chaingunner 1062
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadChaingunGuy_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   Death:
@@ -259,14 +222,17 @@ Actor Chaingunner 1062
 		TNT1 A 0 A_Jump(255, "BVCH_CGCorpseVox", "BVCH_CGCorpseVoxX", "BVCH_CGCorpseVoxScorch")
   BVCH_CGCorpse1:
     TNT1 A 0 A_SpawnItemEx("DeadChaingunGuy1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_CGCorpse2:
     TNT1 A 0 A_SpawnItemEx("DeadChaingunGuy_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_CGCorpse3:
     TNT1 A 0 A_SpawnItemEx("DeadChaingunGuy_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_CGCorpseVox:
@@ -509,6 +475,7 @@ ACTOR Reven : Revenant
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadSkeletonNoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	Death:
@@ -523,10 +490,12 @@ ACTOR Reven : Revenant
 		TNT1 A 0 A_Jump(255, "BVCH_RevCorpseVox", "BVCH_RevCorpseVoxScorch")
 	BVCH_RevCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadSkeleton", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_RevCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadSkeletonNoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_RevCorpseVox:
@@ -708,14 +677,17 @@ actor shotgunHuman : ShotgunGuy 1064
 		TNT1 A 0 A_Jump(255, "BVCH_SGCorpseVox", "BVCH_SGCorpseVoxHS", "BVCH_SGCorpseVoxScorch")
 	BVCH_SGCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_SGCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_SGCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_SGCorpseVox:
@@ -739,10 +711,12 @@ actor shotgunHuman : ShotgunGuy 1064
 		TNT1 A 0 A_Jump(255, "BVCH_SGHSCorpseVox")
 	BVCH_SGHSCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_SGHSCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy_NoArm", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_SGHSCorpseVox:
@@ -808,6 +782,7 @@ actor fasterShotgunGuy : ShotgunGuy 1065
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	Death:
@@ -822,14 +797,17 @@ actor fasterShotgunGuy : ShotgunGuy 1065
 		TNT1 A 0 A_Jump(255, "BVCH_FSGCorpseVox", "BVCH_FSGCorpseVoxHS", "BVCH_FSGCorpseVoxScorch")
 	BVCH_FSGCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_FSGCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_FSGCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_FSGCorpseVox:
@@ -853,10 +831,12 @@ actor fasterShotgunGuy : ShotgunGuy 1065
 		TNT1 A 0 A_Jump(255, "BVCH_FSGHSCorpseVox")
 	BVCH_FSGHSCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_FSGHSCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadShotgunGuy_NoArm", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_FSGHSCorpseVox:
@@ -929,6 +909,7 @@ ACTOR Pinky : Demon
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadDemonHalf", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   Death:
@@ -944,14 +925,17 @@ ACTOR Pinky : Demon
 		TNT1 A 0 A_Jump(255, "BVCH_DemCorpseVox", "BVCH_DemCorpseVoxScorch")
   BVCH_DemCorpse1:
     TNT1 A 0 A_SpawnItemEx("DeadDemon1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_DemCorpse2:
     TNT1 A 0 A_SpawnItemEx("DeadDemonHalf", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_DemCorpse3:
     TNT1 A 0 A_SpawnItemEx("DeadDemonNoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_DemCorpseVox:
@@ -1050,6 +1034,7 @@ Pain.BoomHeadShot:
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadImp_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	Death:
@@ -1064,14 +1049,17 @@ Pain.BoomHeadShot:
 		TNT1 A 0 A_Jump(255, "BVCH_ImpCorpseVox", "BVCH_ImpCorpseVoxHS", "BVCH_ImpCorpseVoxScorch")
 	BVCH_ImpCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadImp", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ImpCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadImp_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ImpCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadImp_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ImpCorpseVox:
@@ -1092,10 +1080,12 @@ Pain.BoomHeadShot:
 		TNT1 A 0 A_Jump(255, "BVCH_ImpHSCorpseVox")
 	BVCH_ImpHSCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadImp_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ImpHSCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadImpMinorHeadShot", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ImpHSCorpseVox:
@@ -1117,9 +1107,9 @@ actor CheelloLostSoul : LostSoul
     SKUL G 5 Bright A_Scream
     SKUL H 4 Bright
     SKUL I 4 Bright A_NoBlocking
-    SKUL J 3
-    SKUL K 3
-    Stop
+    SKUL J 3 Bright
+    SKUL K 1 Bright A_FadeOut(0.1)
+    Wait
 
 	}
 }
@@ -1272,14 +1262,17 @@ actor DarkImp : Imp 1070
 		TNT1 A 0 A_Jump(255, "BVCH_DImpCorpseVox", "BVCH_DImpCorpseVoxHS", "BVCH_DImpCorpseVoxScorch")
 	BVCH_DImpCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadImp", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_DImpCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadImp_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_DImpCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadImpMinorHeadShot", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_DImpCorpseVox:
@@ -1416,6 +1409,7 @@ actor BVCH_CheelloBaronOfHell : BaronOfHell
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadBaronHalfDown", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	Death:
@@ -1432,14 +1426,17 @@ actor BVCH_CheelloBaronOfHell : BaronOfHell
 		TNT1 A 0 A_Jump(255, "BVCH_BaronCorpseVox", "BVCH_BaronCorpseVoxHS", "BVCH_BaronCorpseVoxScorch")
 	BVCH_BaronCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadBaron", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_BaronCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadBaronNoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_BaronCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadBaronHalfDown", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_BaronCorpseVox:
@@ -1546,6 +1543,7 @@ ACTOR HekNight : HellKnight 1071
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadKnightNoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	Death:
@@ -1561,14 +1559,17 @@ ACTOR HekNight : HellKnight 1071
 		TNT1 A 0 A_Jump(255, "BVCH_HKCorpseVox", "BVCH_HKCorpseVoxHS", "BVCH_HKCorpseVoxScorch")
 	BVCH_HKCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadKnight", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_HKCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadKnightNoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_HKCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadHellKnightNoArm", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_HKCorpseVox:
@@ -1696,14 +1697,17 @@ ACTOR CyberMancubus : Fatso 1072
 		TNT1 A 0 A_Jump(255, "BVCH_CMCorpseVox", "BVCH_CMCorpseVoxScorch")
 	BVCH_CMCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadFat", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_CMCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadFatNoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_CMCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadFatsoNoArm", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_CMCorpseVox:
@@ -1823,6 +1827,7 @@ ACTOR Mancubus : Fatso 1073
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadFatNoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
     Death:
@@ -1838,14 +1843,17 @@ ACTOR Mancubus : Fatso 1073
 		TNT1 A 0 A_Jump(255, "BVCH_ManCorpseVox", "BVCH_ManCorpseVoxScorch")
 	BVCH_ManCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadFat", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ManCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadFatNoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ManCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadFatsoNoArm", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_ManCorpseVox:
@@ -2004,14 +2012,17 @@ Actor zombiemarine : autozombieman 1074
 		TNT1 A 0 A_Jump(255, "BVCH_ZMrCorpseVox")
 			BVCH_ZMrCorpse1:
 				TNT1 A 0 A_SpawnItemEx("DeadZombieman1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 			BVCH_ZMrCorpse2:
 				TNT1 A 0 A_SpawnItemEx("DeadZombieMan_NoHead", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 			BVCH_ZMrCorpse3:
 				TNT1 A 0 A_SpawnItemEx("DeadZombieMan_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 			BVCH_ZMrCorpseVox:
@@ -2342,6 +2353,7 @@ Actor BVCH_VoxelCacodemon : Cacodemon
 		TNT1 A 0 A_XScream
 		TNT1 A 0 A_NoBlocking
 		TNT1 A 0 A_SpawnItemEx("DeadHalfCacoDemon", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	Death:
@@ -2358,14 +2370,17 @@ Actor BVCH_VoxelCacodemon : Cacodemon
 		TNT1 A 0 A_Jump(255, "BVCH_CacoCorpseVox", "BVCH_CacoCorpseVoxScorch")
 	BVCH_CacoCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadCacoDemon1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_CacoCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadCacoDemon2", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_CacoCorpse3:
 		TNT1 A 0 A_SpawnItemEx("DeadHalfCacoDemon", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_CacoCorpseVox:
@@ -2469,10 +2484,12 @@ ACTOR Ogre 1076
 		TNT1 A 0 A_Jump(255, "BVCH_OgreCorpseVox")
 	BVCH_OgreCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadOgre1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_OgreCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadOgre2", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_OgreCorpseVox:
@@ -2581,10 +2598,12 @@ ACTOR ChainsawZombie 1077
 		TNT1 A 0 A_Jump(255, "BVCH_CSZCorpseVox")
 	BVCH_CSZCorpse1:
 		TNT1 A 0 A_SpawnItemEx("DeadCSZ1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_CSZCorpse2:
 		TNT1 A 0 A_SpawnItemEx("DeadCSZ2", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
 	BVCH_CSZCorpseVox:
@@ -2690,10 +2709,12 @@ Actor MechaZombie 1078
 		TNT1 A 0 A_Jump(255, "BVCH_MZCorpseVox")
   BVCH_MZCorpse1:
     TNT1 A 0 A_SpawnItemEx("DeadZombieman1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_MZCorpse2:
     TNT1 A 0 A_SpawnItemEx("DeadZombieMan_Half", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_MZCorpseVox:
@@ -2815,10 +2836,12 @@ Actor ZombieFodderMonster 1020
 		TNT1 A 0 A_Jump(255, "BVCH_ZFCorpseVox")
   BVCH_ZFCorpse1:
     TNT1 A 0 A_SpawnItemEx("DeadFlame1", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_ZFCorpse2:
     TNT1 A 0 A_SpawnItemEx("DeadFlame2", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR|SXF_TRANSFERTRANSLATION|SXF_NOCHECKPOSITION)
+		TNT1 A 0 A_BVCH_SuppressCorpseGore
 		TNT1 A 0 A_Remove(AAPTR_DEFAULT)
 		Stop
   BVCH_ZFCorpseVox:

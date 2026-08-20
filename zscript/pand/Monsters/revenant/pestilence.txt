@@ -212,7 +212,7 @@ Class PestilenceFireSpawner : LostSoulFireSpawner
   Spawn:
 	TNT1 A 1 
 		{
-		if(!master || master.bISMONSTER == false)
+		if(!master || master.health <= 0 || master.bISMONSTER == false)
 			Destroy();
 		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
 		if(GetAge() % 3 == 0) A_SpawnItemEx("ToxicSmoke",random(-20,20),random(-20,20),random(10,40),0,0,frandom(1,3));

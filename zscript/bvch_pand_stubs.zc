@@ -81,32 +81,7 @@ class PlaguelingSmokeSpawner : Actor
 	States { Spawn: TNT1 A 1; Stop; }
 }
 
-class HarmfulToxinCloudProj : Actor
-{
-	States { Spawn: TNT1 A 1; Stop; }
-}
-
-class PurpleLightningProjectileExplode : Actor
-{
-	States { Spawn: TNT1 A 1; Stop; }
-}
-
 class DarkCardinalCometTrailSmall : Actor
-{
-	States { Spawn: TNT1 A 1; Stop; }
-}
-
-class FireProjectileTrailAlt : Actor
-{
-	States { Spawn: TNT1 A 1; Stop; }
-}
-
-class FireProjectileTrail2Alt : Actor
-{
-	States { Spawn: TNT1 A 1; Stop; }
-}
-
-class BigDropFire : Actor
 {
 	States { Spawn: TNT1 A 1; Stop; }
 }
@@ -134,6 +109,14 @@ class DarkMiniBlast : Actor
 class DirectHitRocket : Actor
 {
 	States { Spawn: TNT1 A 1; Stop; }
+}
+
+class BigDropFire : DropFire
+{
+	Default
+	{
+		Scale 1.5;
+	}
 }
 
 class PlasmaRifleOvercharge : Inventory

@@ -74,9 +74,10 @@ Class DCY_SkullParent : DCYMonster
 		A_RemoveChildren(true, flags: RMVF_EVERYTHING);
 		A_Stop();
 		A_SpawnItemEx("DCY_Explosion_1_Small", 0, 0, 20, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+		A_SetRenderstyle(alpha, STYLE_ADD);
 	}
-    L0ST I 3;
-    Stop;
+    L0ST I 1 Bright A_FadeOut(0.1, FTF_REMOVE);
+    Wait;
   }
 }
 
@@ -163,8 +164,9 @@ Class DCY_FlamingCranium : DCY_SkullParent
 		A_RemoveChildren(true, flags: RMVF_EVERYTHING);
 		A_Stop();
 		A_SpawnItemEx("DCY_Explosion_1_Small", 0, 0, 20, 0, 0, 0, 0, SXF_NOCHECKPOSITION);
+		A_SetRenderstyle(alpha, STYLE_ADD);
 	}
-    S0_L I 3 Bright;
-    Stop;
+    S0_L I 1 Bright A_FadeOut(0.1, FTF_REMOVE);
+    Wait;
   }
 }

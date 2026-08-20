@@ -24,7 +24,7 @@ Class BFGExplosionFlare : PandBaseFlare
     TNT1 A 0 NoDelay A_SetRoll(random(0,360));
     PLAG CCCCCCCCCCCC 1 A_FadeIn(0.03);
     PLAG C 6;
-    PLAG C 1 A_FadeOut(0.1);
+    PLAG C 1 A_FadeOut(0.1, FTF_REMOVE);
     Wait;
     }
 }
@@ -37,7 +37,7 @@ Class RedBFGExplosionFlare : BFGExplosionFlare
     TNT1 A 0 NoDelay A_SetRoll(random(0,360));
     PLAR CCCCCCCCCCCC 1 A_FadeIn(0.03);
     PLAR C 6;
-    PLAR C 1 A_FadeOut(0.1);
+    PLAR C 1 A_FadeOut(0.1, FTF_REMOVE);
     Wait;
     }
 }
@@ -50,7 +50,7 @@ Class BlueBFGExplosionFlare : BFGExplosionFlare
     TNT1 A 0 NoDelay A_SetRoll(random(0,360));
     PLSB CCCCCCCCCCCC 1 A_FadeIn(0.03);
     PLSB C 6;
-    PLSB C 1 A_FadeOut(0.1);
+    PLSB C 1 A_FadeOut(0.1, FTF_REMOVE);
     Wait;
     }
 }
@@ -67,7 +67,7 @@ Class PlasmaExplosionFlare : BFGExplosionFlare
   {
   Spawn:
     TNT1 A 0 NoDelay A_SetRoll(random(0,360));
-    PLSB C 1 A_FadeOut(0.04);
+    PLSB C 1 A_FadeOut(0.04, FTF_REMOVE);
     Wait;
     }
 }
@@ -87,7 +87,7 @@ Class GreenPlasmaExplosionFlare : PlasmaExplosionFlare
   {
   Spawn:
     TNT1 A 0 NoDelay A_SetRoll(random(0,360));
-    PLAG C 1 A_FadeOut(0.04);
+    PLAG C 1 A_FadeOut(0.04, FTF_REMOVE);
     Wait;
     }
 }
@@ -98,7 +98,7 @@ Class PurplePlasmaExplosionFlare : PlasmaExplosionFlare
   {
   Spawn:
     TNT1 A 0 NoDelay A_SetRoll(random(0,360));
-    PLSP C 1 A_FadeOut(0.04);
+    PLSP C 1 A_FadeOut(0.04, FTF_REMOVE);
     Wait;
     }
 }
@@ -109,7 +109,7 @@ Class RedPlasmaExplosionFlare : PlasmaExplosionFlare
   {
   Spawn:
     TNT1 A 0 NoDelay A_SetRoll(random(0,360));
-    PLAR C 1 A_FadeOut(0.04);
+    PLAR C 1 A_FadeOut(0.04, FTF_REMOVE);
     Wait;
 	  }
 }
@@ -171,7 +171,7 @@ Class BigLaserFlareBlue : PandBaseFlare
     MTSF A 2;
 	  Goto SpawnLoop;
   SpawnLoop:
-    "----" A 1 A_FadeOut(0.05);
+    "----" A 1 A_FadeOut(0.05, FTF_REMOVE);
     Loop;
 	}
 }
@@ -237,7 +237,7 @@ Class RailgunImpactFlare : PlasmaExplosionFlare
   {
   Spawn:
 	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
-	PLSB C 1 A_FadeOut(0.04);
+	PLSB C 1 A_FadeOut(0.04, FTF_REMOVE);
     Wait;
 	}
 }
@@ -248,7 +248,7 @@ Class RedRailgunImpactFlare : RailgunImpactFlare
   {
   Spawn:
 	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
-	PLAR C 1 A_FadeOut(0.04);
+	PLAR C 1 A_FadeOut(0.04, FTF_REMOVE);
     Wait;
 	}
 }
@@ -259,7 +259,7 @@ Class GreenRailgunImpactFlare : RailgunImpactFlare
   {
   Spawn:
 	TNT1 A 0 NoDelay A_SetRoll(random(0,360));
-	PLAG C 1 A_FadeOut(0.04);
+	PLAG C 1 A_FadeOut(0.04, FTF_REMOVE);
     Wait;
 	}
 }

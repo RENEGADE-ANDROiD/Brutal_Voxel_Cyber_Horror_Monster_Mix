@@ -49,7 +49,7 @@ Class SoullessDrone : NewLostSoul
 	DRON B 10;
 	DRON BBBBBBBBBB 2 A_ScaleVelocity(0.95);
     DRON B 1;
-    Wait;
+    Goto See;
   Projectile:
 	DRON B 15 A_FaceTarget;
 	DRON C 10
@@ -70,8 +70,9 @@ Class SoullessDrone : NewLostSoul
 		A_Scream();
 		}
     DRON G 4 A_NoBlocking;
-    DRON HIJ 4 A_SetRenderstyle(alpha-0.1,STYLE_ADD);
-    Stop;
+    DRON HI 4 Bright A_SetRenderstyle(alpha,STYLE_ADD);
+    DRON J 1 Bright A_FadeOut(0.1, FTF_REMOVE);
+    Wait;
 	}
 }
 
@@ -86,7 +87,7 @@ Class SoullessDroneEffectSpawner : LostSoulFireSpawner
   Spawn:
 	TNT1 A 1 
 		{
-		if(!master || master.bISMONSTER == false)
+		if(!master || master.health <= 0 || master.bISMONSTER == false)
 			Destroy();
 		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
 		A_SpawnItemEx("RedFireProjectileTrail",-6,frandom(-1,1),frandom(12,14),frandom(-2,0),frandom(-1,1),frandom(-1,1));

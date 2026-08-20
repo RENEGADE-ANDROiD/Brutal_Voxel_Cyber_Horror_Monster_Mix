@@ -213,6 +213,9 @@ Class LightningProjectileExplodeLarge : FireProjectileExplode
 	}
 }
 
+Class PurpleLightningProjectileExplode : LightningProjectileExplode {}
+Class PurpleLightningProjectileExplodeLarge : LightningProjectileExplodeLarge {}
+
 Class BlueLightningProjectileExplode : FireProjectileExplode
 {
   States

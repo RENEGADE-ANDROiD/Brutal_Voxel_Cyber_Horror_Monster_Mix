@@ -62,7 +62,7 @@ Class PlasmaBallTrail : PandFX
 	PLSS Z 1
 		{
 		A_SetScale(Scale.X-0.15);
-		A_FadeOut(0.15);
+		A_FadeOut(0.15, FTF_REMOVE);
 		}
 	Wait;
   	}
@@ -190,7 +190,7 @@ Class OverchargedPlasmaBallTrail : PlasmaBallTrail
 	PLRB C 1
 		{
 		A_SetScale(Scale.X-0.15);
-		A_FadeOut(0.15);
+		A_FadeOut(0.15, FTF_REMOVE);
 		}
 	Wait;
   	}
@@ -237,7 +237,7 @@ Class PlasmaOverchargeShockwave : PandProjectile
 		xpldamage = xpldamage*0.8;
 		xplradius = xplradius+20;
 		A_SetScale(Scale.X+0.15);
-		A_FadeOut(0.035);
+		A_FadeOut(0.035, FTF_REMOVE);
 		}
 	Wait;
 	}

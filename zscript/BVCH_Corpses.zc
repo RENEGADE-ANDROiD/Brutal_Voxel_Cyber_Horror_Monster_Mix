@@ -413,3 +413,11 @@ class BVCH_CorpseBase : Actor
 		Stop;
 	}
 }
+
+extend class Actor
+{
+	action void A_BVCH_SuppressCorpseGore()
+	{
+		BVCH_CorpseHelper.SuppressCorpseGore(self);
+	}
+}

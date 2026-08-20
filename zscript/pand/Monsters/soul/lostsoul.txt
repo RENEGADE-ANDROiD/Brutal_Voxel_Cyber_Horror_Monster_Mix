@@ -72,8 +72,9 @@ Class NewLostSoul : PandMonster
 		A_Scream();
 		}
 	SKUL H 4 A_NoBlocking();
-	SKUL IJK 4 A_SetRenderstyle(alpha-0.1,STYLE_ADD);
-	Stop;
+	SKUL IJ 4 Bright A_SetRenderstyle(alpha,STYLE_ADD);
+	SKUL K 1 Bright A_FadeOut(0.1, FTF_REMOVE);
+	Wait;
 	}
 }
 
@@ -88,7 +89,7 @@ Class LostSoulFireSpawner : PandParticle
   Spawn:
 	TNT1 A 1 
 		{
-		if(!master || master.bISMONSTER == false)
+		if(!master || master.health <= 0 || master.bISMONSTER == false)
 			Destroy();
 		A_Warp(AAPTR_MASTER,0,0,0,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE);
 		if(random(1,4) == 1)
